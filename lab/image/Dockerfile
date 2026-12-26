@@ -17,7 +17,7 @@ RUN set -eux; \
       gcc-objc gnustep-make gnustep-base cairo libxt libxmu libxft giflib libtiff libpng libjpeg-turbo \
       libcups libsndfile libao sqlite poppler-glib \
       gtk3 libgudev gexiv2 libnotify pcre2 libcanberra polkit vte3 xfconf exo xfce4-panel \
-      desktop-file-utils appstream namcap \
+      desktop-file-utils xdg-utils appstream namcap \
       libxfce4ui thunar-git tumbler gvfs thunar-archive-plugin file-roller \
       windowmaker wlmaker onestepback-gtk-theme \
       xorg-server-xvfb xorg-xauth xorg-xprop xorg-xwininfo xorg-xrandr xorg-xwayland \

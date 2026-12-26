@@ -39,6 +39,8 @@ thunar_sources = [
   'thunar-context-menu-order-model.h',
   'thunar-dbus-service.c',
   'thunar-dbus-service.h',
+  'thunar-default-handler.c',
+  'thunar-default-handler.h',
   'thunar-deep-count-job.c',
   'thunar-deep-count-job.h',
   'thunar-details-view.c',

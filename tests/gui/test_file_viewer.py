@@ -2,10 +2,11 @@
 
 import os
 import shutil
+import subprocess
 import time
 from pathlib import Path
 
-from conftest import Role, wait_for
+from conftest import ROOT, Role, wait_for
 
 HOME = Path(os.environ["HOME"])
 SHELF = HOME / ".config/big-wm-fileviewer/shelf"
@@ -321,3 +322,36 @@ def test_folder_opens_as_the_root_of_a_window(viewer, tree):
     viewer.key("ctrl+1")
     wait_for(lambda: len(viewer.find_all(Role.DIRECTORY_PANE, "Columns view")) == 1, "the icons")
     assert ["BigWM"] in (viewer.path(0), viewer.path(1))
+
+
+def test_folders_of_the_desktop_open_here_until_unchecked(viewer, tree):
+    choice = HOME / ".config/windowmaker-mimeapps.list"
+    choice.unlink(missing_ok=True)
+    # xdg-mime ignores an entry whose program is not in the PATH
+    viewer.environment = dict(viewer.environment, XDG_CURRENT_DESKTOP="WindowMaker",
+                              PATH=f"{ROOT}/usr/bin:/usr/bin")
+
+    def query():
+        return subprocess.run(["xdg-mime", "query", "default", "inode/directory"], env=viewer.environment,
+                              capture_output=True, text=True, check=True).stdout.strip()
+
+    before = query()
+    viewer.start(tree)
+    viewer.click(viewer.find(Role.MENU, "Edit"))
+    viewer.click(viewer.find(Role.MENU_ITEM, "Preferences..."))
+    viewer.click(viewer.find(Role.PAGE_TAB, "Behavior"))
+    check = viewer.find(Role.CHECK_BOX, "Open folders of this desktop with Big WM FileViewer")
+    viewer.click(check)
+    wait_for(choice.exists, "the saved choice")
+    assert query() == "big-wm-fileviewer.desktop"
+    viewer.click(check)
+    wait_for(lambda: not choice.exists(), "the choice removed")
+    assert query() == before
+
+    choice.write_text("# mine\n[Default Applications]\ntext/plain=a.desktop;\ninode/directory=b.desktop;c.desktop;\n")
+    viewer.click(check)
+    wait_for(lambda: "big-wm-fileviewer.desktop;b.desktop;c.desktop;" in choice.read_text(), "the choice before the others")
+    viewer.click(check)
+    wait_for(lambda: choice.read_text() == "# mine\n[Default Applications]\ntext/plain=a.desktop;\ninode/directory=b.desktop;c.desktop;\n",
+             "the list as it was")
+    choice.unlink()

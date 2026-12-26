@@ -20,6 +20,7 @@
 #include "thunar/thunar-application.h"
 #include "thunar/thunar-columns-view.h"
 #include "thunar/thunar-compact-view.h"
+#include "thunar/thunar-default-handler.h"
 #include "thunar/thunar-details-view.h"
 #include "thunar/thunar-dialogs.h"
 #include "thunar/thunar-enum-types.h"
@@ -239,6 +240,24 @@ on_execute_shell_scripts_changed (GtkWidget *combo,
   _thunar_return_if_fail (GTK_IS_WIDGET (image));
 
   gtk_widget_set_visible (image, gtk_combo_box_get_active (combobox) != THUNAR_EXECUTE_SHELL_SCRIPT_NEVER);
+}
+
+
+
+static void
+thunar_preferences_dialog_default_handler_toggled (GtkToggleButton         *button,
+                                                   ThunarPreferencesDialog *dialog)
+{
+  g_autoptr (GError) error = NULL;
+
+  if (gtk_toggle_button_get_active (button) == thunar_default_handler_get_active ())
+    return;
+
+  if (!thunar_default_handler_set_active (gtk_toggle_button_get_active (button), &error))
+    {
+      gtk_toggle_button_set_active (button, thunar_default_handler_get_active ());
+      thunar_dialogs_show_error (dialog, error, _("Failed to change the program that opens folders"));
+    }
 }
 
 
@@ -992,6 +1011,17 @@ thunar_preferences_dialog_init (ThunarPreferencesDialog *dialog)
   gtk_notebook_append_page (GTK_NOTEBOOK (notebook), vbox, label);
   gtk_widget_show (label);
   gtk_widget_show (vbox);
+
+  if (thunar_default_handler_is_supported ())
+    {
+      button = gtk_check_button_new_with_mnemonic (_("Open _folders of this desktop with Big WM FileViewer"));
+      gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (button), thunar_default_handler_get_active ());
+      gtk_widget_set_tooltip_text (button, _("Programs and shortcuts of the current desktop open folders here. "
+                                             "Unchecking gives back the file manager used before; other desktops never change."));
+      g_signal_connect (G_OBJECT (button), "toggled", G_CALLBACK (thunar_preferences_dialog_default_handler_toggled), dialog);
+      gtk_box_pack_start (GTK_BOX (vbox), button, FALSE, TRUE, 0);
+      gtk_widget_show (button);
+    }
 
   frame = g_object_new (GTK_TYPE_FRAME, "border-width", 0, "shadow-type", GTK_SHADOW_NONE, NULL);
   gtk_box_pack_start (GTK_BOX (vbox), frame, FALSE, TRUE, 0);
