@@ -263,9 +263,9 @@ thunar_preferences_dialog_init (ThunarPreferencesDialog *dialog)
   dialog->preferences = thunar_preferences_get ();
 
   /* configure the dialog properties */
-  gtk_window_set_icon_name (GTK_WINDOW (dialog), "org.xfce.thunar");
+  gtk_window_set_icon_name (GTK_WINDOW (dialog), PACKAGE_NAME);
   gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
-  gtk_window_set_title (GTK_WINDOW (dialog), _("Thunar Preferences"));
+  gtk_window_set_title (GTK_WINDOW (dialog), _("Big WM FileViewer Preferences"));
 
   /* add the "Close" button */
   button = gtk_button_new_with_mnemonic (_("_Close"));
@@ -327,7 +327,7 @@ thunar_preferences_dialog_init (ThunarPreferencesDialog *dialog)
                           "active",
                           G_BINDING_BIDIRECTIONAL | G_BINDING_SYNC_CREATE);
   gtk_widget_set_tooltip_text (button,
-                               _("Use custom, client-side window decorations instead of global, server-side ones. - Only applied to new Thunar windows"));
+                               _("Use custom, client-side window decorations instead of global, server-side ones. - Only applied to new Big WM FileViewer windows"));
 
   gtk_grid_attach (GTK_GRID (grid), button, 0, row, 1, 1);
   gtk_widget_show (button);
@@ -1204,7 +1204,7 @@ thunar_preferences_dialog_init (ThunarPreferencesDialog *dialog)
                           G_OBJECT (button),
                           "active",
                           G_BINDING_BIDIRECTIONAL | G_BINDING_SYNC_CREATE);
-  gtk_widget_set_tooltip_text (button, _("Select this option to restore your tabs as they were last time you used Thunar"));
+  gtk_widget_set_tooltip_text (button, _("Select this option to restore your tabs as they were last time you used Big WM FileViewer"));
   gtk_widget_set_hexpand (button, TRUE);
   gtk_grid_attach (GTK_GRID (grid), button, 0, row, 1, 1);
   gtk_widget_show (button);
@@ -1609,7 +1609,7 @@ thunar_preferences_dialog_init (ThunarPreferencesDialog *dialog)
     }
   else
     {
-      label = gtk_label_new (_("The Shortcuts Editor requires a Thunar window to be present."));
+      label = gtk_label_new (_("The Shortcuts Editor requires a Big WM FileViewer window to be present."));
       gtk_container_add (GTK_CONTAINER (frame), label);
       gtk_widget_show (label);
     }

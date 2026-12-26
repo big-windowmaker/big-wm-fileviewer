@@ -86,8 +86,8 @@ msgid "Run in daemon mode"
 msgstr "Vykdyti tarnybos veiksenoje"
 
 #: ../thunar/thunar-application.c:81
-msgid "Quit a running Thunar instance"
-msgstr "Baigti aktyvaus Thunar egzemplioriaus darbą"
+msgid "Quit a running Big WM FileViewer instance"
+msgstr "Baigti aktyvaus Big WM FileViewer egzemplioriaus darbą"
 
 #: ../thunar/thunar-application.c:82
 msgid "Print version information and exit"
@@ -2182,8 +2182,8 @@ msgid "_About"
 msgstr "_Apie"
 
 #: ../thunar/thunar-renamer-dialog.c:195
-msgid "Display information about Thunar Bulk Rename"
-msgstr "Rodyti informaciją apie Thunar masinį pervadinimą"
+msgid "Display information about Big WM FileViewer Bulk Rename"
+msgstr "Rodyti informaciją apie Big WM FileViewer masinį pervadinimą"
 
 #: ../thunar/thunar-renamer-dialog.c:354
 #: ../thunar/thunar-renamer-dialog.c:1785
@@ -2267,9 +2267,9 @@ msgstr "Masinis pervadinimas"
 
 #: ../thunar/thunar-renamer-dialog.c:1214
 msgid ""
-"Thunar Bulk Rename is a powerful and extensible\n"
+"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
-msgstr "Thunar Masinis Pervadinimas yra galingas ir lankstus\nįrankis, skirtas pervadinti daug failų iš karto."
+msgstr "Big WM FileViewer Masinis Pervadinimas yra galingas ir lankstus\nįrankis, skirtas pervadinti daug failų iš karto."
 
 #. change title to reflect the standalone status
 #: ../thunar/thunar-renamer-dialog.c:1785
@@ -2674,8 +2674,8 @@ msgid "New _Window"
 msgstr "Naujas la_ngas"
 
 #: ../thunar/thunar-window.c:355
-msgid "Open a new Thunar window for the displayed location"
-msgstr "Atverti naują Thunar langą rodomai vietai"
+msgid "Open a new Big WM FileViewer window for the displayed location"
+msgstr "Atverti naują Big WM FileViewer langą rodomai vietai"
 
 #: ../thunar/thunar-window.c:356
 msgid "Detac_h Tab"
@@ -2706,8 +2706,8 @@ msgid "Close _All Windows"
 msgstr "Užverti _visus langus"
 
 #: ../thunar/thunar-window.c:359
-msgid "Close all Thunar windows"
-msgstr "Užverti visus Thunar langus"
+msgid "Close all Big WM FileViewer windows"
+msgstr "Užverti visus Big WM FileViewer langus"
 
 #: ../thunar/thunar-window.c:361
 msgid "_Edit"
@@ -2915,8 +2915,8 @@ msgid "Display Thunar user manual"
 msgstr "Rodyti Thunar naudotojo žinyną"
 
 #: ../thunar/thunar-window.c:399
-msgid "Display information about Thunar"
-msgstr "Rodyti informaciją apie Thunar"
+msgid "Display information about Big WM FileViewer"
+msgstr "Rodyti informaciją apie Big WM FileViewer"
 
 #: ../thunar/thunar-window.c:400
 msgid "Back"

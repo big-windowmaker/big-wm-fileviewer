@@ -549,8 +549,8 @@ msgid "Run in daemon mode"
 msgstr "Kjør i skjult modus"
 
 #: thunar/thunar-application.c:96
-msgid "Quit a running Thunar instance"
-msgstr "Avslutt en kjørende Thunar-instans"
+msgid "Quit a running Big WM FileViewer instance"
+msgstr "Avslutt en kjørende Big WM FileViewer-instans"
 
 #: thunar/thunar-application.c:97
 msgid "Print version information and exit"
@@ -2228,8 +2228,8 @@ msgstr "Bruk tilpassede vindusdekorasjoner (kun for nye vinduer)"
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Thunar windows"
-msgstr "Bruk tilpassede vindusdekorasjoner (hos klienten) i stedet for de vanlige fra tjeneren. Gjelder kun nye Thunar-vinduer"
+"ones. - Only applied to new Big WM FileViewer windows"
+msgstr "Bruk tilpassede vindusdekorasjoner (hos klienten) i stedet for de vanlige fra tjeneren. Gjelder kun nye Big WM FileViewer-vinduer"
 
 #: thunar/thunar-preferences-dialog.c:338
 msgid "Use current folder icon as window icon"
@@ -2644,8 +2644,8 @@ msgstr "Gjenopprett faner ved oppstart"
 #: thunar/thunar-preferences-dialog.c:1160
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Thunar"
-msgstr "Velg dette alternativet for å gjenopprette faner slik de var forrige gang du brukte Thunar"
+"Big WM FileViewer"
+msgstr "Velg dette alternativet for å gjenopprette faner slik de var forrige gang du brukte Big WM FileViewer"
 
 #. Advanced
 #: thunar/thunar-preferences-dialog.c:1168
@@ -2793,8 +2793,8 @@ msgid "Status Bar"
 msgstr "Statuslinje"
 
 #: thunar/thunar-preferences-dialog.c:1534
-msgid "The Shortcuts Editor requires a Thunar window to be present."
-msgstr "Redigering av snarveier krever et åpent Thunar-vindu."
+msgid "The Shortcuts Editor requires a Big WM FileViewer window to be present."
+msgstr "Redigering av snarveier krever et åpent Big WM FileViewer-vindu."
 
 #. tell the user that we failed to come up with the thunar-volman
 #. configuration dialog
@@ -3034,8 +3034,8 @@ msgid "_About"
 msgstr "_Om"
 
 #: thunar/thunar-renamer-dialog.c:232
-msgid "Display information about Thunar Bulk Rename"
-msgstr "Vis informasjon om Thunar Bulk Rename"
+msgid "Display information about Big WM FileViewer Bulk Rename"
+msgstr "Vis informasjon om Big WM FileViewer Bulk Rename"
 
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1841
 #: thunar-bulk-rename.desktop.in:4
@@ -3112,9 +3112,9 @@ msgstr "Gi nytt navn (Bulk)"
 
 #: thunar/thunar-renamer-dialog.c:1267
 msgid ""
-"Thunar Bulk Rename is a powerful and extensible\n"
+"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
-msgstr "Thunar Bulk Rename er et kraftig og utvidbart\nverktøy for å gi nytt navn til mange filer på en gang."
+msgstr "Big WM FileViewer Bulk Rename er et kraftig og utvidbart\nverktøy for å gi nytt navn til mange filer på en gang."
 
 #. change title to reflect the standalone status
 #: thunar/thunar-renamer-dialog.c:1841
@@ -4057,8 +4057,8 @@ msgid "New _Window"
 msgstr "Nytt _vindu"
 
 #: thunar/thunar-window.c:669
-msgid "Open a new Thunar window for the displayed location"
-msgstr "Åpne nytt Thunar-vindu for viste plassering"
+msgid "Open a new Big WM FileViewer window for the displayed location"
+msgstr "Åpne nytt Big WM FileViewer-vindu for viste plassering"
 
 #: thunar/thunar-window.c:670
 msgid "Detac_h Tab"
@@ -4089,8 +4089,8 @@ msgid "Close _All Windows"
 msgstr "Lukk _alle vinduer"
 
 #: thunar/thunar-window.c:673
-msgid "Close all Thunar windows"
-msgstr "Lukk alle Thunar-vinduer"
+msgid "Close all Big WM FileViewer windows"
+msgstr "Lukk alle Big WM FileViewer-vinduer"
 
 #: thunar/thunar-window.c:675
 msgid "_Edit"
@@ -4109,8 +4109,8 @@ msgid "Pr_eferences..."
 msgstr "_Innstillinger …"
 
 #: thunar/thunar-window.c:678
-msgid "Edit Thunar's Preferences"
-msgstr "Rediger Thunars innstillinger"
+msgid "Edit Big WM FileViewer's Preferences"
+msgstr "Rediger Big WM FileViewers innstillinger"
 
 #: thunar/thunar-window.c:680
 msgid "_View"
@@ -4384,8 +4384,8 @@ msgid "Display Thunar user manual"
 msgstr "Vis Thunars brukerhåndbok"
 
 #: thunar/thunar-window.c:732
-msgid "Display information about Thunar"
-msgstr "Vis informasjon om Thunar"
+msgid "Display information about Big WM FileViewer"
+msgstr "Vis informasjon om Big WM FileViewer"
 
 #: thunar/thunar-window.c:734
 msgid "_Back"

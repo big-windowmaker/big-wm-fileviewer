@@ -552,8 +552,8 @@ msgid "Run in daemon mode"
 msgstr "Εκτέλεση σε λειτουργία υπηρεσίας παρασκηνίου"
 
 #: thunar/thunar-application.c:96
-msgid "Quit a running Thunar instance"
-msgstr "Τερματισμός της εκτελούμενης διεργασίας Thunar"
+msgid "Quit a running Big WM FileViewer instance"
+msgstr "Τερματισμός της εκτελούμενης διεργασίας Big WM FileViewer"
 
 #: thunar/thunar-application.c:97
 msgid "Print version information and exit"
@@ -2231,8 +2231,8 @@ msgstr "Χρήση διακοσμήσεων παραθύρων από τον χ�
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Thunar windows"
-msgstr "Χρήση διακόσμησης παραθύρων client-side αντί της γενικής του διακομιστή. - Εφαρμόζεται μόνο σε νέα παράθυρα στο Thunar"
+"ones. - Only applied to new Big WM FileViewer windows"
+msgstr "Χρήση διακόσμησης παραθύρων client-side αντί της γενικής του διακομιστή. - Εφαρμόζεται μόνο σε νέα παράθυρα στο Big WM FileViewer"
 
 #: thunar/thunar-preferences-dialog.c:338
 msgid "Use current folder icon as window icon"
@@ -2657,8 +2657,8 @@ msgstr "Επαναφορά καρτελών κατά την εκκίνηση"
 #: thunar/thunar-preferences-dialog.c:1174
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Thunar"
-msgstr "Επιλέξτε το για να επαναφέρετε τις καρτέλες σας, όπως ήταν τη τελευταία φορά που χρησιμοποιήσατε το Thunar."
+"Big WM FileViewer"
+msgstr "Επιλέξτε το για να επαναφέρετε τις καρτέλες σας, όπως ήταν τη τελευταία φορά που χρησιμοποιήσατε το Big WM FileViewer."
 
 #: thunar/thunar-preferences-dialog.c:1183
 msgid "Directory Path"
@@ -2820,8 +2820,8 @@ msgid "Status Bar"
 msgstr "Γραμμή κατάστασης"
 
 #: thunar/thunar-preferences-dialog.c:1579
-msgid "The Shortcuts Editor requires a Thunar window to be present."
-msgstr "Ο επεξεργαστής συντομεύσεων απαιτεί την ύπαρξη ενός παραθύρου Thunar."
+msgid "The Shortcuts Editor requires a Big WM FileViewer window to be present."
+msgstr "Ο επεξεργαστής συντομεύσεων απαιτεί την ύπαρξη ενός παραθύρου Big WM FileViewer."
 
 #. tell the user that we failed to come up with the thunar-volman
 #. configuration dialog
@@ -3061,8 +3061,8 @@ msgid "_About"
 msgstr "Π_ερί"
 
 #: thunar/thunar-renamer-dialog.c:232
-msgid "Display information about Thunar Bulk Rename"
-msgstr "Εμφάνιση πληροφοριών σχετικά με τη μαζική μετονομασία στο Thunar"
+msgid "Display information about Big WM FileViewer Bulk Rename"
+msgstr "Εμφάνιση πληροφοριών σχετικά με τη μαζική μετονομασία στο Big WM FileViewer"
 
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1841
 #: thunar-bulk-rename.desktop.in:4
@@ -3139,7 +3139,7 @@ msgstr "Μαζική μετονομασία"
 
 #: thunar/thunar-renamer-dialog.c:1267
 msgid ""
-"Thunar Bulk Rename is a powerful and extensible\n"
+"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
 msgstr "Η μαζική μετονομασία είναι ένα ισχυρό και επεκτάσιμο\nεργαλείο για τη ταυτόχρονη μετονομασία πολλών αρχείων."
 
@@ -4084,7 +4084,7 @@ msgid "New _Window"
 msgstr "Νέο _παράθυρο"
 
 #: thunar/thunar-window.c:669
-msgid "Open a new Thunar window for the displayed location"
+msgid "Open a new Big WM FileViewer window for the displayed location"
 msgstr "Άνοιγμα νέου παραθύρου για την εμφανιζόμενη τοποθεσία"
 
 #: thunar/thunar-window.c:670
@@ -4116,8 +4116,8 @@ msgid "Close _All Windows"
 msgstr "Κλείσιμο όλ_ων των παραθύρων"
 
 #: thunar/thunar-window.c:673
-msgid "Close all Thunar windows"
-msgstr "Κλείσιμο όλων των παραθύρων του Thunar"
+msgid "Close all Big WM FileViewer windows"
+msgstr "Κλείσιμο όλων των παραθύρων του Big WM FileViewer"
 
 #: thunar/thunar-window.c:675
 msgid "_Edit"
@@ -4136,8 +4136,8 @@ msgid "Pr_eferences..."
 msgstr "_Προτιμήσεις..."
 
 #: thunar/thunar-window.c:678
-msgid "Edit Thunar's Preferences"
-msgstr "Επεξεργασία προτιμήσεων του Thunar"
+msgid "Edit Big WM FileViewer's Preferences"
+msgstr "Επεξεργασία προτιμήσεων του Big WM FileViewer"
 
 #: thunar/thunar-window.c:680
 msgid "_View"
@@ -4411,8 +4411,8 @@ msgid "Display Thunar user manual"
 msgstr "Εμφάνιση εγχειριδίου χρήσης του Thunar"
 
 #: thunar/thunar-window.c:732
-msgid "Display information about Thunar"
-msgstr "Εμφάνιση πληροφοριών σχετικά με το Thunar"
+msgid "Display information about Big WM FileViewer"
+msgstr "Εμφάνιση πληροφοριών σχετικά με το Big WM FileViewer"
 
 #: thunar/thunar-window.c:734
 msgid "_Back"

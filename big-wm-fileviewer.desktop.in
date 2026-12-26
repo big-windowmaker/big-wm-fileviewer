@@ -1,25 +1,26 @@
 [Desktop Entry]
-Name=Thunar File Manager
-Comment=Browse the filesystem with the file manager
+Type=Application
+Name=Big WM FileViewer
 GenericName=File Manager
+Comment=Browse the filesystem with the file manager
 Keywords=file manager;explorer;finder;browser;folders;directory;directories;partitions;drives;network;devices;rename;move;copy;delete;permissions;home;trash;
-Exec=thunar %U
-Icon=org.xfce.thunar
+Exec=big-wm-fileviewer %U
+Icon=big-wm-fileviewer
 Terminal=false
 StartupNotify=true
-Type=Application
+StartupWMClass=big-wm-fileviewer
 Categories=System;Core;GTK;FileTools;FileManager;
 MimeType=inode/directory;
 Actions=open-home;open-computer;open-trash;
 
 [Desktop Action open-home]
 Name=Home
-Exec=thunar %U
+Exec=big-wm-fileviewer %U
 
 [Desktop Action open-computer]
 Name=Computer
-Exec=thunar computer:///
+Exec=big-wm-fileviewer computer:///
 
 [Desktop Action open-trash]
 Name=Trash
-Exec=thunar trash:///
+Exec=big-wm-fileviewer trash:///

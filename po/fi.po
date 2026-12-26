@@ -544,8 +544,8 @@ msgid "Run in daemon mode"
 msgstr "Suorita taustaprosessina"
 
 #: thunar/thunar-application.c:96
-msgid "Quit a running Thunar instance"
-msgstr "Lopeta käynnissä oleva Thunar-instanssi."
+msgid "Quit a running Big WM FileViewer instance"
+msgstr "Lopeta käynnissä oleva Big WM FileViewer-instanssi."
 
 #: thunar/thunar-application.c:97
 msgid "Print version information and exit"
@@ -2223,7 +2223,7 @@ msgstr ""
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Thunar windows"
+"ones. - Only applied to new Big WM FileViewer windows"
 msgstr ""
 
 #: thunar/thunar-preferences-dialog.c:338
@@ -2639,7 +2639,7 @@ msgstr "Palauta välilehdet käynnistyksen yhteydessä"
 #: thunar/thunar-preferences-dialog.c:1160
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Thunar"
+"Big WM FileViewer"
 msgstr "Tämä valinta palauttaa välilehdet samaan tilaan kuin aiemmalla käyttökerralla"
 
 #. Advanced
@@ -2788,7 +2788,7 @@ msgid "Status Bar"
 msgstr "Tilapalkki"
 
 #: thunar/thunar-preferences-dialog.c:1534
-msgid "The Shortcuts Editor requires a Thunar window to be present."
+msgid "The Shortcuts Editor requires a Big WM FileViewer window to be present."
 msgstr ""
 
 #. tell the user that we failed to come up with the thunar-volman
@@ -3029,8 +3029,8 @@ msgid "_About"
 msgstr "_Tietoja"
 
 #: thunar/thunar-renamer-dialog.c:232
-msgid "Display information about Thunar Bulk Rename"
-msgstr "Näytä tietoja Thunarin joukkonimeäjästä."
+msgid "Display information about Big WM FileViewer Bulk Rename"
+msgstr "Näytä tietoja Big WM FileViewerin joukkonimeäjästä."
 
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1841
 #: thunar-bulk-rename.desktop.in:4
@@ -3107,9 +3107,9 @@ msgstr "Joukkonimeäjä"
 
 #: thunar/thunar-renamer-dialog.c:1267
 msgid ""
-"Thunar Bulk Rename is a powerful and extensible\n"
+"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
-msgstr "Thunarin joukkonimeäjä on tehokas ja laajennettavissa\noleva työkalu useiden tiedostojen uudelleennimeämiseen."
+msgstr "Big WM FileViewerin joukkonimeäjä on tehokas ja laajennettavissa\noleva työkalu useiden tiedostojen uudelleennimeämiseen."
 
 #. change title to reflect the standalone status
 #: thunar/thunar-renamer-dialog.c:1841
@@ -4052,8 +4052,8 @@ msgid "New _Window"
 msgstr "Uusi _ikkuna"
 
 #: thunar/thunar-window.c:669
-msgid "Open a new Thunar window for the displayed location"
-msgstr "Avaa uusi Thunar-ikkuna nykyisessä sijainnissa."
+msgid "Open a new Big WM FileViewer window for the displayed location"
+msgstr "Avaa uusi Big WM FileViewer-ikkuna nykyisessä sijainnissa."
 
 #: thunar/thunar-window.c:670
 msgid "Detac_h Tab"
@@ -4084,8 +4084,8 @@ msgid "Close _All Windows"
 msgstr "Sulje _kaikki ikkunat"
 
 #: thunar/thunar-window.c:673
-msgid "Close all Thunar windows"
-msgstr "Sulje kaikki Thunar-ikkunat."
+msgid "Close all Big WM FileViewer windows"
+msgstr "Sulje kaikki Big WM FileViewer-ikkunat."
 
 #: thunar/thunar-window.c:675
 msgid "_Edit"
@@ -4104,8 +4104,8 @@ msgid "Pr_eferences..."
 msgstr "A_setukset..."
 
 #: thunar/thunar-window.c:678
-msgid "Edit Thunar's Preferences"
-msgstr "Muokkaa Thunarin asetuksia"
+msgid "Edit Big WM FileViewer's Preferences"
+msgstr "Muokkaa Big WM FileViewerin asetuksia"
 
 #: thunar/thunar-window.c:680
 msgid "_View"
@@ -4379,8 +4379,8 @@ msgid "Display Thunar user manual"
 msgstr "Näytä Thunarin käyttöohje."
 
 #: thunar/thunar-window.c:732
-msgid "Display information about Thunar"
-msgstr "Näytä tietoja Thunarista."
+msgid "Display information about Big WM FileViewer"
+msgstr "Näytä tietoja Big WM FileViewerista."
 
 #: thunar/thunar-window.c:734
 msgid "_Back"

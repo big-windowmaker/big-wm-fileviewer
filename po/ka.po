@@ -542,8 +542,8 @@ msgid "Run in daemon mode"
 msgstr "დემონის რეჟიმში გაშვება"
 
 #: thunar/thunar-application.c:96
-msgid "Quit a running Thunar instance"
-msgstr "Thunar-ის გაშვებული ასლიდან გასვლა"
+msgid "Quit a running Big WM FileViewer instance"
+msgstr "Big WM FileViewer-ის გაშვებული ასლიდან გასვლა"
 
 #: thunar/thunar-application.c:97
 msgid "Print version information and exit"
@@ -2221,7 +2221,7 @@ msgstr ""
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Thunar windows"
+"ones. - Only applied to new Big WM FileViewer windows"
 msgstr ""
 
 #: thunar/thunar-preferences-dialog.c:338
@@ -2637,7 +2637,7 @@ msgstr "ჩანართების აღდგენა გაშვებ�
 #: thunar/thunar-preferences-dialog.c:1160
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Thunar"
+"Big WM FileViewer"
 msgstr ""
 
 #. Advanced
@@ -2786,7 +2786,7 @@ msgid "Status Bar"
 msgstr "სტატუსის ზოლი"
 
 #: thunar/thunar-preferences-dialog.c:1534
-msgid "The Shortcuts Editor requires a Thunar window to be present."
+msgid "The Shortcuts Editor requires a Big WM FileViewer window to be present."
 msgstr ""
 
 #. tell the user that we failed to come up with the thunar-volman
@@ -3027,7 +3027,7 @@ msgid "_About"
 msgstr "შესახებ"
 
 #: thunar/thunar-renamer-dialog.c:232
-msgid "Display information about Thunar Bulk Rename"
+msgid "Display information about Big WM FileViewer Bulk Rename"
 msgstr ""
 
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1841
@@ -3105,7 +3105,7 @@ msgstr "ერთზე მეტი ფაილის სახელის �
 
 #: thunar/thunar-renamer-dialog.c:1267
 msgid ""
-"Thunar Bulk Rename is a powerful and extensible\n"
+"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
 msgstr ""
 
@@ -4050,7 +4050,7 @@ msgid "New _Window"
 msgstr "ახალი ფანჯარა"
 
 #: thunar/thunar-window.c:669
-msgid "Open a new Thunar window for the displayed location"
+msgid "Open a new Big WM FileViewer window for the displayed location"
 msgstr ""
 
 #: thunar/thunar-window.c:670
@@ -4082,8 +4082,8 @@ msgid "Close _All Windows"
 msgstr "ყველ_ა ფანჯრის დახურვა"
 
 #: thunar/thunar-window.c:673
-msgid "Close all Thunar windows"
-msgstr "Thunar-ის ყველა ფანჯრის დახურვა"
+msgid "Close all Big WM FileViewer windows"
+msgstr "Big WM FileViewer-ის ყველა ფანჯრის დახურვა"
 
 #: thunar/thunar-window.c:675
 msgid "_Edit"
@@ -4102,8 +4102,8 @@ msgid "Pr_eferences..."
 msgstr "_მორგება…"
 
 #: thunar/thunar-window.c:678
-msgid "Edit Thunar's Preferences"
-msgstr "Thunar-ის პარამეტრების ჩასწორება"
+msgid "Edit Big WM FileViewer's Preferences"
+msgstr "Big WM FileViewer-ის პარამეტრების ჩასწორება"
 
 #: thunar/thunar-window.c:680
 msgid "_View"
@@ -4377,8 +4377,8 @@ msgid "Display Thunar user manual"
 msgstr "Thunar-ის მომხმარებლის სახელმძღვანელოს გახსნა"
 
 #: thunar/thunar-window.c:732
-msgid "Display information about Thunar"
-msgstr "ინფორმაციის ჩვენება Thunar-ის შესახებ"
+msgid "Display information about Big WM FileViewer"
+msgstr "ინფორმაციის ჩვენება Big WM FileViewer-ის შესახებ"
 
 #: thunar/thunar-window.c:734
 msgid "_Back"

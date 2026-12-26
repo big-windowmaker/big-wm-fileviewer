@@ -516,8 +516,8 @@ msgid "Run in daemon mode"
 msgstr "ເຮັດວຽກໃນໂໝດເດມອນ (daemon)"
 
 #: thunar/thunar-application.c:96
-msgid "Quit a running Thunar instance"
-msgstr "ອອກຈາກ Thunar ທີ່ກຳລັງເຮັດວຽກຢູ່"
+msgid "Quit a running Big WM FileViewer instance"
+msgstr "ອອກຈາກ Big WM FileViewer ທີ່ກຳລັງເຮັດວຽກຢູ່"
 
 #: thunar/thunar-application.c:97
 msgid "Print version information and exit"
@@ -2192,8 +2192,8 @@ msgstr "ໃຊ້ການຕົກແຕ່ງໜ້າຕ່າງແບບກ
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Thunar windows"
-msgstr "ໃຊ້ການຕົກແຕ່ງໜ້າຕ່າງແບບ client-side ແທນແບບ server-side ປົກກະຕິ. - ມີຜົນກັບໜ້າຕ່າງ Thunar ໃໝ່ເທົ່ານັ້ນ"
+"ones. - Only applied to new Big WM FileViewer windows"
+msgstr "ໃຊ້ການຕົກແຕ່ງໜ້າຕ່າງແບບ client-side ແທນແບບ server-side ປົກກະຕິ. - ມີຜົນກັບໜ້າຕ່າງ Big WM FileViewer ໃໝ່ເທົ່ານັ້ນ"
 
 #: thunar/thunar-preferences-dialog.c:338
 msgid "Use current folder icon as window icon"
@@ -2608,8 +2608,8 @@ msgstr "ກູ້ຄືນແຖບຕ່າງໆເມື່ອເລີ່ມ
 #: thunar/thunar-preferences-dialog.c:1160
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Thunar"
-msgstr "ເລືອກຕົວເລືອກນີ້ເພື່ອທໍາການກູ້ຄືນແຖບຕ່າງໆຂອງທ່ານໃຫ້ຄືກັບຕອນທີ່ທ່ານໃຊ້ Thunar ຄັ້ງລ້າສຸດ"
+"Big WM FileViewer"
+msgstr "ເລືອກຕົວເລືອກນີ້ເພື່ອທໍາການກູ້ຄືນແຖບຕ່າງໆຂອງທ່ານໃຫ້ຄືກັບຕອນທີ່ທ່ານໃຊ້ Big WM FileViewer ຄັ້ງລ້າສຸດ"
 
 #. Advanced
 #: thunar/thunar-preferences-dialog.c:1168
@@ -2757,8 +2757,8 @@ msgid "Status Bar"
 msgstr "ແຖບສະຖານະ"
 
 #: thunar/thunar-preferences-dialog.c:1534
-msgid "The Shortcuts Editor requires a Thunar window to be present."
-msgstr "ຕົວແກ້ໄຂທາງລັດຕ້ອງການໃຫ້ມີໜ້າຕ່າງ Thunar ເປີດຢູ່."
+msgid "The Shortcuts Editor requires a Big WM FileViewer window to be present."
+msgstr "ຕົວແກ້ໄຂທາງລັດຕ້ອງການໃຫ້ມີໜ້າຕ່າງ Big WM FileViewer ເປີດຢູ່."
 
 #. tell the user that we failed to come up with the thunar-volman
 #. configuration dialog
@@ -2998,8 +2998,8 @@ msgid "_About"
 msgstr "ກ່ຽວກັບ(_A)"
 
 #: thunar/thunar-renamer-dialog.c:232
-msgid "Display information about Thunar Bulk Rename"
-msgstr "ສະແດງຂໍ້ມູນກ່ຽວກັບການປ່ຽນຊື່ເປັນກຸ່ມຂອງ Thunar"
+msgid "Display information about Big WM FileViewer Bulk Rename"
+msgstr "ສະແດງຂໍ້ມູນກ່ຽວກັບການປ່ຽນຊື່ເປັນກຸ່ມຂອງ Big WM FileViewer"
 
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1841
 #: thunar-bulk-rename.desktop.in:4
@@ -3074,9 +3074,9 @@ msgstr "ການປ່ຽນຊື່ເປັນກຸ່ມ"
 
 #: thunar/thunar-renamer-dialog.c:1267
 msgid ""
-"Thunar Bulk Rename is a powerful and extensible\n"
+"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
-msgstr "ການປ່ຽນຊື່ເປັນກຸ່ມຂອງ Thunar ເປັນເຄື່ອງມືທີ່ມີປະສິດທິພາບ\nແລະ ສາມາດຂະຫຍາຍຄວາມສາມາດໄດ້ ເພື່ອປ່ຽນຊື່ຫຼາຍໄຟລ໌ພ້ອມກັນ."
+msgstr "ການປ່ຽນຊື່ເປັນກຸ່ມຂອງ Big WM FileViewer ເປັນເຄື່ອງມືທີ່ມີປະສິດທິພາບ\nແລະ ສາມາດຂະຫຍາຍຄວາມສາມາດໄດ້ ເພື່ອປ່ຽນຊື່ຫຼາຍໄຟລ໌ພ້ອມກັນ."
 
 #. change title to reflect the standalone status
 #: thunar/thunar-renamer-dialog.c:1841
@@ -4010,8 +4010,8 @@ msgid "New _Window"
 msgstr "ໜ້າຕ່າງໃໝ່(_W)"
 
 #: thunar/thunar-window.c:669
-msgid "Open a new Thunar window for the displayed location"
-msgstr "ເປີດໜ້າຕ່າງ Thunar ໃໝ່ສຳລັບຕຳແໜ່ງທີ່ສະແດງຢູ່"
+msgid "Open a new Big WM FileViewer window for the displayed location"
+msgstr "ເປີດໜ້າຕ່າງ Big WM FileViewer ໃໝ່ສຳລັບຕຳແໜ່ງທີ່ສະແດງຢູ່"
 
 #: thunar/thunar-window.c:670
 msgid "Detac_h Tab"
@@ -4042,8 +4042,8 @@ msgid "Close _All Windows"
 msgstr "ປິດທຸກໜ້າຕ່າງ(_A)"
 
 #: thunar/thunar-window.c:673
-msgid "Close all Thunar windows"
-msgstr "ປິດທຸກໜ້າຕ່າງຂອງ Thunar"
+msgid "Close all Big WM FileViewer windows"
+msgstr "ປິດທຸກໜ້າຕ່າງຂອງ Big WM FileViewer"
 
 #: thunar/thunar-window.c:675
 msgid "_Edit"
@@ -4062,8 +4062,8 @@ msgid "Pr_eferences..."
 msgstr "ຕັ້ງຄ່າ...(_e)"
 
 #: thunar/thunar-window.c:678
-msgid "Edit Thunar's Preferences"
-msgstr "ແກ້ໄຂການຕັ້ງຄ່າຂອງ Thunar"
+msgid "Edit Big WM FileViewer's Preferences"
+msgstr "ແກ້ໄຂການຕັ້ງຄ່າຂອງ Big WM FileViewer"
 
 #: thunar/thunar-window.c:680
 msgid "_View"
@@ -4337,8 +4337,8 @@ msgid "Display Thunar user manual"
 msgstr "ສະແດງຄູ່ມືຜູ້ໃຊ້ Thunar"
 
 #: thunar/thunar-window.c:732
-msgid "Display information about Thunar"
-msgstr "ສະແດງຂໍ້ມູນກ່ຽວກັບ Thunar"
+msgid "Display information about Big WM FileViewer"
+msgstr "ສະແດງຂໍ້ມູນກ່ຽວກັບ Big WM FileViewer"
 
 #: thunar/thunar-window.c:734
 msgid "_Back"

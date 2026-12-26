@@ -223,8 +223,8 @@ thunar_dependencies = [
     libxfce4util,
     libxfce4session_client,
     xfconf,
+    thunarx,
     x11_deps,
-    gudev,
     libcanberra,
     libnotify,
     pango,
@@ -246,21 +246,19 @@ libthunar = static_library(
   ],
   dependencies: thunar_dependencies,
   link_with: [
-    libthunarx,
     libthunar_uca,
   ],
   install: false,
 )
 
 executable(
-  'thunar',
+  meson.project_name(),
   'main.c',
   c_args: thunar_c_args,
   include_directories: [
     include_directories('..'),
   ],
   dependencies: thunar_dependencies,
-  link_with: libthunarx,
 
   # `link_whole` is necessary because `link_with` strips unused symbols from
   # static libraries; this can result in `gresources` being removed from the
@@ -269,25 +267,4 @@ executable(
 
   install: true,
   install_dir: get_option('prefix') / get_option('bindir'),
-)
-
-i18n.merge_file(
-  input: 'thunar-settings.desktop.in',
-  output: 'thunar-settings.desktop',
-  po_dir: '..' / 'po',
-  type: 'desktop',
-  install: true,
-  install_dir: get_option('prefix') / get_option('datadir') / 'applications',
-)
-
-install_symlink(
-  'Thunar',
-  install_dir: get_option('prefix') / get_option('bindir'),
-  pointing_to: 'thunar',
-)
-
-install_data(
-  'thunar-settings',
-  install_dir: get_option('prefix') / get_option('bindir'),
-  install_mode: 'rwxr-xr-x',
 )

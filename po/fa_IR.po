@@ -545,7 +545,7 @@ msgid "Run in daemon mode"
 msgstr "اجرا در وضعیت دیمِن"
 
 #: thunar/thunar-application.c:96
-msgid "Quit a running Thunar instance"
+msgid "Quit a running Big WM FileViewer instance"
 msgstr "ترک یک نمونه‌ی تونار در حال اجرا"
 
 #: thunar/thunar-application.c:97
@@ -2224,7 +2224,7 @@ msgstr ""
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Thunar windows"
+"ones. - Only applied to new Big WM FileViewer windows"
 msgstr ""
 
 #: thunar/thunar-preferences-dialog.c:338
@@ -2640,7 +2640,7 @@ msgstr ""
 #: thunar/thunar-preferences-dialog.c:1160
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Thunar"
+"Big WM FileViewer"
 msgstr ""
 
 #: thunar/thunar-preferences-dialog.c:1171
@@ -2801,7 +2801,7 @@ msgid "Status Bar"
 msgstr ""
 
 #: thunar/thunar-preferences-dialog.c:1568
-msgid "The Shortcuts Editor requires a Thunar window to be present."
+msgid "The Shortcuts Editor requires a Big WM FileViewer window to be present."
 msgstr ""
 
 #. tell the user that we failed to come up with the thunar-volman
@@ -3042,8 +3042,8 @@ msgid "_About"
 msgstr "درباره"
 
 #: thunar/thunar-renamer-dialog.c:232
-msgid "Display information about Thunar Bulk Rename"
-msgstr "نمایش اطلاعات در مورد تغییر نام دسته‌جمعی Thunar"
+msgid "Display information about Big WM FileViewer Bulk Rename"
+msgstr "نمایش اطلاعات در مورد تغییر نام دسته‌جمعی Big WM FileViewer"
 
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1841
 #: thunar-bulk-rename.desktop.in:4
@@ -3120,7 +3120,7 @@ msgstr "تغییر نام دسته‌جمعی"
 
 #: thunar/thunar-renamer-dialog.c:1267
 msgid ""
-"Thunar Bulk Rename is a powerful and extensible\n"
+"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
 msgstr ""
 
@@ -4087,8 +4087,8 @@ msgid "New _Window"
 msgstr "پنجره جدید"
 
 #: thunar/thunar-window.c:669
-msgid "Open a new Thunar window for the displayed location"
-msgstr "باز کردن یک پنجرهٔ Thunar جدید برای مکان نشان داده شده"
+msgid "Open a new Big WM FileViewer window for the displayed location"
+msgstr "باز کردن یک پنجرهٔ Big WM FileViewer جدید برای مکان نشان داده شده"
 
 #: thunar/thunar-window.c:670
 msgid "Detac_h Tab"
@@ -4119,7 +4119,7 @@ msgid "Close _All Windows"
 msgstr "بستن تمام پنجره‌ها"
 
 #: thunar/thunar-window.c:673
-msgid "Close all Thunar windows"
+msgid "Close all Big WM FileViewer windows"
 msgstr "بستن تمام پنجره‌های تونار"
 
 #: thunar/thunar-window.c:675
@@ -4139,7 +4139,7 @@ msgid "Pr_eferences..."
 msgstr "ترجیحات..."
 
 #: thunar/thunar-window.c:678
-msgid "Edit Thunar's Preferences"
+msgid "Edit Big WM FileViewer's Preferences"
 msgstr ""
 
 #: thunar/thunar-window.c:680
@@ -4414,8 +4414,8 @@ msgid "Display Thunar user manual"
 msgstr "نمایش راهنمای کاربر Thunar"
 
 #: thunar/thunar-window.c:732
-msgid "Display information about Thunar"
-msgstr "نمایش اطلاعات در مورد Thunar"
+msgid "Display information about Big WM FileViewer"
+msgstr "نمایش اطلاعات در مورد Big WM FileViewer"
 
 #: thunar/thunar-window.c:734
 msgid "_Back"

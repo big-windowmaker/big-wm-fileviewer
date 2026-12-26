@@ -14,6 +14,7 @@ thunar_uca_dependencies = [
   gtk,
   libxfce4ui,
   libxfce4util,
+  thunarx,
 ]
 
 libthunar_uca = static_library(
@@ -27,9 +28,6 @@ libthunar_uca = static_library(
     include_directories('..'),
   ],
   dependencies: thunar_uca_dependencies,
-  link_with: [
-    libthunarx,
-  ],
   install: false,
 )
 
@@ -40,5 +38,5 @@ i18n.merge_file(
   po_dir: '..' / 'po',
   type: 'xml',
   install: true,
-  install_dir: get_option('prefix') / get_option('sysconfdir') / 'xdg' / 'Thunar',
+  install_dir: get_option('prefix') / get_option('sysconfdir') / 'xdg' / meson.project_name(),
 )

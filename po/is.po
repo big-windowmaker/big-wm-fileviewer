@@ -546,8 +546,8 @@ msgid "Run in daemon mode"
 msgstr "Keyra í miðlaraham"
 
 #: thunar/thunar-application.c:96
-msgid "Quit a running Thunar instance"
-msgstr "Hætta keyrslu á einu Thunar tilviki"
+msgid "Quit a running Big WM FileViewer instance"
+msgstr "Hætta keyrslu á einu Big WM FileViewer tilviki"
 
 #: thunar/thunar-application.c:97
 msgid "Print version information and exit"
@@ -2225,7 +2225,7 @@ msgstr ""
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Thunar windows"
+"ones. - Only applied to new Big WM FileViewer windows"
 msgstr ""
 
 #: thunar/thunar-preferences-dialog.c:338
@@ -2641,7 +2641,7 @@ msgstr ""
 #: thunar/thunar-preferences-dialog.c:1160
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Thunar"
+"Big WM FileViewer"
 msgstr ""
 
 #. Advanced
@@ -2790,7 +2790,7 @@ msgid "Status Bar"
 msgstr ""
 
 #: thunar/thunar-preferences-dialog.c:1534
-msgid "The Shortcuts Editor requires a Thunar window to be present."
+msgid "The Shortcuts Editor requires a Big WM FileViewer window to be present."
 msgstr ""
 
 #. tell the user that we failed to come up with the thunar-volman
@@ -3031,8 +3031,8 @@ msgid "_About"
 msgstr "_Um hugbúnaðinn"
 
 #: thunar/thunar-renamer-dialog.c:232
-msgid "Display information about Thunar Bulk Rename"
-msgstr "Birta upplýsingar um Thunar Bulk Rename magnendurnefningaforritið"
+msgid "Display information about Big WM FileViewer Bulk Rename"
+msgstr "Birta upplýsingar um Big WM FileViewer Bulk Rename magnendurnefningaforritið"
 
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1841
 #: thunar-bulk-rename.desktop.in:4
@@ -3109,9 +3109,9 @@ msgstr "Magn-endurnefna"
 
 #: thunar/thunar-renamer-dialog.c:1267
 msgid ""
-"Thunar Bulk Rename is a powerful and extensible\n"
+"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
-msgstr "Thunar Bulk Rename magnendurnefningaforritið er\nöflugt og viðbætanlegt tól til að endurnefna margar\nskrár í einu."
+msgstr "Big WM FileViewer Bulk Rename magnendurnefningaforritið er\nöflugt og viðbætanlegt tól til að endurnefna margar\nskrár í einu."
 
 #. change title to reflect the standalone status
 #: thunar/thunar-renamer-dialog.c:1841
@@ -4054,7 +4054,7 @@ msgid "New _Window"
 msgstr "Nýr _gluggi"
 
 #: thunar/thunar-window.c:669
-msgid "Open a new Thunar window for the displayed location"
+msgid "Open a new Big WM FileViewer window for the displayed location"
 msgstr "Opna nýjan glugga til að birta staðsetninguna"
 
 #: thunar/thunar-window.c:670
@@ -4086,8 +4086,8 @@ msgid "Close _All Windows"
 msgstr "Loka _öllum gluggum"
 
 #: thunar/thunar-window.c:673
-msgid "Close all Thunar windows"
-msgstr "Loka öllum Thunar gluggum"
+msgid "Close all Big WM FileViewer windows"
+msgstr "Loka öllum Big WM FileViewer gluggum"
 
 #: thunar/thunar-window.c:675
 msgid "_Edit"
@@ -4106,7 +4106,7 @@ msgid "Pr_eferences..."
 msgstr "E_iginleikar..."
 
 #: thunar/thunar-window.c:678
-msgid "Edit Thunar's Preferences"
+msgid "Edit Big WM FileViewer's Preferences"
 msgstr ""
 
 #: thunar/thunar-window.c:680
@@ -4381,8 +4381,8 @@ msgid "Display Thunar user manual"
 msgstr "Birta Thunar handbókina"
 
 #: thunar/thunar-window.c:732
-msgid "Display information about Thunar"
-msgstr "Birta upplýsingar um Thunar"
+msgid "Display information about Big WM FileViewer"
+msgstr "Birta upplýsingar um Big WM FileViewer"
 
 #: thunar/thunar-window.c:734
 msgid "_Back"

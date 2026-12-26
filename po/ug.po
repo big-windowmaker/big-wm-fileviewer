@@ -540,8 +540,8 @@ msgid "Run in daemon mode"
 msgstr "نازارەتچى ھالىتىدە ئىجرا قىل"
 
 #: thunar/thunar-application.c:96
-msgid "Quit a running Thunar instance"
-msgstr "ئىجرا قىلىنىۋاتقان Thunar دىن چېكىن"
+msgid "Quit a running Big WM FileViewer instance"
+msgstr "ئىجرا قىلىنىۋاتقان Big WM FileViewer دىن چېكىن"
 
 #: thunar/thunar-application.c:97
 msgid "Print version information and exit"
@@ -2219,8 +2219,8 @@ msgstr "ئىختىيارى كۆزنەك  بېزەكلىرىنى ئىشلىتىد
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Thunar windows"
-msgstr "ئومۇمىيەت، مۇلازىمېتىر تەرەپ بېزىكىنىڭ ئورنىغا خېرىدار تەرەپ كۆزنەك  بېزەكلىرىنى ئىشلىتىدۇ - پەقەت يېڭى Thunar كۆزنىكىگە قوللىنىلىدۇ"
+"ones. - Only applied to new Big WM FileViewer windows"
+msgstr "ئومۇمىيەت، مۇلازىمېتىر تەرەپ بېزىكىنىڭ ئورنىغا خېرىدار تەرەپ كۆزنەك  بېزەكلىرىنى ئىشلىتىدۇ - پەقەت يېڭى Big WM FileViewer كۆزنىكىگە قوللىنىلىدۇ"
 
 #: thunar/thunar-preferences-dialog.c:338
 msgid "Use current folder icon as window icon"
@@ -2635,8 +2635,8 @@ msgstr "قوزغالغاندا بەتكۈچنى ئەسلىگە قايتۇرىد�
 #: thunar/thunar-preferences-dialog.c:1160
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Thunar"
-msgstr "بۇ تاللانما تاللانسا Thunar نى ئاخىرقى قېتىم ئىشلەتكەن ۋاقىتتىكى بەتكۈچلەرنى ئەسلىگە قايتۇرىدۇ"
+"Big WM FileViewer"
+msgstr "بۇ تاللانما تاللانسا Big WM FileViewer نى ئاخىرقى قېتىم ئىشلەتكەن ۋاقىتتىكى بەتكۈچلەرنى ئەسلىگە قايتۇرىدۇ"
 
 #. Advanced
 #: thunar/thunar-preferences-dialog.c:1168
@@ -2784,8 +2784,8 @@ msgid "Status Bar"
 msgstr "ھالەت بالدىقى"
 
 #: thunar/thunar-preferences-dialog.c:1534
-msgid "The Shortcuts Editor requires a Thunar window to be present."
-msgstr "تېزلەتمە تەھرىرلىگۈچ Thunar كۆزنىكىنىڭ مەۋجۇتلۇقىنى تەلەپ قىلىدۇ."
+msgid "The Shortcuts Editor requires a Big WM FileViewer window to be present."
+msgstr "تېزلەتمە تەھرىرلىگۈچ Big WM FileViewer كۆزنىكىنىڭ مەۋجۇتلۇقىنى تەلەپ قىلىدۇ."
 
 #. tell the user that we failed to come up with the thunar-volman
 #. configuration dialog
@@ -3025,8 +3025,8 @@ msgid "_About"
 msgstr "ھەققىدە(_A)"
 
 #: thunar/thunar-renamer-dialog.c:232
-msgid "Display information about Thunar Bulk Rename"
-msgstr "سۇنار(Thunar) ھۆججەت ئاتىنى توپ ئۆزگەرتكۈچ ھەققىدىكى ئۇچۇرلارنى كۆرسىتىدۇ"
+msgid "Display information about Big WM FileViewer Bulk Rename"
+msgstr "سۇنار(Big WM FileViewer) ھۆججەت ئاتىنى توپ ئۆزگەرتكۈچ ھەققىدىكى ئۇچۇرلارنى كۆرسىتىدۇ"
 
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1841
 #: thunar-bulk-rename.desktop.in:4
@@ -3103,9 +3103,9 @@ msgstr "ئاتىنى توپ ئۆزگەرت"
 
 #: thunar/thunar-renamer-dialog.c:1267
 msgid ""
-"Thunar Bulk Rename is a powerful and extensible\n"
+"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
-msgstr "Thunar ھۆججەت ئاتىنى توپ ئۆزگەرتكۈچ نۇرغۇن ھۆججەتنىڭ ئاتىنى بىراقلا ئۆزگەرتىدىغان كېڭەيتىشچان ۋە كۈچلۈك قورالدۇر."
+msgstr "Big WM FileViewer ھۆججەت ئاتىنى توپ ئۆزگەرتكۈچ نۇرغۇن ھۆججەتنىڭ ئاتىنى بىراقلا ئۆزگەرتىدىغان كېڭەيتىشچان ۋە كۈچلۈك قورالدۇر."
 
 #. change title to reflect the standalone status
 #: thunar/thunar-renamer-dialog.c:1841
@@ -4048,8 +4048,8 @@ msgid "New _Window"
 msgstr "يېڭى كۆزنەك(_W)"
 
 #: thunar/thunar-window.c:669
-msgid "Open a new Thunar window for the displayed location"
-msgstr "كۆرسىتىدىغان ئورۇننى يېڭى Thunar كۆزنىكىدە ئاچىدۇ"
+msgid "Open a new Big WM FileViewer window for the displayed location"
+msgstr "كۆرسىتىدىغان ئورۇننى يېڭى Big WM FileViewer كۆزنىكىدە ئاچىدۇ"
 
 #: thunar/thunar-window.c:670
 msgid "Detac_h Tab"
@@ -4080,8 +4080,8 @@ msgid "Close _All Windows"
 msgstr "ھەممە كۆزنەكنى ياپ(_A)"
 
 #: thunar/thunar-window.c:673
-msgid "Close all Thunar windows"
-msgstr "سۇنار(Thunar) نىڭ ھەممە كۆزنىكىنى تاقايدۇ"
+msgid "Close all Big WM FileViewer windows"
+msgstr "سۇنار(Big WM FileViewer) نىڭ ھەممە كۆزنىكىنى تاقايدۇ"
 
 #: thunar/thunar-window.c:675
 msgid "_Edit"
@@ -4100,8 +4100,8 @@ msgid "Pr_eferences..."
 msgstr "مايىللىق(_E)..."
 
 #: thunar/thunar-window.c:678
-msgid "Edit Thunar's Preferences"
-msgstr "Thunar مايىللىقىنى تەھرىرلەيدۇ"
+msgid "Edit Big WM FileViewer's Preferences"
+msgstr "Big WM FileViewer مايىللىقىنى تەھرىرلەيدۇ"
 
 #: thunar/thunar-window.c:680
 msgid "_View"
@@ -4375,8 +4375,8 @@ msgid "Display Thunar user manual"
 msgstr "Thunar نىڭ قوللانمىسىنى كۆرسىتىدۇ"
 
 #: thunar/thunar-window.c:732
-msgid "Display information about Thunar"
-msgstr "Thunar ھەققىدىكى ئۇچۇرلارنى كۆرسىتىدۇ"
+msgid "Display information about Big WM FileViewer"
+msgstr "Big WM FileViewer ھەققىدىكى ئۇچۇرلارنى كۆرسىتىدۇ"
 
 #: thunar/thunar-window.c:734
 msgid "_Back"

@@ -30,7 +30,7 @@ msgid "Run in daemon mode (not supported)"
 msgstr ""
 
 #: ../thunar/main.c:70
-msgid "Quit a running Thunar instance"
+msgid "Quit a running Big WM FileViewer instance"
 msgstr ""
 
 #: ../thunar/main.c:72
@@ -1933,7 +1933,7 @@ msgid "_About"
 msgstr ""
 
 #: ../thunar/thunar-renamer-dialog.c:196
-msgid "Display information about Thunar Bulk Rename"
+msgid "Display information about Big WM FileViewer Bulk Rename"
 msgstr ""
 
 #: ../thunar/thunar-renamer-dialog.c:197 ../thunar/thunar-standard-view.c:388
@@ -2004,7 +2004,7 @@ msgstr ""
 
 #: ../thunar/thunar-renamer-dialog.c:1217
 msgid ""
-"Thunar Bulk Rename is a powerful and extensible\n"
+"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
 msgstr ""
 
@@ -2526,7 +2526,7 @@ msgid "New _Window"
 msgstr ""
 
 #: ../thunar/thunar-window.c:337
-msgid "Open a new Thunar window for the displayed location"
+msgid "Open a new Big WM FileViewer window for the displayed location"
 msgstr ""
 
 #: ../thunar/thunar-window.c:340
@@ -2542,7 +2542,7 @@ msgid "Close _All Windows"
 msgstr ""
 
 #: ../thunar/thunar-window.c:341
-msgid "Close all Thunar windows"
+msgid "Close all Big WM FileViewer windows"
 msgstr ""
 
 #: ../thunar/thunar-window.c:342
@@ -2678,7 +2678,7 @@ msgid "Display Thunar user manual"
 msgstr ""
 
 #: ../thunar/thunar-window.c:363
-msgid "Display information about Thunar"
+msgid "Display information about Big WM FileViewer"
 msgstr ""
 
 #: ../thunar/thunar-window.c:368

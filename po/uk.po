@@ -37,8 +37,8 @@ msgid "Run in daemon mode"
 msgstr "Запускати як службу"
 
 #: ../thunar/thunar-application.c:81
-msgid "Quit a running Thunar instance"
-msgstr "Вийти із запущеного екземпляру Thunar"
+msgid "Quit a running Big WM FileViewer instance"
+msgstr "Вийти із запущеного екземпляру Big WM FileViewer"
 
 #: ../thunar/thunar-application.c:82
 msgid "Print version information and exit"
@@ -2253,8 +2253,8 @@ msgid "_About"
 msgstr "_Про програму"
 
 #: ../thunar/thunar-renamer-dialog.c:195
-msgid "Display information about Thunar Bulk Rename"
-msgstr "Показати інформацію про інструмент масового перейменування файлів Thunar"
+msgid "Display information about Big WM FileViewer Bulk Rename"
+msgstr "Показати інформацію про інструмент масового перейменування файлів Big WM FileViewer"
 
 #: ../thunar/thunar-renamer-dialog.c:354
 #: ../thunar/thunar-renamer-dialog.c:1781
@@ -2338,7 +2338,7 @@ msgstr "Масове перейменування"
 
 #: ../thunar/thunar-renamer-dialog.c:1210
 msgid ""
-"Thunar Bulk Rename is a powerful and extensible\n"
+"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
 msgstr "Масове перейменування файлів - це потужний інструмент з можливостями розширення для одночасного перейменування кількох файлів."
 
@@ -2774,8 +2774,8 @@ msgid "New _Window"
 msgstr "_Нове вікно"
 
 #: ../thunar/thunar-window.c:384
-msgid "Open a new Thunar window for the displayed location"
-msgstr "Відкрити нове вікно Thunar для поточної адреси"
+msgid "Open a new Big WM FileViewer window for the displayed location"
+msgstr "Відкрити нове вікно Big WM FileViewer для поточної адреси"
 
 #: ../thunar/thunar-window.c:385
 msgid "Detac_h Tab"
@@ -2806,8 +2806,8 @@ msgid "Close _All Windows"
 msgstr "Закрити вс_і вікна"
 
 #: ../thunar/thunar-window.c:388
-msgid "Close all Thunar windows"
-msgstr "Закрити всі вікна Thunar"
+msgid "Close all Big WM FileViewer windows"
+msgstr "Закрити всі вікна Big WM FileViewer"
 
 #: ../thunar/thunar-window.c:390
 msgid "_Edit"
@@ -3031,8 +3031,8 @@ msgid "Display Thunar user manual"
 msgstr "Показати посібник користувача Thunar"
 
 #: ../thunar/thunar-window.c:430
-msgid "Display information about Thunar"
-msgstr "Відобразити інформацію про Thunar"
+msgid "Display information about Big WM FileViewer"
+msgstr "Відобразити інформацію про Big WM FileViewer"
 
 #: ../thunar/thunar-window.c:431
 msgid "Back"

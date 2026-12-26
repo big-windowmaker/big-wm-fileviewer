@@ -573,8 +573,8 @@ msgid "Run in daemon mode"
 msgstr "Rulează ca demon"
 
 #: thunar/thunar-application.c:96
-msgid "Quit a running Thunar instance"
-msgstr "Închide o instanță Thunar pornită"
+msgid "Quit a running Big WM FileViewer instance"
+msgstr "Închide o instanță Big WM FileViewer pornită"
 
 #: thunar/thunar-application.c:97
 msgid "Print version information and exit"
@@ -2261,8 +2261,8 @@ msgstr "Utilizează decorațiuni personalizate pentru ferestre (se aplică numai
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Thunar windows"
-msgstr "Utilizează decorațiuni de fereastră personalizate, din partea clientului, în loc de cele globale, din partea serverului. - Se aplică numai ferestrelor Thunar noi"
+"ones. - Only applied to new Big WM FileViewer windows"
+msgstr "Utilizează decorațiuni de fereastră personalizate, din partea clientului, în loc de cele globale, din partea serverului. - Se aplică numai ferestrelor Big WM FileViewer noi"
 
 #: thunar/thunar-preferences-dialog.c:338
 msgid "Use current folder icon as window icon"
@@ -2698,8 +2698,8 @@ msgstr "Restaurează filele la pornire"
 #: thunar/thunar-preferences-dialog.c:1207
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Thunar"
-msgstr "Selectați această opțiune pentru a vă restaura filele așa cum erau ultima dată când ați folosit Thunar"
+"Big WM FileViewer"
+msgstr "Selectați această opțiune pentru a vă restaura filele așa cum erau ultima dată când ați folosit Big WM FileViewer"
 
 #: thunar/thunar-preferences-dialog.c:1216
 msgid "Directory Path"
@@ -2861,8 +2861,8 @@ msgid "Status Bar"
 msgstr "Bara de stare"
 
 #: thunar/thunar-preferences-dialog.c:1612
-msgid "The Shortcuts Editor requires a Thunar window to be present."
-msgstr "Editorul de taste de comenzi rapide necesită prezența unei ferestre a gestionarului de fișiere Thunar."
+msgid "The Shortcuts Editor requires a Big WM FileViewer window to be present."
+msgstr "Editorul de taste de comenzi rapide necesită prezența unei ferestre a gestionarului de fișiere Big WM FileViewer."
 
 #. tell the user that we failed to come up with the thunar-volman
 #. configuration dialog
@@ -3102,8 +3102,8 @@ msgid "_About"
 msgstr "_Despre"
 
 #: thunar/thunar-renamer-dialog.c:232
-msgid "Display information about Thunar Bulk Rename"
-msgstr "Afișează detalii despre redenumirea în masă Thunar"
+msgid "Display information about Big WM FileViewer Bulk Rename"
+msgstr "Afișează detalii despre redenumirea în masă Big WM FileViewer"
 
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1838
 #: thunar-bulk-rename.desktop.in:4
@@ -3182,7 +3182,7 @@ msgstr "Redenumire în masă"
 
 #: thunar/thunar-renamer-dialog.c:1266
 msgid ""
-"Thunar Bulk Rename is a powerful and extensible\n"
+"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
 msgstr "Redenumirea în masă este o unealtă flexibilă și\nextensibilă pentru redenumirea mai multor fișiere odată."
 
@@ -4137,8 +4137,8 @@ msgid "New _Window"
 msgstr "_Fereastră nouă"
 
 #: thunar/thunar-window.c:673
-msgid "Open a new Thunar window for the displayed location"
-msgstr "Deschide o nouă fereastră Thunar pentru locația afișată"
+msgid "Open a new Big WM FileViewer window for the displayed location"
+msgstr "Deschide o nouă fereastră Big WM FileViewer pentru locația afișată"
 
 #: thunar/thunar-window.c:674
 msgid "Detac_h Tab"
@@ -4169,8 +4169,8 @@ msgid "Close _All Windows"
 msgstr "Înc_hide toate ferestrele"
 
 #: thunar/thunar-window.c:677
-msgid "Close all Thunar windows"
-msgstr "Închide toate ferestrele Thunar"
+msgid "Close all Big WM FileViewer windows"
+msgstr "Închide toate ferestrele Big WM FileViewer"
 
 #: thunar/thunar-window.c:679
 msgid "_Edit"
@@ -4189,8 +4189,8 @@ msgid "Pr_eferences..."
 msgstr "_Preferințe…"
 
 #: thunar/thunar-window.c:682
-msgid "Edit Thunar's Preferences"
-msgstr "Editează preferințele pentru Thunar"
+msgid "Edit Big WM FileViewer's Preferences"
+msgstr "Editează preferințele pentru Big WM FileViewer"
 
 #: thunar/thunar-window.c:684
 msgid "_View"
@@ -4464,8 +4464,8 @@ msgid "Display Thunar user manual"
 msgstr "Deschide manualul Thunar"
 
 #: thunar/thunar-window.c:736
-msgid "Display information about Thunar"
-msgstr "Afișează detalii despre Thunar"
+msgid "Display information about Big WM FileViewer"
+msgstr "Afișează detalii despre Big WM FileViewer"
 
 #: thunar/thunar-window.c:738
 msgid "_Back"

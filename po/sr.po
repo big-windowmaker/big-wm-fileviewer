@@ -573,7 +573,7 @@ msgid "Run in daemon mode"
 msgstr "Покрени као домара (позадински програм)"
 
 #: thunar/thunar-application.c:96
-msgid "Quit a running Thunar instance"
+msgid "Quit a running Big WM FileViewer instance"
 msgstr "Изађи из покренутог примерка Тунара"
 
 #: thunar/thunar-application.c:97
@@ -2261,7 +2261,7 @@ msgstr "Употребљавај произвољне украсе прозор�
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Thunar windows"
+"ones. - Only applied to new Big WM FileViewer windows"
 msgstr "Употребљавај произвољне корисничке украсе прозора уместо општих. Примењује се само на нове прозоре Тунара"
 
 #: thunar/thunar-preferences-dialog.c:338
@@ -2698,7 +2698,7 @@ msgstr "Поврати листове при покретању"
 #: thunar/thunar-preferences-dialog.c:1207
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Thunar"
+"Big WM FileViewer"
 msgstr "Означите ову могућност за повратак листова у стање у каквом су били при последњој употреби Тунара"
 
 #: thunar/thunar-preferences-dialog.c:1216
@@ -2861,7 +2861,7 @@ msgid "Status Bar"
 msgstr "Трака стања"
 
 #: thunar/thunar-preferences-dialog.c:1612
-msgid "The Shortcuts Editor requires a Thunar window to be present."
+msgid "The Shortcuts Editor requires a Big WM FileViewer window to be present."
 msgstr "Управник пречица захтева да прозор Тунара буде присутан."
 
 #. tell the user that we failed to come up with the thunar-volman
@@ -3102,7 +3102,7 @@ msgid "_About"
 msgstr "_О програму"
 
 #: thunar/thunar-renamer-dialog.c:232
-msgid "Display information about Thunar Bulk Rename"
+msgid "Display information about Big WM FileViewer Bulk Rename"
 msgstr "Приказује податке о Тунаровом групном преименовању датотека"
 
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1838
@@ -3182,7 +3182,7 @@ msgstr "Групно преименовање"
 
 #: thunar/thunar-renamer-dialog.c:1266
 msgid ""
-"Thunar Bulk Rename is a powerful and extensible\n"
+"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
 msgstr "Тунарово групно преименовање је моћна проширива\nалатка за преименовање више датотека одједном."
 
@@ -4137,7 +4137,7 @@ msgid "New _Window"
 msgstr "Нови п_розор"
 
 #: thunar/thunar-window.c:673
-msgid "Open a new Thunar window for the displayed location"
+msgid "Open a new Big WM FileViewer window for the displayed location"
 msgstr "Отвара нови прозор Тунара за приказ ове путање"
 
 #: thunar/thunar-window.c:674
@@ -4169,7 +4169,7 @@ msgid "Close _All Windows"
 msgstr "Зат_вори све прозоре"
 
 #: thunar/thunar-window.c:677
-msgid "Close all Thunar windows"
+msgid "Close all Big WM FileViewer windows"
 msgstr "Затвори све прозоре Тунара"
 
 #: thunar/thunar-window.c:679
@@ -4189,7 +4189,7 @@ msgid "Pr_eferences..."
 msgstr "_Својства..."
 
 #: thunar/thunar-window.c:682
-msgid "Edit Thunar's Preferences"
+msgid "Edit Big WM FileViewer's Preferences"
 msgstr "Уреди својства Тунара"
 
 #: thunar/thunar-window.c:684
@@ -4464,7 +4464,7 @@ msgid "Display Thunar user manual"
 msgstr "Приказује Тунарово упутство за кориснике"
 
 #: thunar/thunar-window.c:736
-msgid "Display information about Thunar"
+msgid "Display information about Big WM FileViewer"
 msgstr "Приказује податке о Тунару"
 
 #: thunar/thunar-window.c:738

@@ -545,8 +545,8 @@ msgid "Run in daemon mode"
 msgstr "ডেইমন মোডে চালান"
 
 #: thunar/thunar-application.c:89
-msgid "Quit a running Thunar instance"
-msgstr "একটি চলমান Thunar ইন্সট্যান্স বাতিল করা"
+msgid "Quit a running Big WM FileViewer instance"
+msgstr "একটি চলমান Big WM FileViewer ইন্সট্যান্স বাতিল করা"
 
 #: thunar/thunar-application.c:90
 msgid "Print version information and exit"
@@ -2213,7 +2213,7 @@ msgstr ""
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Thunar windows"
+"ones. - Only applied to new Big WM FileViewer windows"
 msgstr ""
 
 #: thunar/thunar-preferences-dialog.c:338
@@ -2598,7 +2598,7 @@ msgstr ""
 #: thunar/thunar-preferences-dialog.c:1119
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Thunar"
+"Big WM FileViewer"
 msgstr ""
 
 #: thunar/thunar-preferences-dialog.c:1130
@@ -2759,7 +2759,7 @@ msgid "Status Bar"
 msgstr ""
 
 #: thunar/thunar-preferences-dialog.c:1527
-msgid "The Shortcuts Editor requires a Thunar window to be present."
+msgid "The Shortcuts Editor requires a Big WM FileViewer window to be present."
 msgstr ""
 
 #. tell the user that we failed to come up with the thunar-volman
@@ -2982,8 +2982,8 @@ msgid "_About"
 msgstr "পরিচিতি (_A)"
 
 #: thunar/thunar-renamer-dialog.c:232
-msgid "Display information about Thunar Bulk Rename"
-msgstr "Thunar Bulk Rename সম্পর্কে তথ্য প্রদর্শন"
+msgid "Display information about Big WM FileViewer Bulk Rename"
+msgstr "Big WM FileViewer Bulk Rename সম্পর্কে তথ্য প্রদর্শন"
 
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1837
 #: thunar-bulk-rename.desktop.in:4
@@ -3060,9 +3060,9 @@ msgstr "বাল্ক পুনরায় নামকরণ"
 
 #: thunar/thunar-renamer-dialog.c:1263
 msgid ""
-"Thunar Bulk Rename is a powerful and extensible\n"
+"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
-msgstr "Thunar Bulk Rename টুল একটি শক্তিশালী টুল\nযা দিয়ে একই সাথে কয়েকটি ফাইলের পুনরায় নামকরণ করা যায়।"
+msgstr "Big WM FileViewer Bulk Rename টুল একটি শক্তিশালী টুল\nযা দিয়ে একই সাথে কয়েকটি ফাইলের পুনরায় নামকরণ করা যায়।"
 
 #. change title to reflect the standalone status
 #: thunar/thunar-renamer-dialog.c:1837
@@ -3751,8 +3751,8 @@ msgid "New _Window"
 msgstr ""
 
 #: thunar/thunar-window.c:661
-msgid "Open a new Thunar window for the displayed location"
-msgstr "প্রদর্শিত অবস্থানের জন্যএকটি নতুন Thunar উইন্ডো খুলুন"
+msgid "Open a new Big WM FileViewer window for the displayed location"
+msgstr "প্রদর্শিত অবস্থানের জন্যএকটি নতুন Big WM FileViewer উইন্ডো খুলুন"
 
 #: thunar/thunar-window.c:662
 msgid "Detac_h Tab"
@@ -3783,8 +3783,8 @@ msgid "Close _All Windows"
 msgstr "সব উইন্ডো বন্ধ করুন (_A)"
 
 #: thunar/thunar-window.c:665
-msgid "Close all Thunar windows"
-msgstr "সব Thunar উইন্ডো বন্ধ করুন"
+msgid "Close all Big WM FileViewer windows"
+msgstr "সব Big WM FileViewer উইন্ডো বন্ধ করুন"
 
 #: thunar/thunar-window.c:667
 msgid "_Edit"
@@ -3803,7 +3803,7 @@ msgid "Pr_eferences..."
 msgstr "পছন্দসমূহ... (_e)"
 
 #: thunar/thunar-window.c:670
-msgid "Edit Thunar's Preferences"
+msgid "Edit Big WM FileViewer's Preferences"
 msgstr ""
 
 #: thunar/thunar-window.c:672
@@ -4074,8 +4074,8 @@ msgid "Display Thunar user manual"
 msgstr "Thunar ব্যবহারকারী ম্যানুয়াল"
 
 #: thunar/thunar-window.c:723
-msgid "Display information about Thunar"
-msgstr "Thunar সম্পর্কে তথ্য প্রদর্শন"
+msgid "Display information about Big WM FileViewer"
+msgstr "Big WM FileViewer সম্পর্কে তথ্য প্রদর্শন"
 
 #: thunar/thunar-window.c:725
 msgid "_Back"

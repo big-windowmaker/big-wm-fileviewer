@@ -560,8 +560,8 @@ msgid "Run in daemon mode"
 msgstr "Futtatás démon módban"
 
 #: thunar/thunar-application.c:96
-msgid "Quit a running Thunar instance"
-msgstr "Kilépés futó Thunar példányból"
+msgid "Quit a running Big WM FileViewer instance"
+msgstr "Kilépés futó Big WM FileViewer példányból"
 
 #: thunar/thunar-application.c:97
 msgid "Print version information and exit"
@@ -2239,8 +2239,8 @@ msgstr "Egyéni ablakdekoráció használata (csak új ablakokra érvényes)"
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Thunar windows"
-msgstr "Egyéni, kliensoldali ablakdekorációk használata a globális, kiszolgálóoldali helyett. – Csak az új Thunar-ablakokra vonatkozik."
+"ones. - Only applied to new Big WM FileViewer windows"
+msgstr "Egyéni, kliensoldali ablakdekorációk használata a globális, kiszolgálóoldali helyett. – Csak az új Big WM FileViewer-ablakokra vonatkozik."
 
 #: thunar/thunar-preferences-dialog.c:338
 msgid "Use current folder icon as window icon"
@@ -2655,8 +2655,8 @@ msgstr "Lapok helyreállítása indításkor"
 #: thunar/thunar-preferences-dialog.c:1160
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Thunar"
-msgstr "Válassza ezt a lehetőséget, hogy helyreállítsa a legutóbb használt lapjait a Thunarban"
+"Big WM FileViewer"
+msgstr "Válassza ezt a lehetőséget, hogy helyreállítsa a legutóbb használt lapjait a Big WM FileViewerban"
 
 #. Advanced
 #: thunar/thunar-preferences-dialog.c:1168
@@ -2804,8 +2804,8 @@ msgid "Status Bar"
 msgstr "Állapotsor"
 
 #: thunar/thunar-preferences-dialog.c:1534
-msgid "The Shortcuts Editor requires a Thunar window to be present."
-msgstr "A Gyorsbillentyű-szerkesztő számára szükséges, hogy nyitva legyen egy Thunar ablak."
+msgid "The Shortcuts Editor requires a Big WM FileViewer window to be present."
+msgstr "A Gyorsbillentyű-szerkesztő számára szükséges, hogy nyitva legyen egy Big WM FileViewer ablak."
 
 #. tell the user that we failed to come up with the thunar-volman
 #. configuration dialog
@@ -3045,8 +3045,8 @@ msgid "_About"
 msgstr "_Névjegy"
 
 #: thunar/thunar-renamer-dialog.c:232
-msgid "Display information about Thunar Bulk Rename"
-msgstr "Információk megjelenítése a Thunar csoportos átnevezőjéről"
+msgid "Display information about Big WM FileViewer Bulk Rename"
+msgstr "Információk megjelenítése a Big WM FileViewer csoportos átnevezőjéről"
 
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1841
 #: thunar-bulk-rename.desktop.in:4
@@ -3123,9 +3123,9 @@ msgstr "Csoportos átnevezés"
 
 #: thunar/thunar-renamer-dialog.c:1267
 msgid ""
-"Thunar Bulk Rename is a powerful and extensible\n"
+"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
-msgstr "A Thunar csoportos átnevezés hatékony és bővíthető\neszköz több fájl egyidejű átnevezésére."
+msgstr "A Big WM FileViewer csoportos átnevezés hatékony és bővíthető\neszköz több fájl egyidejű átnevezésére."
 
 #. change title to reflect the standalone status
 #: thunar/thunar-renamer-dialog.c:1841
@@ -4068,8 +4068,8 @@ msgid "New _Window"
 msgstr "Új _ablak"
 
 #: thunar/thunar-window.c:669
-msgid "Open a new Thunar window for the displayed location"
-msgstr "A megjelenített hely megnyitása új Thunar ablakban"
+msgid "Open a new Big WM FileViewer window for the displayed location"
+msgstr "A megjelenített hely megnyitása új Big WM FileViewer ablakban"
 
 #: thunar/thunar-window.c:670
 msgid "Detac_h Tab"
@@ -4100,8 +4100,8 @@ msgid "Close _All Windows"
 msgstr "Össz_es ablak bezárása"
 
 #: thunar/thunar-window.c:673
-msgid "Close all Thunar windows"
-msgstr "Az összes Thunar ablak bezárása"
+msgid "Close all Big WM FileViewer windows"
+msgstr "Az összes Big WM FileViewer ablak bezárása"
 
 #: thunar/thunar-window.c:675
 msgid "_Edit"
@@ -4120,8 +4120,8 @@ msgid "Pr_eferences..."
 msgstr "_Beállítások…"
 
 #: thunar/thunar-window.c:678
-msgid "Edit Thunar's Preferences"
-msgstr "A Thunar beállításainak szerkesztése"
+msgid "Edit Big WM FileViewer's Preferences"
+msgstr "A Big WM FileViewer beállításainak szerkesztése"
 
 #: thunar/thunar-window.c:680
 msgid "_View"
@@ -4395,8 +4395,8 @@ msgid "Display Thunar user manual"
 msgstr "A Thunar felhasználói kézikönyvének megjelenítése"
 
 #: thunar/thunar-window.c:732
-msgid "Display information about Thunar"
-msgstr "Információk megjelenítése a Thunarról"
+msgid "Display information about Big WM FileViewer"
+msgstr "Információk megjelenítése a Big WM FileViewerról"
 
 #: thunar/thunar-window.c:734
 msgid "_Back"

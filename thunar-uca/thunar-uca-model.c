@@ -250,7 +250,7 @@ thunar_uca_model_init (ThunarUcaModel *uca_model)
   gchar  *filename;
 
   /* determine the path to the uca.xml config */
-  filename = xfce_resource_lookup (XFCE_RESOURCE_CONFIG, "Thunar/uca.xml");
+  filename = xfce_resource_lookup (XFCE_RESOURCE_CONFIG, CONFIG_DIR_NAME "/uca.xml");
   if (G_LIKELY (filename != NULL))
     {
       /* try to load the file */
@@ -1331,7 +1331,7 @@ thunar_uca_model_save (ThunarUcaModel *uca_model,
   g_return_val_if_fail (error == NULL || *error == NULL, FALSE);
 
   /* determine the save location */
-  path = xfce_resource_save_location (XFCE_RESOURCE_CONFIG, "Thunar/uca.xml", TRUE);
+  path = xfce_resource_save_location (XFCE_RESOURCE_CONFIG, CONFIG_DIR_NAME "/uca.xml", TRUE);
   if (G_UNLIKELY (path == NULL))
     {
       g_set_error (error, G_FILE_ERROR, G_FILE_ERROR_IO, _("Failed to determine save location for uca.xml"));

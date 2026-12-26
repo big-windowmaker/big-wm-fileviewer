@@ -153,7 +153,7 @@ thunar_session_client_connect (ThunarSessionClient *session_client,
   /* remember the returned client id */
   session_client->id = g_strdup (xfce_session_client_get_client_id (session_client->client));
   const gchar *restart_command[] = {
-    "Thunar",
+    PACKAGE_NAME,
     "--sm-client-id",
     session_client->id,
     "--daemon",
@@ -168,34 +168,6 @@ thunar_session_client_connect (ThunarSessionClient *session_client,
       /* disconnect from the session manager */
       g_clear_object (&session_client->client);
       return FALSE;
-    }
-
-  /* try to migrate from the old location, if it exists */
-  if (!g_file_test (session_client->path, G_FILE_TEST_EXISTS))
-    {
-      gchar *spec;
-      gchar *old_path;
-
-      spec = g_strconcat ("sessions/Thunar-", session_client->id, NULL);
-      old_path = xfce_resource_save_location (XFCE_RESOURCE_CACHE, spec, FALSE);
-      if (g_file_test (old_path, G_FILE_TEST_IS_REGULAR | G_FILE_TEST_IS_SYMLINK))
-        {
-          if (rename (old_path, session_client->path) < 0)
-            {
-              gchar *contents = NULL;
-              gsize  length = 0;
-              if (g_file_get_contents (old_path, &contents, &length, NULL)
-                  && g_file_set_contents (session_client->path, contents, length, NULL))
-                {
-                  unlink (old_path);
-                }
-              g_free (contents);
-            }
-        }
-
-      g_free (spec);
-      g_free (old_path);
-      ;
     }
 
   return TRUE;

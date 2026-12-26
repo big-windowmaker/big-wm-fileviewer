@@ -540,8 +540,8 @@ msgid "Run in daemon mode"
 msgstr "Operāre modō daemōnis"
 
 #: thunar/thunar-application.c:96
-msgid "Quit a running Thunar instance"
-msgstr "Claude Thunar, sī iam operātur"
+msgid "Quit a running Big WM FileViewer instance"
+msgstr "Claude Big WM FileViewer, sī iam operātur"
 
 #: thunar/thunar-application.c:97
 msgid "Print version information and exit"
@@ -2225,8 +2225,8 @@ msgstr "Adhibe ornamenta fenestrārum ad arbitrium (tantum novīs fenestrīs adh
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Thunar windows"
-msgstr "Adhibe ornamenta fenestrārum ad arbitrium, quae ipsa applicātiō praebet, nōn ornamenta commūnia quae systema praebet.\n\n- Tantum novīs fenestrīs Thunar adhibēbuntur"
+"ones. - Only applied to new Big WM FileViewer windows"
+msgstr "Adhibe ornamenta fenestrārum ad arbitrium, quae ipsa applicātiō praebet, nōn ornamenta commūnia quae systema praebet.\n\n- Tantum novīs fenestrīs Big WM FileViewer adhibēbuntur"
 
 #: thunar/thunar-preferences-dialog.c:338
 msgid "Use current folder icon as window icon"
@@ -2662,8 +2662,8 @@ msgstr "Restitue lingulās in initiō"
 #: thunar/thunar-preferences-dialog.c:1207
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Thunar"
-msgstr "Sēlige hanc optiōnem ut lingulae tuae restituantur, sīcut erant cum Thunar ultimō ūsus es"
+"Big WM FileViewer"
+msgstr "Sēlige hanc optiōnem ut lingulae tuae restituantur, sīcut erant cum Big WM FileViewer ultimō ūsus es"
 
 #: thunar/thunar-preferences-dialog.c:1216
 msgid "Directory Path"
@@ -2825,8 +2825,8 @@ msgid "Status Bar"
 msgstr "Saeptum statūs"
 
 #: thunar/thunar-preferences-dialog.c:1612
-msgid "The Shortcuts Editor requires a Thunar window to be present."
-msgstr "Ad compendia mūtanda fenestra Thunar adesse dēbet."
+msgid "The Shortcuts Editor requires a Big WM FileViewer window to be present."
+msgstr "Ad compendia mūtanda fenestra Big WM FileViewer adesse dēbet."
 
 #. tell the user that we failed to come up with the thunar-volman
 #. configuration dialog
@@ -3066,8 +3066,8 @@ msgid "_About"
 msgstr "_Dē"
 
 #: thunar/thunar-renamer-dialog.c:232
-msgid "Display information about Thunar Bulk Rename"
-msgstr "Ostende infōrmātiōnem dē trānsnōminātiōne multārum plicārum in Thunar"
+msgid "Display information about Big WM FileViewer Bulk Rename"
+msgstr "Ostende infōrmātiōnem dē trānsnōminātiōne multārum plicārum in Big WM FileViewer"
 
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1838
 #: thunar-bulk-rename.desktop.in:4
@@ -3144,9 +3144,9 @@ msgstr "Trānsnōminātiō multārum plicārum"
 
 #: thunar/thunar-renamer-dialog.c:1266
 msgid ""
-"Thunar Bulk Rename is a powerful and extensible\n"
+"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
-msgstr "Thunar Trānsnōminātor Multārum Plicārum est īnstrūmentum potēns et extēnsibile ad multās plicās simul trānsnōminandās."
+msgstr "Big WM FileViewer Trānsnōminātor Multārum Plicārum est īnstrūmentum potēns et extēnsibile ad multās plicās simul trānsnōminandās."
 
 #. change title to reflect the standalone status
 #: thunar/thunar-renamer-dialog.c:1838
@@ -4090,8 +4090,8 @@ msgid "New _Window"
 msgstr "Nova _Fenestra"
 
 #: thunar/thunar-window.c:673
-msgid "Open a new Thunar window for the displayed location"
-msgstr "Aperī novam fenestram Thunar prō locō ostēnsō"
+msgid "Open a new Big WM FileViewer window for the displayed location"
+msgstr "Aperī novam fenestram Big WM FileViewer prō locō ostēnsō"
 
 #: thunar/thunar-window.c:674
 msgid "Detac_h Tab"
@@ -4122,8 +4122,8 @@ msgid "Close _All Windows"
 msgstr "Claude _Omnes Fenestrās"
 
 #: thunar/thunar-window.c:677
-msgid "Close all Thunar windows"
-msgstr "Claude omnēs fenestrās Thunar"
+msgid "Close all Big WM FileViewer windows"
+msgstr "Claude omnēs fenestrās Big WM FileViewer"
 
 #: thunar/thunar-window.c:679
 msgid "_Edit"
@@ -4142,8 +4142,8 @@ msgid "Pr_eferences..."
 msgstr "O_ptiōnēs..."
 
 #: thunar/thunar-window.c:682
-msgid "Edit Thunar's Preferences"
-msgstr "Mūtā optiōnēs Thunar"
+msgid "Edit Big WM FileViewer's Preferences"
+msgstr "Mūtā optiōnēs Big WM FileViewer"
 
 #: thunar/thunar-window.c:684
 msgid "_View"
@@ -4417,8 +4417,8 @@ msgid "Display Thunar user manual"
 msgstr "Ostende librum ūsōris Thunar"
 
 #: thunar/thunar-window.c:736
-msgid "Display information about Thunar"
-msgstr "Ostende infōrmātiōnem dē Thunar"
+msgid "Display information about Big WM FileViewer"
+msgstr "Ostende infōrmātiōnem dē Big WM FileViewer"
 
 #: thunar/thunar-window.c:738
 msgid "_Back"

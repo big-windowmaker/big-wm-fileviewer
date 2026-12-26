@@ -523,7 +523,7 @@ msgid "Run in daemon mode"
 msgstr "Chạy trong chế độ Daemon"
 
 #: thunar/thunar-application.c:96
-msgid "Quit a running Thunar instance"
+msgid "Quit a running Big WM FileViewer instance"
 msgstr "Thoát trình Thunnar đang chạy"
 
 #: thunar/thunar-application.c:97
@@ -2199,8 +2199,8 @@ msgstr "Sử dụng bộ trang trí cửa sổ thay thế (chỉ được áp d�
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Thunar windows"
-msgstr "Tự trang trí cửa sổ kiểu khác thay vì để hệ thống trang trí cửa sổ. Chỉ được áp dụng lên các cửa sổ Thunar mới."
+"ones. - Only applied to new Big WM FileViewer windows"
+msgstr "Tự trang trí cửa sổ kiểu khác thay vì để hệ thống trang trí cửa sổ. Chỉ được áp dụng lên các cửa sổ Big WM FileViewer mới."
 
 #: thunar/thunar-preferences-dialog.c:338
 msgid "Use current folder icon as window icon"
@@ -2615,8 +2615,8 @@ msgstr "Khôi phục các thẻ khi khởi động"
 #: thunar/thunar-preferences-dialog.c:1160
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Thunar"
-msgstr "Chọn mục này để khôi phục các thẻ từ lần sử dụng Thunar trước"
+"Big WM FileViewer"
+msgstr "Chọn mục này để khôi phục các thẻ từ lần sử dụng Big WM FileViewer trước"
 
 #. Advanced
 #: thunar/thunar-preferences-dialog.c:1168
@@ -2764,8 +2764,8 @@ msgid "Status Bar"
 msgstr "Thanh trạng thái"
 
 #: thunar/thunar-preferences-dialog.c:1534
-msgid "The Shortcuts Editor requires a Thunar window to be present."
-msgstr "Trình chỉnh sửa phím tắt cần mở một cửa sổ Thunar."
+msgid "The Shortcuts Editor requires a Big WM FileViewer window to be present."
+msgstr "Trình chỉnh sửa phím tắt cần mở một cửa sổ Big WM FileViewer."
 
 #. tell the user that we failed to come up with the thunar-volman
 #. configuration dialog
@@ -3005,8 +3005,8 @@ msgid "_About"
 msgstr "_Thông tin"
 
 #: thunar/thunar-renamer-dialog.c:232
-msgid "Display information about Thunar Bulk Rename"
-msgstr "Hiển thị thông tin về chương trình đổi tên đồng loạt của Thunar"
+msgid "Display information about Big WM FileViewer Bulk Rename"
+msgstr "Hiển thị thông tin về chương trình đổi tên đồng loạt của Big WM FileViewer"
 
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1841
 #: thunar-bulk-rename.desktop.in:4
@@ -3081,9 +3081,9 @@ msgstr "Đổi tên hàng loạt"
 
 #: thunar/thunar-renamer-dialog.c:1267
 msgid ""
-"Thunar Bulk Rename is a powerful and extensible\n"
+"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
-msgstr "\"Thunar Bulk Rename\" là một công cụ mở rộng rất\nhữu dụng để đổi tên hàng loạt tệp cùng lúc."
+msgstr "\"Big WM FileViewer Bulk Rename\" là một công cụ mở rộng rất\nhữu dụng để đổi tên hàng loạt tệp cùng lúc."
 
 #. change title to reflect the standalone status
 #: thunar/thunar-renamer-dialog.c:1841
@@ -4017,7 +4017,7 @@ msgid "New _Window"
 msgstr "Cửa sổ mới"
 
 #: thunar/thunar-window.c:669
-msgid "Open a new Thunar window for the displayed location"
+msgid "Open a new Big WM FileViewer window for the displayed location"
 msgstr "Mở một của sổ mới"
 
 #: thunar/thunar-window.c:670
@@ -4049,8 +4049,8 @@ msgid "Close _All Windows"
 msgstr "Đóng tất cả cửa sổ"
 
 #: thunar/thunar-window.c:673
-msgid "Close all Thunar windows"
-msgstr "Đóng toàn bộ cửa sổ Thunar"
+msgid "Close all Big WM FileViewer windows"
+msgstr "Đóng toàn bộ cửa sổ Big WM FileViewer"
 
 #: thunar/thunar-window.c:675
 msgid "_Edit"
@@ -4069,8 +4069,8 @@ msgid "Pr_eferences..."
 msgstr "Tùy thích..."
 
 #: thunar/thunar-window.c:678
-msgid "Edit Thunar's Preferences"
-msgstr "Chỉnh sửa tuỳ chọn Thunar"
+msgid "Edit Big WM FileViewer's Preferences"
+msgstr "Chỉnh sửa tuỳ chọn Big WM FileViewer"
 
 #: thunar/thunar-window.c:680
 msgid "_View"
@@ -4344,7 +4344,7 @@ msgid "Display Thunar user manual"
 msgstr "Xem hướng dẫn sửa dụng Thunar"
 
 #: thunar/thunar-window.c:732
-msgid "Display information about Thunar"
+msgid "Display information about Big WM FileViewer"
 msgstr "Xem thông tin về thunar"
 
 #: thunar/thunar-window.c:734

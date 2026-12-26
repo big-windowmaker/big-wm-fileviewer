@@ -59,6 +59,7 @@
 #include "thunar/thunar-gtk-extensions.h"
 #include "thunar/thunar-io-jobs.h"
 #include "thunar/thunar-job-operation-history.h"
+#include "thunar/thunar-preferences-dialog.h"
 #include "thunar/thunar-preferences.h"
 #include "thunar/thunar-private.h"
 #include "thunar/thunar-progress-dialog.h"
@@ -75,7 +76,7 @@
 #include <libxfce4util/libxfce4util.h>
 #include <xfconf/xfconf.h>
 
-#define ACCEL_MAP_PATH "Thunar/accels.scm"
+#define ACCEL_MAP_PATH CONFIG_DIR_NAME "/accels.scm"
 
 
 
@@ -91,9 +92,10 @@ static const GOptionEntry option_entries[] =
 {
   { "bulk-rename", 'B', 0, G_OPTION_ARG_NONE, NULL, N_ ("Open the bulk rename dialog"), NULL, },
   { "window", 'w', 0, G_OPTION_ARG_NONE, NULL, N_ ("Force open in a new window"), NULL, },
+  { "preferences", 0, 0, G_OPTION_ARG_NONE, NULL, N_ ("Open the preferences dialog"), NULL, },
   { "daemon", 0, 0, G_OPTION_ARG_NONE, NULL, N_ ("Run in daemon mode"), NULL, },
   { "sm-client-id", 0, G_OPTION_FLAG_HIDDEN, G_OPTION_ARG_STRING, &opt_sm_client_id, NULL, NULL, },
-  { "quit", 'q', 0, G_OPTION_ARG_NONE, NULL, N_ ("Quit a running Thunar instance"), NULL, },
+  { "quit", 'q', 0, G_OPTION_ARG_NONE, NULL, N_ ("Quit a running Big WM FileViewer instance"), NULL, },
   { "version", 'V', 0, G_OPTION_ARG_NONE, &opt_version, N_ ("Print version information and exit"), NULL, },
   { G_OPTION_REMAINING, 0, 0, G_OPTION_ARG_FILENAME_ARRAY, NULL, NULL, NULL, },
   { NULL, },
@@ -128,20 +130,6 @@ thunar_application_set_property (GObject      *object,
                                  guint         prop_id,
                                  const GValue *value,
                                  GParamSpec   *pspec);
-static void
-thunar_application_dbus_acquired_cb (GDBusConnection *conn,
-                                     const gchar     *name,
-                                     gpointer         user_data);
-static void
-thunar_application_name_acquired_cb (GDBusConnection *connection,
-                                     const gchar     *name,
-                                     gpointer         user_data);
-static void
-thunar_application_dbus_name_lost_cb (GDBusConnection *connection,
-                                      const gchar     *name,
-                                      gpointer         user_data);
-static void
-thunar_application_dbus_init (ThunarApplication *application);
 static void
 thunar_application_startup (GApplication *application);
 static void
@@ -270,9 +258,6 @@ struct _ThunarApplication
   GList                         *files_to_launch;
   ThunarApplicationProcessAction process_file_action;
 
-  guint dbus_owner_id_xfce;
-  guint dbus_owner_id_fdo;
-
 #ifdef HAVE_LIBCANBERRA
   ca_context *canberra;
 #endif
@@ -368,62 +353,6 @@ thunar_application_init (ThunarApplication *application)
 
 
 static void
-thunar_application_dbus_acquired_cb (GDBusConnection *conn,
-                                     const gchar     *name,
-                                     gpointer         user_data)
-{
-  g_debug (_("Acquired the session message bus '%s'\n"), name);
-}
-
-
-
-static void
-thunar_application_name_acquired_cb (GDBusConnection *connection,
-                                     const gchar     *name,
-                                     gpointer         user_data)
-{
-  g_debug (_("Acquired the name '%s' on the session message bus\n"), name);
-}
-
-
-
-static void
-thunar_application_dbus_name_lost_cb (GDBusConnection *connection,
-                                      const gchar     *name,
-                                      gpointer         user_data)
-{
-  g_warning (_("Name '%s' lost on the message dbus."), name);
-}
-
-
-
-/* TODO: [GTK3 Port] Check if there's a cleaner way to register */
-/* these extra dbus names (besides org.xfce.Thunar) */
-static void
-thunar_application_dbus_init (ThunarApplication *application)
-{
-  application->dbus_owner_id_xfce = g_bus_own_name (G_BUS_TYPE_SESSION,
-                                                    "org.xfce.FileManager",
-                                                    G_BUS_NAME_OWNER_FLAGS_NONE,
-                                                    thunar_application_dbus_acquired_cb,
-                                                    thunar_application_name_acquired_cb,
-                                                    thunar_application_dbus_name_lost_cb,
-                                                    application,
-                                                    NULL);
-
-  application->dbus_owner_id_fdo = g_bus_own_name (G_BUS_TYPE_SESSION,
-                                                   "org.freedesktop.FileManager1",
-                                                   G_BUS_NAME_OWNER_FLAGS_NONE,
-                                                   thunar_application_dbus_acquired_cb,
-                                                   thunar_application_name_acquired_cb,
-                                                   thunar_application_dbus_name_lost_cb,
-                                                   application,
-                                                   NULL);
-}
-
-
-
-static void
 thunar_application_startup (GApplication *gapp)
 {
   ThunarApplication *application = THUNAR_APPLICATION (gapp);
@@ -453,8 +382,6 @@ thunar_application_startup (GApplication *gapp)
   application->canberra = NULL;
   ca_context_create (&application->canberra);
 #endif
-
-  thunar_application_dbus_init (application);
 
   G_APPLICATION_CLASS (thunar_application_parent_class)->startup (gapp);
 
@@ -582,6 +509,7 @@ thunar_application_command_line (GApplication            *gapp,
 {
   ThunarApplication *application = THUNAR_APPLICATION (gapp);
   gboolean           bulk_rename = FALSE;
+  gboolean           preferences = FALSE;
   gboolean           daemon = FALSE;
   gboolean           quit = FALSE;
   GStrv              filenames = NULL;
@@ -595,6 +523,7 @@ thunar_application_command_line (GApplication            *gapp,
 
   /* retrieve arguments */
   g_variant_dict_lookup (options_dict, "bulk-rename", "b", &bulk_rename);
+  g_variant_dict_lookup (options_dict, "preferences", "b", &preferences);
   g_variant_dict_lookup (options_dict, "window", "b", &application->force_new_window);
   g_variant_dict_lookup (options_dict, "quit", "b", &quit);
   g_variant_dict_lookup (options_dict, "daemon", "b", &daemon);
@@ -629,8 +558,17 @@ thunar_application_command_line (GApplication            *gapp,
       if (!thunar_application_bulk_rename (application, cwd, filenames, TRUE, NULL, NULL, &error))
         {
           /* FIXME? */
-          g_application_command_line_printerr (command_line, "Thunar: Failed to open bulk rename: %s\n", error->message);
+          g_application_command_line_printerr (command_line, PACKAGE_NAME ": failed to open bulk rename: %s\n", error->message);
         }
+      goto out;
+    }
+
+  if (preferences)
+    {
+      GtkWidget *dialog = g_object_new (THUNAR_TYPE_PREFERENCES_DIALOG, NULL);
+
+      gtk_widget_show (dialog);
+      thunar_application_take_window (application, GTK_WINDOW (dialog));
       goto out;
     }
 
@@ -638,7 +576,7 @@ thunar_application_command_line (GApplication            *gapp,
   if (!thunar_application_process_filenames (application, cwd, filenames == NULL ? current_directory : filenames, NULL, NULL, &error, THUNAR_APPLICATION_SELECT_FILES))
     {
       /* we failed to process the filenames or the bulk rename failed */
-      g_application_command_line_printerr (command_line, "Thunar: %s\n", error->message);
+      g_application_command_line_printerr (command_line, PACKAGE_NAME ": %s\n", error->message);
     }
 
   /* reopen tabs if desired and this is the first thunar window we open */
@@ -1466,7 +1404,7 @@ thunar_application_get (void)
   if (default_app)
     return THUNAR_APPLICATION (g_object_ref (default_app));
   else
-    return g_object_ref_sink (g_object_new (THUNAR_TYPE_APPLICATION, "application-id", "org.xfce.Thunar", NULL));
+    return g_object_ref_sink (g_object_new (THUNAR_TYPE_APPLICATION, "application-id", APPLICATION_ID, NULL));
 }
 
 
@@ -1704,7 +1642,7 @@ thunar_application_open_window (ThunarApplication *application,
     }
 
   /* generate a unique role for the new window (for session management) */
-  role = g_strdup_printf ("Thunar-%u-%u", (guint) time (NULL), (guint) g_random_int ());
+  role = g_strdup_printf (PACKAGE_NAME "-%u-%u", (guint) time (NULL), (guint) g_random_int ());
 
   /* allocate the window */
   window = g_object_new (THUNAR_TYPE_WINDOW,
