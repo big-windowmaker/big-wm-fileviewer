@@ -96,6 +96,14 @@ thunar_columns_view_root_changed (ThunarColumnsView *columns_view);
 static void
 thunar_columns_view_sort_changed (ThunarColumnsView *columns_view,
                                   GtkTreeSortable   *source);
+static void
+thunar_columns_view_placement_changed (ThunarColumnsView *columns_view,
+                                       GParamSpec        *pspec,
+                                       GObject           *model);
+static void
+thunar_columns_view_pane_zoom_changed (ThunarColumnsView *columns_view,
+                                       GParamSpec        *pspec,
+                                       ThunarView        *pane);
 
 
 
@@ -118,8 +126,6 @@ struct _ThunarColumnsView
 
   /* the column whose selection is the selection of this view */
   guint active;
-
-  /* folder of the first column, or NULL to start at the top of the file system */
 
   /* set while the columns are made to match the current directory */
   gboolean updating;
@@ -239,7 +245,7 @@ thunar_columns_view_unselect_pane (ThunarColumnsView *columns_view,
 
 
 
-/* Index of the column that is, or contains, @widget */
+/* Index of the column that is @widget */
 static gboolean
 thunar_columns_view_find_pane (ThunarColumnsView *columns_view,
                                gpointer           widget,
@@ -317,11 +323,34 @@ thunar_columns_view_constructed (GObject *object)
 
   g_signal_connect_object (THUNAR_STANDARD_VIEW (object)->model, "sort-column-changed",
                            G_CALLBACK (thunar_columns_view_sort_changed), object, G_CONNECT_SWAPPED);
+  g_signal_connect_object (THUNAR_STANDARD_VIEW (object)->model, "notify::folders-first",
+                           G_CALLBACK (thunar_columns_view_placement_changed), object, G_CONNECT_SWAPPED);
+  g_signal_connect_object (THUNAR_STANDARD_VIEW (object)->model, "notify::hidden-last",
+                           G_CALLBACK (thunar_columns_view_placement_changed), object, G_CONNECT_SWAPPED);
 }
 
 
 
-/* Removes the columns from @first on */
+static void
+thunar_columns_view_destroy_pane (gpointer pane)
+{
+  gtk_widget_destroy (pane);
+  g_object_unref (pane);
+}
+
+
+
+static void
+thunar_columns_view_destroy_pane_later (GtkWidget *pane)
+{
+  g_idle_add_once (thunar_columns_view_destroy_pane, pane);
+}
+
+
+
+/* Removes the columns from @first on. A click can close its own column, whose
+ * handlers are still to return, and a drag gets its files from its column until
+ * it ends: each lives until then. */
 static void
 thunar_columns_view_truncate (ThunarColumnsView *columns_view,
                               guint              first)
@@ -329,12 +358,24 @@ thunar_columns_view_truncate (ThunarColumnsView *columns_view,
   while (columns_view->columns->len > first)
     {
       ThunarStandardView *pane = thunar_columns_view_get_pane (columns_view, columns_view->columns->len - 1);
+      GtkWidget          *tree_view = gtk_bin_get_child (GTK_BIN (pane));
 
       g_signal_handlers_disconnect_by_data (pane, columns_view);
       g_signal_handlers_disconnect_by_data (pane->model, columns_view);
-      g_signal_handlers_disconnect_by_data (gtk_bin_get_child (GTK_BIN (pane)), columns_view);
+      g_signal_handlers_disconnect_by_data (tree_view, columns_view);
       g_ptr_array_remove_index (columns_view->columns, columns_view->columns->len - 1);
-      gtk_widget_destroy (GTK_WIDGET (pane));
+      if (columns_view->entered == pane)
+        columns_view->entered = NULL;
+
+      /* stops the load, and a removed folder has nothing more to tell */
+      thunar_navigator_set_current_directory (THUNAR_NAVIGATOR (pane), NULL, FALSE);
+
+      g_object_ref (pane);
+      gtk_container_remove (GTK_CONTAINER (columns_view->strip), GTK_WIDGET (pane));
+      if (thunar_standard_view_is_drag_source (pane))
+        g_signal_connect_swapped (tree_view, "drag-end", G_CALLBACK (thunar_columns_view_destroy_pane_later), pane);
+      else
+        thunar_columns_view_destroy_pane_later (GTK_WIDGET (pane));
     }
 }
 
@@ -346,8 +387,7 @@ thunar_columns_view_dispose (GObject *object)
   ThunarColumnsView *columns_view = THUNAR_COLUMNS_VIEW (object);
 
   columns_view->updating = TRUE;
-  columns_view->entered = NULL;
-  g_clear_object (&columns_view->contents_loading);
+  g_clear_pointer (&columns_view->contents_loading, g_binding_unbind);
   thunar_columns_view_truncate (columns_view, 0);
 
   (*G_OBJECT_CLASS (thunar_columns_view_parent_class)->dispose) (object);
@@ -457,8 +497,20 @@ thunar_columns_view_activate (ThunarColumnsView *columns_view,
 
   if (directory == NULL)
     directory = thunar_columns_view_get_folder (columns_view, nth);
-  if (directory != current_directory)
-    thunar_navigator_change_directory (THUNAR_NAVIGATOR (columns_view), directory, FALSE);
+  if (directory == current_directory)
+    return;
+
+  /* a folder with a view of its own replaces this one, and a link can close its column */
+  g_object_ref (columns_view);
+  g_object_ref (directory);
+  thunar_navigator_change_directory (THUNAR_NAVIGATOR (columns_view), directory, FALSE);
+
+  /* the target of a link may be the folder which is listed already */
+  if (thunar_file_is_symlink (directory)
+      && thunar_navigator_get_current_directory (THUNAR_NAVIGATOR (columns_view)) == current_directory)
+    thunar_columns_view_show_directory (THUNAR_STANDARD_VIEW (columns_view), current_directory);
+  g_object_unref (directory);
+  g_object_unref (columns_view);
 }
 
 
@@ -469,8 +521,8 @@ thunar_columns_view_pane_selection_changed (ThunarColumnsView *columns_view,
                                             GtkWidget         *pane)
 {
   ThunarColumnEntry *column;
-  GList         *selection, *lp, *lq;
-  guint          nth;
+  GList             *selection, *lp, *lq;
+  guint              nth;
 
   if (!thunar_columns_view_find_pane (columns_view, pane, &nth))
     return;
@@ -607,8 +659,11 @@ thunar_columns_view_row_activated (ThunarColumnsView *columns_view,
 {
   GtkWidget *pane = gtk_widget_get_parent (tree_view);
 
+  /* a folder with a view of its own replaces this one when it is selected */
+  g_object_ref (columns_view);
   (*THUNAR_STANDARD_VIEW_GET_CLASS (pane)->select_path) (THUNAR_STANDARD_VIEW (pane), path);
   thunar_columns_view_activate_selection (columns_view, pane);
+  g_object_unref (columns_view);
 }
 
 
@@ -673,12 +728,30 @@ thunar_columns_view_root_changed (ThunarColumnsView *columns_view)
 
 
 
+/* The last column, if it lists the current directory: this view gets the
+ * settings of a folder before the columns change, and they are not for the
+ * folder listed until then */
+static ThunarStandardView *
+thunar_columns_view_get_current_pane (ThunarColumnsView *columns_view)
+{
+  guint last = columns_view->columns->len - 1;
+
+  if (columns_view->columns->len == 0
+      || thunar_columns_view_get_folder (columns_view, last) != thunar_navigator_get_current_directory (THUNAR_NAVIGATOR (columns_view)))
+    return NULL;
+  return thunar_columns_view_get_pane (columns_view, last);
+}
+
+
+
 /* Keeps all the columns sorted alike, or just the listed folder if every
  * folder has its own settings */
 static void
 thunar_columns_view_sort_changed (ThunarColumnsView *columns_view,
                                   GtkTreeSortable   *source)
 {
+  ThunarStandardView *pane;
+
   if (columns_view->updating || columns_view->columns->len == 0)
     return;
 
@@ -689,11 +762,31 @@ thunar_columns_view_sort_changed (ThunarColumnsView *columns_view,
       for (guint n = 0; n < columns_view->columns->len; ++n)
         thunar_columns_view_copy_sort (source, GTK_TREE_SORTABLE (thunar_columns_view_get_pane (columns_view, n)->model));
     }
-  else if (source == GTK_TREE_SORTABLE (THUNAR_STANDARD_VIEW (columns_view)->model))
+  else if (source == GTK_TREE_SORTABLE (THUNAR_STANDARD_VIEW (columns_view)->model)
+           && (pane = thunar_columns_view_get_current_pane (columns_view)) != NULL)
     {
-      thunar_columns_view_copy_sort (source, GTK_TREE_SORTABLE (thunar_columns_view_get_pane (columns_view, columns_view->columns->len - 1)->model));
+      thunar_columns_view_copy_sort (source, GTK_TREE_SORTABLE (pane->model));
     }
   columns_view->updating = FALSE;
+}
+
+
+
+/* Tells the listed folder where folders and hidden files go. The preferences
+ * tell all the columns, unless every folder has its own settings. */
+static void
+thunar_columns_view_placement_changed (ThunarColumnsView *columns_view,
+                                       GParamSpec        *pspec,
+                                       GObject           *model)
+{
+  ThunarStandardView *pane = thunar_columns_view_get_current_pane (columns_view);
+  gboolean            value;
+
+  if (pane != NULL && thunar_columns_view_get_directory_specific_settings (columns_view))
+    {
+      g_object_get (model, pspec->name, &value, NULL);
+      g_object_set (pane->model, pspec->name, value, NULL);
+    }
 }
 
 
@@ -703,8 +796,8 @@ thunar_columns_view_append (ThunarColumnsView *columns_view,
                             ThunarFile        *folder)
 {
   ThunarColumnEntry *column = g_new0 (ThunarColumnEntry, 1);
-  GtkWidget     *pane = g_object_new (THUNAR_TYPE_COLUMN_PANE, NULL);
-  GtkTreeView   *tree_view = thunar_column_pane_get_tree_view (THUNAR_COLUMN_PANE (pane));
+  GtkWidget         *pane = g_object_new (THUNAR_TYPE_COLUMN_PANE, NULL);
+  GtkTreeView       *tree_view = thunar_column_pane_get_tree_view (THUNAR_COLUMN_PANE (pane));
 
   column->view = THUNAR_STANDARD_VIEW (pane);
   g_ptr_array_add (columns_view->columns, column);
@@ -717,6 +810,7 @@ thunar_columns_view_append (ThunarColumnsView *columns_view,
 
   g_signal_connect_swapped (pane, "notify::selected-files", G_CALLBACK (thunar_columns_view_pane_selection_changed), columns_view);
   g_signal_connect_swapped (pane, "notify::loading", G_CALLBACK (thunar_columns_view_select_entered), columns_view);
+  g_signal_connect_swapped (pane, "notify::zoom-level", G_CALLBACK (thunar_columns_view_pane_zoom_changed), columns_view);
   g_signal_connect_swapped (pane, "notify::statusbar-text", G_CALLBACK (thunar_columns_view_pane_statusbar_changed), columns_view);
   g_signal_connect_swapped (pane, "change-directory", G_CALLBACK (thunar_navigator_change_directory), columns_view);
   g_signal_connect_swapped (pane, "open-new-tab", G_CALLBACK (thunar_navigator_open_new_tab), columns_view);
@@ -744,7 +838,7 @@ thunar_columns_view_show_directory (ThunarStandardView *standard_view,
   guint                 keep, last;
 
   columns_view->updating = TRUE;
-  g_clear_object (&columns_view->contents_loading);
+  g_clear_pointer (&columns_view->contents_loading, g_binding_unbind);
 
   if (directory == NULL)
     {
@@ -783,10 +877,10 @@ thunar_columns_view_show_directory (ThunarStandardView *standard_view,
     thunar_columns_view_unselect_pane (columns_view, last);
 
   columns_view->contents_loading =
-  g_object_ref (g_object_bind_property (thunar_columns_view_get_pane (columns_view, last), "loading", columns_view, "loading", G_BINDING_SYNC_CREATE));
+  g_object_bind_property (thunar_columns_view_get_pane (columns_view, last), "loading", columns_view, "loading", G_BINDING_SYNC_CREATE);
   columns_view->updating = FALSE;
 
-  if (had_focus && gtk_container_get_focus_child (GTK_CONTAINER (columns_view->strip)) == NULL)
+  if (had_focus && (!keep_active || gtk_container_get_focus_child (GTK_CONTAINER (columns_view->strip)) == NULL))
     thunar_columns_view_grab_focus (GTK_WIDGET (columns_view));
 
   thunar_columns_view_selection_updated (columns_view);
@@ -920,11 +1014,26 @@ thunar_columns_view_set_zoom_level (ThunarView     *view,
                                     ThunarZoomLevel zoom_level)
 {
   ThunarColumnsView *columns_view = THUNAR_COLUMNS_VIEW (view);
+  guint              last = columns_view->columns->len - 1;
 
-  /* the preference takes it to the columns, unless each folder has its own */
   (*parent_view_iface->set_zoom_level) (view, zoom_level);
-  if (columns_view->columns->len > 0 && thunar_columns_view_get_directory_specific_settings (columns_view))
-    thunar_view_set_zoom_level (THUNAR_VIEW (thunar_columns_view_get_pane (columns_view, columns_view->columns->len - 1)), zoom_level);
+  for (guint n = 0; n < columns_view->columns->len; ++n)
+    if (n == last || !thunar_columns_view_get_directory_specific_settings (columns_view))
+      thunar_view_set_zoom_level (THUNAR_VIEW (thunar_columns_view_get_pane (columns_view, n)), zoom_level);
+}
+
+
+
+/* Follows the wheel, which changes the column below the pointer */
+static void
+thunar_columns_view_pane_zoom_changed (ThunarColumnsView *columns_view,
+                                       GParamSpec        *pspec,
+                                       ThunarView        *pane)
+{
+  if (!columns_view->updating
+      && (!thunar_columns_view_get_directory_specific_settings (columns_view)
+          || THUNAR_STANDARD_VIEW (pane) == thunar_columns_view_get_current_pane (columns_view)))
+    thunar_view_set_zoom_level (THUNAR_VIEW (columns_view), thunar_view_get_zoom_level (pane));
 }
 
 

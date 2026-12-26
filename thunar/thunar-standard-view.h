@@ -213,6 +213,8 @@ thunar_standard_view_context_menu (ThunarStandardView *standard_view);
 void
 thunar_standard_view_queue_popup (ThunarStandardView *standard_view,
                                   GdkEventButton     *event);
+gboolean
+thunar_standard_view_is_drag_source (ThunarStandardView *standard_view);
 void
 thunar_standard_view_show_contents (ThunarStandardView *standard_view,
                                     ThunarFile         *directory);

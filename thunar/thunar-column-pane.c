@@ -35,6 +35,7 @@
 #define TYPING_TIME (5000)
 
 
+
 static void
 thunar_column_pane_constructed (GObject *object);
 static void
@@ -200,6 +201,8 @@ thunar_column_pane_init (ThunarColumnPane *pane)
   GtkTreeSelection   *selection;
   GtkWidget          *tree_view;
 
+  pane->typed = g_string_new (NULL);
+
   gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (pane), GTK_POLICY_NEVER, GTK_POLICY_ALWAYS);
   gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (pane), GTK_SHADOW_NONE);
 
@@ -208,7 +211,6 @@ thunar_column_pane_init (ThunarColumnPane *pane)
   gtk_tree_view_set_headers_visible (pane->tree_view, FALSE);
   gtk_tree_view_set_show_expanders (pane->tree_view, FALSE);
   gtk_tree_view_set_enable_search (pane->tree_view, FALSE);
-  pane->typed = g_string_new (NULL);
   gtk_tree_view_set_rubber_banding (pane->tree_view, TRUE);
   g_signal_connect (tree_view, "button-press-event", G_CALLBACK (thunar_column_pane_button_press_event), pane);
   g_signal_connect (tree_view, "button-release-event", G_CALLBACK (thunar_column_pane_button_release_event), pane);
@@ -534,7 +536,8 @@ thunar_column_pane_button_press_event (GtkTreeView      *tree_view,
 
   if (!gtk_tree_view_get_path_at_pos (tree_view, event->x, event->y, &path, NULL, NULL, NULL))
     {
-      if (!modified)
+      /* the others go back and forward */
+      if (!modified && (event->button == 1 || event->button == 3))
         gtk_tree_selection_unselect_all (selection);
     }
   /* an unmodified press on a selected row keeps the selection, to drag it */
@@ -543,6 +546,15 @@ thunar_column_pane_button_press_event (GtkTreeView      *tree_view,
            && !gtk_tree_selection_path_is_selected (selection, path))
     {
       thunar_column_pane_select_only (pane, path);
+    }
+
+  /* what was selected can close this column, or select its target when it is a
+   * link: nothing is left to do for the tree view */
+  if (gtk_widget_get_parent (GTK_WIDGET (pane)) == NULL
+      || (path != NULL && !modified && !gtk_tree_selection_path_is_selected (selection, path)))
+    {
+      gtk_tree_path_free (path);
+      return TRUE;
     }
 
   if (event->type == GDK_BUTTON_PRESS && event->button == 3)

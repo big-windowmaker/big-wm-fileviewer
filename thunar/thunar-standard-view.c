@@ -439,6 +439,9 @@ struct _ThunarStandardViewPrivate
    */
   GClosure *new_files_closure;
 
+  /* the view from which the new files were dragged, or NULL */
+  GtkWidget *source_view;
+
   /* the "new-files" path list that was remembered in the closure callback
    * if the view is currently being loaded and as such the folder may
    * not have all "new-files" at hand. This list is used when the
@@ -1341,6 +1344,7 @@ thunar_standard_view_dispose (GObject *object)
     }
 
   g_clear_object (&standard_view->priv->root);
+  g_clear_weak_pointer (&standard_view->priv->source_view);
 
   /* disconnect from file */
   if (standard_view->priv->current_directory != NULL)
@@ -1766,7 +1770,9 @@ thunar_standard_view_update_selected_files (ThunarStandardView *standard_view,
   /* determine the tree paths for the given files */
   paths = thunar_tree_view_model_get_paths_for_files (standard_view->model, files_to_select);
 
-  /* unselect all previously selected files - this may free the "files_to_select" list */
+  /* one change instead of many: the handler takes O(n) for n selected files,
+   * and an empty selection in between would open the folder of a column */
+  (*THUNAR_STANDARD_VIEW_GET_CLASS (standard_view)->block_selection) (standard_view);
   (*THUNAR_STANDARD_VIEW_GET_CLASS (standard_view)->unselect_all) (standard_view);
 
   if (G_LIKELY (paths != NULL))
@@ -1782,26 +1788,21 @@ thunar_standard_view_update_selected_files (ThunarStandardView *standard_view,
       /* place the cursor on the first selected path (must be first for GtkTreeView) */
       (*THUNAR_STANDARD_VIEW_GET_CLASS (standard_view)->set_cursor) (standard_view, first_path, FALSE);
 
-      /* if we don't block the selection changed then for each new selection,
-       * selection_changed handler will be called. selection_changed handler
-       * runs in O(n) time where it iterates over all the n selected paths.
-       * Since we select each file one by one, we will have a worst case
-       * time complexity ~ O(n^2); but instead if we call the handler after
-       * all the necessary files have been selected then time comp = O(n) */
-      (*THUNAR_STANDARD_VIEW_GET_CLASS (standard_view)->block_selection) (standard_view);
-
       /* select the given tree paths paths */
       for (first_path = paths->data, lp = paths; lp != NULL; lp = lp->next)
         {
           /* select the path */
           (*THUNAR_STANDARD_VIEW_GET_CLASS (standard_view)->select_path) (standard_view, lp->data);
         }
+    }
 
-      (*THUNAR_STANDARD_VIEW_GET_CLASS (standard_view)->unblock_selection) (standard_view);
+  (*THUNAR_STANDARD_VIEW_GET_CLASS (standard_view)->unblock_selection) (standard_view);
 
-      /* call the selection_changed call since we had previously blocked selection */
-      thunar_standard_view_selection_changed (standard_view);
+  /* this may free the "files_to_select" list */
+  thunar_standard_view_selection_changed (standard_view);
 
+  if (G_LIKELY (paths != NULL))
+    {
       /* scroll to the first path (previously determined) */
       (*THUNAR_STANDARD_VIEW_GET_CLASS (standard_view)->scroll_to_path) (standard_view, first_path, FALSE, 0.0f, 0.0f);
 
@@ -2625,16 +2626,12 @@ thunar_standard_view_scroll_to_file (ThunarView *view,
       paths = thunar_tree_view_model_get_paths_for_files (standard_view->model, &files);
       if (G_LIKELY (paths != NULL))
         {
-          /* scroll to the path */
-          (*THUNAR_STANDARD_VIEW_GET_CLASS (standard_view)->scroll_to_path) (standard_view, paths->data, use_align, row_align, col_align);
-
           /* check if we should also alter the selection */
           if (G_UNLIKELY (select_file))
-            {
-              /* select only the file in question */
-              (*THUNAR_STANDARD_VIEW_GET_CLASS (standard_view)->unselect_all) (standard_view);
-              (*THUNAR_STANDARD_VIEW_GET_CLASS (standard_view)->select_path) (standard_view, paths->data);
-            }
+            thunar_standard_view_update_selected_files (standard_view, &files);
+
+          /* scroll to the path */
+          (*THUNAR_STANDARD_VIEW_GET_CLASS (standard_view)->scroll_to_path) (standard_view, paths->data, use_align, row_align, col_align);
 
           /* cleanup */
           g_list_free_full (paths, (GDestroyNotify) gtk_tree_path_free);
@@ -2708,12 +2705,12 @@ thunar_standard_view_get_dest_actions (ThunarStandardView *standard_view,
   /* do the item highlighting */
   (*THUNAR_STANDARD_VIEW_GET_CLASS (standard_view)->highlight_path) (standard_view, path);
 
-  /* stop any running drag enter timer */
-  if (G_UNLIKELY (standard_view->priv->drag_enter_timer_id != 0))
+  /* a compositor may repeat the motion of a still pointer, so only another target restarts the timer */
+  if (standard_view->priv->drag_enter_timer_id != 0 && (action == 0 || file != standard_view->priv->drag_enter_target))
     g_source_remove (standard_view->priv->drag_enter_timer_id);
 
   /* skip if the drag target is the current directory */
-  if (action != 0 && file != standard_view->priv->current_directory)
+  if (action != 0 && file != standard_view->priv->current_directory && standard_view->priv->drag_enter_timer_id == 0)
     {
       gint delay = 1000;
 
@@ -3260,8 +3257,8 @@ thunar_standard_view_new_files_closure (ThunarStandardView *standard_view,
       g_closure_unref (standard_view->priv->new_files_closure);
     }
 
-  /* set the remove view data we possibly need to reload */
-  g_object_set_data (G_OBJECT (standard_view), I_ ("source-view"), source_view);
+  /* the view we possibly need to reload, unless it is closed before */
+  g_set_weak_pointer (&standard_view->priv->source_view, source_view);
 
   /* allocate a new "new-files" closure */
   standard_view->priv->new_files_closure = g_cclosure_new_swap (G_CALLBACK (thunar_standard_view_new_files), standard_view, NULL);
@@ -3280,8 +3277,8 @@ thunar_standard_view_new_files (ThunarStandardView *standard_view,
 {
   ThunarFile *file;
   GList      *file_list = NULL;
+  GList      *paths;
   GList      *lp;
-  GtkWidget  *source_view;
   GFile      *parent_file;
   gboolean    belongs_here;
 
@@ -3308,15 +3305,18 @@ thunar_standard_view_new_files (ThunarStandardView *standard_view,
           file = thunar_file_cache_lookup (lp->data);
           if (G_LIKELY (file != NULL))
             file_list = g_list_prepend (file_list, file);
-          else if (!belongs_here && g_file_has_parent (lp->data, parent_file))
+          if (!belongs_here && g_file_has_parent (lp->data, parent_file))
             belongs_here = TRUE;
         }
 
       /* check if we have any new files here */
       if (G_LIKELY (file_list != NULL))
         {
-          /* select the files */
-          thunar_component_set_selected_files (THUNAR_COMPONENT (standard_view), file_list);
+          /* select the files, unless they went to a folder that is not shown here */
+          paths = thunar_tree_view_model_get_paths_for_files (standard_view->model, file_list);
+          if (belongs_here || paths != NULL)
+            thunar_component_set_selected_files (THUNAR_COMPONENT (standard_view), file_list);
+          g_list_free_full (paths, (GDestroyNotify) gtk_tree_path_free);
 
           /* release the file list */
           g_list_free_full (file_list, g_object_unref);
@@ -3334,9 +3334,8 @@ thunar_standard_view_new_files (ThunarStandardView *standard_view,
     }
 
   /* when performing dnd between 2 views, we force a reload on the source as well */
-  source_view = g_object_get_data (G_OBJECT (standard_view), I_ ("source-view"));
-  if (THUNAR_IS_VIEW (source_view))
-    thunar_view_reload (THUNAR_VIEW (source_view), FALSE);
+  if (standard_view->priv->source_view != NULL)
+    thunar_view_reload (THUNAR_VIEW (standard_view->priv->source_view), FALSE);
 }
 
 
@@ -4628,16 +4627,18 @@ thunar_standard_view_drag_timer_destroy (gpointer user_data)
 void
 thunar_standard_view_context_menu (ThunarStandardView *standard_view)
 {
-  GtkWidget  *window;
-  ThunarMenu *context_menu;
-  GList      *selected_items;
+  ThunarStandardView *selection_view;
+  GtkWidget          *window;
+  ThunarMenu         *context_menu;
+  GList              *selected_items;
 
   _thunar_return_if_fail (THUNAR_IS_STANDARD_VIEW (standard_view));
 
   /* grab an additional reference on the view */
   g_object_ref (G_OBJECT (standard_view));
 
-  selected_items = (*THUNAR_STANDARD_VIEW_GET_CLASS (standard_view)->get_selected_items) (standard_view);
+  selection_view = thunar_standard_view_get_selection_view (standard_view);
+  selected_items = (*THUNAR_STANDARD_VIEW_GET_CLASS (selection_view)->get_selected_items) (selection_view);
 
   window = gtk_widget_get_toplevel (GTK_WIDGET (standard_view));
 
@@ -4813,6 +4814,15 @@ thunar_standard_view_selection_changed_timeout (ThunarStandardView *standard_vie
 
   standard_view->priv->selection_changed_timeout_source = 0;
   standard_view->priv->selection_changed_requested = FALSE;
+}
+
+
+
+/* Whether files are being dragged from @standard_view */
+gboolean
+thunar_standard_view_is_drag_source (ThunarStandardView *standard_view)
+{
+  return standard_view->priv->drag_g_file_list != NULL;
 }
 
 
