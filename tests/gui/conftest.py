@@ -272,6 +272,9 @@ class Viewer:
     def click(self, target, button=1, modifier=None, count=1):
         if WAYLAND and not isinstance(target, tuple) and self.act(target):
             return
+        opens_menu = button == 3 or (
+            not isinstance(target, tuple) and target.get_role() == Role.MENU
+        )
         x, y = target if isinstance(target, tuple) else self.center(target)
         xdotool("mousemove", x, y)
         time.sleep(0.05)
@@ -280,7 +283,8 @@ class Viewer:
         xdotool("click", "--repeat", count, "--delay", 60, button)
         if modifier:
             xdotool("keyup", modifier)
-        time.sleep(0.15)
+        # GTK takes a click right after a menu opens for the end of the one that opened it
+        time.sleep(0.6 if opens_menu else 0.15)
 
     @staticmethod
     def press(button):

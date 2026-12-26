@@ -507,7 +507,6 @@ def test_duplicate_of_the_selected_folder_is_its_sibling(viewer, tree):
     viewer.click(viewer.file("BigWM", "Temas"))
     before = set(os.listdir(tree / "Projetos/BigWM"))
     viewer.click(viewer.find(Role.MENU, "Edit"))
-    time.sleep(0.4)
     viewer.click(viewer.find(Role.MENU_ITEM, "Duplicate"))
     created = wait_for(
         lambda: set(os.listdir(tree / "Projetos/BigWM")) - before, "the duplicate"
