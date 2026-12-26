@@ -16,8 +16,7 @@ license=('GPL-2.0-or-later' 'LGPL-2.0-or-later')
 depends=('at-spi2-core' 'cairo' 'gdk-pixbuf2' 'glib2>=2.80' 'glibc' 'gtk3' 'hicolor-icon-theme'
          'libcanberra' 'libgcc' 'libnotify' 'libxfce4ui>=4.21.8' 'libxfce4util' 'pango'
          'thunar>=4.21.8' 'vte3' 'xfconf')
-makedepends=('git' 'glib2-devel' 'libx11' 'meson' 'xfce4-dev-tools')
-checkdepends=('desktop-file-utils')
+makedepends=('desktop-file-utils' 'git' 'glib2-devel' 'libx11' 'meson')
 optdepends=('gvfs: trash, mounting volumes and remote folders'
             'gvfs-smb: folders shared by Windows and Samba'
             'gvfs-nfs: folders shared by NFS'

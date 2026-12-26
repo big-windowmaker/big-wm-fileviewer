@@ -14,7 +14,7 @@ RUN set -eux; \
     pacman-key --add /tmp/big-wm.asc; pacman-key --lsign-key "$fingerprint"; \
     sed -i '0,/^\[core\]/s||[big-wm]\nSigLevel = Required\nServer = https://github.com/big-windowmaker/repo/releases/download/$arch\n\n[core]|' /etc/pacman.conf; \
     pacman -Syu --noconfirm --needed \
-      base-devel git meson ninja glib2-devel gobject-introspection xfce4-dev-tools \
+      base-devel git meson ninja glib2-devel gobject-introspection \
       gtk3 libgudev gexiv2 libnotify pcre2 libcanberra polkit vte3 xfconf exo xfce4-panel \
       desktop-file-utils xdg-utils appstream namcap \
       libxfce4ui thunar-git tumbler gvfs thunar-archive-plugin file-roller \
