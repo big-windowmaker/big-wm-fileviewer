@@ -430,6 +430,8 @@ struct _ThunarStandardViewPrivate
   guint  drop_data_ready : 1; /* whether the drop data was received already */
   guint  drop_highlight : 1;
   guint  drop_occurred : 1; /* whether the data was dropped */
+  gint   drop_x;             /* the pointer during a drag */
+  gint   drop_y;
   GList *drop_file_list;    /* the list of URIs that are contained in the drop data */
 
   /* the "new-files" closure, which is used to select files whenever
@@ -3999,6 +4001,10 @@ thunar_standard_view_drag_data_received (GtkWidget          *view,
 
           /* reset the state */
           standard_view->priv->drop_data_ready = TRUE;
+
+          /* a pointer at rest sends no other motion to answer */
+          if (!standard_view->priv->drop_occurred)
+            thunar_standard_view_get_dest_actions (standard_view, context, standard_view->priv->drop_x, standard_view->priv->drop_y, timestamp, NULL);
         }
     }
 
@@ -4084,6 +4090,9 @@ thunar_standard_view_drag_motion (GtkWidget          *view,
   ThunarFile   *file = NULL;
   GdkAtom       target;
 
+  standard_view->priv->drop_x = x;
+  standard_view->priv->drop_y = y;
+
   /* request the drop data on-demand (if we don't have it already) */
   if (G_UNLIKELY (!standard_view->priv->drop_data_ready))
     {
@@ -4141,8 +4150,9 @@ thunar_standard_view_drag_motion (GtkWidget          *view,
             gtk_tree_path_free (path);
         }
 
-      /* tell Gdk whether we can drop here */
-      gdk_drag_status (context, action, timestamp);
+      /* files of this process are already known here, and were answered for */
+      if (!standard_view->priv->drop_data_ready)
+        gdk_drag_status (context, action, timestamp);
     }
   else
     {
