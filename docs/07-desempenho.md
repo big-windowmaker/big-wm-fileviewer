@@ -5,9 +5,10 @@ uma pasta de 100 mil arquivos em 3,0 s, contra 12,8 s da lista do Thunar.
 
 ## Como foi medido
 
-`lab/bin/benchmark`, no Window Maker sobre um servidor X virtual de 1366×768, sem GPU, em um AMD Ryzen 7 5700G with Radeon Graphics. Os dois programas
-partem do mesmo commit do Thunar (`fe0938a20`); o Thunar é o pacote `thunar-git` do Big. São 10 repetições de cada caso, com
-os arquivos já em cache, miniaturas desligadas e nada mais rodando no laboratório. O computador estava em uso leve.
+`lab/bin/benchmark`, no Window Maker sobre um servidor X virtual de 1366×768, sem GPU, em um AMD Ryzen 7 5700G. Os dois
+programas partem do mesmo commit do Thunar (`fe0938a20`); o Thunar é o pacote `thunar-git` do Big. São 10 repetições de
+cada caso, com os arquivos já em cache, miniaturas desligadas e nada mais rodando no laboratório. O computador estava em
+uso leve.
 
 Cada célula traz a mediana e, entre parênteses, o percentil 95. "Pasta pronta" é o tempo do comando até o programa
 descansar. Os dados brutos estão em [dados/](dados/).
@@ -48,8 +49,8 @@ descansar. Os dados brutos estão em [dados/](dados/).
 | Memória (PSS), MiB | 563,8 (564,1) | 564,6 (564,9) | 565,0 (565,5) |
 | Despertares por segundo parado | 0,0 (0,0) | 0,0 (0,3) | 1,0 (1,0) |
 
-As colunas ganham nas pastas grandes porque mostram só ícone e nome, em linhas de altura fixa. A lista é a do Thunar, e o
-tempo dela é praticamente o mesmo.
+As colunas ganham nas pastas grandes porque mostram só ícone e nome, em linhas de altura fixa. A lista é a do Thunar, e
+nessas pastas o tempo dela é quase o mesmo.
 
 Nas pastas pequenas os despertares são o fim da abertura: depois de dois segundos parado, os dois programas ficam entre 0
 e 0,5 por segundo.
