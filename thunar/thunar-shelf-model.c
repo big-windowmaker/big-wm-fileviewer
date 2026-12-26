@@ -21,6 +21,7 @@
 #include "thunar/thunar-gio-extensions.h"
 #include "thunar/thunar-shelf-model.h"
 
+#include <errno.h>
 #include <glib/gstdio.h>
 #include <libxfce4util/libxfce4util.h>
 
@@ -49,6 +50,9 @@ struct _ThunarShelfModel
 
   /* ThunarShelfItem, in no particular order */
   GPtrArray *items;
+
+  /* the saved favorites could not be read, and stay as they are */
+  gboolean unreadable;
 
   GVolumeMonitor *volume_monitor;
 };
@@ -154,6 +158,12 @@ thunar_shelf_model_save (ThunarShelfModel *model)
   g_autofree gchar   *path = thunar_shelf_model_get_path (TRUE);
   g_autofree gchar   *new_path = NULL;
 
+  if (model->unreadable)
+    {
+      g_warning ("The shelf is not saved, because the saved one could not be read");
+      return;
+    }
+
   g_ptr_array_sort (model->items, thunar_shelf_model_compare_cells);
   for (guint n = 0; n < model->items->len; ++n)
     {
@@ -188,7 +198,7 @@ thunar_shelf_model_changed (ThunarShelfModel *model)
 
 
 
-static ThunarShelfItem *
+ThunarShelfItem *
 thunar_shelf_model_find (ThunarShelfModel *model,
                          GFile            *location)
 {
@@ -373,7 +383,10 @@ thunar_shelf_model_load (ThunarShelfModel *model)
           thunar_shelf_model_insert (model, home, 0);
         }
       else
-        g_warning ("Failed to load the shelf: %s", error->message);
+        {
+          g_warning ("Failed to load the shelf: %s", error->message);
+          model->unreadable = TRUE;
+        }
       return;
     }
 
@@ -452,22 +465,26 @@ thunar_shelf_model_get_item_at (ThunarShelfModel *model,
 
 
 
-/* Puts @location in the first free cell from @cell on. A location which is on
- * the shelf already goes there instead of getting a second icon. */
+/* Puts the GFiles of @locations in the first free cells from @cell on. One which
+ * is on the shelf already goes there instead of getting a second icon. */
 void
 thunar_shelf_model_add (ThunarShelfModel *model,
-                        GFile            *location,
+                        GList            *locations,
                         guint             cell)
 {
-  ThunarShelfItem *item = thunar_shelf_model_find (model, location);
+  for (GList *lp = locations; lp != NULL; lp = lp->next)
+    {
+      ThunarShelfItem *item = thunar_shelf_model_find (model, lp->data);
+      ThunarShelfItem *other;
 
-  while (thunar_shelf_model_get_item_at (model, cell) != NULL)
-    ++cell;
+      while ((other = thunar_shelf_model_get_item_at (model, cell)) != NULL && other != item)
+        ++cell;
 
-  if (item == NULL)
-    thunar_shelf_model_insert (model, location, cell);
-  else
-    item->cell = cell;
+      if (item == NULL)
+        thunar_shelf_model_insert (model, lp->data, cell);
+      else
+        item->cell = cell;
+    }
   thunar_shelf_model_changed (model);
 }
 

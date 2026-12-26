@@ -4681,12 +4681,12 @@ static gboolean
 thunar_window_action_add_to_shelf (ThunarWindow *window)
 {
   g_autoptr (ThunarShelfModel) model = thunar_shelf_model_get ();
+  GList                        folder = { .data = window->current_directory };
   GList                       *files = thunar_view_get_selected_files (THUNAR_VIEW (window->view));
+  GList                       *locations = thunar_file_list_to_thunar_g_file_list (files != NULL ? files : &folder);
 
-  if (files == NULL)
-    thunar_shelf_model_add (model, thunar_file_get_file (window->current_directory), 0);
-  for (; files != NULL; files = files->next)
-    thunar_shelf_model_add (model, thunar_file_get_file (files->data), 0);
+  thunar_shelf_model_add (model, locations, 0);
+  thunar_g_list_free_full (locations);
 
   if (thunar_shelf_get_rows (THUNAR_SHELF (window->shelf)) == 0)
     thunar_shelf_set_rows (THUNAR_SHELF (window->shelf), 1);

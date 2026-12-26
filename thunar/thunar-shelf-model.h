@@ -53,9 +53,12 @@ thunar_shelf_model_get_items (ThunarShelfModel *model);
 ThunarShelfItem *
 thunar_shelf_model_get_item_at (ThunarShelfModel *model,
                                 guint             cell);
+ThunarShelfItem *
+thunar_shelf_model_find (ThunarShelfModel *model,
+                         GFile            *location);
 void
 thunar_shelf_model_add (ThunarShelfModel *model,
-                        GFile            *location,
+                        GList            *locations,
                         guint             cell);
 void
 thunar_shelf_model_move (ThunarShelfModel *model,

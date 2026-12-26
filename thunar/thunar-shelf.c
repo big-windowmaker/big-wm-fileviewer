@@ -310,10 +310,10 @@ thunar_shelf_missing_response (GtkWidget        *dialog,
                                gint              response,
                                ThunarShelfModel *model)
 {
-  ThunarShelfItem *item = thunar_shelf_get_item (dialog);
-
   /* the shelf may have changed while the dialog was open */
-  if (response == GTK_RESPONSE_REJECT && g_ptr_array_find (thunar_shelf_model_get_items (model), item, NULL))
+  ThunarShelfItem *item = thunar_shelf_model_find (model, g_object_get_data (G_OBJECT (dialog), "location"));
+
+  if (response == GTK_RESPONSE_REJECT && item != NULL)
     thunar_shelf_model_remove (model, item);
   gtk_widget_destroy (dialog);
 }
@@ -339,7 +339,7 @@ thunar_shelf_show_missing (ThunarShelf     *shelf,
   gtk_dialog_add_button (GTK_DIALOG (dialog), _("_Remove from Shelf"), GTK_RESPONSE_REJECT);
   gtk_dialog_add_button (GTK_DIALOG (dialog), _("_Keep"), GTK_RESPONSE_CANCEL);
   gtk_dialog_set_default_response (GTK_DIALOG (dialog), GTK_RESPONSE_CANCEL);
-  g_object_set_data (G_OBJECT (dialog), "shelf-item", item);
+  g_object_set_data_full (G_OBJECT (dialog), "location", g_object_ref (item->location), g_object_unref);
   g_signal_connect_data (dialog, "response", G_CALLBACK (thunar_shelf_missing_response),
                          g_object_ref (shelf->model), (GClosureNotify) (void (*) (void)) g_object_unref, 0);
   gtk_window_present (GTK_WINDOW (dialog));
@@ -410,6 +410,9 @@ thunar_shelf_tile_button_press_event (ThunarShelf    *shelf,
   if (event->type != GDK_2BUTTON_PRESS || event->button != 1 || item->file == NULL || thunar_file_is_directory (item->file))
     return FALSE;
 
+  /* the action manager takes no files without a folder */
+  thunar_navigator_set_current_directory (THUNAR_NAVIGATOR (shelf->action_mgr),
+                                          thunar_navigator_get_current_directory (THUNAR_NAVIGATOR (thunar_shelf_get_view (shelf))), FALSE);
   g_object_set (shelf->action_mgr, "selected-files", &files, NULL);
   thunar_action_manager_activate_selected_files (shelf->action_mgr, THUNAR_ACTION_MANAGER_CHANGE_DIRECTORY, NULL, TRUE);
   return TRUE;
@@ -791,8 +794,7 @@ thunar_shelf_drag_data_received (ThunarShelf      *shelf,
   if (cell >= 0 && item != NULL)
     thunar_shelf_model_move (shelf->model, item, cell);
   else if (cell >= 0)
-    for (GList *lp = shelf->drop_locations; lp != NULL; lp = lp->next)
-      thunar_shelf_model_add (shelf->model, lp->data, cell);
+    thunar_shelf_model_add (shelf->model, shelf->drop_locations, cell);
 
   /* never ask the source to delete what it dragged */
   gtk_drag_finish (context, cell >= 0, FALSE, timestamp);
