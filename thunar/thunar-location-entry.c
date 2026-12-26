@@ -311,6 +311,7 @@ thunar_location_entry_accept_focus (ThunarLocationEntry *location_entry,
 
 static void
 thunar_location_entry_open_or_select (ThunarLocationEntry *location_entry,
+                                      ThunarWindow        *window,
                                       ThunarFile          *file)
 {
   GError *error = NULL;
@@ -324,13 +325,11 @@ thunar_location_entry_open_or_select (ThunarLocationEntry *location_entry,
       /* check if we have a new directory or a file to select */
       if (thunar_file_is_directory (file))
         {
-          GtkWidget *window = gtk_widget_get_toplevel (GTK_WIDGET (location_entry));
-
           /* open the directory */
           thunar_navigator_change_directory (THUNAR_NAVIGATOR (location_entry), file, TRUE);
 
           /* Make sure the view gets focus (even if the directory is already open) */
-          thunar_window_show_and_select_files (THUNAR_WINDOW (window), NULL);
+          thunar_window_show_and_select_files (window, NULL);
         }
       else
         {
@@ -338,15 +337,13 @@ thunar_location_entry_open_or_select (ThunarLocationEntry *location_entry,
           ThunarFile *parent = thunar_file_get_parent (file, &error);
           if (parent != NULL)
             {
-              /* get the parent window first */
-              GtkWidget *window = gtk_widget_get_toplevel (GTK_WIDGET (location_entry));
-              GList     *selected = NULL;
+              GList *selected = NULL;
 
               /* change to the parent directory */
               thunar_navigator_change_directory (THUNAR_NAVIGATOR (location_entry), parent, TRUE);
 
               selected = g_list_append (selected, thunar_file_get_file (file));
-              thunar_window_show_and_select_files (THUNAR_WINDOW (window), selected);
+              thunar_window_show_and_select_files (window, selected);
 
               g_list_free (selected);
               g_object_unref (parent);
@@ -367,7 +364,7 @@ thunar_location_entry_open_or_select (ThunarLocationEntry *location_entry,
   /* check if we need to display an error dialog */
   if (error != NULL)
     {
-      thunar_dialogs_show_error (location_entry->path_entry, error,
+      thunar_dialogs_show_error (window, error,
                                  _("Failed to open \"%s\""),
                                  thunar_file_get_display_name (file));
       g_error_free (error);
@@ -386,22 +383,27 @@ thunar_location_entry_poke_file_finish (ThunarBrowser *browser,
                                         ThunarFile    *file,
                                         ThunarFile    *target_file,
                                         GError        *error,
-                                        gpointer       ignored)
+                                        gpointer       user_data)
 {
+  /* the entry may have left the window, which may have been closed, during the mount */
+  g_autoptr (ThunarWindow) window = user_data;
+
   _thunar_return_if_fail (THUNAR_IS_LOCATION_ENTRY (browser));
   _thunar_return_if_fail (THUNAR_IS_FILE (file));
+
+  if (thunar_window_get_view (window) == NULL)
+    return;
 
   if (error == NULL)
     {
       /* try to open or select the target file */
-      thunar_location_entry_open_or_select (THUNAR_LOCATION_ENTRY (browser),
+      thunar_location_entry_open_or_select (THUNAR_LOCATION_ENTRY (browser), window,
                                             target_file);
     }
   else
     {
       /* display an error explaining why we couldn't open/mount the file */
-      thunar_dialogs_show_error (THUNAR_LOCATION_ENTRY (browser)->path_entry,
-                                 error, _("Failed to open \"%s\""),
+      thunar_dialogs_show_error (window, error, _("Failed to open \"%s\""),
                                  thunar_file_get_display_name (file));
     }
 }
@@ -422,7 +424,8 @@ thunar_location_entry_activate (GtkWidget           *path_entry,
   if (G_LIKELY (file != NULL))
     {
       thunar_browser_poke_file (THUNAR_BROWSER (location_entry), file, path_entry,
-                                thunar_location_entry_poke_file_finish, NULL);
+                                thunar_location_entry_poke_file_finish,
+                                g_object_ref (gtk_widget_get_toplevel (path_entry)));
 
       thunar_location_entry_emit_edit_done (location_entry);
     }

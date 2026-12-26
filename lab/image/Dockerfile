@@ -18,7 +18,7 @@ RUN set -eux; \
       gtk3 libgudev gexiv2 libnotify pcre2 libcanberra polkit vte3 xfconf exo xfce4-panel \
       desktop-file-utils xdg-utils appstream namcap \
       libxfce4ui thunar-git tumbler gvfs thunar-archive-plugin file-roller \
-      windowmaker wlmaker onestepback-gtk-theme \
+      windowmaker wlmaker onestepback-gtk-theme openssh \
       xorg-server-xvfb xorg-server-xephyr xorg-xauth xorg-xprop xorg-xwininfo xorg-xrandr xorg-xwayland \
       xdotool imagemagick grim wl-clipboard xclip at-spi2-core python-atspi python-gobject python-pytest \
       ttf-dejavu ttf-liberation noto-fonts hicolor-icon-theme adwaita-icon-theme \

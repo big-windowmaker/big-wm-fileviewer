@@ -18,7 +18,11 @@
  */
 
 
+#include "thunar/thunar-shelf.h"
+
 #include "thunar/thunar-action-manager.h"
+#include "thunar/thunar-browser.h"
+#include "thunar/thunar-dialogs.h"
 #include "thunar/thunar-dnd.h"
 #include "thunar/thunar-gio-extensions.h"
 #include "thunar/thunar-gtk-extensions.h"
@@ -27,7 +31,6 @@
 #include "thunar/thunar-navigator.h"
 #include "thunar/thunar-preferences.h"
 #include "thunar/thunar-shelf-model.h"
-#include "thunar/thunar-shelf.h"
 #include "thunar/thunar-standard-view.h"
 #include "thunar/thunar-util.h"
 #include "thunar/thunar-view.h"
@@ -54,9 +57,9 @@ static gboolean
 thunar_shelf_cells_draw (GtkWidget *widget,
                          cairo_t   *cr);
 static void
-thunar_shelf_open_item (ThunarShelf     *shelf,
-                        ThunarShelfItem *item,
-                        gboolean         open_in_tab);
+thunar_shelf_open_file (ThunarWindow *window,
+                        ThunarFile   *file,
+                        gboolean      open_in_tab);
 static void
 thunar_shelf_style_updated (GtkWidget *widget);
 
@@ -96,6 +99,7 @@ struct _ThunarShelf
 
   /* a missing favorite which was clicked, while it is looked for again */
   ThunarShelfItem *sought_item;
+  gboolean         sought_in_tab;
 
   gint n_rows;
 
@@ -362,38 +366,68 @@ thunar_shelf_tile_clicked (ThunarShelf *shelf,
   if (item->file == NULL)
     {
       shelf->sought_item = item;
+      shelf->sought_in_tab = open_in_tab;
       thunar_shelf_model_find_missing (shelf->model);
     }
   else
     {
-      thunar_shelf_open_item (shelf, item, open_in_tab);
+      thunar_shelf_open_file (THUNAR_WINDOW (gtk_widget_get_toplevel (GTK_WIDGET (shelf))), item->file, open_in_tab);
     }
 }
 
 
 
 static void
-thunar_shelf_open_item (ThunarShelf     *shelf,
-                        ThunarShelfItem *item,
-                        gboolean         open_in_tab)
+thunar_shelf_file_mounted (ThunarBrowser *browser,
+                           ThunarFile    *file,
+                           ThunarFile    *target_file,
+                           GError        *error,
+                           gpointer       open_in_tab)
+{
+  /* the window was closed during the mount */
+  if (thunar_window_get_view (THUNAR_WINDOW (browser)) == NULL)
+    return;
+
+  if (error != NULL)
+    thunar_dialogs_show_error (browser, error, _("Failed to open \"%s\""), thunar_file_get_display_name (file));
+  else
+    thunar_shelf_open_file (THUNAR_WINDOW (browser), target_file, GPOINTER_TO_INT (open_in_tab));
+}
+
+
+
+static void
+thunar_shelf_open_file (ThunarWindow *window,
+                        ThunarFile   *file,
+                        gboolean      open_in_tab)
 {
   g_autoptr (ThunarFile) parent = NULL;
+  GtkWidget *view = thunar_window_get_view (window);
 
-  if (thunar_file_is_directory (item->file))
+  /* what it is can only be told when it is mounted */
+  if (!thunar_file_is_mounted (file))
+    {
+      thunar_browser_poke_file (THUNAR_BROWSER (window), file, window, thunar_shelf_file_mounted, GINT_TO_POINTER (open_in_tab));
+      return;
+    }
+
+  if (thunar_file_is_directory (file))
     {
       if (open_in_tab)
-        thunar_shelf_open_new_tab (shelf, item->file);
+        thunar_navigator_open_new_tab (THUNAR_NAVIGATOR (view), file);
       else
-        thunar_shelf_change_directory (shelf, item->file);
+        thunar_standard_view_show_contents (THUNAR_STANDARD_VIEW (view), file);
       return;
     }
 
   /* a file is shown selected in its folder */
-  parent = thunar_file_get_parent (item->file, NULL);
+  parent = thunar_file_get_parent (file, NULL);
   if (parent != NULL)
     {
-      thunar_shelf_change_directory (shelf, parent);
-      thunar_view_scroll_to_file (THUNAR_VIEW (thunar_shelf_get_view (shelf)), item->file, TRUE, FALSE, 0.0f, 0.0f);
+      thunar_standard_view_show_contents (THUNAR_STANDARD_VIEW (view), parent);
+
+      /* the folder may have a view of its own */
+      thunar_view_scroll_to_file (THUNAR_VIEW (thunar_window_get_view (window)), file, TRUE, FALSE, 0.0f, 0.0f);
     }
 }
 
@@ -407,7 +441,8 @@ thunar_shelf_tile_button_press_event (ThunarShelf    *shelf,
   ThunarShelfItem *item = thunar_shelf_get_item (tile);
   GList            files = { .data = item->file };
 
-  if (event->type != GDK_2BUTTON_PRESS || event->button != 1 || item->file == NULL || thunar_file_is_directory (item->file))
+  if (event->type != GDK_2BUTTON_PRESS || event->button != 1 || item->file == NULL
+      || !thunar_file_is_mounted (item->file) || thunar_file_is_directory (item->file))
     return FALSE;
 
   /* the action manager takes no files without a folder */
@@ -652,7 +687,7 @@ thunar_shelf_update (ThunarShelf *shelf)
     {
       shelf->sought_item = NULL;
       if (sought_item->file != NULL)
-        thunar_shelf_open_item (shelf, sought_item, FALSE);
+        thunar_shelf_open_file (THUNAR_WINDOW (gtk_widget_get_toplevel (GTK_WIDGET (shelf))), sought_item->file, shelf->sought_in_tab);
       else
         thunar_shelf_show_missing (shelf, sought_item);
     }
@@ -771,8 +806,9 @@ thunar_shelf_drag_data_received (ThunarShelf      *shelf,
   ThunarShelfItem *item = thunar_shelf_get_item (gtk_drag_get_source_widget (context));
   gint             cell;
 
-  if (thunar_dnd_update_file_list (context, selection_data, &shelf->drop_locations) != THUNAR_DND_SOURCE_LIST_UPDATED
-      && shelf->drop_locations == NULL)
+  /* the address of a Firefox image is not needed, and a source may have no file to give */
+  thunar_dnd_update_file_list (context, selection_data, &shelf->drop_locations);
+  if (shelf->drop_locations == NULL)
     {
       if (shelf->drop_occurred)
         gtk_drag_finish (context, FALSE, FALSE, timestamp);

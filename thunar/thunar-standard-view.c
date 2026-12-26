@@ -2527,7 +2527,8 @@ thunar_standard_view_reload (ThunarView *view,
     {
       file = thunar_folder_get_corresponding_file (folder);
 
-      if (thunar_file_exists (file))
+      /* a remote server which does not answer would block the window: the folder reports its loss */
+      if (!thunar_file_is_local (file) || thunar_file_exists (file))
         {
           thunar_folder_reload (folder, reload_info);
 

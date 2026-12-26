@@ -1894,10 +1894,20 @@ thunar_window_dispose (GObject *object)
 
   g_clear_handle_id (&window->inspector_update_id, g_source_remove);
 
+  /* a pending mount can keep the window until long after it was closed */
+  g_signal_handlers_disconnect_by_data (window->device_monitor, window);
+  g_signal_handlers_disconnect_by_data (window->action_mgr, window);
+  g_signal_handlers_disconnect_by_data (window->uca_model, window);
+  g_signal_handlers_disconnect_by_data (window->preferences, window);
+  g_signal_handlers_disconnect_by_data (gtk_recent_manager_get_default (), window);
+
   /* disconnect from the current-directory */
   g_clear_object (&window->current_directory);
 
   (*G_OBJECT_CLASS (thunar_window_parent_class)->dispose) (object);
+
+  /* it was destroyed with its notebook */
+  window->view = NULL;
 }
 
 
@@ -1921,11 +1931,7 @@ thunar_window_finalize (GObject *object)
   /* clear image preview pixbuf */
   g_clear_object (&window->preview_image_pixbuf);
 
-  /* disconnect from the volume monitor */
-  g_signal_handlers_disconnect_by_data (window->device_monitor, window);
   g_object_unref (window->device_monitor);
-
-  g_signal_handlers_disconnect_by_data (window->action_mgr, window);
   g_object_unref (window->action_mgr);
 
   if (window->bookmark_file != NULL)
@@ -1938,18 +1944,13 @@ thunar_window_finalize (GObject *object)
     }
 
   /* release the uca model */
-  g_signal_handlers_disconnect_by_data (window->uca_model, window);
   g_object_unref (window->uca_model);
 
   /* release our reference on the provider factory */
   g_object_unref (window->provider_factory);
 
   /* release the preferences reference */
-  g_signal_handlers_disconnect_by_data (window->preferences, window);
   g_object_unref (window->preferences);
-
-  /* disconnect signal from GtkRecentManager */
-  g_signal_handlers_disconnect_by_data (G_OBJECT (gtk_recent_manager_get_default ()), window);
 
   g_object_unref (window->job_operation_history);
 
@@ -6143,6 +6144,10 @@ thunar_window_poke_and_set_current_directory_finish (ThunarBrowser *browser,
                                                      gpointer       grab_focus)
 {
   _thunar_return_if_fail (THUNAR_IS_WINDOW (browser));
+
+  /* the window was closed during the mount */
+  if (THUNAR_WINDOW (browser)->view == NULL)
+    return;
 
   if (error != NULL)
     {
