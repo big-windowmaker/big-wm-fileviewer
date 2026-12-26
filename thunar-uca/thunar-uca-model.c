@@ -585,6 +585,18 @@ thunar_uca_model_item_free (gpointer data)
 
 
 
+/* gettext writes the languages of XML as "pt-BR", and people as "pt_BR" */
+static gint
+match_language (const gchar *locale,
+                const gchar *language)
+{
+  g_autofree gchar *name = g_strdelimit (g_strdup (language), "-", '_');
+
+  return xfce_locale_match (locale, name);
+}
+
+
+
 static void
 start_element_handler (GMarkupParseContext *context,
                        const gchar         *element_name,
@@ -639,7 +651,7 @@ start_element_handler (GMarkupParseContext *context,
             }
           else
             {
-              match = xfce_locale_match (parser->locale, attribute_values[n]);
+              match = match_language (parser->locale, attribute_values[n]);
               if (parser->name_match < match)
                 {
                   parser->name_match = match;
@@ -698,7 +710,7 @@ start_element_handler (GMarkupParseContext *context,
             }
           else
             {
-              match = xfce_locale_match (parser->locale, attribute_values[n]);
+              match = match_language (parser->locale, attribute_values[n]);
               if (parser->description_match < match)
                 {
                   parser->description_match = match;

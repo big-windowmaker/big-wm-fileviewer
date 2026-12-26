@@ -298,6 +298,13 @@ def test_menu_of_a_file_in_the_path_is_the_menu_of_the_file(viewer, tree):
     assert not viewer.find_all(Role.MENU_ITEM, "Create Folder...")
 
 
+def test_custom_action_has_a_name_in_the_language_of_the_session(viewer, tree):
+    viewer.environment = dict(viewer.environment, LANG="pt_BR.UTF-8", LANGUAGE="pt_BR")
+    viewer.start(tree / "Projetos/BigWM")
+    viewer.click(viewer.file("BigWM", "Temas"), button=3)
+    viewer.find(Role.MENU_ITEM, "Abrir terminal aqui")
+
+
 def test_a_link_can_lead_to_its_target(viewer, tree):
     setting("misc-resolve-links", "true")
     (tree / "Projetos/BigWM/Imagens").symlink_to(tree / "Imagens")
