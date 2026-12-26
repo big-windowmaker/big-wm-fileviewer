@@ -210,6 +210,12 @@ class Viewer:
         time.sleep(0.15)
 
     @staticmethod
+    def press(button):
+        """A button of a dialog, whose place changes while it opens."""
+        button.get_action_iface().do_action(0)
+        time.sleep(0.15)
+
+    @staticmethod
     def act(target):
         """Menus and dialogs have a place on the screen that only a Wayland compositor knows."""
         if target.get_role() == Role.PAGE_TAB:

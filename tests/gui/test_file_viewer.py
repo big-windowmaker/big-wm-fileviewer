@@ -6,6 +6,7 @@ import subprocess
 import time
 from pathlib import Path
 
+import pytest
 from conftest import ROOT, WAYLAND, Role, wait_for
 
 HOME = Path(os.environ["HOME"])
@@ -300,6 +301,138 @@ def test_location_is_typed_and_escape_leaves(viewer, tree):
     viewer.type(str(tree / "Documentos"))
     viewer.key("Return")
     wait_for(lambda: viewer.path()[-1] == "Documentos", "the typed folder")
+
+
+# file operations
+
+
+def contents(folder):
+    return {entry.name: entry.read_bytes() for entry in folder.iterdir() if entry.is_file()}
+
+
+def test_hard_names_are_copied_trashed_and_restored(viewer, tree):
+    source, target = tree / "Projetos/BigWM/Nomes difíceis", tree / "Projetos/BigWM/Vazia"
+    before = contents(source)
+    viewer.start(source)
+    viewer.click(viewer.file("Nomes difíceis", "com espaço.txt"))
+    viewer.key("ctrl+a", "ctrl+c")
+    viewer.click(viewer.file("BigWM", "Vazia"))
+    wait_for(lambda: viewer.path()[-1] == "Vazia", "the empty folder")
+    viewer.key("ctrl+v")
+    wait_for(lambda: contents(target) == before, "the copies")
+    assert contents(source) == before
+
+    viewer.click(viewer.file("Vazia", "com espaço.txt"))
+    viewer.key("ctrl+a", "Delete")
+    wait_for(lambda: contents(target) == {}, "the files in the trash")
+    assert contents(HOME / ".local/share/Trash/files") == before
+    viewer.key("ctrl+z")
+    wait_for(lambda: contents(target) == before, "the files restored")
+
+
+def test_a_collision_asks_before_replacing(viewer, tree):
+    folder = tree / "Projetos/BigWM"
+    (folder / "Vazia/clip.ppm").write_bytes(b"mine")
+    original = (folder / "Ícones/clip.ppm").read_bytes()
+    viewer.start(folder / "Ícones")
+
+    def paste_and_answer(answer):
+        viewer.click(viewer.file("BigWM", "Ícones"))
+        viewer.click(viewer.file("Ícones", "clip.ppm"))
+        viewer.key("ctrl+c")
+        viewer.click(viewer.file("BigWM", "Vazia"))
+        wait_for(lambda: viewer.path()[-1] == "Vazia", "the other folder")
+        viewer.key("ctrl+v")
+        viewer.press(viewer.find(Role.PUSH_BUTTON, answer))
+
+    paste_and_answer("Cancel")
+    wait_for(lambda: len(viewer.frames()) == 1, "the question answered")
+    assert contents(folder / "Vazia") == {"clip.ppm": b"mine"}
+    paste_and_answer("Replace")
+    wait_for(lambda: contents(folder / "Vazia") == {"clip.ppm": original}, "the file replaced")
+    assert (folder / "Ícones/clip.ppm").read_bytes() == original
+
+
+def test_permanent_removal_is_always_confirmed(viewer, tree):
+    file = tree / "Projetos/BigWM/LEIAME.txt"
+    viewer.start(tree / "Projetos/BigWM")
+    viewer.click(viewer.file("BigWM", "LEIAME.txt"))
+    viewer.key("shift+Delete")
+    viewer.press(viewer.find(Role.PUSH_BUTTON, "Cancel"))
+    wait_for(lambda: len(viewer.frames()) == 1, "the question answered")
+    assert file.is_file()
+
+    # without a trash the file waits for the same question
+    trash = HOME / ".local/share/Trash"
+    shutil.rmtree(trash, ignore_errors=True)
+    trash.write_text("")
+    viewer.key("Delete")
+    question = viewer.find(Role.PUSH_BUTTON, "No")
+    assert file.is_file()
+    viewer.press(question)
+    wait_for(lambda: len(viewer.frames()) == 1, "the question answered")
+    assert file.is_file()
+    trash.unlink()
+
+
+def test_files_dragged_to_the_other_pane(viewer, tree):
+    viewer.start(tree / "Projetos/BigWM/Ícones", size=(1700, 600))
+    viewer.key("F3")
+    wait_for(lambda: len(viewer.find_all(Role.SCROLL_PANE, "Path")) == 2, "two panes")
+    viewer.click(viewer.tile("BigWM"))
+    wait_for(lambda: len(viewer.find_all(name="menu.ppm")) == 1, "one pane in the parent")
+    time.sleep(0.5)  # the columns come to rest
+    viewer.drag(viewer.find(name="menu.ppm"), viewer.find_all(name="Vazia")[-1 if viewer.path(1)[-1] == "BigWM" else 0])
+    wait_for((tree / "Projetos/BigWM/Vazia/menu.ppm").is_file, "the file moved")
+    assert not (tree / "Projetos/BigWM/Ícones/menu.ppm").exists()
+
+
+@pytest.mark.parametrize("theme", ["OneStepBack", "OneStepBack-Dark"])
+def test_the_main_task_by_keyboard(viewer, tree, theme):
+    viewer.environment = dict(viewer.environment, GTK_THEME=theme)
+    viewer.start(tree / "Projetos")
+    viewer.key("Right", "Right")
+    wait_for(lambda: viewer.path()[-1] == "Ícones", "the first folder of the first folder")
+    viewer.key("Down")
+    wait_for(lambda: viewer.path()[-1] == "Nomes difíceis", "the folder below")
+    viewer.key("ctrl+shift+n")
+    wait_for(lambda: len(viewer.frames()) == 2, "the question for a name")
+    viewer.key("ctrl+a")
+    viewer.type("Nova")
+    viewer.key("Return")
+    wait_for((tree / "Projetos/BigWM/Nomes difíceis/Nova").is_dir, "the new folder")
+    viewer.key("ctrl+shift+d")
+    wait_for(lambda: len(viewer.shelf()) == 2, "the favorite")
+    assert viewer.shelf()[1] == "Nova"
+
+
+def test_thunar_and_the_viewer_live_together(viewer, tree):
+    def owner(name):
+        reply = subprocess.run(["busctl", "--user", "call", "org.freedesktop.DBus", "/org/freedesktop/DBus",
+                                "org.freedesktop.DBus", "GetConnectionUnixProcessID", "s", name],
+                               capture_output=True, text=True, check=False).stdout.split()
+        return int(reply[1]) if reply else None
+
+    environment = dict(viewer.environment)
+    for name in ("XDG_DATA_DIRS", "XDG_CONFIG_DIRS", "LD_LIBRARY_PATH"):
+        environment.pop(name)
+    for thunar_first in (True, False):
+        if not thunar_first:
+            viewer.start(tree)
+        thunar = subprocess.Popen(["/usr/bin/thunar", tree], env=environment, stderr=subprocess.DEVNULL)
+        try:
+            wait_for(lambda: owner("org.xfce.Thunar") == thunar.pid, "the name of Thunar", 20)
+            if thunar_first:
+                viewer.start(tree)
+            assert viewer.process.poll() is None and thunar.poll() is None
+            assert owner("io.github.big_windowmaker.FileViewer") == viewer.process.pid
+            assert owner("org.freedesktop.FileManager1") != viewer.process.pid
+            assert len(viewer.frames()) == 1
+        finally:
+            thunar.terminate()
+            thunar.wait(10)
+        assert viewer.path()[-1] == "Casa"
+        viewer.stop()
 
 
 # commands of the viewer
