@@ -95,4 +95,5 @@ wlmaker (Wayland nativo). "Captura" e "manual" indicam o que não tem teste auto
 | J8 | Abrir pastas do ambiente com este programa | o GWorkspace é o ambiente | extra: opção reversível em Preferências, só para a sessão atual | `test_folders_of_the_desktop_open_here_until_unchecked`; VM |
 | J9 | Thunar aberto ao mesmo tempo | não há | extra: nomes, configuração e janelas separados | `test_thunar_and_the_viewer_live_together`; VM |
 | J10 | Área de trabalho, Dock e Recycler do GWorkspace | mesmo processo | diferente: são do Window Maker e do wlmaker | |
+| J11 | Terminal dentro da janela | não tem | extra: F4, acompanha a pasta nos dois sentidos | `test_terminal_follows_the_folder_and_leads_it` |
 

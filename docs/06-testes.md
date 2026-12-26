@@ -5,7 +5,7 @@
 | Comando | O que roda |
 |---|---|
 | `meson test -C build` | os testes herdados do Thunar e a validação dos arquivos `.desktop` |
-| `lab/lab test` | 50 testes gráficos no Window Maker (X11) |
+| `lab/lab test` | 51 testes gráficos no Window Maker (X11) |
 | `SESSION=wayland lab/lab test` | os mesmos no wlmaker, com o programa em Wayland nativo |
 | `lab/bin/package-tests PACOTE` | instalar, atualizar, escolher como padrão e remover, em um contêiner descartável |
 
@@ -17,8 +17,8 @@ teste.
 
 | Suíte | Sessão aninhada, X11 | Sessão aninhada, Wayland | Sessão real, em VM |
 |---|---|---|---|
-| 50 testes gráficos | 50 passaram | 49 passaram, 1 pulado | não se aplica |
-| 50 testes gráficos com AddressSanitizer e UBSan | 50 passaram, nenhum achado | não rodou | não se aplica |
+| 51 testes gráficos | 51 passaram | 50 passaram, 1 pulado | não se aplica |
+| 51 testes gráficos com AddressSanitizer e UBSan | 51 passaram, nenhum achado | não rodou | não se aplica |
 | Roteiro manual de [05-integracao](05-integracao.md) | | | passou no Window Maker e no wlmaker |
 
 O pulado é o dos botões laterais do mouse, que o wlmaker aninhado em X11 não repassa. Foram conferidos na sessão real:
@@ -92,6 +92,7 @@ mover, e as propriedades de uma pasta não contam os arquivos. No Thunar é igua
   colunas.
 - Soltar um arquivo em uma pasta aberta em outra coluna podia fechar as colunas à direita dela.
 - Limpar as configurações salvas de uma pasta deixava o menu com a ordem antiga, e escolhê-la de novo não fazia nada.
+- O terminal embutido espremia as colunas e cortava o caminho de ícones quando a janela tinha mudado de tamanho antes.
 - Os botões "voltar" e "avançar" do mouse não funcionavam sobre um item não selecionado.
 - A ação "Abrir terminal aqui" aparecia em inglês, também no Thunar.
 - O arrasto do teste errava o alvo no wlmaker quando a tela cheia demorava: era do teste, que agora espera.

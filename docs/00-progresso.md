@@ -7,9 +7,9 @@ padrão: falta o uso em computadores de verdade.
 |---|---|
 | Bases fixadas, com o histórico das duas | pronto: [01-origens](01-origens.md) |
 | GWorkspace original compilado e aberto no laboratório | pronto: `lab/lab x11`, `lab/lab wayland` |
-| Matriz de paridade | pronto: 59 interações, 39 iguais, 11 diferentes de propósito, 7 extras, 2 lacunas |
+| Matriz de paridade | pronto: 60 interações, 39 iguais, 11 diferentes de propósito, 8 extras, 2 lacunas |
 | Prateleira, caminho de ícones, colunas, ícones, lista, compacta | pronto |
-| Abas, painel dividido, inspetor, busca, teclado, claro e escuro | pronto |
+| Abas, painel dividido, terminal embutido, inspetor, busca, teclado, claro e escuro | pronto |
 | Integração com Window Maker, wlmaker, Dock com Abas, Super+E | pronto: [05-integracao](05-integracao.md) |
 | Pacote, instalação e reversão | pronto: [08-instalacao-e-reversao](08-instalacao-e-reversao.md) |
 | Testes nas duas sessões | pronto: [06-testes](06-testes.md) |

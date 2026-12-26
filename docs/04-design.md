@@ -57,6 +57,7 @@ Lidas nas capturas do GWorkspace compilado, com DejaVu Sans 9 e escala 1.
 | Ctrl+1 a Ctrl+4 | ícones, lista, compacta, colunas |
 | Ctrl+L | digita o caminho |
 | Ctrl+T, F3 | aba nova, painel dividido |
+| F4 | abre e fecha o terminal da aba |
 | Alt+←, Alt+→, Backspace | histórico |
 
 ## Tamanhos verificados por captura

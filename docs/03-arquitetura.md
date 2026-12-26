@@ -1,8 +1,8 @@
 # Arquitetura
 
 O Big WM FileViewer é o Thunar com uma visão nova, uma prateleira e um caminho de ícones. Copiar, mover, lixeira,
-conflitos, progresso, abas, painéis, miniaturas e plugins são os do Thunar. Sobre a base há cerca de 4.800 linhas de C em
-arquivos novos e mudanças em 29 arquivos C herdados.
+conflitos, progresso, abas, terminal, painéis, miniaturas e plugins são os do Thunar. Sobre a base há cerca de 4.800
+linhas de C em arquivos novos e mudanças em 29 arquivos C herdados.
 
 ## Componentes novos (`thunar/`)
 

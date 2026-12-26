@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/vers%C3%A3o-0.1.0-informational" alt="Versão 0.1.0">
+  <img src="https://img.shields.io/badge/vers%C3%A3o-0.2.0-informational" alt="Versão 0.2.0">
   <img src="https://img.shields.io/badge/licen%C3%A7a-GPL--2.0--or--later-blue" alt="Licença GPL-2.0-or-later">
   <img src="https://img.shields.io/badge/sess%C3%B5es-X11%20%7C%20Wayland-555" alt="X11 e Wayland">
 </p>
@@ -35,7 +35,7 @@
 
 Um gerenciador de arquivos com a aparência e os gestos do File Viewer clássico e as operações do
 [Thunar](https://docs.xfce.org/xfce/thunar/start): copiar, mover, lixeira, conflitos, progresso, desfazer, miniaturas,
-ações personalizadas e plugins são os dele.
+terminal embutido, ações personalizadas e plugins são os dele.
 
 | Área | O que faz |
 |---|---|
@@ -45,6 +45,7 @@ ações personalizadas e plugins são os dele.
 | **Ícones, lista e compacta** | As visões do Thunar com a mesma aparência. |
 | **Inspetor** | Ctrl+I: a janela de propriedades acompanha a seleção. |
 | **Abas e painel dividido** | Ctrl+T e F3, cada um com a sua pasta e o seu histórico. |
+| **Terminal embutido** | F4: o terminal do Thunar, dentro da janela. Ele acompanha a pasta, e um `cd` nele muda a janela. |
 
 Ele convive com o Thunar: outro nome, outra configuração, outro ícone. Instalar não muda o gerenciador padrão.
 
@@ -53,6 +54,11 @@ Ele convive com o Thunar: outro nome, outra configuração, outro ícone. Instal
 <p align="center">
   <img src="docs/capturas/janela-escuro.png" width="862" alt="A mesma janela no tema escuro">
   <br><sub>O estilo escuro segue o tema do Big WindowMaker.</sub>
+</p>
+
+<p align="center">
+  <img src="docs/capturas/terminal.png" width="862" alt="A janela com o terminal embutido embaixo das colunas, na mesma pasta">
+  <br><sub>O terminal embutido (F4), na mesma pasta da janela.</sub>
 </p>
 
 <p align="center">
@@ -80,6 +86,7 @@ Para desfazer: `sudo pacman -Rn big-wm-fileviewer`. Os detalhes estão em
 - **Guardar na prateleira**: arraste, ou Ctrl+Shift+D.
 - **Mover e copiar**: arraste para outra coluna, para o caminho, para um favorito ou para o outro painel. Ctrl copia. Com o
   botão direito, um menu pergunta.
+- **Terminal**: F4 abre e fecha, um por aba. O clique direito muda a fonte, as cores e a sincronia com a pasta.
 - **Abrir uma pasta como raiz de outra janela**: Ctrl+Alt+O.
 - **Super+E e links de pastas**: em **Editar → Preferências → Comportamento**, marque "Abrir as pastas deste ambiente com
   o Big WM FileViewer". Desmarcar devolve o que havia antes.
@@ -150,5 +157,5 @@ GPL-2.0-or-later, com partes LGPL-2.0-or-later herdadas do Thunar. Veja [COPYING
 ## 🌐 In English
 
 Big WM FileViewer brings the NeXTSTEP File Viewer (shelf, icon path and browser columns) to Window Maker and wlmaker, on
-top of the Thunar code. File operations, thumbnails and plugins are Thunar's. It installs beside Thunar and changes no
+top of the Thunar code. File operations, thumbnails, the embedded terminal and plugins are Thunar's. It installs beside Thunar and changes no
 default. `lab/lab build && lab/lab x11` opens the original GNUstep GWorkspace and this program side by side.
