@@ -7,18 +7,62 @@ import time
 from pathlib import Path
 
 import pytest
-from conftest import ROOT, WAYLAND, Role, wait_for
+from conftest import CHANNEL, ROOT, WAYLAND, Role, wait_for
 
 HOME = Path(os.environ["HOME"])
 SHELF = HOME / ".config/big-wm-fileviewer/shelf"
 
 
 def selected(viewer, folder):
-    return next((chosen for name, _, chosen in viewer.columns() if name == folder), None)
+    return next(
+        (chosen for name, _, chosen in viewer.columns() if name == folder), None
+    )
 
 
 def names(viewer, folder):
-    return next((listed for name, listed, _ in viewer.columns() if name == folder), None)
+    return next(
+        (listed for name, listed, _ in viewer.columns() if name == folder), None
+    )
+
+
+def arrange(viewer, choice):
+    """Picks an entry of View > Arrange Items."""
+    for name in ("View", "Arrange Items", choice):
+        viewer.click(viewer.find(name=name))
+        time.sleep(0.4)
+
+
+def setting(name, value):
+    subprocess.run(
+        [
+            "xfconf-query",
+            "-c",
+            CHANNEL,
+            "-p",
+            f"/{name}",
+            "-n",
+            "-t",
+            "bool",
+            "-s",
+            value,
+        ],
+        check=True,
+    )
+
+
+def opener(tree):
+    """Makes a program for text files the default, and returns where it writes how many it got."""
+    applications = HOME / ".local/share/applications"
+    applications.mkdir(parents=True, exist_ok=True)
+    opened = tree.parent / "opened"
+    opened.unlink(missing_ok=True)
+    (applications / "reader.desktop").write_text(
+        f"[Desktop Entry]\nType=Application\nName=Reader\nExec=sh -c 'echo $# >{opened}' reader %F\nMimeType=text/plain;\n"
+    )
+    (applications / "mimeapps.list").write_text(
+        "[Default Applications]\ntext/plain=reader.desktop\n"
+    )
+    return opened
 
 
 # columns and icon path
@@ -26,10 +70,19 @@ def names(viewer, folder):
 
 def test_opens_the_folder_of_the_command_line(viewer, tree):
     viewer.start(tree / "Projetos/BigWM/Ícones")
-    wait_for(lambda: viewer.path()[-4:] == ["Casa", "Projetos", "BigWM", "Ícones"], "the path")
+    wait_for(
+        lambda: viewer.path()[-4:] == ["Casa", "Projetos", "BigWM", "Ícones"],
+        "the path",
+    )
     wait_for(lambda: selected(viewer, "BigWM") == ["Ícones"], "the ancestors selected")
     assert selected(viewer, "Projetos") == ["BigWM"]
-    assert names(viewer, "Ícones") == ["clip.ppm", "dock.ppm", "gaveta.ppm", "janela.ppm", "menu.ppm"]
+    assert names(viewer, "Ícones") == [
+        "clip.ppm",
+        "dock.ppm",
+        "gaveta.ppm",
+        "janela.ppm",
+        "menu.ppm",
+    ]
     assert selected(viewer, "Ícones") == []
 
 
@@ -41,7 +94,9 @@ def test_quick_change_of_folder_shows_only_the_last(viewer, tree):
     themes = viewer.center(viewer.file("BigWM", "Temas"))
     viewer.click(icons)
     viewer.click(themes)
-    wait_for(lambda: viewer.path()[-2:] == ["BigWM", "Temas"], "the last folder in the path")
+    wait_for(
+        lambda: viewer.path()[-2:] == ["BigWM", "Temas"], "the last folder in the path"
+    )
     time.sleep(0.5)
     assert [column[0] for column in viewer.columns()][-2:] == ["BigWM", "Temas"]
     assert selected(viewer, "BigWM") == ["Temas"]
@@ -52,9 +107,13 @@ def test_quick_change_of_folder_shows_only_the_last(viewer, tree):
 def test_a_file_ends_the_path_and_several_are_counted(viewer, tree):
     viewer.start(tree / "Projetos/BigWM/Ícones")
     viewer.click(viewer.file("Ícones", "dock.ppm"))
-    wait_for(lambda: viewer.path()[-2:] == ["Ícones", "dock.ppm"], "the file in the path")
+    wait_for(
+        lambda: viewer.path()[-2:] == ["Ícones", "dock.ppm"], "the file in the path"
+    )
     viewer.click(viewer.file("Ícones", "menu.ppm"), modifier="ctrl")
-    wait_for(lambda: viewer.path()[-2:] == ["Ícones", "2 items"], "the count in the path")
+    wait_for(
+        lambda: viewer.path()[-2:] == ["Ícones", "2 items"], "the count in the path"
+    )
     viewer.click(viewer.tile("Ícones"))
     wait_for(lambda: viewer.path()[-1] == "Ícones", "the folder without a selection")
     assert selected(viewer, "Ícones") == []
@@ -86,7 +145,9 @@ def test_arrows_walk_the_columns(viewer, tree):
 def test_typed_letters_find_a_name_and_f2_changes_it(viewer, tree):
     viewer.start(tree / "Projetos")
     viewer.key("Right", "Right")
-    wait_for(lambda: viewer.path()[-1] == "Ícones", "the first folder of the first folder")
+    wait_for(
+        lambda: viewer.path()[-1] == "Ícones", "the first folder of the first folder"
+    )
     viewer.type("te")
     wait_for(lambda: viewer.path()[-1] == "Temas", "the folder with these letters")
     viewer.type("ic")
@@ -98,7 +159,9 @@ def test_typed_letters_find_a_name_and_f2_changes_it(viewer, tree):
     viewer.key("ctrl+a")
     viewer.type("Estilos")
     viewer.key("Return")
-    wait_for(lambda: selected(viewer, "BigWM") == ["Estilos"], "the new name in its column")
+    wait_for(
+        lambda: selected(viewer, "BigWM") == ["Estilos"], "the new name in its column"
+    )
     assert (tree / "Projetos/BigWM/Estilos/OPENSTEP.style").is_file()
 
 
@@ -108,7 +171,11 @@ def test_history_returns_to_the_folders_seen(viewer, tree):
     wait_for(lambda: viewer.path()[-1] == "Temas", "the second folder")
     viewer.click(viewer.tile("Casa"))
     wait_for(lambda: viewer.path()[-1] == "Casa", "the third folder")
-    for name, last in (("alt+Left", "Temas"), ("alt+Left", "Ícones"), ("alt+Right", "Temas")):
+    for name, last in (
+        ("alt+Left", "Temas"),
+        ("alt+Left", "Ícones"),
+        ("alt+Right", "Temas"),
+    ):
         viewer.key(name)
         wait_for(lambda last=last: viewer.path()[-1] == last, f"{last} after {name}")
     assert selected(viewer, "BigWM") == ["Temas"]
@@ -138,9 +205,114 @@ def test_hidden_files_follow_the_setting(viewer, tree):
     viewer.start(tree / "Projetos/BigWM")
     assert ".oculto" not in names(viewer, "BigWM")
     viewer.key("ctrl+h")
-    wait_for(lambda: {".oculto", ".pasta-oculta"} <= set(names(viewer, "BigWM")), "the hidden files")
+    wait_for(
+        lambda: {".oculto", ".pasta-oculta"} <= set(names(viewer, "BigWM")),
+        "the hidden files",
+    )
     viewer.key("ctrl+h")
     wait_for(lambda: ".oculto" not in names(viewer, "BigWM"), "them hidden again")
+
+
+def test_sorting_keeps_the_folder_and_the_selection(viewer, tree):
+    viewer.start(tree / "Projetos/BigWM/Ícones")
+    viewer.click(viewer.file("Ícones", "dock.ppm"))
+    arrange(viewer, "Descending")
+    wait_for(
+        lambda: (
+            names(viewer, "Ícones")
+            == ["menu.ppm", "janela.ppm", "gaveta.ppm", "dock.ppm", "clip.ppm"]
+        ),
+        "the new order",
+    )
+    time.sleep(0.5)
+    assert viewer.path()[-4:] == ["Projetos", "BigWM", "Ícones", "dock.ppm"]
+    assert names(viewer, "BigWM")[-1] == "LEIAME.txt" and selected(viewer, "BigWM") == [
+        "Ícones"
+    ]
+
+
+def test_each_folder_keeps_its_own_order(viewer, tree):
+    setting("misc-directory-specific-settings", "true")
+    viewer.start(tree / "Projetos/BigWM/Ícones")
+    arrange(viewer, "Descending")
+    wait_for(lambda: names(viewer, "Ícones")[0] == "menu.ppm", "the new order")
+    viewer.click(viewer.file("BigWM", "Temas"))
+    wait_for(
+        lambda: names(viewer, "Temas") == ["Escuro.style", "OPENSTEP.style"],
+        "the usual order",
+    )
+    viewer.click(viewer.file("BigWM", "Ícones"))
+    wait_for(
+        lambda: (names(viewer, "Ícones") or [""])[0] == "menu.ppm",
+        "the order of the first folder",
+    )
+    viewer.click(viewer.file("Projetos", "BigWM"))
+    wait_for(lambda: viewer.path()[-1] == "BigWM", "the folder above")
+    arrange(viewer, "Folders First")
+    wait_for(
+        lambda: names(viewer, "BigWM")[:2] == ["Ícones", "LEIAME.txt"],
+        "the file among the folders",
+    )
+    assert viewer.path()[-1] == "BigWM"
+
+
+def test_zoom_changes_all_the_columns(viewer, tree):
+    viewer.start(tree / "Projetos/BigWM")
+
+    def heights():
+        return [
+            viewer.box(viewer.file(*row))[3]
+            for row in (("Projetos", "BigWM"), ("BigWM", "Temas"))
+        ]
+
+    before = heights()
+    viewer.key("ctrl+plus", "ctrl+plus")
+    wait_for(
+        lambda: all(now > then for now, then in zip(heights(), before, strict=True)),
+        "larger rows",
+    )
+    viewer.key("ctrl+0")
+    wait_for(lambda: heights() == before, "the usual rows")
+
+
+@pytest.mark.skipif(
+    WAYLAND,
+    reason="the X11 backend of the nested wlmaker drops the side buttons of the mouse",
+)
+def test_the_back_button_works_over_an_empty_part_of_a_column(viewer, tree):
+    viewer.start(tree / "Projetos/BigWM/Ícones")
+    viewer.click(viewer.file("BigWM", "Temas"))
+    wait_for(lambda: viewer.path()[-1] == "Temas", "the second folder")
+    x, y, width, height = viewer.box(viewer.find(Role.TREE_TABLE, "BigWM"))
+    viewer.click((x + width // 2, y + height - 20), button=8)
+    wait_for(lambda: viewer.path()[-1] == "Ícones", "the folder before")
+
+
+def test_menu_of_a_file_in_the_path_is_the_menu_of_the_file(viewer, tree):
+    viewer.start(tree / "Projetos/BigWM/Ícones")
+    viewer.click(viewer.file("Ícones", "dock.ppm"))
+    viewer.click(viewer.tile("dock.ppm"), button=3)
+    viewer.find(Role.MENU_ITEM, "Rename...")
+    assert not viewer.find_all(Role.MENU_ITEM, "Create Folder...")
+
+
+def test_a_link_can_lead_to_its_target(viewer, tree):
+    setting("misc-resolve-links", "true")
+    (tree / "Projetos/BigWM/Imagens").symlink_to(tree / "Imagens")
+    viewer.start(tree / "Projetos/BigWM", size=(1700, 600))
+    viewer.click(viewer.file("Casa", "Atalho"))
+    wait_for(
+        lambda: viewer.path()[-3:] == ["Casa", "Projetos", "BigWM"],
+        "the target of the link",
+    )
+    assert selected(viewer, "Casa") == ["Projetos"]
+    # this one closes the column that has it
+    viewer.click(viewer.file("BigWM", "Imagens"))
+    wait_for(
+        lambda: viewer.path()[-2:] == ["Casa", "Imagens"],
+        "the target in another folder",
+    )
+    assert viewer.process.poll() is None
 
 
 # shelf
@@ -163,15 +335,25 @@ def test_favorites_are_placed_moved_and_removed_by_dragging(viewer, tree):
     viewer.drag(viewer.file("BigWM", "Temas"), viewer.cell(2))
     wait_for(lambda: viewer.shelf() == [HOME.name, "Temas"], "the dropped folder")
     viewer.drag(viewer.tile("BigWM"), viewer.cell(1))
-    wait_for(lambda: viewer.shelf() == [HOME.name, "BigWM", "Temas"], "the folder of the path")
+    wait_for(
+        lambda: viewer.shelf() == [HOME.name, "BigWM", "Temas"],
+        "the folder of the path",
+    )
     viewer.drag(viewer.tile("Temas", "Shelf"), viewer.cell(5))
-    wait_for(lambda: abs(viewer.center(viewer.tile("Temas", "Shelf"))[0] - viewer.cell(5)[0]) < 3, "the new place")
+    wait_for(
+        lambda: (
+            abs(viewer.center(viewer.tile("Temas", "Shelf"))[0] - viewer.cell(5)[0]) < 3
+        ),
+        "the new place",
+    )
     viewer.restart(tree)
     assert viewer.shelf() == [HOME.name, "BigWM", "Temas"]
     assert abs(viewer.center(viewer.tile("Temas", "Shelf"))[0] - viewer.cell(5)[0]) < 3
 
     if WAYLAND:  # there a drop on nothing and a cancelled drag look the same, and keep the favorite
-        viewer.drag(viewer.tile("Temas", "Shelf"), viewer.center(viewer.find(Role.MENU, "Help")))
+        viewer.drag(
+            viewer.tile("Temas", "Shelf"), viewer.center(viewer.find(Role.MENU, "Help"))
+        )
         assert viewer.shelf() == [HOME.name, "BigWM", "Temas"]
         viewer.click(viewer.tile("Temas", "Shelf"), button=3)
         viewer.click(viewer.find(Role.MENU_ITEM, "Remove from Shelf"))
@@ -185,11 +367,18 @@ def test_files_dropped_on_a_favorite_folder_move_there(viewer, tree):
     viewer.start(tree / "Projetos/BigWM/Temas")
     viewer.key("ctrl+shift+d")
     viewer.click(viewer.file("BigWM", "Ícones"))
-    source, target = tree / "Projetos/BigWM/Ícones/dock.ppm", tree / "Projetos/BigWM/Temas/dock.ppm"
+    source, target = (
+        tree / "Projetos/BigWM/Ícones/dock.ppm",
+        tree / "Projetos/BigWM/Temas/dock.ppm",
+    )
     content = source.read_bytes()
     viewer.click(viewer.file("Ícones", "dock.ppm"))
     if not WAYLAND:  # wlmaker keeps the Escape
-        viewer.drag(viewer.file("Ícones", "dock.ppm"), viewer.tile("Temas", "Shelf"), cancel=True)
+        viewer.drag(
+            viewer.file("Ícones", "dock.ppm"),
+            viewer.tile("Temas", "Shelf"),
+            cancel=True,
+        )
         assert source.is_file() and not target.exists()
     viewer.drag(viewer.file("Ícones", "dock.ppm"), viewer.tile("Temas", "Shelf"))
     wait_for(lambda: target.is_file() and not source.exists(), "the file moved")
@@ -233,6 +422,37 @@ def test_delete_on_an_ancestor_or_a_favorite_spares_the_selected_file(viewer, tr
     assert (tree / "Projetos/BigWM/Temas/Escuro.style").is_file()
 
 
+def test_a_favorite_file_is_shown_and_a_double_click_opens_it(viewer, tree):
+    opened = opener(tree)
+    viewer.start(tree / "Projetos/BigWM")
+    viewer.click(viewer.file("BigWM", "LEIAME.txt"))
+    viewer.key("ctrl+shift+d")
+    wait_for(lambda: viewer.shelf() == [HOME.name, "LEIAME.txt"], "the favorite")
+    viewer.click(viewer.tile("Projetos"))
+    viewer.click(viewer.tile("LEIAME.txt", "Shelf"))
+    wait_for(
+        lambda: viewer.path()[-2:] == ["BigWM", "LEIAME.txt"], "the file in its folder"
+    )
+    time.sleep(0.5)
+    viewer.click(viewer.tile("LEIAME.txt", "Shelf"), count=2)
+    wait_for(lambda: opened.exists() and opened.read_text() == "1\n", "the file opened")
+
+
+def test_a_shelf_that_cannot_be_read_is_not_replaced(viewer, tree):
+    viewer.start(tree)
+    viewer.key("ctrl+shift+d")
+    wait_for(SHELF.exists, "the saved shelf")
+    viewer.stop()
+    saved = SHELF.read_text()
+    SHELF.chmod(0)
+    viewer.start(tree / "Projetos")
+    viewer.key("ctrl+shift+d")
+    wait_for(lambda: viewer.shelf() == ["Projetos"], "a favorite for this time")
+    viewer.stop()
+    SHELF.chmod(0o600)
+    assert SHELF.read_text() == saved
+
+
 # files
 
 
@@ -249,6 +469,23 @@ def test_copy_drop_on_another_column(viewer, tree):
     copy = tree / "Projetos/BigWM/Vazia/clip.ppm"
     wait_for(copy.is_file, "the copy")
     assert (tree / "Projetos/BigWM/Ícones/clip.ppm").read_bytes() == copy.read_bytes()
+
+
+def test_a_drag_goes_on_when_its_column_closes(viewer, tree):
+    viewer.start(tree / "Projetos/BigWM/Ícones", size=(1700, 600))
+    viewer.click(viewer.file("Ícones", "dock.ppm"))
+    # over the folder until it opens, which closes the column of the file
+    viewer.drag(
+        viewer.file("Ícones", "dock.ppm"), viewer.file("Casa", "Imagens"), hover=2
+    )
+    wait_for((tree / "Imagens/dock.ppm").is_file, "the file moved")
+    assert not (tree / "Projetos/BigWM/Ícones/dock.ppm").exists()
+    # and stays open after the drop
+    wait_for(
+        lambda: viewer.columns()[-1][:2] == ("Imagens", ["dock.ppm", "foto.ppm"]),
+        "the folder with the file",
+    )
+    assert selected(viewer, "Casa") == ["Imagens"]
 
 
 def test_trash_of_the_selected_folder_and_undo(viewer, tree):
@@ -270,7 +507,9 @@ def test_duplicate_of_the_selected_folder_is_its_sibling(viewer, tree):
     viewer.click(viewer.find(Role.MENU, "Edit"))
     time.sleep(0.4)
     viewer.click(viewer.find(Role.MENU_ITEM, "Duplicate"))
-    created = wait_for(lambda: set(os.listdir(tree / "Projetos/BigWM")) - before, "the duplicate")
+    created = wait_for(
+        lambda: set(os.listdir(tree / "Projetos/BigWM")) - before, "the duplicate"
+    )
     assert len(created) == 1
     assert not any(path.is_dir() for path in (tree / "Projetos/BigWM/Temas").iterdir())
 
@@ -278,7 +517,13 @@ def test_duplicate_of_the_selected_folder_is_its_sibling(viewer, tree):
 def test_external_rename_and_removal_leave_a_usable_window(viewer, tree):
     viewer.start(tree / "Projetos/BigWM/Temas")
     (tree / "Projetos/BigWM/Temas").rename(tree / "Projetos/BigWM/Estilos")
-    wait_for(lambda: "Estilos" in names(viewer, "BigWM") and "Temas" not in names(viewer, "BigWM"), "the new name")
+    wait_for(
+        lambda: (
+            "Estilos" in names(viewer, "BigWM")
+            and "Temas" not in names(viewer, "BigWM")
+        ),
+        "the new name",
+    )
     viewer.click(viewer.file("BigWM", "Ícones"))
     wait_for(lambda: names(viewer, "Ícones") is not None, "another folder")
     shutil.rmtree(tree / "Projetos/BigWM/Ícones")
@@ -306,7 +551,10 @@ def test_views_keep_the_folder_and_the_selection(viewer, tree):
     for key in ("ctrl+1", "ctrl+2", "ctrl+3", "ctrl+4"):
         viewer.key(key)
         time.sleep(0.4)
-        wait_for(lambda: viewer.path()[-2:] == ["Ícones", "dock.ppm"], f"the selection after {key}")
+        wait_for(
+            lambda: viewer.path()[-2:] == ["Ícones", "dock.ppm"],
+            f"the selection after {key}",
+        )
     assert selected(viewer, "Ícones") == ["dock.ppm"]
 
 
@@ -316,12 +564,17 @@ def test_tabs_and_panes_are_independent(viewer, tree):
     wait_for(lambda: len(viewer.find_all(Role.SCROLL_PANE, "Path")) == 2, "two paths")
     assert len(viewer.find_all(name="Shelf")) == 1
     viewer.click(viewer.tile("BigWM"))
-    wait_for(lambda: sorted((viewer.path(0)[-1], viewer.path(1)[-1])) == ["BigWM", "Ícones"], "one pane moved")
+    wait_for(
+        lambda: sorted((viewer.path(0)[-1], viewer.path(1)[-1])) == ["BigWM", "Ícones"],
+        "one pane moved",
+    )
     viewer.key("F3")
     wait_for(lambda: len(viewer.find_all(Role.SCROLL_PANE, "Path")) == 1, "one path")
     folder = viewer.path()[-1]
     viewer.key("ctrl+t")
-    wait_for(lambda: len(viewer.find_all(Role.PAGE_TAB, visible=False)) == 2, "two tabs")
+    wait_for(
+        lambda: len(viewer.find_all(Role.PAGE_TAB, visible=False)) == 2, "two tabs"
+    )
     viewer.click(viewer.tile("Projetos"))
     wait_for(lambda: viewer.path()[-1] == "Projetos", "the new tab moved")
     viewer.key("ctrl+w")
@@ -346,11 +599,16 @@ def test_location_is_typed_and_escape_leaves(viewer, tree):
 
 
 def contents(folder):
-    return {entry.name: entry.read_bytes() for entry in folder.iterdir() if entry.is_file()}
+    return {
+        entry.name: entry.read_bytes() for entry in folder.iterdir() if entry.is_file()
+    }
 
 
 def test_hard_names_are_copied_trashed_and_restored(viewer, tree):
-    source, target = tree / "Projetos/BigWM/Nomes difíceis", tree / "Projetos/BigWM/Vazia"
+    source, target = (
+        tree / "Projetos/BigWM/Nomes difíceis",
+        tree / "Projetos/BigWM/Vazia",
+    )
     before = contents(source)
     viewer.start(source)
     viewer.click(viewer.file("Nomes difíceis", "com espaço.txt"))
@@ -388,7 +646,10 @@ def test_a_collision_asks_before_replacing(viewer, tree):
     wait_for(lambda: len(viewer.frames()) == 1, "the question answered")
     assert contents(folder / "Vazia") == {"clip.ppm": b"mine"}
     paste_and_answer("Replace")
-    wait_for(lambda: contents(folder / "Vazia") == {"clip.ppm": original}, "the file replaced")
+    wait_for(
+        lambda: contents(folder / "Vazia") == {"clip.ppm": original},
+        "the file replaced",
+    )
     assert (folder / "Ícones/clip.ppm").read_bytes() == original
 
 
@@ -419,12 +680,7 @@ def test_many_files_open_only_after_a_question(viewer, tree):
     folder.mkdir()
     for number in range(9):
         (folder / f"{number}.txt").write_text("text\n")
-    applications = HOME / ".local/share/applications"
-    applications.mkdir(parents=True, exist_ok=True)
-    opened = tree.parent / "opened"
-    (applications / "reader.desktop").write_text(
-        f"[Desktop Entry]\nType=Application\nName=Reader\nExec=sh -c 'echo $# >{opened}' reader %F\nMimeType=text/plain;\n")
-    (applications / "mimeapps.list").write_text("[Default Applications]\ntext/plain=reader.desktop\n")
+    opened = opener(tree)
 
     viewer.start(folder)
     viewer.click(viewer.file("Vários", "0.txt"))
@@ -436,7 +692,9 @@ def test_many_files_open_only_after_a_question(viewer, tree):
     assert not opened.exists()
     viewer.key("Return")
     viewer.press(viewer.find(Role.PUSH_BUTTON, "Open"))
-    wait_for(lambda: opened.exists() and opened.read_text() == "9\n", "the files opened")
+    wait_for(
+        lambda: opened.exists() and opened.read_text() == "9\n", "the files opened"
+    )
 
 
 def test_files_dragged_to_the_other_pane(viewer, tree):
@@ -444,9 +702,14 @@ def test_files_dragged_to_the_other_pane(viewer, tree):
     viewer.key("F3")
     wait_for(lambda: len(viewer.find_all(Role.SCROLL_PANE, "Path")) == 2, "two panes")
     viewer.click(viewer.tile("BigWM"))
-    wait_for(lambda: len(viewer.find_all(name="menu.ppm")) == 1, "one pane in the parent")
+    wait_for(
+        lambda: len(viewer.find_all(name="menu.ppm")) == 1, "one pane in the parent"
+    )
     time.sleep(0.5)  # the columns come to rest
-    viewer.drag(viewer.find(name="menu.ppm"), viewer.find_all(name="Vazia")[-1 if viewer.path(1)[-1] == "BigWM" else 0])
+    viewer.drag(
+        viewer.find(name="menu.ppm"),
+        viewer.find_all(name="Vazia")[-1 if viewer.path(1)[-1] == "BigWM" else 0],
+    )
     wait_for((tree / "Projetos/BigWM/Vazia/menu.ppm").is_file, "the file moved")
     assert not (tree / "Projetos/BigWM/Ícones/menu.ppm").exists()
 
@@ -456,7 +719,9 @@ def test_the_main_task_by_keyboard(viewer, tree, theme):
     viewer.environment = dict(viewer.environment, GTK_THEME=theme)
     viewer.start(tree / "Projetos")
     viewer.key("Right", "Right")
-    wait_for(lambda: viewer.path()[-1] == "Ícones", "the first folder of the first folder")
+    wait_for(
+        lambda: viewer.path()[-1] == "Ícones", "the first folder of the first folder"
+    )
     viewer.key("Down")
     wait_for(lambda: viewer.path()[-1] == "Nomes difíceis", "the folder below")
     viewer.key("ctrl+shift+n")
@@ -472,9 +737,22 @@ def test_the_main_task_by_keyboard(viewer, tree, theme):
 
 def test_thunar_and_the_viewer_live_together(viewer, tree):
     def owner(name):
-        reply = subprocess.run(["busctl", "--user", "call", "org.freedesktop.DBus", "/org/freedesktop/DBus",
-                                "org.freedesktop.DBus", "GetConnectionUnixProcessID", "s", name],
-                               capture_output=True, text=True, check=False).stdout.split()
+        reply = subprocess.run(
+            [
+                "busctl",
+                "--user",
+                "call",
+                "org.freedesktop.DBus",
+                "/org/freedesktop/DBus",
+                "org.freedesktop.DBus",
+                "GetConnectionUnixProcessID",
+                "s",
+                name,
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        ).stdout.split()
         return int(reply[1]) if reply else None
 
     environment = dict(viewer.environment)
@@ -483,11 +761,19 @@ def test_thunar_and_the_viewer_live_together(viewer, tree):
     for thunar_first in (True, False):
         if not thunar_first:
             viewer.start(tree)
-        thunar = subprocess.Popen(["/usr/bin/thunar", tree], env=environment, stderr=subprocess.DEVNULL)
+        thunar = subprocess.Popen(
+            ["/usr/bin/thunar", tree], env=environment, stderr=subprocess.DEVNULL
+        )
         try:
-            wait_for(lambda pid=thunar.pid: owner("org.xfce.Thunar") == pid, "the name of Thunar", 20)
+            wait_for(
+                lambda pid=thunar.pid: owner("org.xfce.Thunar") == pid,
+                "the name of Thunar",
+                20,
+            )
             # its window takes the focus when it appears
-            wait_for(lambda: len(viewer.frames("Thunar")) > 0, "the window of Thunar", 20)
+            wait_for(
+                lambda: len(viewer.frames("Thunar")) > 0, "the window of Thunar", 20
+            )
             if thunar_first:
                 viewer.start(tree)
             assert viewer.process.poll() is None and thunar.poll() is None
@@ -505,7 +791,9 @@ def test_thunar_and_the_viewer_live_together(viewer, tree):
 
 
 def frame(viewer, title):
-    return next((node for node in viewer.frames() if node.get_name().startswith(title)), None)
+    return next(
+        (node for node in viewer.frames() if node.get_name().startswith(title)), None
+    )
 
 
 def test_inspector_follows_the_selection(viewer, tree):
@@ -529,13 +817,18 @@ def test_folder_opens_as_the_root_of_a_window(viewer, tree):
     viewer.click(viewer.file("Projetos", "BigWM"), button=3)
     viewer.click(viewer.find(Role.MENU_ITEM, "Open as Root of a new Window"))
     wait_for(lambda: len(viewer.frames()) == 2, "the new window")
-    wait_for(lambda: ["BigWM"] in (viewer.path(0), viewer.path(1)), "the path from the root")
+    wait_for(
+        lambda: ["BigWM"] in (viewer.path(0), viewer.path(1)), "the path from the root"
+    )
     rooted = 0 if viewer.path(0) == ["BigWM"] else 1
     assert [column[0] for column in viewer.columns(rooted)] == ["BigWM"]
     assert viewer.path(1 - rooted)[-3:] == ["Casa", "Projetos", "BigWM"]
     # the root is a state of the view, kept by the other ways to list files
     viewer.key("ctrl+1")
-    wait_for(lambda: len(viewer.find_all(Role.DIRECTORY_PANE, "Columns view")) == 1, "the icons")
+    wait_for(
+        lambda: len(viewer.find_all(Role.DIRECTORY_PANE, "Columns view")) == 1,
+        "the icons",
+    )
     assert ["BigWM"] in (viewer.path(0), viewer.path(1))
 
 
@@ -543,19 +836,29 @@ def test_folders_of_the_desktop_open_here_until_unchecked(viewer, tree):
     choice = HOME / ".config/windowmaker-mimeapps.list"
     choice.unlink(missing_ok=True)
     # xdg-mime ignores an entry whose program is not in the PATH
-    viewer.environment = dict(viewer.environment, XDG_CURRENT_DESKTOP="WindowMaker",
-                              PATH=f"{ROOT}/usr/bin:/usr/bin")
+    viewer.environment = dict(
+        viewer.environment,
+        XDG_CURRENT_DESKTOP="WindowMaker",
+        PATH=f"{ROOT}/usr/bin:/usr/bin",
+    )
 
     def query():
-        return subprocess.run(["xdg-mime", "query", "default", "inode/directory"], env=viewer.environment,
-                              capture_output=True, text=True, check=True).stdout.strip()
+        return subprocess.run(
+            ["xdg-mime", "query", "default", "inode/directory"],
+            env=viewer.environment,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
 
     before = query()
     viewer.start(tree)
     viewer.click(viewer.find(Role.MENU, "Edit"))
     viewer.click(viewer.find(Role.MENU_ITEM, "Preferences..."))
     viewer.click(viewer.find(Role.PAGE_TAB, "Behavior"))
-    check = viewer.find(Role.CHECK_BOX, "Open folders of this desktop with Big WM FileViewer")
+    check = viewer.find(
+        Role.CHECK_BOX, "Open folders of this desktop with Big WM FileViewer"
+    )
     viewer.click(check)
     wait_for(choice.exists, "the saved choice")
     assert query() == "big-wm-fileviewer.desktop"
@@ -563,10 +866,20 @@ def test_folders_of_the_desktop_open_here_until_unchecked(viewer, tree):
     wait_for(lambda: not choice.exists(), "the choice removed")
     assert query() == before
 
-    choice.write_text("# mine\n[Default Applications]\ntext/plain=a.desktop;\ninode/directory=b.desktop;c.desktop;\n")
+    choice.write_text(
+        "# mine\n[Default Applications]\ntext/plain=a.desktop;\ninode/directory=b.desktop;c.desktop;\n"
+    )
     viewer.click(check)
-    wait_for(lambda: "big-wm-fileviewer.desktop;b.desktop;c.desktop;" in choice.read_text(), "the choice before the others")
+    wait_for(
+        lambda: "big-wm-fileviewer.desktop;b.desktop;c.desktop;" in choice.read_text(),
+        "the choice before the others",
+    )
     viewer.click(check)
-    wait_for(lambda: choice.read_text() == "# mine\n[Default Applications]\ntext/plain=a.desktop;\ninode/directory=b.desktop;c.desktop;\n",
-             "the list as it was")
+    wait_for(
+        lambda: (
+            choice.read_text()
+            == "# mine\n[Default Applications]\ntext/plain=a.desktop;\ninode/directory=b.desktop;c.desktop;\n"
+        ),
+        "the list as it was",
+    )
     choice.unlink()

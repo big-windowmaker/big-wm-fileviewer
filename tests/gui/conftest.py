@@ -70,16 +70,27 @@ class Viewer:
     def start(self, *arguments, size=(900, 560)):
         with self.log.open("a") as log:
             self.process = subprocess.Popen(
-                [PROGRAM, *arguments], env=self.environment, cwd=self.home, stdout=log, stderr=log)
+                [PROGRAM, *arguments],
+                env=self.environment,
+                cwd=self.home,
+                stdout=log,
+                stderr=log,
+            )
         wait_for(self.frames, "the window", 30)
         if WAYLAND:
             # a client only knows positions inside its window: fill the screen with it
             _, _, width, height = self.box(self.frames()[0])
-            for _ in range(5):  # the compositor takes no key before the window has the focus
+            for _ in range(
+                5
+            ):  # the compositor takes no key before the window has the focus
                 time.sleep(0.5)
                 xdotool("key", "alt+F11")
                 try:
-                    wait_for(lambda: self.box(self.frames()[0])[2:] > (width, height), "the full screen", 2)
+                    wait_for(
+                        lambda: self.box(self.frames()[0])[2:] > (width, height),
+                        "the full screen",
+                        2,
+                    )
                     break
                 except AssertionError:
                     continue
@@ -88,7 +99,18 @@ class Viewer:
             time.sleep(0.3)
             return self
         window = self.window()
-        xdotool("windowmove", window, 60, 40, "windowsize", window, *size, "windowactivate", "--sync", window)
+        xdotool(
+            "windowmove",
+            window,
+            60,
+            40,
+            "windowsize",
+            window,
+            *size,
+            "windowactivate",
+            "--sync",
+            window,
+        )
         time.sleep(0.4)
         return self
 
@@ -103,14 +125,21 @@ class Viewer:
         return self.start(*arguments)
 
     def window(self):
-        found = subprocess.run(["xdotool", "search", "--onlyvisible", "--class", "big-wm-fileviewer"],
-                               capture_output=True, text=True, check=False).stdout.split()
+        found = subprocess.run(
+            ["xdotool", "search", "--onlyvisible", "--class", "big-wm-fileviewer"],
+            capture_output=True,
+            text=True,
+            check=False,
+        ).stdout.split()
         return found[-1]
 
     def complaints(self):
         text = self.log.read_text(errors="replace") if self.log.exists() else ""
-        return [line for line in text.splitlines()
-                if "CRITICAL" in line or "Gtk-WARNING" in line or "assertion" in line]
+        return [
+            line
+            for line in text.splitlines()
+            if "CRITICAL" in line or "Gtk-WARNING" in line or "assertion" in line
+        ]
 
     # what is shown
 
@@ -128,15 +157,22 @@ class Viewer:
         if application is None:
             return []
         application.clear_cache()
-        return [application.get_child_at_index(n) for n in range(application.get_child_count())]
+        return [
+            application.get_child_at_index(n)
+            for n in range(application.get_child_count())
+        ]
 
     def find_all(self, role=None, name=None, within=None, visible=True):
         def read():
             roots = [within] if within is not None else self.frames()
-            return [node for root in roots for node in walk(root)
-                    if (role is None or node.get_role() == role)
-                    and (name is None or node.get_name() == name)
-                    and (not visible or showing(node))]
+            return [
+                node
+                for root in roots
+                for node in walk(root)
+                if (role is None or node.get_role() == role)
+                and (name is None or node.get_name() == name)
+                and (not visible or showing(node))
+            ]
 
         for _ in range(4):
             try:
@@ -146,7 +182,10 @@ class Viewer:
         return read()
 
     def find(self, role=None, name=None, within=None):
-        return wait_for(lambda: next(iter(self.find_all(role, name, within)), None), f"{role} {name!r}")
+        return wait_for(
+            lambda: next(iter(self.find_all(role, name, within)), None),
+            f"{role} {name!r}",
+        )
 
     def title(self):
         return self.frames()[0].get_name()
@@ -154,13 +193,22 @@ class Viewer:
     def path(self, nth=0):
         """The names in the icon path."""
         paths = self.find_all(Role.SCROLL_PANE, "Path")
-        return [node.get_name() for node in self.find_all(Role.TOGGLE_BUTTON, within=paths[nth], visible=False)]
+        return [
+            node.get_name()
+            for node in self.find_all(
+                Role.TOGGLE_BUTTON, within=paths[nth], visible=False
+            )
+        ]
 
     def columns(self, nth=0):
         """(folder, [names], [selected names]) for each column."""
+
         def read():
             view = self.find_all(Role.DIRECTORY_PANE, "Columns view")[nth]
-            return [(table.get_name(), *self.rows(table)) for table in self.find_all(Role.TREE_TABLE, within=view, visible=False)]
+            return [
+                (table.get_name(), *self.rows(table))
+                for table in self.find_all(Role.TREE_TABLE, within=view, visible=False)
+            ]
 
         return wait_for(read, "the columns")
 
@@ -171,7 +219,10 @@ class Viewer:
             row = table.get_child_at_index(index)
             if row is None:  # the rows changed while they were read
                 return [], []
-            cells = [row, *(row.get_child_at_index(n) for n in range(row.get_child_count()))]
+            cells = [
+                row,
+                *(row.get_child_at_index(n) for n in range(row.get_child_count())),
+            ]
             name = next((cell.get_name() for cell in cells if cell.get_name()), None)
             if name is None:
                 continue
@@ -184,7 +235,10 @@ class Viewer:
         """Names of the favorites, from left to right."""
         shelf = self.find(name="Shelf")
         tiles = self.find_all(Role.TOGGLE_BUTTON, within=shelf)
-        return [tile.get_name() for tile in sorted(tiles, key=lambda tile: self.box(tile)[:2])]
+        return [
+            tile.get_name()
+            for tile in sorted(tiles, key=lambda tile: self.box(tile)[:2])
+        ]
 
     # pointer and keys
 
@@ -203,8 +257,17 @@ class Viewer:
     def file(self, folder, name):
         """The row of a file in the column of a folder."""
         table = self.find(Role.TREE_TABLE, folder)
-        return wait_for(lambda: next((cell for cell in self.find_all(name=name, within=table)
-                                      if self.box(cell)[1] >= 0), None), f"{name!r} in {folder!r}")
+        return wait_for(
+            lambda: next(
+                (
+                    cell
+                    for cell in self.find_all(name=name, within=table)
+                    if self.box(cell)[1] >= 0
+                ),
+                None,
+            ),
+            f"{name!r} in {folder!r}",
+        )
 
     def click(self, target, button=1, modifier=None, count=1):
         if WAYLAND and not isinstance(target, tuple) and self.act(target):
@@ -229,9 +292,18 @@ class Viewer:
     def act(target):
         """Menus and dialogs have a place on the screen that only a Wayland compositor knows."""
         if target.get_role() == Role.PAGE_TAB:
-            target.get_parent().get_selection_iface().select_child(target.get_index_in_parent())
-        elif target.get_role() in (Role.MENU_ITEM, Role.CHECK_MENU_ITEM, Role.CHECK_BOX):
-            assert target.get_action_iface().do_action(0), f"{target.get_name()!r} refused the click"
+            target.get_parent().get_selection_iface().select_child(
+                target.get_index_in_parent()
+            )
+        elif target.get_role() in (
+            Role.MENU_ITEM,
+            Role.CHECK_MENU_ITEM,
+            Role.RADIO_MENU_ITEM,
+            Role.CHECK_BOX,
+        ):
+            assert target.get_action_iface().do_action(0), (
+                f"{target.get_name()!r} refused the click"
+            )
         else:
             return False
         time.sleep(0.15)
@@ -247,7 +319,9 @@ class Viewer:
         if modifier:
             xdotool("keydown", modifier)
         for step in range(1, 11):
-            xdotool("mousemove", x + (to_x - x) * step // 10, y + (to_y - y) * step // 10)
+            xdotool(
+                "mousemove", x + (to_x - x) * step // 10, y + (to_y - y) * step // 10
+            )
             time.sleep(0.03)
         self.frames()  # answers once the program has seen the drag begin
         time.sleep(hover)
@@ -280,7 +354,9 @@ def pytest_runtest_makereport(item, call):
     report = yield
     directory = os.environ.get("FILEVIEWER_CAPTURES")
     if directory and report.when == "call" and report.failed:
-        subprocess.run(["import", "-window", "root", f"{directory}/{item.name}.png"], check=False)
+        subprocess.run(
+            ["import", "-window", "root", f"{directory}/{item.name}.png"], check=False
+        )
     return report
 
 
@@ -289,10 +365,12 @@ def session_environment():
     home = Path(os.environ["HOME"])
     data = home / ".local/share"
     data.mkdir(parents=True, exist_ok=True)
-    return dict(os.environ,
-                XDG_DATA_DIRS=f"{ROOT}/usr/share:/usr/share",
-                XDG_CONFIG_DIRS=f"{ROOT}/etc/xdg:/etc/xdg",
-                LD_LIBRARY_PATH=f"{ROOT}/usr/lib")
+    return dict(
+        os.environ,
+        XDG_DATA_DIRS=f"{ROOT}/usr/share:/usr/share",
+        XDG_CONFIG_DIRS=f"{ROOT}/etc/xdg:/etc/xdg",
+        LD_LIBRARY_PATH=f"{ROOT}/usr/lib",
+    )
 
 
 @pytest.fixture
@@ -313,7 +391,11 @@ def viewer(session_environment, tree):
     home = Path(os.environ["HOME"])
     shutil.rmtree(home / ".config/big-wm-fileviewer", ignore_errors=True)
     shutil.rmtree(home / ".local/share/Trash", ignore_errors=True)
-    subprocess.run(["xfconf-query", "-c", CHANNEL, "-p", "/", "-r", "-R"], check=False, stderr=subprocess.DEVNULL)
+    subprocess.run(
+        ["xfconf-query", "-c", CHANNEL, "-p", "/", "-r", "-R"],
+        check=False,
+        stderr=subprocess.DEVNULL,
+    )
     (home / "viewer.log").unlink(missing_ok=True)
     viewer = Viewer(session_environment, home)
     yield viewer
