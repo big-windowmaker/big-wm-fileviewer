@@ -19,7 +19,8 @@ if [[ -z $DISPLAY ]]; then
 	read -r number <&3
 	DISPLAY=:$number
 fi
-trap '[[ -z ${server:-} ]] || kill "$server" 2>/dev/null; rm -rf "$session"' EXIT
+# the services of the bus save their state as they leave, after the bus is gone
+trap '[[ -z ${server:-} ]] || kill "$server" 2>/dev/null; rm -rf "$session" 2>/dev/null || { sleep 1; rm -rf "$session"; }' EXIT
 sed '/^    Autostart = (/,/);/d' /etc/xdg/wlmaker/Config.plist >"$HOME/wlmaker.plist"
 dbus-run-session -- bash -c '
 WLR_BACKENDS=x11 WLR_RENDERER=pixman wlmaker --log_to_stderr --config_file "$HOME/wlmaker.plist" \

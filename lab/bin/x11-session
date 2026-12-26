@@ -22,7 +22,8 @@ exec 3< <(exec "${command[@]}" -displayfd 1 -noreset -nolisten tcp 2>/dev/null)
 server=$!
 read -r number <&3
 export DISPLAY=:$number
-trap 'kill "$server" 2>/dev/null; rm -rf "$session"' EXIT
+# the services of the bus save their state as they leave, after the bus is gone
+trap 'kill "$server" 2>/dev/null; rm -rf "$session" 2>/dev/null || { sleep 1; rm -rf "$session"; }' EXIT
 dbus-run-session -- bash -c '
 if [[ ${WM:-wmaker} != none ]]; then
 	wmaker.inst >/dev/null 2>&1 || true
