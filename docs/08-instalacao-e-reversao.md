@@ -2,7 +2,12 @@
 
 ## Instalar
 
-O pacote ainda não está no repositório `[big-wm]`. Baixe-o dos artefatos do CI ou gere-o:
+O pacote ainda não está no repositório `[big-wm]`. Baixe-o dos
+[Releases](https://github.com/big-windowmaker/big-wm-fileviewer/releases/latest), confira com `sha256sum -c SHA256SUMS` e
+instale com `sudo pacman -U`. O passo a passo, com o repositório e as dependências, está no
+[README](../README.md#-instalar).
+
+Para gerá-lo do clone:
 
 ```sh
 cd packaging
@@ -10,7 +15,7 @@ FILEVIEWER_SOURCE="git+file://$PWD/..#commit=$(git rev-parse HEAD)" makepkg -s
 sudo pacman -U big-wm-fileviewer-*.pkg.tar.zst
 ```
 
-Precisa de `thunar` 4.21.8 ou mais novo (`thunar-git` do Big serve). O Thunar continua instalado e padrão.
+Precisa de `thunar` e `libxfce4ui` 4.21.8 ou mais novos, que vêm do `[big-wm]`. O Thunar continua instalado e padrão.
 
 Abra pelo menu **Aplicativos**, ou:
 

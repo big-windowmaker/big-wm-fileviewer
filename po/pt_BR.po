@@ -5427,5 +5427,14 @@ msgstr "configurações;preferências;configurar;miniaturas;tamanho de arquivo;f
 msgid "The classic File Viewer for Big WindowMaker"
 msgstr "O File Viewer clássico para o Big WindowMaker"
 
+msgid "The shelf, the icon path and the columns"
+msgstr "A prateleira, o caminho em ícones e as colunas"
+
+msgid "The dark style"
+msgstr "O estilo escuro"
+
+msgid "The embedded terminal follows the folder"
+msgstr "O terminal embutido acompanha a pasta"
+
 msgid "A file manager with the shelf, the icon path and the browser columns of the NeXTSTEP File Viewer, built on the file operations, tabs and extensions of Thunar."
 msgstr "Um gerenciador de arquivos com a prateleira, o caminho em ícones e as colunas do File Viewer do NeXTSTEP, feito sobre as operações de arquivos, abas e extensões do Thunar."
