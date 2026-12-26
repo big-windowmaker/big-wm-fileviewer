@@ -1,6 +1,12 @@
 /* The look of the File Viewer window. The colors come from light.css or
  * dark.css, which import this file. */
 
+/* the fades of the theme redraw for 300 ms at each change of focus or state */
+.thunar,
+.thunar * {
+  transition: none;
+}
+
 .thunar,
 .thunar notebook,
 .thunar notebook > stack,
