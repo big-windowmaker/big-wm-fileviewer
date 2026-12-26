@@ -293,6 +293,38 @@ def test_zoom_changes_all_the_columns(viewer, tree):
     wait_for(lambda: heights() == before, "the usual rows")
 
 
+def test_terminal_follows_the_folder_and_leads_it(viewer, tree):
+    folder = tree / "Projetos/BigWM"
+    # what a shell with VTE support prints at each prompt
+    (HOME / "prompt").write_text(
+        r"""PROMPT_COMMAND='printf "\033]7;file://%s\007" "$PWD"'"""
+    )
+    viewer.start(folder, size=(900, 600))
+    viewer.key("F4")
+    terminal = viewer.find(Role.TERMINAL)
+
+    def run(command):
+        viewer.click(terminal)
+        viewer.type(command)
+        viewer.key("Return")
+
+    run(". $HOME/prompt")
+    run("touch um")
+    wait_for((folder / "um").is_file, "the shell in the folder")
+    _, y, _, height = viewer.box(viewer.find(Role.TREE_TABLE, "BigWM"))
+    assert height > 100 and y + height <= viewer.box(terminal)[1]
+
+    viewer.click(viewer.file("BigWM", "Temas"))
+    time.sleep(0.5)
+    run("touch dois")
+    wait_for((folder / "Temas/dois").is_file, "the shell in the other folder")
+    run("cd ../Vazia")
+    wait_for(lambda: viewer.path()[-1] == "Vazia", "the window in the folder")
+
+    viewer.key("F4")
+    wait_for(lambda: not viewer.find_all(Role.TERMINAL), "the terminal closed")
+
+
 @pytest.mark.skipif(
     WAYLAND,
     reason="the X11 backend of the nested wlmaker drops the side buttons of the mouse",

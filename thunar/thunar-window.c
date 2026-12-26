@@ -3078,23 +3078,23 @@ thunar_window_create_view (ThunarWindow *window,
 #ifdef HAVE_VTE
 /* VTE widgets treat their initial size as their minimum size. To allow resizing to
  * a smaller height, we must let VTE initialize with its natural minimum height and then
- * programmatically set the paned position to the user's saved height. */
+ * programmatically set the paned position to the user's saved height. That waits for
+ * the terminal to be shown, since the window may be resized while it is hidden. */
 static void
-_set_initial_terminal_height (GtkWidget *paned, GtkAllocation *allocation, gpointer user_data)
+_set_initial_terminal_height (GtkWidget     *paned,
+                              GtkAllocation *allocation,
+                              GtkWidget     *terminal)
 {
-  int saved_height = GPOINTER_TO_INT (user_data);
-  int position;
+  g_autoptr (ThunarPreferences) preferences = NULL;
+  gint height;
 
-  /* Ensure we only set the position if the allocated space is sufficient. */
-  if (allocation->height > saved_height)
-    {
-      /* Calculate the separator position from the top of the paned widget. */
-      position = allocation->height - saved_height;
-      gtk_paned_set_position (GTK_PANED (paned), position);
+  if (!gtk_widget_get_visible (terminal))
+    return;
 
-      /* Disconnect this handler to ensure it only runs once. */
-      g_signal_handlers_disconnect_by_func (paned, G_CALLBACK (_set_initial_terminal_height), user_data);
-    }
+  preferences = thunar_preferences_get ();
+  g_object_get (preferences, "terminal-height", &height, NULL);
+  g_signal_handlers_disconnect_by_func (paned, G_CALLBACK (_set_initial_terminal_height), terminal);
+  gtk_paned_set_position (GTK_PANED (paned), MAX (allocation->height - height, 0));
 }
 #endif
 
@@ -3141,7 +3141,6 @@ thunar_window_notebook_insert_page (ThunarWindow *window,
   GtkWidget *icon_path;
 #ifdef HAVE_VTE
   ThunarTerminalWidget *terminal;
-  int                   saved_height;
   gboolean              terminal_visible;
 #endif
 
@@ -3184,7 +3183,7 @@ thunar_window_notebook_insert_page (ThunarWindow *window,
   /* Create tab content - always use paned container */
   tab_content_paned = gtk_paned_new (GTK_ORIENTATION_VERTICAL);
   view_box = gtk_box_new (GTK_ORIENTATION_VERTICAL, AREA_MARGIN);
-  gtk_paned_pack1 (GTK_PANED (tab_content_paned), view_box, TRUE, TRUE);
+  gtk_paned_pack1 (GTK_PANED (tab_content_paned), view_box, TRUE, FALSE);
 
   icon_path = thunar_icon_path_new ();
   thunar_icon_path_set_view (THUNAR_ICON_PATH (icon_path), THUNAR_STANDARD_VIEW (view));
@@ -3199,12 +3198,7 @@ thunar_window_notebook_insert_page (ThunarWindow *window,
   /* Prevent the terminal from being shown by gtk_widget_show_all() */
   gtk_widget_set_no_show_all (GTK_WIDGET (terminal), TRUE);
   gtk_paned_pack2 (GTK_PANED (tab_content_paned), GTK_WIDGET (terminal), FALSE, FALSE);
-
-  /* Read saved height for initial positioning */
-  saved_height = THUNAR_TERMINAL_MIN_TERMINAL_HEIGHT;
-  g_object_get (thunar_preferences_get (), "terminal-height", &saved_height, NULL);
-  if (saved_height <= THUNAR_TERMINAL_MIN_TERMINAL_HEIGHT)
-    saved_height = THUNAR_TERMINAL_MIN_TERMINAL_HEIGHT;
+  g_object_set (terminal, "margin-start", AREA_MARGIN, "margin-end", AREA_MARGIN, "margin-bottom", AREA_MARGIN, NULL);
 #else
   /* Without VTE: Add placeholder widget */
   {
@@ -3233,9 +3227,7 @@ thunar_window_notebook_insert_page (ThunarWindow *window,
   thunar_window_notebook_update_view_for_page (window, position, view);
 
 #ifdef HAVE_VTE
-  /* Connect the one-shot handler to set the initial terminal height after layout. */
-  g_signal_connect (tab_content_paned, "size-allocate",
-                    G_CALLBACK (_set_initial_terminal_height), GINT_TO_POINTER (saved_height));
+  g_signal_connect (tab_content_paned, "size-allocate", G_CALLBACK (_set_initial_terminal_height), terminal);
 
   thunar_standard_view_set_terminal_widget (THUNAR_STANDARD_VIEW (view), terminal);
 
@@ -4156,6 +4148,7 @@ thunar_window_action_view_terminal (ThunarWindow *window,
                                     GtkWidget    *menu_item)
 {
   ThunarTerminalWidget *current_terminal;
+  GtkWidget            *paned;
   gboolean              is_visible, should_be_visible;
 
   _thunar_return_val_if_fail (THUNAR_IS_WINDOW (window), FALSE);
@@ -4171,7 +4164,12 @@ thunar_window_action_view_terminal (ThunarWindow *window,
   g_object_set (window->preferences, "terminal-visible", should_be_visible, NULL);
 
   if (should_be_visible)
-    gtk_widget_show (GTK_WIDGET (current_terminal));
+    {
+      paned = gtk_widget_get_parent (GTK_WIDGET (current_terminal));
+      g_signal_handlers_disconnect_by_func (paned, G_CALLBACK (_set_initial_terminal_height), current_terminal);
+      g_signal_connect (paned, "size-allocate", G_CALLBACK (_set_initial_terminal_height), current_terminal);
+      gtk_widget_show (GTK_WIDGET (current_terminal));
+    }
   else
     {
       gtk_widget_hide (GTK_WIDGET (current_terminal));
