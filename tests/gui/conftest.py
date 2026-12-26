@@ -1,6 +1,6 @@
 """Drives the installed File Viewer as a person does: the pointer and the keys
 come from the X server, and what is shown is read from the accessibility tree.
-Runs inside lab/bin/x11-session; see lab/bin/gui-tests."""
+Runs inside lab/bin/x11-session or lab/bin/wayland-session; see lab/bin/gui-tests."""
 
 import os
 import shutil
@@ -19,6 +19,7 @@ ROOT = Path(os.environ["FILEVIEWER_ROOT"])
 PROGRAM = ROOT / "usr/bin/big-wm-fileviewer"
 CHANNEL = "big-wm-fileviewer"
 TIMEOUT = 8.0
+WAYLAND = os.environ.get("SESSION") == "wayland"
 
 Role = Atspi.Role
 State = Atspi.StateType
@@ -71,6 +72,12 @@ class Viewer:
             self.process = subprocess.Popen(
                 [PROGRAM, *arguments], env=self.environment, cwd=self.home, stdout=log, stderr=log)
         wait_for(self.frames, "the window", 30)
+        if WAYLAND:
+            # a client only knows positions inside its window: fill the screen with it
+            time.sleep(0.5)
+            xdotool("key", "alt+F11")
+            time.sleep(0.6)
+            return self
         window = self.window()
         xdotool("windowmove", window, 60, 40, "windowsize", window, *size, "windowactivate", "--sync", window)
         time.sleep(0.4)
@@ -114,11 +121,19 @@ class Viewer:
         return [application.get_child_at_index(n) for n in range(application.get_child_count())]
 
     def find_all(self, role=None, name=None, within=None, visible=True):
-        roots = [within] if within is not None else self.frames()
-        return [node for root in roots for node in walk(root)
-                if (role is None or node.get_role() == role)
-                and (name is None or node.get_name() == name)
-                and (not visible or showing(node))]
+        def read():
+            roots = [within] if within is not None else self.frames()
+            return [node for root in roots for node in walk(root)
+                    if (role is None or node.get_role() == role)
+                    and (name is None or node.get_name() == name)
+                    and (not visible or showing(node))]
+
+        for _ in range(4):
+            try:
+                return read()
+            except GLib.Error:  # a widget went away during the walk
+                time.sleep(0.05)
+        return read()
 
     def find(self, role=None, name=None, within=None):
         return wait_for(lambda: next(iter(self.find_all(role, name, within)), None), f"{role} {name!r}")
@@ -182,6 +197,8 @@ class Viewer:
                                       if self.box(cell)[1] >= 0), None), f"{name!r} in {folder!r}")
 
     def click(self, target, button=1, modifier=None, count=1):
+        if WAYLAND and not isinstance(target, tuple) and self.act(target):
+            return
         x, y = target if isinstance(target, tuple) else self.center(target)
         xdotool("mousemove", x, y)
         time.sleep(0.05)
@@ -192,12 +209,24 @@ class Viewer:
             xdotool("keyup", modifier)
         time.sleep(0.15)
 
-    def drag(self, source, target, modifier=None, cancel=False, hover=0.3):
+    @staticmethod
+    def act(target):
+        """Menus and dialogs have a place on the screen that only a Wayland compositor knows."""
+        if target.get_role() == Role.PAGE_TAB:
+            target.get_parent().get_selection_iface().select_child(target.get_index_in_parent())
+        elif target.get_role() in (Role.MENU_ITEM, Role.CHECK_MENU_ITEM, Role.CHECK_BOX):
+            target.get_action_iface().do_action(0)
+        else:
+            return False
+        time.sleep(0.15)
+        return True
+
+    def drag(self, source, target, modifier=None, cancel=False, hover=0.3, button=1):
         x, y = source if isinstance(source, tuple) else self.center(source)
         to_x, to_y = target if isinstance(target, tuple) else self.center(target)
         xdotool("mousemove", x, y)
         time.sleep(0.15)
-        xdotool("mousedown", 1)
+        xdotool("mousedown", button)
         time.sleep(0.15)
         if modifier:
             xdotool("keydown", modifier)
@@ -208,7 +237,7 @@ class Viewer:
         if cancel:
             xdotool("key", "Escape")
             time.sleep(0.1)
-        xdotool("mouseup", 1)
+        xdotool("mouseup", button)
         if modifier:
             xdotool("keyup", modifier)
         time.sleep(0.3)

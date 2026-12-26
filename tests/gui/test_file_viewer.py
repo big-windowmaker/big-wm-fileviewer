@@ -6,7 +6,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from conftest import ROOT, Role, wait_for
+from conftest import ROOT, WAYLAND, Role, wait_for
 
 HOME = Path(os.environ["HOME"])
 SHELF = HOME / ".config/big-wm-fileviewer/shelf"
@@ -130,7 +130,13 @@ def test_favorites_are_placed_moved_and_removed_by_dragging(viewer, tree):
     assert viewer.shelf() == [HOME.name, "BigWM", "Temas"]
     assert abs(viewer.center(viewer.tile("Temas", "Shelf"))[0] - viewer.cell(5)[0]) < 3
 
-    viewer.drag(viewer.tile("Temas", "Shelf"), (1800, 1000))
+    if WAYLAND:  # there a drop on nothing and a cancelled drag look the same, and keep the favorite
+        viewer.drag(viewer.tile("Temas", "Shelf"), viewer.center(viewer.find(Role.MENU, "Help")))
+        assert viewer.shelf() == [HOME.name, "BigWM", "Temas"]
+        viewer.click(viewer.tile("Temas", "Shelf"), button=3)
+        viewer.click(viewer.find(Role.MENU_ITEM, "Remove from Shelf"))
+    else:
+        viewer.drag(viewer.tile("Temas", "Shelf"), (1800, 1000))
     wait_for(lambda: viewer.shelf() == [HOME.name, "BigWM"], "the favorite removed")
     assert (tree / "Projetos/BigWM/Temas/OPENSTEP.style").is_file()
 
@@ -142,8 +148,9 @@ def test_files_dropped_on_a_favorite_folder_move_there(viewer, tree):
     source, target = tree / "Projetos/BigWM/Ícones/dock.ppm", tree / "Projetos/BigWM/Temas/dock.ppm"
     content = source.read_bytes()
     viewer.click(viewer.file("Ícones", "dock.ppm"))
-    viewer.drag(viewer.file("Ícones", "dock.ppm"), viewer.tile("Temas", "Shelf"), cancel=True)
-    assert source.is_file() and not target.exists()
+    if not WAYLAND:  # wlmaker keeps the Escape
+        viewer.drag(viewer.file("Ícones", "dock.ppm"), viewer.tile("Temas", "Shelf"), cancel=True)
+        assert source.is_file() and not target.exists()
     viewer.drag(viewer.file("Ícones", "dock.ppm"), viewer.tile("Temas", "Shelf"))
     wait_for(lambda: target.is_file() and not source.exists(), "the file moved")
     assert target.read_bytes() == content
@@ -193,7 +200,12 @@ def test_copy_drop_on_another_column(viewer, tree):
     viewer.start(tree / "Projetos/BigWM/Ícones")
     # selecting the file moves the columns, so it comes before the drag
     viewer.click(viewer.file("Ícones", "clip.ppm"))
-    viewer.drag(viewer.file("Ícones", "clip.ppm"), viewer.file("BigWM", "Vazia"), modifier="ctrl", hover=0.1)
+    source, target = viewer.file("Ícones", "clip.ppm"), viewer.file("BigWM", "Vazia")
+    if WAYLAND:  # keys pressed during a drag stay with wlmaker; the right button asks
+        viewer.drag(source, target, button=3)
+        viewer.click(viewer.find(Role.MENU_ITEM, "Copy Here"))
+    else:
+        viewer.drag(source, target, modifier="ctrl", hover=0.1)
     copy = tree / "Projetos/BigWM/Vazia/clip.ppm"
     wait_for(copy.is_file, "the copy")
     assert (tree / "Projetos/BigWM/Ícones/clip.ppm").read_bytes() == copy.read_bytes()
@@ -302,7 +314,9 @@ def test_inspector_follows_the_selection(viewer, tree):
     viewer.click(viewer.file("Ícones", "dock.ppm"))
     viewer.key("ctrl+i")
     wait_for(lambda: frame(viewer, "dock.ppm - Inspector"), "the inspector")
-    # the keyboard stays with the files
+    # the keyboard stays with the files, except on Wayland, where it goes to every new window
+    if WAYLAND:
+        viewer.click(viewer.cell(3))
     viewer.key("Down")
     wait_for(lambda: frame(viewer, "gaveta.ppm - Inspector"), "the next file inspected")
     viewer.key("Delete")
