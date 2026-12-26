@@ -467,7 +467,7 @@ thunar_shelf_tile_key_press_event (ThunarShelf *shelf,
   gint             forward = gtk_widget_get_direction (tile) == GTK_TEXT_DIR_RTL ? -1 : 1;
   gint             offset = 0;
 
-  if (modifiers == 0 && (event->keyval == GDK_KEY_Delete || event->keyval == GDK_KEY_KP_Delete))
+  if (event->keyval == GDK_KEY_Delete || event->keyval == GDK_KEY_KP_Delete)
     {
       gtk_widget_child_focus (GTK_WIDGET (shelf->cells), GTK_DIR_TAB_BACKWARD);
       thunar_shelf_remove_tile (tile);
@@ -662,6 +662,24 @@ thunar_shelf_clear_drop (ThunarShelf *shelf)
 
 
 
+/* Tells the source whether the cell under the pointer takes what it drags */
+static void
+thunar_shelf_update_drop (ThunarShelf    *shelf,
+                          GdkDragContext *context,
+                          guint           timestamp)
+{
+  GdkDragAction actions = gdk_drag_context_get_actions (context);
+  GdkDragAction action = 0;
+
+  /* no action touches the files, a link says it best */
+  if (shelf->drop_locations != NULL && shelf->cells->drop_cell >= 0)
+    action = (actions & GDK_ACTION_LINK) != 0 ? GDK_ACTION_LINK : gdk_drag_context_get_suggested_action (context);
+
+  gdk_drag_status (context, action, timestamp);
+}
+
+
+
 /* The icon of the first dragged file. Files dragged inside of the file
  * manager are known already; others show an ordinary file. */
 static cairo_surface_t *
@@ -695,31 +713,19 @@ thunar_shelf_drag_motion (ThunarShelf    *shelf,
                           GtkWidget      *cells)
 {
   ThunarShelfItem *item = thunar_shelf_get_item (gtk_drag_get_source_widget (context));
-  ThunarShelfItem *occupant;
-  GdkDragAction    actions = gdk_drag_context_get_actions (context);
   gint             cell = thunar_shelf_cells_get_cell_at (shelf->cells, x, y);
 
   if (gtk_drag_dest_find_target (cells, context, NULL) == GDK_NONE)
     return FALSE;
 
-  if (shelf->drop_locations == NULL)
-    {
-      gtk_drag_get_data (cells, context, gdk_atom_intern_static_string ("text/uri-list"), timestamp);
-      gdk_drag_status (context, 0, timestamp);
-      return TRUE;
-    }
-
-  occupant = cell >= 0 ? thunar_shelf_model_get_item_at (shelf->model, cell) : NULL;
-  if (cell < 0 || (occupant != NULL && item == NULL))
-    {
-      thunar_shelf_cells_set_drop_cell (shelf->cells, -1);
-      gdk_drag_status (context, 0, timestamp);
-      return TRUE;
-    }
-
-  /* no action of these touches the files, a link says it best */
+  /* only a favorite changes places with another */
+  if (cell >= 0 && item == NULL && thunar_shelf_model_get_item_at (shelf->model, cell) != NULL)
+    cell = -1;
   thunar_shelf_cells_set_drop_cell (shelf->cells, cell);
-  gdk_drag_status (context, (actions & GDK_ACTION_LINK) != 0 ? GDK_ACTION_LINK : gdk_drag_context_get_suggested_action (context), timestamp);
+
+  if (shelf->drop_locations == NULL)
+    gtk_drag_get_data (cells, context, gdk_atom_intern_static_string ("text/uri-list"), timestamp);
+  thunar_shelf_update_drop (shelf, context, timestamp);
   return TRUE;
 }
 
@@ -770,6 +776,8 @@ thunar_shelf_drag_data_received (ThunarShelf      *shelf,
     {
       g_clear_pointer (&shelf->cells->drop_icon, cairo_surface_destroy);
       shelf->cells->drop_icon = thunar_shelf_load_drop_icon (shelf);
+      gtk_widget_queue_draw (cells);
+      thunar_shelf_update_drop (shelf, context, timestamp);
       return;
     }
 

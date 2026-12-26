@@ -745,6 +745,34 @@ thunar_location_button_drag_data_get (GtkWidget        *button,
 
 
 static void
+thunar_location_button_update_drop (ThunarLocationButton *location_button,
+                                    GdkDragContext       *context,
+                                    guint                 timestamp)
+{
+  ThunarFileIconState file_icon_state;
+  GdkDragAction       actions;
+
+  /* check whether we can drop into the buttons' folder */
+  actions = thunar_location_button_get_dest_actions (location_button, context, GTK_WIDGET (location_button), timestamp);
+
+  /* determine the new file icon state */
+  file_icon_state = (actions == 0) ? THUNAR_FILE_ICON_STATE_DEFAULT : THUNAR_FILE_ICON_STATE_DROP;
+
+  /* check if we need to update the user interface */
+  if (G_UNLIKELY (location_button->file_icon_state != file_icon_state))
+    {
+      /* apply the new icon state */
+      location_button->file_icon_state = file_icon_state;
+
+      /* update the user interface if we have a file */
+      if (G_LIKELY (location_button->file != NULL))
+        thunar_location_button_file_changed (location_button, location_button->file);
+    }
+}
+
+
+
+static void
 thunar_location_button_drag_data_received (GtkWidget        *button,
                                            GdkDragContext   *context,
                                            gint              x,
@@ -800,6 +828,11 @@ thunar_location_button_drag_data_received (GtkWidget        *button,
       /* disable the highlighting and release the drag data */
       thunar_location_button_drag_leave (button, context, timestamp);
     }
+  else
+    {
+      /* a pointer already at rest sends no further motion to answer */
+      thunar_location_button_update_drop (location_button, context, timestamp);
+    }
 }
 
 
@@ -849,8 +882,6 @@ thunar_location_button_drag_motion (GtkWidget      *button,
                                     gint            y,
                                     guint           timestamp)
 {
-  ThunarFileIconState   file_icon_state;
-  GdkDragAction         actions;
   GdkAtom               target;
   gint                  delay;
   ThunarLocationButton *location_button;
@@ -878,6 +909,10 @@ thunar_location_button_drag_motion (GtkWidget      *button,
   /* request the drop on-demand (if we don't have it already) */
   if (G_UNLIKELY (!location_button->drop_data_ready))
     {
+      /* tell GDK that it cannot drop here (yet!), before the data of a source
+       * in this process arrives within the request */
+      gdk_drag_status (context, 0, timestamp);
+
       /* check if we can handle that drag data (can only drop text/uri-list) */
       target = gtk_drag_dest_find_target (button, context, NULL);
       if (G_LIKELY (target == gdk_atom_intern_static_string ("text/uri-list")))
@@ -885,28 +920,10 @@ thunar_location_button_drag_motion (GtkWidget      *button,
           /* request the drop data from the source */
           gtk_drag_get_data (button, context, target, timestamp);
         }
-
-      /* tell GDK that it cannot drop here (yet!) */
-      gdk_drag_status (context, 0, timestamp);
     }
   else
     {
-      /* check whether we can drop into the buttons' folder */
-      actions = thunar_location_button_get_dest_actions (location_button, context, button, timestamp);
-
-      /* determine the new file icon state */
-      file_icon_state = (actions == 0) ? THUNAR_FILE_ICON_STATE_DEFAULT : THUNAR_FILE_ICON_STATE_DROP;
-
-      /* check if we need to update the user interface */
-      if (G_UNLIKELY (location_button->file_icon_state != file_icon_state))
-        {
-          /* apply the new icon state */
-          location_button->file_icon_state = file_icon_state;
-
-          /* update the user interface if we have a file */
-          if (G_LIKELY (location_button->file != NULL))
-            thunar_location_button_file_changed (location_button, location_button->file);
-        }
+      thunar_location_button_update_drop (location_button, context, timestamp);
     }
 
   return FALSE;
