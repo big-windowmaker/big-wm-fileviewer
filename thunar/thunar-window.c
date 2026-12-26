@@ -5606,7 +5606,7 @@ static gboolean
 thunar_window_action_about (ThunarWindow *window)
 {
   /* just popup the about dialog */
-  thunar_dialogs_show_about (GTK_WINDOW (window), PACKAGE_NAME,
+  thunar_dialogs_show_about (GTK_WINDOW (window), g_get_application_name (),
                              _("The File Viewer of NeXTSTEP and GWorkspace\n"
                                "for Big WindowMaker, built on Thunar."));
 

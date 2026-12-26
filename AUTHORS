@@ -1,3 +1,8 @@
+Big WM FileViewer (2026): the shelf, the icon path, the columns, the integration
+with Window Maker and wlmaker, and the other changes to Thunar:
+Rafael Ruscher <rruscher@gmail.com>
+
+Thunar, the base of this program:
 Benedikt Meurer <benny@xfce.org>
 Jannis Pohlmann <jannis@xfce.org>
 Jeffs Franks <jcfranks@xfce.org>

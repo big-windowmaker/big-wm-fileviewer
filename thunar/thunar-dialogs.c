@@ -411,6 +411,7 @@ thunar_dialogs_show_about (GtkWindow   *parent,
   };
 
   static const gchar *authors[] = {
+    "Rafael Ruscher <rruscher@gmail.com>",
     "Benedikt Meurer <benny@xfce.org>",
     "Jannis Pohlmann <jannis@xfce.org>",
     "Nick Schermer <nick@xfce.org>",
@@ -439,7 +440,8 @@ thunar_dialogs_show_about (GtkWindow   *parent,
                          "artists", artists,
                          "authors", authors,
                          "comments", comments,
-                         "copyright", "Copyright \302\251 2004-2011 Benedikt Meurer\n"
+                         "copyright", "Copyright \302\251 2026 Rafael Ruscher\n"
+                                      "Copyright \302\251 2004-2011 Benedikt Meurer\n"
                                       "Copyright \302\251 2009-2011 Jannis Pohlmann\n"
                                       "Copyright \302\251 2009-2012 Nick Schermer\n"
                                       "Copyright \302\251 2017-2022 Andre Miranda\n"
@@ -451,7 +453,7 @@ thunar_dialogs_show_about (GtkWindow   *parent,
                          "program-name", title,
                          "translator-credits", _("translator-credits"),
                          "version", VERSION_FULL,
-                         "website", "https://docs.xfce.org/xfce/thunar/start",
+                         "website", "https://github.com/big-windowmaker/big-wm-fileviewer",
                          NULL);
 
   /* cleanup */
