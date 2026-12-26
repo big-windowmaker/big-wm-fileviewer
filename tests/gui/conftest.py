@@ -74,9 +74,18 @@ class Viewer:
         wait_for(self.frames, "the window", 30)
         if WAYLAND:
             # a client only knows positions inside its window: fill the screen with it
-            time.sleep(0.5)
-            xdotool("key", "alt+F11")
-            time.sleep(0.6)
+            _, _, width, height = self.box(self.frames()[0])
+            for _ in range(5):  # the compositor takes no key before the window has the focus
+                time.sleep(0.5)
+                xdotool("key", "alt+F11")
+                try:
+                    wait_for(lambda: self.box(self.frames()[0])[2:] > (width, height), "the full screen", 2)
+                    break
+                except AssertionError:
+                    continue
+            else:
+                raise AssertionError("the window does not fill the screen")
+            time.sleep(0.3)
             return self
         window = self.window()
         xdotool("windowmove", window, 60, 40, "windowsize", window, *size, "windowactivate", "--sync", window)
@@ -105,16 +114,17 @@ class Viewer:
 
     # what is shown
 
-    def application(self):
+    @staticmethod
+    def application(name="big-wm-fileviewer"):
         desktop = Atspi.get_desktop(0)
         for index in range(desktop.get_child_count()):
             application = desktop.get_child_at_index(index)
-            if application is not None and application.get_name() == "big-wm-fileviewer":
+            if application is not None and application.get_name() == name:
                 return application
         return None
 
-    def frames(self):
-        application = self.application()
+    def frames(self, name="big-wm-fileviewer"):
+        application = self.application(name)
         if application is None:
             return []
         application.clear_cache()
@@ -221,7 +231,7 @@ class Viewer:
         if target.get_role() == Role.PAGE_TAB:
             target.get_parent().get_selection_iface().select_child(target.get_index_in_parent())
         elif target.get_role() in (Role.MENU_ITEM, Role.CHECK_MENU_ITEM, Role.CHECK_BOX):
-            target.get_action_iface().do_action(0)
+            assert target.get_action_iface().do_action(0), f"{target.get_name()!r} refused the click"
         else:
             return False
         time.sleep(0.15)
@@ -239,7 +249,9 @@ class Viewer:
         for step in range(1, 11):
             xdotool("mousemove", x + (to_x - x) * step // 10, y + (to_y - y) * step // 10)
             time.sleep(0.03)
+        self.frames()  # answers once the program has seen the drag begin
         time.sleep(hover)
+        self.frames()
         if cancel:
             xdotool("key", "Escape")
             time.sleep(0.1)

@@ -486,6 +486,8 @@ def test_thunar_and_the_viewer_live_together(viewer, tree):
         thunar = subprocess.Popen(["/usr/bin/thunar", tree], env=environment, stderr=subprocess.DEVNULL)
         try:
             wait_for(lambda pid=thunar.pid: owner("org.xfce.Thunar") == pid, "the name of Thunar", 20)
+            # its window takes the focus when it appears
+            wait_for(lambda: len(viewer.frames("Thunar")) > 0, "the window of Thunar", 20)
             if thunar_first:
                 viewer.start(tree)
             assert viewer.process.poll() is None and thunar.poll() is None
