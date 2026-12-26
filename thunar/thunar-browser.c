@@ -313,8 +313,8 @@ thunar_browser_poke_file_finish (GObject      *object,
         }
     }
 
-  /* the volume may be back without the file */
-  if (error == NULL && !thunar_file_reload (poke_data->file))
+  /* the volume may be back without the file, or not be the one that holds it */
+  if (error == NULL && (!thunar_file_reload (poke_data->file) || !thunar_file_is_mounted (poke_data->file)))
     error = g_error_new_literal (G_IO_ERROR, G_IO_ERROR_NOT_FOUND, g_strerror (ENOENT));
 
   file = error ? NULL : poke_data->file;
