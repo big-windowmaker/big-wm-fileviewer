@@ -209,6 +209,22 @@ thunar_icon_path_tile_button_press_event (ThunarIconPath       *icon_path,
 
 
 
+/* The files to delete are those of the last tile, never an ancestor's */
+static gboolean
+thunar_icon_path_tile_key_press_event (ThunarIconPath *icon_path,
+                                       GdkEventKey    *event,
+                                       GtkWidget      *tile)
+{
+  if ((event->keyval != GDK_KEY_Delete && event->keyval != GDK_KEY_KP_Delete)
+      || tile == g_ptr_array_index (icon_path->tiles, icon_path->tiles->len - 1))
+    return FALSE;
+
+  gtk_widget_error_bell (tile);
+  return TRUE;
+}
+
+
+
 static gboolean
 thunar_icon_path_tile_popup_menu (ThunarIconPath       *icon_path,
                                   ThunarLocationButton *tile)
@@ -263,6 +279,7 @@ thunar_icon_path_append_tile (ThunarIconPath *icon_path)
   gtk_widget_set_halign (tile, GTK_ALIGN_CENTER);
   g_signal_connect_swapped (tile, "location-button-clicked", G_CALLBACK (thunar_icon_path_tile_clicked), icon_path);
   g_signal_connect_swapped (tile, "button-press-event", G_CALLBACK (thunar_icon_path_tile_button_press_event), icon_path);
+  g_signal_connect_swapped (tile, "key-press-event", G_CALLBACK (thunar_icon_path_tile_key_press_event), icon_path);
   g_signal_connect_swapped (tile, "popup-menu", G_CALLBACK (thunar_icon_path_tile_popup_menu), icon_path);
   g_signal_connect_swapped (tile, "drag-data-get", G_CALLBACK (thunar_icon_path_tile_drag_data_get), icon_path);
   gtk_container_add (GTK_CONTAINER (cell), tile);

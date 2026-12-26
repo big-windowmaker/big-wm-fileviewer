@@ -680,6 +680,20 @@ thunar_action_manager_set_current_directory (ThunarNavigator *navigator,
 
 
 
+/* The folder with the selected files. In the columns the current directory can
+ * be the selected folder itself, listed in the column next to its own. */
+static ThunarFile *
+thunar_action_manager_get_selection_folder (ThunarActionManager *action_mgr)
+{
+  if (action_mgr->files_are_selected && action_mgr->parent_folder != NULL
+      && action_mgr->files_to_process->data == action_mgr->current_directory)
+    return action_mgr->parent_folder;
+
+  return action_mgr->current_directory;
+}
+
+
+
 static void
 thunar_action_manager_set_selected_files (ThunarComponent *component,
                                           GList           *selected_files)
@@ -1717,7 +1731,7 @@ thunar_action_manager_append_menu_item (ThunarActionManager      *action_mgr,
       }
 
     case THUNAR_ACTION_MANAGER_ACTION_MAKE_LINK:
-      show_item = thunar_file_is_writable (action_mgr->current_directory) && action_mgr->files_are_selected && thunar_file_is_trash (action_mgr->current_directory) == FALSE;
+      show_item = thunar_file_is_writable (thunar_action_manager_get_selection_folder (action_mgr)) && action_mgr->files_are_selected && thunar_file_is_trash (thunar_action_manager_get_selection_folder (action_mgr)) == FALSE;
       if (!show_item && !force)
         return NULL;
 
@@ -1733,7 +1747,7 @@ thunar_action_manager_append_menu_item (ThunarActionManager      *action_mgr,
       break;
 
     case THUNAR_ACTION_MANAGER_ACTION_DUPLICATE:
-      show_item = thunar_file_is_writable (action_mgr->current_directory) && action_mgr->files_are_selected && thunar_file_is_trash (action_mgr->current_directory) == FALSE;
+      show_item = thunar_file_is_writable (thunar_action_manager_get_selection_folder (action_mgr)) && action_mgr->files_are_selected && thunar_file_is_trash (thunar_action_manager_get_selection_folder (action_mgr)) == FALSE;
       if (!show_item && !force)
         return NULL;
       item = xfce_gtk_menu_item_new (action_entry->menu_item_label_text, action_entry->menu_item_tooltip_text,
@@ -1745,7 +1759,7 @@ thunar_action_manager_append_menu_item (ThunarActionManager      *action_mgr,
       break;
 
     case THUNAR_ACTION_MANAGER_ACTION_RENAME:
-      show_item = thunar_file_is_writable (action_mgr->current_directory) && action_mgr->files_are_selected && thunar_file_is_trash (action_mgr->current_directory) == FALSE;
+      show_item = thunar_file_is_writable (thunar_action_manager_get_selection_folder (action_mgr)) && action_mgr->files_are_selected && thunar_file_is_trash (thunar_action_manager_get_selection_folder (action_mgr)) == FALSE;
       if (!show_item && !force)
         return NULL;
       tooltip_text = ngettext ("Rename the selected file",
@@ -1761,25 +1775,25 @@ thunar_action_manager_append_menu_item (ThunarActionManager      *action_mgr,
       break;
 
     case THUNAR_ACTION_MANAGER_ACTION_RESTORE:
-      if (!action_mgr->files_are_selected || !thunar_file_is_trash (action_mgr->current_directory))
+      if (!action_mgr->files_are_selected || !thunar_file_is_trash (thunar_action_manager_get_selection_folder (action_mgr)))
         return NULL;
 
       tooltip_text = ngettext ("Restore the selected file to its original location",
                                "Restore the selected files to its original location", action_mgr->n_files_to_process);
       item = xfce_gtk_menu_item_new (action_entry->menu_item_label_text, tooltip_text, action_entry->accel_path,
                                      action_entry->callback, G_OBJECT (action_mgr), menu);
-      gtk_widget_set_sensitive (item, thunar_file_is_writable (action_mgr->current_directory));
+      gtk_widget_set_sensitive (item, thunar_file_is_writable (thunar_action_manager_get_selection_folder (action_mgr)));
       break;
 
     case THUNAR_ACTION_MANAGER_ACTION_RESTORE_SHOW:
-      if (!action_mgr->files_are_selected || !thunar_file_is_trash (action_mgr->current_directory))
+      if (!action_mgr->files_are_selected || !thunar_file_is_trash (thunar_action_manager_get_selection_folder (action_mgr)))
         return NULL;
 
       tooltip_text = ngettext ("Restore the selected file to its original location and open the location in a new window/tab",
                                "Restore the selected files to their original locations and open the locations in a new window/tab", action_mgr->n_files_to_process);
       item = xfce_gtk_menu_item_new (action_entry->menu_item_label_text, tooltip_text, action_entry->accel_path,
                                      action_entry->callback, G_OBJECT (action_mgr), menu);
-      gtk_widget_set_sensitive (item, thunar_file_is_writable (action_mgr->current_directory));
+      gtk_widget_set_sensitive (item, thunar_file_is_writable (thunar_action_manager_get_selection_folder (action_mgr)));
       break;
 
     case THUNAR_ACTION_MANAGER_ACTION_MOVE_TO_TRASH:
@@ -1825,7 +1839,7 @@ thunar_action_manager_append_menu_item (ThunarActionManager      *action_mgr,
       if (!action_mgr->files_are_selected)
         return NULL;
 
-      if (!thunar_file_is_recent (action_mgr->current_directory))
+      if (!thunar_file_is_recent (thunar_action_manager_get_selection_folder (action_mgr)))
         return NULL;
 
       item = xfce_gtk_image_menu_item_new_from_icon_name (action_entry->menu_item_label_text, action_entry->menu_item_tooltip_text, action_entry->accel_path,
@@ -2339,7 +2353,7 @@ thunar_action_manager_action_make_link (ThunarActionManager *action_mgr)
 
   if (G_UNLIKELY (action_mgr->current_directory == NULL) || G_UNLIKELY (action_mgr->search_mode))
     return TRUE;
-  if (action_mgr->files_are_selected == FALSE || thunar_file_is_trash (action_mgr->current_directory))
+  if (action_mgr->files_are_selected == FALSE || thunar_file_is_trash (thunar_action_manager_get_selection_folder (action_mgr)))
     return TRUE;
 
   for (lp = action_mgr->files_to_process; lp != NULL; lp = lp->next)
@@ -2351,7 +2365,7 @@ thunar_action_manager_action_make_link (ThunarActionManager *action_mgr)
    */
   application = thunar_application_get ();
   thunar_application_link_into (application, action_mgr->widget, g_files,
-                                thunar_file_get_file (action_mgr->current_directory), THUNAR_OPERATION_LOG_OPERATIONS, action_mgr->new_files_created_closure);
+                                thunar_file_get_file (thunar_action_manager_get_selection_folder (action_mgr)), THUNAR_OPERATION_LOG_OPERATIONS, action_mgr->new_files_created_closure);
   g_object_unref (G_OBJECT (application));
   g_list_free (g_files);
 
@@ -2371,7 +2385,7 @@ thunar_action_manager_action_duplicate (ThunarActionManager *action_mgr)
 
   if (G_UNLIKELY (action_mgr->current_directory == NULL) || G_UNLIKELY (action_mgr->search_mode))
     return TRUE;
-  if (action_mgr->files_are_selected == FALSE || thunar_file_is_trash (action_mgr->current_directory))
+  if (action_mgr->files_are_selected == FALSE || thunar_file_is_trash (thunar_action_manager_get_selection_folder (action_mgr)))
     return TRUE;
 
   /* determine the selected files for the view */
@@ -2383,7 +2397,7 @@ thunar_action_manager_action_duplicate (ThunarActionManager *action_mgr)
        */
       application = thunar_application_get ();
       thunar_application_copy_into (application, action_mgr->widget, files_to_process,
-                                    thunar_file_get_file (action_mgr->current_directory), THUNAR_OPERATION_LOG_OPERATIONS, action_mgr->new_files_created_closure);
+                                    thunar_file_get_file (thunar_action_manager_get_selection_folder (action_mgr)), THUNAR_OPERATION_LOG_OPERATIONS, action_mgr->new_files_created_closure);
       g_object_unref (G_OBJECT (application));
 
       /* clean up */
@@ -2572,7 +2586,7 @@ thunar_action_manager_action_rename (ThunarActionManager *action_mgr)
 
   if (action_mgr->files_to_process == NULL || g_list_length (action_mgr->files_to_process) == 0)
     return TRUE;
-  if (action_mgr->files_are_selected == FALSE || thunar_file_is_trash (action_mgr->current_directory))
+  if (action_mgr->files_are_selected == FALSE || thunar_file_is_trash (thunar_action_manager_get_selection_folder (action_mgr)))
     return TRUE;
 
   /* start renaming if we have exactly one selected file */
@@ -2589,7 +2603,7 @@ thunar_action_manager_action_rename (ThunarActionManager *action_mgr)
   else
     {
       /* display the bulk rename dialog */
-      thunar_show_renamer_dialog (action_mgr->widget, action_mgr->current_directory, action_mgr->files_to_process, FALSE, NULL);
+      thunar_show_renamer_dialog (action_mgr->widget, thunar_action_manager_get_selection_folder (action_mgr), action_mgr->files_to_process, FALSE, NULL);
     }
 
   /* required in case of shortcut activation, in order to signal that the accel key got handled */
@@ -2605,7 +2619,7 @@ thunar_action_manager_action_restore (ThunarActionManager *action_mgr)
 
   _thunar_return_val_if_fail (THUNAR_IS_ACTION_MANAGER (action_mgr), FALSE);
 
-  if (action_mgr->files_are_selected == FALSE || !thunar_file_is_trash (action_mgr->current_directory))
+  if (action_mgr->files_are_selected == FALSE || !thunar_file_is_trash (thunar_action_manager_get_selection_folder (action_mgr)))
     return TRUE;
 
   /* restore the selected files */
@@ -2626,7 +2640,7 @@ thunar_action_manager_action_restore_and_show (ThunarActionManager *action_mgr)
 
   _thunar_return_val_if_fail (THUNAR_IS_ACTION_MANAGER (action_mgr), FALSE);
 
-  if (action_mgr->files_are_selected == FALSE || !thunar_file_is_trash (action_mgr->current_directory))
+  if (action_mgr->files_are_selected == FALSE || !thunar_file_is_trash (thunar_action_manager_get_selection_folder (action_mgr)))
     return TRUE;
 
   /* restore the selected files */
@@ -3506,7 +3520,7 @@ thunar_action_manager_append_open_section (ThunarActionManager *action_mgr,
     }
 
   /* active while searching and while inside the 'recent:///' folder */
-  if (action_mgr->n_files_to_process > 0 && (action_mgr->search_mode || thunar_file_is_recent (action_mgr->current_directory)))
+  if (action_mgr->n_files_to_process > 0 && (action_mgr->search_mode || thunar_file_is_recent (thunar_action_manager_get_selection_folder (action_mgr))))
     {
       /* Dont show 'open location' on the recent folder shortcut itself */
       if (!thunar_file_is_recent (action_mgr->files_to_process->data) && !THUNAR_IS_TREE_VIEW (action_mgr->widget))

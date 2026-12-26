@@ -5366,6 +5366,13 @@ interference,and then add a shortcut to hide the terminal to keep usage consiste
 #endif
     return gtk_window_propagate_key_event (window, (GdkEventKey *) key_event);
 
+  /* the keys of an icon of the shelf or of the path mean that icon: Delete must
+   * not reach the files selected in the view */
+  if (focused_widget != NULL
+      && (gtk_widget_get_ancestor (focused_widget, THUNAR_TYPE_SHELF) != NULL || gtk_widget_get_ancestor (focused_widget, THUNAR_TYPE_ICON_PATH) != NULL)
+      && gtk_window_propagate_key_event (window, (GdkEventKey *) key_event))
+    return TRUE;
+
   /* GTK ignores the Tab accelerator by default, handle it manually */
   if (xfce_gtk_handle_tab_accels ((GdkEventKey *) key_event, thunar_window->accel_group, thunar_window, thunar_window_action_entries, THUNAR_WINDOW_N_ACTIONS) == TRUE)
     return TRUE;
