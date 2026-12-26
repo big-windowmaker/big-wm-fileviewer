@@ -2733,13 +2733,13 @@ msgid ""
 msgstr "حدّد هذا الخيار لفتح تبويبة جديدة بدل نافذة جديدة عند النقر بالزر اﻷوسط"
 
 #: thunar/thunar-preferences-dialog.c:1127
-msgid "Open new thunar instances as tabs"
+msgid "Open new Big WM FileViewer instances as tabs"
 msgstr "فتح نسخ ثونار  الجديدة كعلامات تبويب"
 
 #: thunar/thunar-preferences-dialog.c:1133
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
 msgstr "انتق هذا الخيار لفتح نسخ ثونار جديدة في نافذة ثونار الحالية كعلامات تبويب"
 
 #: thunar/thunar-preferences-dialog.c:1141

@@ -1952,14 +1952,14 @@ msgid ""
 msgstr "Pasirinkite šį parametrą, jei spustelėję viduriniuoju pelės mygtuku vietoj naujo lango norite atverti naują kortelę"
 
 #: ../thunar/thunar-preferences-dialog.c:697
-msgid "Open new thunar instances as tabs"
-msgstr "Atverti naujus Thunar egzempliorius kaip korteles"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Atverti naujus Big WM FileViewer egzempliorius kaip korteles"
 
 #: ../thunar/thunar-preferences-dialog.c:699
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "Pasirinkite šį parametrą, norėdami naujus Thunar egzempliorius atverti kaip naujas korteles esamame Thunar lange"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "Pasirinkite šį parametrą, norėdami naujus Big WM FileViewer egzempliorius atverti kaip naujas korteles esamame Big WM FileViewer lange"
 
 #: ../thunar/thunar-preferences-dialog.c:710
 msgid "Context Menu"

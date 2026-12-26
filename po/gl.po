@@ -2615,14 +2615,14 @@ msgid ""
 msgstr "Seleccione esta opción para abrir unha nova lapela no canto dunha nova xanela ao premer o botón do medio"
 
 #: thunar/thunar-preferences-dialog.c:1127
-msgid "Open new thunar instances as tabs"
-msgstr "Abrir as novas instancias de Thunar como lapelas"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Abrir as novas instancias de Big WM FileViewer como lapelas"
 
 #: thunar/thunar-preferences-dialog.c:1133
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "Seleccione esta opción para abrir novas instancias de Thunar como lapelas nunha xanela de Thunar existente"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "Seleccione esta opción para abrir novas instancias de Big WM FileViewer como lapelas nunha xanela de Big WM FileViewer existente"
 
 #: thunar/thunar-preferences-dialog.c:1141
 msgid "Show full directory paths in tab titles"

@@ -2615,14 +2615,14 @@ msgid ""
 msgstr "Veldu þennan valkost ef þú vilt opna nýjan flipa við miðjusmell frekar en nýjan glugga"
 
 #: thunar/thunar-preferences-dialog.c:1127
-msgid "Open new thunar instances as tabs"
-msgstr "Opna ný tilvik af Thunar í nýjum flipum"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Opna ný tilvik af Big WM FileViewer í nýjum flipum"
 
 #: thunar/thunar-preferences-dialog.c:1133
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "Veldu þennan valkost ef þú vilt opna ný tilvik af Thunar sem flipa í fyrirliggjandi Thunar-glugga"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "Veldu þennan valkost ef þú vilt opna ný tilvik af Big WM FileViewer sem flipa í fyrirliggjandi Big WM FileViewer-glugga"
 
 #: thunar/thunar-preferences-dialog.c:1141
 msgid "Show full directory paths in tab titles"

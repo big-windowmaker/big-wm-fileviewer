@@ -2692,14 +2692,14 @@ msgid ""
 msgstr "Sélectionner cette option pour ouvrir un nouvel onglet avec le clic du milieu au lieu d’une nouvelle fenêtre"
 
 #: thunar/thunar-preferences-dialog.c:1174
-msgid "Open new thunar instances as tabs"
-msgstr "Ouvrir les nouvelles instances de Thunar en tant qu’onglets"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Ouvrir les nouvelles instances de Big WM FileViewer en tant qu’onglets"
 
 #: thunar/thunar-preferences-dialog.c:1180
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "Sélectionner cette option pour ouvrir de nouvelles instances de Thunar en tant qu’onglets dans une fenêtre de Thunar existante"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "Sélectionner cette option pour ouvrir de nouvelles instances de Big WM FileViewer en tant qu’onglets dans une fenêtre de Big WM FileViewer existante"
 
 #: thunar/thunar-preferences-dialog.c:1188
 msgid "Show full directory paths in tab titles"

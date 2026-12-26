@@ -2636,14 +2636,14 @@ msgid ""
 msgstr "Sēlige hanc optiōnem ut bullā mediā pressā nova lingula, nōn nova fenestra, aperiātur"
 
 #: thunar/thunar-preferences-dialog.c:1174
-msgid "Open new thunar instances as tabs"
-msgstr "Aperī novās fenestrās Thunar ut lingulās"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Aperī novās fenestrās Big WM FileViewer ut lingulās"
 
 #: thunar/thunar-preferences-dialog.c:1180
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "Sēlige hanc optiōnem ut novae fenestrae Thunar ut lingulae in fenestrā iam apertā aperiantur"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "Sēlige hanc optiōnem ut novae fenestrae Big WM FileViewer ut lingulae in fenestrā iam apertā aperiantur"
 
 #: thunar/thunar-preferences-dialog.c:1188
 msgid "Show full directory paths in tab titles"

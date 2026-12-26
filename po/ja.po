@@ -2611,14 +2611,14 @@ msgid ""
 msgstr "このオプションを選択すると、ミドルクリックで新しいウィンドウではなく新しいタブが開きます"
 
 #: thunar/thunar-preferences-dialog.c:1174
-msgid "Open new thunar instances as tabs"
-msgstr "新しい thunar インスタンスをタブとして開く"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "新しい Big WM FileViewer インスタンスをタブとして開く"
 
 #: thunar/thunar-preferences-dialog.c:1180
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "既存の thunar ウィンドウにタブとして新しい thunar インスタンスを開く場合には、このオプションを選択する。"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "既存の Big WM FileViewer ウィンドウにタブとして新しい Big WM FileViewer インスタンスを開く場合には、このオプションを選択する。"
 
 #: thunar/thunar-preferences-dialog.c:1188
 msgid "Show full directory paths in tab titles"

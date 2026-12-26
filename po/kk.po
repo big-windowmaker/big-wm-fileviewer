@@ -2636,14 +2636,14 @@ msgid ""
 msgstr "Тышқанның ортаңғы батырмасымен шерткенде жаңа терезенің орнына жаңа бет ашу үшін осы опцияны таңдаңыз"
 
 #: thunar/thunar-preferences-dialog.c:1174
-msgid "Open new thunar instances as tabs"
-msgstr "Thunar-дың жаңа даналарын беттер ретінде ашу"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Big WM FileViewer-дың жаңа даналарын беттер ретінде ашу"
 
 #: thunar/thunar-preferences-dialog.c:1180
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "Thunar-дың жаңа даналарын ашық тұрған Thunar терезесінде жаңа беттер ретінде ашу үшін осы опцияны таңдаңыз"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "Big WM FileViewer-дың жаңа даналарын ашық тұрған Big WM FileViewer терезесінде жаңа беттер ретінде ашу үшін осы опцияны таңдаңыз"
 
 #: thunar/thunar-preferences-dialog.c:1188
 msgid "Show full directory paths in tab titles"

@@ -2610,14 +2610,14 @@ msgid ""
 msgstr "Vel dette for å opna ei ny fane med midtre museknapp i staden for å opna eit nytt vindauge"
 
 #: thunar/thunar-preferences-dialog.c:1127
-msgid "Open new thunar instances as tabs"
-msgstr "Opna nye thunar-instansar som faner"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Opna nye Big WM FileViewer-instansar som faner"
 
 #: thunar/thunar-preferences-dialog.c:1133
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "Vel dette for å opna nye instansar av filbehandlaren thunar som faner i eksisterande thunar-vindauge"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "Vel dette for å opna nye instansar av filbehandlaren Big WM FileViewer som faner i eksisterande Big WM FileViewer-vindauge"
 
 #: thunar/thunar-preferences-dialog.c:1141
 msgid "Show full directory paths in tab titles"

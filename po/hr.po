@@ -1844,14 +1844,14 @@ msgid ""
 msgstr "Odaberite ovu opciju za otvaranje kartice umjesto prozora srednjim klikom"
 
 #: ../thunar/thunar-preferences-dialog.c:661
-msgid "Open new thunar instances as tabs"
-msgstr "Otvori karticu kao novu instancu Thunara"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Otvori karticu kao novu instancu Big WM FileViewera"
 
 #: ../thunar/thunar-preferences-dialog.c:663
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "Odaberite ovu opciju za stavarnje nove instance Thunara prilikom otvaranje kartice u postojećem Thunar prozoru"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "Odaberite ovu opciju za stavarnje nove instance Big WM FileViewera prilikom otvaranje kartice u postojećem Big WM FileViewer prozoru"
 
 #: ../thunar/thunar-preferences-dialog.c:674
 msgid "Context Menu"

@@ -2705,14 +2705,14 @@ msgid ""
 msgstr "Selecione esta opção para abrir uma nova aba no meio clique em vez de uma nova janela"
 
 #: thunar/thunar-preferences-dialog.c:1174
-msgid "Open new thunar instances as tabs"
-msgstr "Abrir novas instâncias do thunar como abas"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Abrir novas instâncias do Big WM FileViewer como abas"
 
 #: thunar/thunar-preferences-dialog.c:1180
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "Selecione esta opção para abrir novas instâncias do thunar como abas em uma janela existente"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "Selecione esta opção para abrir novas instâncias do Big WM FileViewer como abas em uma janela existente"
 
 #: thunar/thunar-preferences-dialog.c:1188
 msgid "Show full directory paths in tab titles"

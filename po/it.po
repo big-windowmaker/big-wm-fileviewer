@@ -2677,14 +2677,14 @@ msgid ""
 msgstr "Selezionare questa opzione per aprire una nuova scheda con il tasto centrale del mouse invece di una nuova finestra"
 
 #: thunar/thunar-preferences-dialog.c:1174
-msgid "Open new thunar instances as tabs"
-msgstr "Apri una nuove istanze di Thunar come schede"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Apri una nuove istanze di Big WM FileViewer come schede"
 
 #: thunar/thunar-preferences-dialog.c:1180
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "Selezionare questa opzione per aprire nuove istanze di Thunar come schede in una finestra esistente di Thunar"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "Selezionare questa opzione per aprire nuove istanze di Big WM FileViewer come schede in una finestra esistente di Big WM FileViewer"
 
 #: thunar/thunar-preferences-dialog.c:1188
 msgid "Show full directory paths in tab titles"

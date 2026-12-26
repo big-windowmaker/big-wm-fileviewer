@@ -2595,14 +2595,14 @@ msgid ""
 msgstr "Pilih opsi ini untuk membuka tab baru ketimbang jendela baru dengan klik tengah"
 
 #: thunar/thunar-preferences-dialog.c:1127
-msgid "Open new thunar instances as tabs"
-msgstr "Buka aplikasi thunar baru sebagai tab"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Buka aplikasi Big WM FileViewer baru sebagai tab"
 
 #: thunar/thunar-preferences-dialog.c:1133
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "Pilih opsi ini untuk membuka aplikasi thunar baru sebagai tab pada jendela thunar yang ada"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "Pilih opsi ini untuk membuka aplikasi Big WM FileViewer baru sebagai tab pada jendela Big WM FileViewer yang ada"
 
 #: thunar/thunar-preferences-dialog.c:1141
 msgid "Show full directory paths in tab titles"

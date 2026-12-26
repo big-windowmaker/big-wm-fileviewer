@@ -2609,13 +2609,13 @@ msgid ""
 msgstr ""
 
 #: thunar/thunar-preferences-dialog.c:1127
-msgid "Open new thunar instances as tabs"
-msgstr "Vèrzar łe istanse nove de Thunar cofà schede"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Vèrzar łe istanse nove de Big WM FileViewer cofà schede"
 
 #: thunar/thunar-preferences-dialog.c:1133
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
 msgstr ""
 
 #: thunar/thunar-preferences-dialog.c:1141

@@ -2686,14 +2686,14 @@ msgid ""
 msgstr "Tuto možnost vyberte pro otevření nové karty místo nového okna při kliknutí prostředním tlačítkem"
 
 #: thunar/thunar-preferences-dialog.c:1141
-msgid "Open new thunar instances as tabs"
-msgstr "Otevřít instance Thunaru jako karty"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Otevřít instance Big WM FileVieweru jako karty"
 
 #: thunar/thunar-preferences-dialog.c:1147
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "Tuto možnost vyberte pro otevření nových instancí Thunaru na kartách místo v existujícím okně Thunaru"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "Tuto možnost vyberte pro otevření nových instancí Big WM FileVieweru na kartách místo v existujícím okně Big WM FileVieweru"
 
 #: thunar/thunar-preferences-dialog.c:1155
 msgid "Show full directory paths in tab titles"

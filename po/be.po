@@ -2671,13 +2671,13 @@ msgid ""
 msgstr "Абярыце гэты параметр, каб па пстрычцы сярэдняй кнопкай мышы адкрываць новыя ўкладкі замест новых акон"
 
 #: thunar/thunar-preferences-dialog.c:1127
-msgid "Open new thunar instances as tabs"
+msgid "Open new Big WM FileViewer instances as tabs"
 msgstr "Адкрываць новыя асобнікі Тhunar як укладкі"
 
 #: thunar/thunar-preferences-dialog.c:1133
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
 msgstr "Абярыце гэты параметр, каб адкрываць новыя асобнікі Тhunar у выглядзе укладак у наяўным акне"
 
 #: thunar/thunar-preferences-dialog.c:1141

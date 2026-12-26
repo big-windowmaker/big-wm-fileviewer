@@ -2627,14 +2627,14 @@ msgid ""
 msgstr "Hautatu aukera hau erdiko klikarekin fitxa berri bat irekitzeko, leiho berri bat ireki beharrean"
 
 #: thunar/thunar-preferences-dialog.c:1141
-msgid "Open new thunar instances as tabs"
-msgstr "Ireki Thunar-en instantzia berriak fitxa gisa"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Ireki Big WM FileViewer-en instantzia berriak fitxa gisa"
 
 #: thunar/thunar-preferences-dialog.c:1147
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "Hautatu aukera hau Thunar-en instantzia berriak lehendik dagoen Thunar leiho batean fitxa gisa irekitzeko"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "Hautatu aukera hau Big WM FileViewer-en instantzia berriak lehendik dagoen Big WM FileViewer leiho batean fitxa gisa irekitzeko"
 
 #: thunar/thunar-preferences-dialog.c:1155
 msgid "Show full directory paths in tab titles"

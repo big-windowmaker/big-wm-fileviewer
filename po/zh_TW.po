@@ -2617,14 +2617,14 @@ msgid ""
 msgstr "選取這個選項以使用中鍵點擊開啟新分頁而非新視窗"
 
 #: thunar/thunar-preferences-dialog.c:1174
-msgid "Open new thunar instances as tabs"
-msgstr "將新的 thunar 實體開啟為分頁"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "將新的 Big WM FileViewer 實體開啟為分頁"
 
 #: thunar/thunar-preferences-dialog.c:1180
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "選取此選項以開啟新的 thunar 實體為在既有 thunar 視窗中的分頁"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "選取此選項以開啟新的 Big WM FileViewer 實體為在既有 Big WM FileViewer 視窗中的分頁"
 
 #: thunar/thunar-preferences-dialog.c:1188
 msgid "Show full directory paths in tab titles"

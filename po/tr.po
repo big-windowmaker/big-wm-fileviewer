@@ -2664,14 +2664,14 @@ msgid ""
 msgstr "Yeni pencere yerine orta silindire tıklayıp yeni sekmede açmak için bu seçeneği kullan."
 
 #: thunar/thunar-preferences-dialog.c:1174
-msgid "Open new thunar instances as tabs"
-msgstr "Yeni thunar pencerelerini sekme olarak aç"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Yeni Big WM FileViewer pencerelerini sekme olarak aç"
 
 #: thunar/thunar-preferences-dialog.c:1180
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "Yeni thunar pencerelerini ayrı pencere olarak değil de sekme olarak açmak için bu seçeneği seç."
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "Yeni Big WM FileViewer pencerelerini ayrı pencere olarak değil de sekme olarak açmak için bu seçeneği seç."
 
 #: thunar/thunar-preferences-dialog.c:1188
 msgid "Show full directory paths in tab titles"

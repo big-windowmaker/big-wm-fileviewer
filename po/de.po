@@ -2653,14 +2653,14 @@ msgid ""
 msgstr "Wählen Sie diese Option, um einen neuen Reiter beim mittleren Klick anstelle eines neuen Fensters zu öffnen"
 
 #: thunar/thunar-preferences-dialog.c:1174
-msgid "Open new thunar instances as tabs"
-msgstr "Neue Thunar-Instanzen als Reiter öffnen"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Neue Big WM FileViewer-Instanzen als Reiter öffnen"
 
 #: thunar/thunar-preferences-dialog.c:1180
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "Wählen Sie diese Option, um neue Thunar-Instanzen als Reiter in einem bestehenden Thunar-Fenster zu öffnen"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "Wählen Sie diese Option, um neue Big WM FileViewer-Instanzen als Reiter in einem bestehenden Big WM FileViewer-Fenster zu öffnen"
 
 #: thunar/thunar-preferences-dialog.c:1188
 msgid "Show full directory paths in tab titles"

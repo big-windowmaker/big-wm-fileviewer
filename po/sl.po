@@ -2686,14 +2686,14 @@ msgid ""
 msgstr "Izberite to možnost za odpiranje novega zavihka namesto okna, ob pritisku na srednjo tipko miške"
 
 #: thunar/thunar-preferences-dialog.c:1141
-msgid "Open new thunar instances as tabs"
-msgstr "Nove thunar instance odpri kot zavihke"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Nove Big WM FileViewer instance odpri kot zavihke"
 
 #: thunar/thunar-preferences-dialog.c:1147
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "Izberite to možnost, da se nove instance thunarja odprejo kot zavihki v obstoječem thunar oknu"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "Izberite to možnost, da se nove instance Big WM FileViewerja odprejo kot zavihki v obstoječem Big WM FileViewer oknu"
 
 #: thunar/thunar-preferences-dialog.c:1155
 msgid "Show full directory paths in tab titles"

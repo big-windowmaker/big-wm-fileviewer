@@ -1994,14 +1994,14 @@ msgid ""
 msgstr "Виберіть цей параметр для відкриття нової вкладки на середнє клацання мишки замість відкривання нового вікна"
 
 #: ../thunar/thunar-preferences-dialog.c:746
-msgid "Open new thunar instances as tabs"
-msgstr "Відкрити новий екземпляр thunar як вкладки"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Відкрити новий екземпляр Big WM FileViewer як вкладки"
 
 #: ../thunar/thunar-preferences-dialog.c:748
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "Виберіть цей параметр для відкриття нового екземпляру thunar у вже існуючому вікні thunar "
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "Виберіть цей параметр для відкриття нового екземпляру Big WM FileViewer у вже існуючому вікні Big WM FileViewer "
 
 #: ../thunar/thunar-preferences-dialog.c:757
 msgid "File transfer"

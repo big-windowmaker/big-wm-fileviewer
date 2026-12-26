@@ -2631,14 +2631,14 @@ msgid ""
 msgstr "Επιλέξτε το για να ανοίγετε με το μεσαίο κλικ νέα καρτέλα αντί για νέο παράθυρο."
 
 #: thunar/thunar-preferences-dialog.c:1141
-msgid "Open new thunar instances as tabs"
-msgstr "Άνοιγμα του thunar με καρτέλες"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Άνοιγμα του Big WM FileViewer με καρτέλες"
 
 #: thunar/thunar-preferences-dialog.c:1147
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "Επιλέξτε το για να ανοίγει ο thunar με καρτέλες σε ένα υφιστάμενο παράθυρο."
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "Επιλέξτε το για να ανοίγει ο Big WM FileViewer με καρτέλες σε ένα υφιστάμενο παράθυρο."
 
 #: thunar/thunar-preferences-dialog.c:1155
 msgid "Show full directory paths in tab titles"

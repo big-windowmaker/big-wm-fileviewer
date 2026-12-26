@@ -2648,14 +2648,14 @@ msgid ""
 msgstr "Välj detta alternativ för att öppna en ny flik vid mittenklick istället för ett nytt fönster"
 
 #: thunar/thunar-preferences-dialog.c:1174
-msgid "Open new thunar instances as tabs"
-msgstr "Öppna nya thunar-instanser som flikar"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Öppna nya Big WM FileViewer-instanser som flikar"
 
 #: thunar/thunar-preferences-dialog.c:1180
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "Välj detta alternativ för att öppna nya thunar-instanser som flikar i ett befintligt thunar-fönster"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "Välj detta alternativ för att öppna nya Big WM FileViewer-instanser som flikar i ett befintligt Big WM FileViewer-fönster"
 
 #: thunar/thunar-preferences-dialog.c:1188
 msgid "Show full directory paths in tab titles"

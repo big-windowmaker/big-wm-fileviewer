@@ -2656,14 +2656,14 @@ msgid ""
 msgstr "Отметьте этот параметр для открытия новой вкладки вместо нового окна нажатием средней кнопки мыши"
 
 #: thunar/thunar-preferences-dialog.c:1127
-msgid "Open new thunar instances as tabs"
-msgstr "Открывать новые копии Thunar во вкладках"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Открывать новые копии Big WM FileViewer во вкладках"
 
 #: thunar/thunar-preferences-dialog.c:1133
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "Отметьте этот параметр для открытия новых копий Thunar в виде вкладок в существующем окне."
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "Отметьте этот параметр для открытия новых копий Big WM FileViewer в виде вкладок в существующем окне."
 
 #: thunar/thunar-preferences-dialog.c:1141
 msgid "Show full directory paths in tab titles"

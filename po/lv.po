@@ -2669,14 +2669,14 @@ msgid ""
 msgstr "Atzīmējiet šo opciju, lai ar vidējo klikšķi atvērtu jaunu cilni, nevis jaunu logu"
 
 #: thunar/thunar-preferences-dialog.c:1174
-msgid "Open new thunar instances as tabs"
-msgstr "Atvērt jaunas Thunar instances kā cilnes"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Atvērt jaunas Big WM FileViewer instances kā cilnes"
 
 #: thunar/thunar-preferences-dialog.c:1180
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "Atzīmējiet šo opciju, lai jaunas Thunar instances atvērtu kā cilnes esošā Thunar logā"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "Atzīmējiet šo opciju, lai jaunas Big WM FileViewer instances atvērtu kā cilnes esošā Big WM FileViewer logā"
 
 #: thunar/thunar-preferences-dialog.c:1188
 msgid "Show full directory paths in tab titles"

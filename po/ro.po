@@ -2672,14 +2672,14 @@ msgid ""
 msgstr "Selectați această opțiune pentru a deschide o filă nouă la apăsarea butonului din mijloc al mausului în loc de o fereastră nouă"
 
 #: thunar/thunar-preferences-dialog.c:1174
-msgid "Open new thunar instances as tabs"
-msgstr "Deschide noi instanțe Thunar ca file"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Deschide noi instanțe Big WM FileViewer ca file"
 
 #: thunar/thunar-preferences-dialog.c:1180
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "Selectați această opțiune pentru a deschide noi instanțe Thunar ca file într-o fereastră Thunar existentă"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "Selectați această opțiune pentru a deschide noi instanțe Big WM FileViewer ca file într-o fereastră Big WM FileViewer existentă"
 
 #: thunar/thunar-preferences-dialog.c:1188
 msgid "Show full directory paths in tab titles"

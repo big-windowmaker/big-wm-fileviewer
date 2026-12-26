@@ -2629,14 +2629,14 @@ msgid ""
 msgstr "使用鼠标中键选择该选项打开新标签页以代替新窗口"
 
 #: thunar/thunar-preferences-dialog.c:1174
-msgid "Open new thunar instances as tabs"
-msgstr "在标签页中打开新的thunar实例"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "在标签页中打开新的Big WM FileViewer实例"
 
 #: thunar/thunar-preferences-dialog.c:1180
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "选择该选项以在现有的窗口中作为标签页打开新的thunar实例"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "选择该选项以在现有的窗口中作为标签页打开新的Big WM FileViewer实例"
 
 #: thunar/thunar-preferences-dialog.c:1188
 msgid "Show full directory paths in tab titles"

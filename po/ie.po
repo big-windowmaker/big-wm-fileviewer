@@ -2610,14 +2610,14 @@ msgid ""
 msgstr "Aperter un nov carte in vice de un nov fenestre pos un medial clic"
 
 #: thunar/thunar-preferences-dialog.c:1127
-msgid "Open new thunar instances as tabs"
-msgstr "Aperter nov instanties de Thunar quam cartes"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Aperter nov instanties de Big WM FileViewer quam cartes"
 
 #: thunar/thunar-preferences-dialog.c:1133
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "Selecte ti-ci option por aperter nov instanties de Thunar quam cartes in li existent fenestre de Thunar"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "Selecte ti-ci option por aperter nov instanties de Big WM FileViewer quam cartes in li existent fenestre de Big WM FileViewer"
 
 #: thunar/thunar-preferences-dialog.c:1141
 msgid "Show full directory paths in tab titles"

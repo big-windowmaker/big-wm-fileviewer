@@ -2639,14 +2639,14 @@ msgid ""
 msgstr "Vali see eelistus, kui hiire keskmise klõpsuga soovid avada uue kaardi, mitte aga uue akna"
 
 #: thunar/thunar-preferences-dialog.c:1174
-msgid "Open new thunar instances as tabs"
-msgstr "Ava uued thunari vaated kaartidena"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Ava uued Big WM FileVieweri vaated kaartidena"
 
 #: thunar/thunar-preferences-dialog.c:1180
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "Vali see eelistus, kui soovid uued Thunari vaated avada kaartidena olemasolevas aknas"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "Vali see eelistus, kui soovid uued Big WM FileVieweri vaated avada kaartidena olemasolevas aknas"
 
 #: thunar/thunar-preferences-dialog.c:1188
 msgid "Show full directory paths in tab titles"

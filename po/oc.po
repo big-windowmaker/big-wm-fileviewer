@@ -2639,14 +2639,14 @@ msgid ""
 msgstr "Seleccionar aquesta opcion per dobrir un onglet novèl amb lo clic de la rodeta de la mirga a la plaça d’una fenèstra novèla"
 
 #: thunar/thunar-preferences-dialog.c:1174
-msgid "Open new thunar instances as tabs"
-msgstr "Dobrir de novèlas instàncias thunar coma onglets"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Dobrir de novèlas instàncias Big WM FileViewer coma onglets"
 
 #: thunar/thunar-preferences-dialog.c:1180
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "Seleccionar aquesta opcion per dobrir de novèlas instàncias thunar coma d'onglets dins una fenèstra thunar existenta"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "Seleccionar aquesta opcion per dobrir de novèlas instàncias Big WM FileViewer coma d'onglets dins una fenèstra Big WM FileViewer existenta"
 
 #: thunar/thunar-preferences-dialog.c:1188
 msgid "Show full directory paths in tab titles"

@@ -2406,13 +2406,13 @@ msgid ""
 msgstr "가운데 단추를 눌러 새 창 대신 새 탭에서 열려면 이 옵션을 선택하십시오"
 
 #: ../thunar/thunar-preferences-dialog.c:934
-msgid "Open new thunar instances as tabs"
+msgid "Open new Big WM FileViewer instances as tabs"
 msgstr "탭으로 새로운 투나 인스턴스 열기"
 
 #: ../thunar/thunar-preferences-dialog.c:940
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
 msgstr "새 투나 인스턴스를 기존 창에 탭으로 열려면 이 옵션을 선택하십시오"
 
 #: ../thunar/thunar-preferences-dialog.c:948

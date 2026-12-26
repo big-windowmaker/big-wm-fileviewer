@@ -2646,13 +2646,13 @@ msgid ""
 msgstr "בחר אפשרות זו כדי לפתוח לשונית חדשה במקום חלון חדש בלחיצת לחצן אמצעי"
 
 #: thunar/thunar-preferences-dialog.c:1127
-msgid "Open new thunar instances as tabs"
+msgid "Open new Big WM FileViewer instances as tabs"
 msgstr "פתח את המופעים החדשים של תונאר כלשוניות"
 
 #: thunar/thunar-preferences-dialog.c:1133
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
 msgstr "בחר אפשרות זו לפתיחת מופעים חדשים של תונאר כלשוניות בחלון קיים של תונאר"
 
 #: thunar/thunar-preferences-dialog.c:1141

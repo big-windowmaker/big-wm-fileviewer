@@ -2611,14 +2611,14 @@ msgid ""
 msgstr "Անիվի սեղմումով բացվում է նոր ներդիր, նոր պատուհանի փոխարեն"
 
 #: thunar/thunar-preferences-dialog.c:1127
-msgid "Open new thunar instances as tabs"
-msgstr "Բացել Thunar֊ի նոր նմուշները որպես ներդիրներ"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Բացել Big WM FileViewer֊ի նոր նմուշները որպես ներդիրներ"
 
 #: thunar/thunar-preferences-dialog.c:1133
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "Բացում է Thunar֊ի նոր նմուշները, որպես ներդիրներ միացած պատուհանում "
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "Բացում է Big WM FileViewer֊ի նոր նմուշները, որպես ներդիրներ միացած պատուհանում "
 
 #: thunar/thunar-preferences-dialog.c:1141
 msgid "Show full directory paths in tab titles"

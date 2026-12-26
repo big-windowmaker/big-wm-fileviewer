@@ -2612,14 +2612,14 @@ msgid ""
 msgstr "Esbilla esta opción p'abrir nueva llingüeta col clic mediu envede nueva ventana"
 
 #: thunar/thunar-preferences-dialog.c:1127
-msgid "Open new thunar instances as tabs"
+msgid "Open new Big WM FileViewer instances as tabs"
 msgstr "Abrir nueves istancies de tunar comu llingüetes"
 
 #: thunar/thunar-preferences-dialog.c:1133
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "Seleiciona esta opción pa abrir istancies nueves de Thunar comu llingüetes nuna ventana ya esistente"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "Seleiciona esta opción pa abrir istancies nueves de Big WM FileViewer comu llingüetes nuna ventana ya esistente"
 
 #: thunar/thunar-preferences-dialog.c:1141
 msgid "Show full directory paths in tab titles"

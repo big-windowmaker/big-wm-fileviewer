@@ -2667,13 +2667,13 @@ msgid ""
 msgstr "Selecionar esta opção para abrir um novo separador com o botão do meio, em vez de uma nova janela"
 
 #: thunar/thunar-preferences-dialog.c:1174
-msgid "Open new thunar instances as tabs"
-msgstr "Abrir novas visualizações do Thunar como separadores"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Abrir novas visualizações do Big WM FileViewer como separadores"
 
 #: thunar/thunar-preferences-dialog.c:1180
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
 msgstr "Selecionar esta opção para abrir em novos separadores numa janela já aberta"
 
 #: thunar/thunar-preferences-dialog.c:1188

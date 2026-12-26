@@ -2644,14 +2644,14 @@ msgid ""
 msgstr "При избиране на тази опция, при кликване със среден бутон ще бъде отворен нов раздел, вместо нов прозорец"
 
 #: thunar/thunar-preferences-dialog.c:1174
-msgid "Open new thunar instances as tabs"
-msgstr "Отваряне на новите копия на Thunar, като раздели"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Отваряне на новите копия на Big WM FileViewer, като раздели"
 
 #: thunar/thunar-preferences-dialog.c:1180
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "При избиране на тази опция, новите копия на Thunar ще се отварят, като раздели в рамките на съществуващия прозорец"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "При избиране на тази опция, новите копия на Big WM FileViewer ще се отварят, като раздели в рамките на съществуващия прозорец"
 
 #: thunar/thunar-preferences-dialog.c:1188
 msgid "Show full directory paths in tab titles"

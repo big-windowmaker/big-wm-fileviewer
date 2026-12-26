@@ -2672,13 +2672,13 @@ msgid ""
 msgstr "Изабери ову могућност за отварање новог листа на средњи клик уместо новог прозора"
 
 #: thunar/thunar-preferences-dialog.c:1174
-msgid "Open new thunar instances as tabs"
+msgid "Open new Big WM FileViewer instances as tabs"
 msgstr "Отвори нови примерак Тунара као нови лист"
 
 #: thunar/thunar-preferences-dialog.c:1180
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
 msgstr "Изаберите ову могућност за отварање новог примерка Тунара као листа у постојећем прозору Тунара"
 
 #: thunar/thunar-preferences-dialog.c:1188

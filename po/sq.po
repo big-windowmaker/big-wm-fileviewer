@@ -2643,14 +2643,14 @@ msgid ""
 msgstr "Përzgjidheni këtë mundësi për hapje të një skede të re, kur klikohet me të mesit, në vend se të një dritareje të re"
 
 #: thunar/thunar-preferences-dialog.c:1174
-msgid "Open new thunar instances as tabs"
-msgstr "Instanca të reja të Thunar-it hapi si skeda"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Instanca të reja të Big WM FileViewer-it hapi si skeda"
 
 #: thunar/thunar-preferences-dialog.c:1180
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "Përzgjidheni këtë mundësi që instancat e reja të Thunar-it të hapen si skeda në një dritare Thunar ekzistuese"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "Përzgjidheni këtë mundësi që instancat e reja të Big WM FileViewer-it të hapen si skeda në një dritare Big WM FileViewer ekzistuese"
 
 #: thunar/thunar-preferences-dialog.c:1188
 msgid "Show full directory paths in tab titles"

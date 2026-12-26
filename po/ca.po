@@ -2646,14 +2646,14 @@ msgid ""
 msgstr "Seleccioneu aquesta opció per obrir una pestanya nova amb el clic del mig en lloc d'una finestra nova"
 
 #: thunar/thunar-preferences-dialog.c:1174
-msgid "Open new thunar instances as tabs"
-msgstr "Obre les instàncies noves de thunar com a pestanyes"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Obre les instàncies noves de Big WM FileViewer com a pestanyes"
 
 #: thunar/thunar-preferences-dialog.c:1180
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "Seleccioneu aquesta opció per obrir les instàncies noves de thunar com a pestanyes en una finestra de thunar existent"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "Seleccioneu aquesta opció per obrir les instàncies noves de Big WM FileViewer com a pestanyes en una finestra de Big WM FileViewer existent"
 
 #: thunar/thunar-preferences-dialog.c:1188
 msgid "Show full directory paths in tab titles"

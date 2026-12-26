@@ -2609,14 +2609,14 @@ msgid ""
 msgstr "بۇ تاللانما تاللانسا چاشقىنەك ئوتتۇرا توپچىسى چېكىلسە يېڭى كۆزنەكتە ئېچىشنىڭ ئورنىغا يېڭى بەتكۈچتە ئاچىدۇ"
 
 #: thunar/thunar-preferences-dialog.c:1127
-msgid "Open new thunar instances as tabs"
-msgstr "بەتكۈچتە يېڭى thunar مىسالى سۈپىتىدە ئاچىدۇ"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "بەتكۈچتە يېڭى Big WM FileViewer مىسالى سۈپىتىدە ئاچىدۇ"
 
 #: thunar/thunar-preferences-dialog.c:1133
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "بۇ تاللانما تاللانسا يېڭى thunar مىسالىنى مەۋجۇت thunar كۆزنىكىدە ئېچىشنىڭ ئورنىغا بەتكۈچتە ئاچىدۇ"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "بۇ تاللانما تاللانسا يېڭى Big WM FileViewer مىسالىنى مەۋجۇت Big WM FileViewer كۆزنىكىدە ئېچىشنىڭ ئورنىغا بەتكۈچتە ئاچىدۇ"
 
 #: thunar/thunar-preferences-dialog.c:1141
 msgid "Show full directory paths in tab titles"

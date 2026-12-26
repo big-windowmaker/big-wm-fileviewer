@@ -2613,14 +2613,14 @@ msgid ""
 msgstr "Valitse tämä avataksesi uuden välilehden keskipainiketta napsauttamalla uuden ikkunan sijaan"
 
 #: thunar/thunar-preferences-dialog.c:1127
-msgid "Open new thunar instances as tabs"
-msgstr "Avaa uudet Thunar-instanssit välilehtinä"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Avaa uudet Big WM FileViewer-instanssit välilehtinä"
 
 #: thunar/thunar-preferences-dialog.c:1133
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "Valitse tämä avataksesi uudet Thunar-instanssit välilehtinä olemassa olevaan Thunar-ikkunaan"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "Valitse tämä avataksesi uudet Big WM FileViewer-instanssit välilehtinä olemassa olevaan Big WM FileViewer-ikkunaan"
 
 #: thunar/thunar-preferences-dialog.c:1141
 msgid "Show full directory paths in tab titles"
