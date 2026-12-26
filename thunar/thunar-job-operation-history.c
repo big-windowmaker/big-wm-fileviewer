@@ -70,6 +70,9 @@ struct _ThunarJobOperationHistory
 
   /* List pointer to the operation which can be redone */
   GList *lp_redo;
+
+  /* Whether an operation is being undone or redone, only used by the main thread */
+  gboolean busy;
 };
 
 static ThunarJobOperationHistory *job_operation_history;
@@ -314,6 +317,13 @@ thunar_job_operation_history_undo (GtkWindow *parent)
   const GList        *overwritten_files;
   gboolean            operation_canceled;
 
+  /* the messages below leave the other windows usable, and the operations only undo and redo in order */
+  if (job_operation_history->busy)
+    {
+      gtk_widget_error_bell (GTK_WIDGET (parent));
+      return;
+    }
+
   g_mutex_lock (&job_operation_history->job_operation_list_mutex);
 
   /* Show a warning in case there is no operation to undo */
@@ -336,6 +346,7 @@ thunar_job_operation_history_undo (GtkWindow *parent)
 
   /* the dialogs below run the main loop, in which a new window reads the history */
   g_mutex_unlock (&job_operation_history->job_operation_list_mutex);
+  job_operation_history->busy = TRUE;
 
   g_object_notify (G_OBJECT (job_operation_history), "can-undo");
   g_object_notify (G_OBJECT (job_operation_history), "can-redo");
@@ -347,6 +358,7 @@ thunar_job_operation_history_undo (GtkWindow *parent)
                                 _("The operation you are trying to undo does not have any files "
                                   "associated with it, and thus cannot be undone."),
                                   _("%s operation cannot be undone"), thunar_job_operation_get_kind_nick (operation_marker));
+      job_operation_history->busy = FALSE;
       return;
     }
 
@@ -390,6 +402,8 @@ thunar_job_operation_history_undo (GtkWindow *parent)
                                 thunar_job_operation_get_kind_nick (operation_marker));
       g_clear_error (&err);
     }
+
+  job_operation_history->busy = FALSE;
 }
 
 
@@ -409,6 +423,13 @@ thunar_job_operation_history_redo (GtkWindow *parent)
   GError             *err = NULL;
   const GList        *overwritten_files;
   gboolean            operation_canceled;
+
+  /* the messages below leave the other windows usable, and the operations only undo and redo in order */
+  if (job_operation_history->busy)
+    {
+      gtk_widget_error_bell (GTK_WIDGET (parent));
+      return;
+    }
 
   g_mutex_lock (&job_operation_history->job_operation_list_mutex);
 
@@ -431,6 +452,7 @@ thunar_job_operation_history_redo (GtkWindow *parent)
 
   /* the dialogs below run the main loop, in which a new window reads the history */
   g_mutex_unlock (&job_operation_history->job_operation_list_mutex);
+  job_operation_history->busy = TRUE;
 
   g_object_notify (G_OBJECT (job_operation_history), "can-undo");
   g_object_notify (G_OBJECT (job_operation_history), "can-redo");
@@ -442,6 +464,7 @@ thunar_job_operation_history_redo (GtkWindow *parent)
                                 _("The operation you are trying to redo does not have any files "
                                   "associated with it, and thus cannot be redone."),
                                   _("%s operation cannot be redone"), thunar_job_operation_get_kind_nick (operation_marker));
+      job_operation_history->busy = FALSE;
       return;
     }
 
@@ -483,6 +506,8 @@ thunar_job_operation_history_redo (GtkWindow *parent)
                                 thunar_job_operation_get_kind_nick (operation_marker));
       g_clear_error (&err);
     }
+
+  job_operation_history->busy = FALSE;
 }
 
 

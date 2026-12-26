@@ -848,6 +848,40 @@ def test_a_file_that_is_gone_is_named_when_pasted(viewer, tree, operation, answe
     assert os.listdir(folder) == []
 
 
+def test_undo_waits_for_the_message_of_the_other_window(viewer, tree):
+    folder = tree / "Projetos/BigWM"
+    (folder / "Vazia/clip.ppm").write_bytes(b"mine")
+    viewer.start(folder)
+    viewer.click(viewer.file("BigWM", "LEIAME.txt"))
+    viewer.key("Delete")
+    wait_for(lambda: not (folder / "LEIAME.txt").exists(), "the file in the trash")
+    viewer.click(viewer.file("BigWM", "Ícones"))
+    viewer.click(viewer.file("Ícones", "clip.ppm"))
+    viewer.key("ctrl+c")
+    viewer.click(viewer.file("BigWM", "Vazia"))
+    wait_for(lambda: viewer.path()[-1] == "Vazia", "the other folder")
+    viewer.key("ctrl+v")
+    viewer.press(viewer.find(Role.PUSH_BUTTON, "Replace"))
+    wait_for(lambda: contents(folder / "Vazia") != {"clip.ppm": b"mine"}, "the copy")
+
+    viewer.key("ctrl+z")
+    close = viewer.find(Role.PUSH_BUTTON, "Close")
+    before = len(viewer.frames())
+    subprocess.run(
+        [PROGRAM, tree / "Imagens"], env=viewer.environment, check=True, timeout=10
+    )
+    wait_for(lambda: len(viewer.frames()) == before + 1, "the second window")
+    time.sleep(0.5)
+    viewer.key("ctrl+z")
+    time.sleep(1)
+    assert not (folder / "LEIAME.txt").exists()
+    viewer.press(close)
+    viewer.press(viewer.find(Role.PUSH_BUTTON, "Delete"))
+    wait_for(lambda: contents(folder / "Vazia") == {}, "the copy undone")
+    viewer.key("ctrl+z")
+    wait_for((folder / "LEIAME.txt").is_file, "the file restored")
+
+
 def test_a_window_opens_while_undo_shows_a_message(viewer, tree):
     viewer.start(tree)
     viewer.key("ctrl+z")
