@@ -12,7 +12,7 @@ Para gerá-lo do clone:
 ```sh
 cd packaging
 rm -rf big-wm-fileviewer src      # a cópia de um makepkg anterior, se houver
-FILEVIEWER_SOURCE="git+file://$PWD/..#commit=$(git rev-parse HEAD)" makepkg -s
+FILEVIEWER_SOURCE="git+file://$PWD/..#commit=$(git rev-parse HEAD)" makepkg -fs
 sudo pacman -U big-wm-fileviewer-*.pkg.tar.zst
 ```
 

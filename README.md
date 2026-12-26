@@ -61,7 +61,7 @@ terminal embutido, ações personalizadas e plugins são os dele.
 | **Feito em** | C e GTK 3, sobre o Thunar 4.21.9 |
 | **Idioma** | português do Brasil completo; os outros idiomas usam as traduções do Thunar |
 | **Paridade com o original** | 60 interações comparadas: 39 iguais, 11 diferentes de propósito, 8 extras, 2 lacunas ([matriz](docs/02-paridade.md)) |
-| **Testes** | 62 testes gráficos no Window Maker, 59 deles também no wlmaker, repetidos a cada mudança ([como](docs/06-testes.md)) |
+| **Testes** | 63 testes gráficos no Window Maker, 60 deles também no wlmaker, repetidos a cada mudança ([como](docs/06-testes.md)) |
 | **Memória** | cerca de 35 MiB em uma pasta pequena, 2 MiB a mais que o Thunar |
 | **Pasta de 100 mil arquivos** | 3,0 s nas colunas, contra 12,8 s na lista do Thunar, medidos na 0.2.0 ([medições](docs/07-desempenho.md)) |
 
@@ -164,7 +164,7 @@ O `makepkg` compila a versão publicada. Para compilar o que está no clone, apa
 
 ```sh
 rm -rf big-wm-fileviewer src
-FILEVIEWER_SOURCE="git+file://$PWD/..#commit=$(git rev-parse HEAD)" makepkg -si
+FILEVIEWER_SOURCE="git+file://$PWD/..#commit=$(git rev-parse HEAD)" makepkg -fsi
 ```
 
 ### Remover

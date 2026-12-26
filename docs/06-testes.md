@@ -5,7 +5,7 @@
 | Comando | O que roda |
 |---|---|
 | `meson test -C build` | os testes herdados do Thunar e a validação dos arquivos `.desktop` |
-| `lab/lab test` | 62 testes gráficos no Window Maker (X11) |
+| `lab/lab test` | 63 testes gráficos no Window Maker (X11) |
 | `SESSION=wayland lab/lab test` | os mesmos no wlmaker, com o programa em Wayland nativo |
 | `lab/bin/package-tests PACOTE` | instalar, atualizar, escolher como padrão e remover, em um contêiner descartável |
 
@@ -17,8 +17,8 @@ teste.
 
 | Suíte | Sessão aninhada, X11 | Sessão aninhada, Wayland | Sessão real, em VM |
 |---|---|---|---|
-| 62 testes gráficos | 62 passaram | 59 passaram, 3 pulados | não se aplica |
-| 62 testes gráficos com AddressSanitizer e UBSan | 62 passaram, nenhum achado | 59 passaram, 3 pulados, nenhum achado | não se aplica |
+| 63 testes gráficos | 63 passaram | 60 passaram, 3 pulados | não se aplica |
+| 63 testes gráficos com AddressSanitizer e UBSan | 63 passaram, nenhum achado | 60 passaram, 3 pulados, nenhum achado | não se aplica |
 | Roteiro manual de [05-integracao](05-integracao.md) | | | passou no Window Maker e no wlmaker |
 
 Um dos pulados é o dos botões laterais do mouse, que o wlmaker aninhado em X11 não repassa. Foram conferidos na sessão
