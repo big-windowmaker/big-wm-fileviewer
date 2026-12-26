@@ -529,19 +529,19 @@ thunar_column_pane_button_press_event (GtkTreeView      *tree_view,
   GtkTreePath        *path = NULL;
   gboolean            modified = (event->state & gtk_accelerator_get_default_mod_mask ()) != 0;
 
-  if (event->window != gtk_tree_view_get_bin_window (tree_view))
+  /* the side buttons are for the window: back and forward */
+  if (event->window != gtk_tree_view_get_bin_window (tree_view) || event->button > 3)
     return FALSE;
 
   thunar_window_focus_view (THUNAR_WINDOW (window), GTK_WIDGET (pane));
 
   if (!gtk_tree_view_get_path_at_pos (tree_view, event->x, event->y, &path, NULL, NULL, NULL))
     {
-      /* the others go back and forward */
-      if (!modified && (event->button == 1 || event->button == 3))
+      if (!modified && event->button != 2)
         gtk_tree_selection_unselect_all (selection);
     }
   /* an unmodified press on a selected row keeps the selection, to drag it */
-  else if (event->type == GDK_BUTTON_PRESS && event->button <= 3
+  else if (event->type == GDK_BUTTON_PRESS
            && (event->button != 1 || !modified)
            && !gtk_tree_selection_path_is_selected (selection, path))
     {

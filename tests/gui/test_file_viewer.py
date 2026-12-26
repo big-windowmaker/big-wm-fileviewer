@@ -279,13 +279,15 @@ def test_zoom_changes_all_the_columns(viewer, tree):
     WAYLAND,
     reason="the X11 backend of the nested wlmaker drops the side buttons of the mouse",
 )
-def test_the_back_button_works_over_an_empty_part_of_a_column(viewer, tree):
+def test_side_buttons_of_the_mouse_go_back_and_forward(viewer, tree):
     viewer.start(tree / "Projetos/BigWM/Ícones")
     viewer.click(viewer.file("BigWM", "Temas"))
     wait_for(lambda: viewer.path()[-1] == "Temas", "the second folder")
     x, y, width, height = viewer.box(viewer.find(Role.TREE_TABLE, "BigWM"))
     viewer.click((x + width // 2, y + height - 20), button=8)
     wait_for(lambda: viewer.path()[-1] == "Ícones", "the folder before")
+    viewer.click(viewer.file("Casa", "Documentos"), button=9)
+    wait_for(lambda: viewer.path()[-1] == "Temas", "the folder after")
 
 
 def test_menu_of_a_file_in_the_path_is_the_menu_of_the_file(viewer, tree):
