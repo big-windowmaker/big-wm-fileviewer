@@ -7,7 +7,7 @@ import time
 from pathlib import Path
 
 import pytest
-from conftest import CHANNEL, ROOT, WAYLAND, Role, wait_for
+from conftest import CHANNEL, PROGRAM, ROOT, WAYLAND, Role, wait_for, xdotool
 
 HOME = Path(os.environ["HOME"])
 SHELF = HOME / ".config/big-wm-fileviewer/shelf"
@@ -512,6 +512,48 @@ def test_a_shelf_that_cannot_be_read_is_not_replaced(viewer, tree):
     assert SHELF.read_text() == saved
 
 
+@pytest.mark.skipif(WAYLAND, reason="needs a window at a known place")
+def test_a_drag_without_files_is_refused(viewer, tree):
+    source = """
+import gi
+gi.require_version("Gdk", "3.0")
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gdk, Gtk
+window = Gtk.Window(title="Source")
+button = Gtk.Button(label="Drag")
+button.drag_source_set(Gdk.ModifierType.BUTTON1_MASK, [], Gdk.DragAction.COPY)
+button.drag_source_add_uri_targets()
+window.add(button)
+window.show_all()
+Gtk.main()
+"""
+    viewer.start(tree)
+    favorites = viewer.shelf()
+    other = subprocess.Popen(["python3", "-c", source], env=viewer.environment)
+    try:
+        window = wait_for(
+            lambda: subprocess.run(
+                ["xdotool", "search", "--onlyvisible", "--name", "^Source$"],
+                capture_output=True,
+                text=True,
+                check=False,
+            ).stdout.split(),
+            "the source",
+        )[-1]
+        xdotool("windowmove", window, 1200, 100, "windowsize", window, 200, 100)
+        time.sleep(0.4)
+        for place in (
+            viewer.cell(2),
+            viewer.tile("Casa"),
+            viewer.file("Casa", "Projetos"),
+        ):
+            viewer.drag((1300, 150), place)
+    finally:
+        other.terminate()
+        other.wait()
+    assert viewer.shelf() == favorites
+
+
 # files
 
 
@@ -651,6 +693,20 @@ def test_folder_without_permission_says_so_in_its_column(viewer, tree):
     wait_for(lambda: viewer.path()[-1] == "Temas", "another folder")
 
 
+def test_keys_in_a_folder_that_became_unreachable(viewer, tree):
+    folder = tree / "Projetos" / "BigWM"
+    viewer.start(folder)
+    (tree / "Projetos").chmod(0)
+    viewer.key("F5")
+    time.sleep(0.5)
+    viewer.key("ctrl+shift+a", "space", "Left", "Right")
+    viewer.key("shift+F10")
+    viewer.key("Escape")
+    (tree / "Projetos").chmod(0o755)
+    viewer.key("alt+Home")
+    wait_for(lambda: viewer.path()[-1] != "BigWM", "the home folder")
+
+
 # views, tabs and panes
 
 
@@ -665,6 +721,23 @@ def test_views_keep_the_folder_and_the_selection(viewer, tree):
             f"the selection after {key}",
         )
     assert selected(viewer, "Ícones") == ["dock.ppm"]
+
+
+def test_a_folder_which_fails_goes_back_to_the_view_of_the_last(viewer, tree):
+    setting("misc-directory-specific-settings", "true")
+    folder = tree / "Projetos"
+    viewer.start(folder)
+    viewer.key("ctrl+2")
+    viewer.click(viewer.tile("Casa"))
+    wait_for(lambda: viewer.columns()[-1][0] == "Casa", "the columns of the parent")
+    folder.chmod(0)
+    viewer.key("ctrl+l")
+    viewer.type(str(folder))
+    viewer.key("Return")
+    viewer.press(viewer.find(Role.PUSH_BUTTON, "Close"))
+    wait_for(
+        lambda: viewer.columns()[-1][0] == "Casa", "the columns of the folder before"
+    )
 
 
 def test_tabs_and_panes_are_independent(viewer, tree):

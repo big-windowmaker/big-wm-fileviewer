@@ -393,7 +393,9 @@ thunar_terminal_widget_handle_show (ThunarTerminalWidget *self)
       change_directory_in_terminal (self, location);
     }
 
-  gtk_widget_grab_focus (GTK_WIDGET (priv->terminal));
+  /* the terminal of a tab in the background would take keys that it cannot get */
+  if (gtk_widget_get_mapped (GTK_WIDGET (priv->terminal)))
+    gtk_widget_grab_focus (GTK_WIDGET (priv->terminal));
 }
 
 

@@ -3030,11 +3030,13 @@ thunar_standard_view_load_fallback_directory (ThunarStandardView *standard_view,
       return;
     }
 
-  /* let the parent window update all active and inactive views (tabs) */
+  /* let the parent window update all active and inactive views (tabs). A view which
+   * was replaced has none, and lives until its drag or its job ends. */
   window = gtk_widget_get_toplevel (GTK_WIDGET (standard_view));
-  thunar_window_update_directories (THUNAR_WINDOW (window),
-                                    current_directory,
-                                    new_directory);
+  if (THUNAR_IS_WINDOW (window))
+    thunar_window_update_directories (THUNAR_WINDOW (window),
+                                      current_directory,
+                                      new_directory);
 
   /* release the reference to the new directory */
   g_object_unref (new_directory);
@@ -4352,8 +4354,9 @@ thunar_standard_view_error (ThunarTreeViewModel *model,
                             const GError        *error,
                             ThunarStandardView  *standard_view)
 {
-  ThunarFile    *file;
+  g_autoptr (ThunarFile) file = NULL;
   ThunarHistory *history;
+  GtkWidget     *window = gtk_widget_get_toplevel (GTK_WIDGET (standard_view));
 
   _thunar_return_if_fail (THUNAR_IS_TREE_VIEW_MODEL (model));
   _thunar_return_if_fail (THUNAR_IS_STANDARD_VIEW (standard_view));
@@ -4369,8 +4372,9 @@ thunar_standard_view_error (ThunarTreeViewModel *model,
   file = thunar_navigator_get_current_directory (THUNAR_NAVIGATOR (standard_view));
   if (G_UNLIKELY (file == NULL))
     return;
+  g_object_ref (file);
 
-  /* go back to previous directory if it exists */
+  /* go back to previous directory if it exists, which may replace this view by one of another kind */
   history = thunar_standard_view_get_history (standard_view);
   if (history != NULL)
     {
@@ -4381,7 +4385,7 @@ thunar_standard_view_error (ThunarTreeViewModel *model,
     }
 
   /* inform the user about the problem */
-  thunar_dialogs_show_error (GTK_WIDGET (standard_view), error,
+  thunar_dialogs_show_error (window, error,
                              _("Failed to open directory \"%s\""),
                              thunar_file_get_display_name (file));
 }
@@ -5499,13 +5503,10 @@ thunar_standard_view_transfer_selection (ThunarStandardView *standard_view,
   _thunar_return_if_fail (THUNAR_IS_STANDARD_VIEW (standard_view));
   _thunar_return_if_fail (THUNAR_IS_STANDARD_VIEW (old_view));
 
-  if (standard_view->priv->files_to_select != NULL)
-    g_list_free_full (standard_view->priv->files_to_select, g_object_unref);
-
-  if (old_view->priv->files_to_select != NULL)
-    standard_view->priv->files_to_select = thunar_g_list_copy_deep (old_view->priv->files_to_select);
-
-  files = thunar_component_get_selected_files (THUNAR_COMPONENT (old_view));
+  /* a view which was still loading has not selected its files yet */
+  files = thunar_standard_view_get_selection_view (old_view)->priv->files_to_select;
+  if (files == NULL)
+    files = thunar_component_get_selected_files (THUNAR_COMPONENT (old_view));
   if (files != NULL)
     thunar_component_set_selected_files (THUNAR_COMPONENT (standard_view), files);
 }

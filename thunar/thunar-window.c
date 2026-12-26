@@ -322,7 +322,8 @@ static void
 thunar_window_replace_view (ThunarWindow *window,
                             GtkWidget    *view_to_replace,
                             GType         view_type,
-                            gboolean      grab_focus);
+                            gboolean      grab_focus,
+                            gboolean      keep_selection);
 static void
 thunar_window_action_view_changed (ThunarWindow *window,
                                    GType         view_type);
@@ -4330,7 +4331,7 @@ thunar_window_action_reload (ThunarWindow *window,
       /* If required, swap the view-type (e.g. directory specific settings changed in other window) */
       GType view_type = thunar_window_view_type_for_directory (window, window->current_directory);
       if (window->view_type != view_type)
-        thunar_window_replace_view (window, window->view, view_type, TRUE);
+        thunar_window_replace_view (window, window->view, view_type, TRUE, TRUE);
     }
 
   /* force the view to reload */
@@ -4805,7 +4806,7 @@ thunar_window_action_clear_directory_specific_settings (ThunarWindow *window)
   g_signal_emit (G_OBJECT (window), window_signals[RELOAD], 0, TRUE, &result);
 
   /* replace the active view with a new one of the correct type */
-  thunar_window_replace_view (window, window->view, view_type, TRUE);
+  thunar_window_replace_view (window, window->view, view_type, TRUE, TRUE);
 
   /* required in case of shortcut activation, in order to signal that the accel key got handled */
   return TRUE;
@@ -4868,7 +4869,8 @@ static void
 thunar_window_replace_view (ThunarWindow *window,
                             GtkWidget    *view_to_replace,
                             GType         view_type,
-                            gboolean      grab_focus)
+                            gboolean      grab_focus,
+                            gboolean      keep_selection)
 {
   ThunarFile *file = NULL;
   ThunarFile *current_directory = NULL;
@@ -4939,7 +4941,7 @@ thunar_window_replace_view (ThunarWindow *window,
   gtk_widget_show (new_view);
 
   /* Transfer the file selection from the old view to the new one. */
-  if (new_view != NULL)
+  if (keep_selection)
     thunar_standard_view_transfer_selection (THUNAR_STANDARD_VIEW (new_view), THUNAR_STANDARD_VIEW (view_to_replace));
 
 #ifdef HAVE_VTE
@@ -4974,7 +4976,7 @@ static void
 thunar_window_action_view_changed (ThunarWindow *window,
                                    GType         view_type)
 {
-  thunar_window_replace_view (window, window->view, view_type, TRUE);
+  thunar_window_replace_view (window, window->view, view_type, TRUE, TRUE);
 
   thunar_window_view_switcher_update (window);
 
@@ -6106,7 +6108,7 @@ thunar_window_set_directory_specific_settings (ThunarWindow *window,
       view_type = thunar_window_view_type_for_directory (window, directory);
 
       /* replace the old view with a new one */
-      thunar_window_replace_view (window, lp->data, view_type, TRUE);
+      thunar_window_replace_view (window, lp->data, view_type, TRUE, TRUE);
     }
 
   g_list_free (tabs);
@@ -6278,9 +6280,10 @@ thunar_window_set_current_directory (ThunarWindow *window,
    */
   g_object_notify (G_OBJECT (window), "current-directory");
 
-  /* change the view type if necessary */
+  /* change the view type if necessary. The old view selected the folder which
+   * was left, and the columns would open it again. */
   if (window->view != NULL && window->view_type != type)
-    thunar_window_replace_view (window, window->view, type, grab_focus);
+    thunar_window_replace_view (window, window->view, type, grab_focus, type != THUNAR_TYPE_COLUMNS_VIEW);
 
   /* grab the focus to the main view */
   if (grab_focus && window->view != NULL)
