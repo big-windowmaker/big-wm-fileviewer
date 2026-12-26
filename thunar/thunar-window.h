@@ -66,6 +66,8 @@ typedef enum
   THUNAR_WINDOW_ACTION_VIEW_SIDE_PANE_TREE,
   THUNAR_WINDOW_ACTION_TOGGLE_SIDE_PANE,
   THUNAR_WINDOW_ACTION_TOGGLE_IMAGE_PREVIEW,
+  THUNAR_WINDOW_ACTION_VIEW_SHELF,
+  THUNAR_WINDOW_ACTION_ADD_TO_SHELF,
   THUNAR_WINDOW_ACTION_VIEW_STATUSBAR,
   THUNAR_WINDOW_ACTION_VIEW_MENUBAR,
   THUNAR_WINDOW_ACTION_VIEW_TERMINAL,
@@ -84,6 +86,7 @@ typedef enum
   THUNAR_WINDOW_ACTION_VIEW_AS_ICONS,
   THUNAR_WINDOW_ACTION_VIEW_AS_DETAILED_LIST,
   THUNAR_WINDOW_ACTION_VIEW_AS_COMPACT_LIST,
+  THUNAR_WINDOW_ACTION_VIEW_AS_COLUMNS,
   THUNAR_WINDOW_ACTION_GO_MENU,
   THUNAR_WINDOW_ACTION_OPEN_PARENT,
   THUNAR_WINDOW_ACTION_BACK,
@@ -165,6 +168,8 @@ thunar_window_append_menu_item (ThunarWindow      *window,
                                 ThunarWindowAction action);
 ThunarActionManager *
 thunar_window_get_action_manager (ThunarWindow *window);
+GtkWidget *
+thunar_window_get_view (ThunarWindow *window);
 void
 thunar_window_redirect_menu_tooltips_to_statusbar (ThunarWindow *window,
                                                    GtkMenu      *menu);

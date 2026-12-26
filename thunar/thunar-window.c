@@ -31,6 +31,7 @@
 #include "thunar/thunar-application.h"
 #include "thunar/thunar-browser.h"
 #include "thunar/thunar-clipboard-manager.h"
+#include "thunar/thunar-columns-view.h"
 #include "thunar/thunar-compact-view.h"
 #include "thunar/thunar-context-menu-order-editor.h"
 #include "thunar/thunar-context-menu-order-model.h"
@@ -41,6 +42,7 @@
 #include "thunar/thunar-gobject-extensions.h"
 #include "thunar/thunar-gtk-extensions.h"
 #include "thunar/thunar-history.h"
+#include "thunar/thunar-icon-path.h"
 #include "thunar/thunar-icon-view.h"
 #include "thunar/thunar-job-operation-history.h"
 #include "thunar/thunar-location-buttons.h"
@@ -51,6 +53,8 @@
 #include "thunar/thunar-preferences-dialog.h"
 #include "thunar/thunar-preferences.h"
 #include "thunar/thunar-private.h"
+#include "thunar/thunar-shelf-model.h"
+#include "thunar/thunar-shelf.h"
 #include "thunar/thunar-shortcuts-pane.h"
 #include "thunar/thunar-statusbar.h"
 #ifdef HAVE_VTE
@@ -168,6 +172,8 @@ thunar_window_unrealize (GtkWidget *widget);
 static gboolean
 thunar_window_configure_event (GtkWidget         *widget,
                                GdkEventConfigure *event);
+static GtkWidget *
+thunar_window_page_get_view (GtkWidget *page);
 static void
 thunar_window_notebook_switch_page (GtkWidget    *notebook,
                                     GtkWidget    *page,
@@ -283,6 +289,10 @@ thunar_window_action_tree_changed (ThunarWindow *window);
 static gboolean
 thunar_window_action_image_preview (ThunarWindow *window);
 static gboolean
+thunar_window_action_shelf_changed (ThunarWindow *window);
+static gboolean
+thunar_window_action_add_to_shelf (ThunarWindow *window);
+static gboolean
 thunar_window_action_statusbar_changed (ThunarWindow *window);
 static void
 thunar_window_action_menubar_update (ThunarWindow *window);
@@ -294,6 +304,8 @@ static gboolean
 thunar_window_action_icon_view (ThunarWindow *window);
 static gboolean
 thunar_window_action_compact_view (ThunarWindow *window);
+static gboolean
+thunar_window_action_columns_view (ThunarWindow *window);
 static gboolean
 thunar_window_action_show_toolbar_editor (ThunarWindow *window);
 static gboolean
@@ -578,6 +590,7 @@ struct _ThunarWindow
   GtkWidget *sidepane_preview_image;
   GtkWidget *view_box;
   GtkWidget *view;
+  GtkWidget *shelf;
   GtkWidget *statusbar;
 
   /* image preview pane */
@@ -631,6 +644,7 @@ struct _ThunarWindow
   GtkWidget *location_toolbar_item_icon_view;
   GtkWidget *location_toolbar_item_detailed_view;
   GtkWidget *location_toolbar_item_compact_view;
+  GtkWidget *location_toolbar_item_columns_view;
   GtkWidget *location_toolbar_item_view_switcher;
   GtkWidget *location_toolbar_item_search;
   GtkWidget *location_toolbar_item_show_hidden;
@@ -695,6 +709,8 @@ static XfceGtkActionEntry thunar_window_action_entries[] =
     { THUNAR_WINDOW_ACTION_VIEW_SIDE_PANE_TREE,            "<Actions>/ThunarWindow/view-side-pane-tree",             "<Primary>e",           XFCE_GTK_CHECK_MENU_ITEM, N_ ("_Tree"),                  N_ ("Toggles the visibility of the tree pane"),                                      NULL,                      G_CALLBACK (thunar_window_action_tree_changed),       },
     { THUNAR_WINDOW_ACTION_TOGGLE_SIDE_PANE,               "<Actions>/ThunarWindow/toggle-side-pane",                "F9",                   XFCE_GTK_MENU_ITEM,       NULL,                          NULL,                                                                                NULL,                      G_CALLBACK (thunar_window_toggle_sidepane),           },
     { THUNAR_WINDOW_ACTION_TOGGLE_IMAGE_PREVIEW,           "<Actions>/ThunarWindow/toggle-image-preview",            "",                     XFCE_GTK_CHECK_MENU_ITEM, N_ ("_Image Preview"),          N_ ("Change the visibility of this window's image preview"),                         NULL,                     G_CALLBACK (thunar_window_action_image_preview),  },
+    { THUNAR_WINDOW_ACTION_VIEW_SHELF,                     "<Actions>/ThunarWindow/view-shelf",                      "",                     XFCE_GTK_CHECK_MENU_ITEM, N_ ("S_helf"),                 N_ ("Change the visibility of this window's shelf"),                                 NULL,                      G_CALLBACK (thunar_window_action_shelf_changed),      },
+    { THUNAR_WINDOW_ACTION_ADD_TO_SHELF,                   "<Actions>/ThunarWindow/add-to-shelf",                    "<Primary><shift>D",    XFCE_GTK_IMAGE_MENU_ITEM, N_ ("Add to S_helf"),          N_ ("Put the selected files on the shelf. If nothing is selected, the current folder goes there."), "bookmark-new", G_CALLBACK (thunar_window_action_add_to_shelf),  },
     { THUNAR_WINDOW_ACTION_VIEW_STATUSBAR,                 "<Actions>/ThunarWindow/view-statusbar",                  "",                     XFCE_GTK_CHECK_MENU_ITEM, N_ ("St_atusbar"),             N_ ("Change the visibility of this window's statusbar"),                             NULL,                      G_CALLBACK (thunar_window_action_statusbar_changed),  },
     { THUNAR_WINDOW_ACTION_VIEW_MENUBAR,                   "<Actions>/ThunarWindow/view-menubar",                    "<Primary>m",           XFCE_GTK_CHECK_MENU_ITEM, N_ ("_Menubar"),               N_ ("Change the visibility of this window's menubar"),                               "open-menu",               G_CALLBACK (thunar_window_action_menubar_changed),    },
     #ifdef HAVE_VTE
@@ -715,6 +731,7 @@ static XfceGtkActionEntry thunar_window_action_entries[] =
     { THUNAR_WINDOW_ACTION_VIEW_AS_ICONS,                  "<Actions>/ThunarWindow/view-as-icons",                   "<Primary>1",           XFCE_GTK_RADIO_MENU_ITEM, N_ ("_Icon View"),             N_ ("Display folder content in an icon view"),                                       "view-grid",               G_CALLBACK (thunar_window_action_icon_view),          },
     { THUNAR_WINDOW_ACTION_VIEW_AS_DETAILED_LIST,          "<Actions>/ThunarWindow/view-as-detailed-list",           "<Primary>2",           XFCE_GTK_RADIO_MENU_ITEM, N_ ("_List View"),             N_ ("Display folder content in a detailed list view"),                               "view-list",               G_CALLBACK (thunar_window_action_detailed_view),      },
     { THUNAR_WINDOW_ACTION_VIEW_AS_COMPACT_LIST,           "<Actions>/ThunarWindow/view-as-compact-list",            "<Primary>3",           XFCE_GTK_RADIO_MENU_ITEM, N_ ("_Compact View"),          N_ ("Display folder content in a compact list view"),                                "view-compact",            G_CALLBACK (thunar_window_action_compact_view),       },
+    { THUNAR_WINDOW_ACTION_VIEW_AS_COLUMNS,                "<Actions>/ThunarWindow/view-as-columns",                 "<Primary>4",           XFCE_GTK_RADIO_MENU_ITEM, N_ ("C_olumns View"),          N_ ("Display every folder of the path in its own column"),                           "view-dual",             G_CALLBACK (thunar_window_action_columns_view),       },
 
     { THUNAR_WINDOW_ACTION_GO_MENU,                        "<Actions>/ThunarWindow/go-menu",                         "",                     XFCE_GTK_MENU_ITEM,       N_ ("_Go"),                    NULL,                                                                                NULL,                      NULL                                                  },
     { THUNAR_WINDOW_ACTION_OPEN_FILE_SYSTEM,               "<Actions>/ThunarWindow/open-file-system",                "",                     XFCE_GTK_IMAGE_MENU_ITEM, N_ ("F_ile System"),           N_ ("Browse the file system"),                                                       "drive-harddisk",          G_CALLBACK (thunar_window_action_open_file_system),   },
@@ -1104,6 +1121,10 @@ thunar_window_init (ThunarWindow *window)
       gtk_widget_show (label);
     }
 
+  window->shelf = thunar_shelf_new ();
+  gtk_grid_attach (GTK_GRID (window->grid), window->shelf, 0, 3, 1, 1);
+  gtk_widget_show (window->shelf);
+
   /* main paned widget */
   window->paned = gtk_paned_new (GTK_ORIENTATION_HORIZONTAL);
   gtk_container_set_border_width (GTK_CONTAINER (window->paned), 0);
@@ -1263,6 +1284,7 @@ thunar_window_init (ThunarWindow *window)
   g_type_ensure (THUNAR_TYPE_ICON_VIEW);
   g_type_ensure (THUNAR_TYPE_DETAILS_VIEW);
   g_type_ensure (THUNAR_TYPE_COMPACT_VIEW);
+  g_type_ensure (THUNAR_TYPE_COLUMNS_VIEW);
 
   /* update window icon whenever preferences change */
   g_signal_connect_swapped (G_OBJECT (window->preferences), "notify::misc-change-window-icon", G_CALLBACK (thunar_window_update_window_icon), window);
@@ -1308,7 +1330,11 @@ thunar_window_init (ThunarWindow *window)
 
   thunar_statusbar_setup_event (THUNAR_STATUSBAR (window->statusbar), event_box);
   if (G_LIKELY (window->view != NULL))
-    thunar_window_create_view_binding (window, THUNAR_STANDARD_VIEW (window->view), "statusbar-text", window->statusbar, "text", G_BINDING_SYNC_CREATE);
+    {
+      thunar_window_create_view_binding (window, THUNAR_STANDARD_VIEW (window->view), "statusbar-text", window->statusbar, "text", G_BINDING_SYNC_CREATE);
+      thunar_window_create_view_binding (window, THUNAR_STANDARD_VIEW (window->view), "statusbar-text",
+                                         thunar_shelf_get_status_label (THUNAR_SHELF (window->shelf)), "label", G_BINDING_SYNC_CREATE);
+    }
 
   /* load the bookmarks file and monitor */
   window->bookmarks = NULL;
@@ -1530,6 +1556,7 @@ thunar_window_update_file_menu (ThunarWindow *window,
                                                 | THUNAR_MENU_SECTION_CUSTOM_ACTIONS
                                                 | THUNAR_MENU_SECTION_PROPERTIES);
   xfce_gtk_menu_append_separator (GTK_MENU_SHELL (menu));
+  xfce_gtk_menu_item_new_from_action_entry (get_action_entry (THUNAR_WINDOW_ACTION_ADD_TO_SHELF), G_OBJECT (window), GTK_MENU_SHELL (menu));
   item = xfce_gtk_menu_item_new_from_action_entry (get_action_entry (THUNAR_WINDOW_ACTION_DETACH_TAB), G_OBJECT (window), GTK_MENU_SHELL (menu));
   gtk_widget_set_sensitive (item, gtk_notebook_get_n_pages (GTK_NOTEBOOK (window->notebook_selected)) > 1);
   xfce_gtk_menu_item_new_from_action_entry (get_action_entry (THUNAR_WINDOW_ACTION_CLOSE_ALL_WINDOWS), G_OBJECT (window), GTK_MENU_SHELL (menu));
@@ -1660,6 +1687,8 @@ thunar_window_update_view_menu (ThunarWindow *window,
   xfce_gtk_toggle_menu_item_new_from_action_entry (get_action_entry (THUNAR_WINDOW_ACTION_TOGGLE_IMAGE_PREVIEW), G_OBJECT (window),
                                                    window->image_preview_visible, GTK_MENU_SHELL (sub_items));
   gtk_menu_item_set_submenu (GTK_MENU_ITEM (item), GTK_WIDGET (sub_items));
+  xfce_gtk_toggle_menu_item_new_from_action_entry (get_action_entry (THUNAR_WINDOW_ACTION_VIEW_SHELF), G_OBJECT (window),
+                                                   thunar_shelf_get_rows (THUNAR_SHELF (window->shelf)) > 0, GTK_MENU_SHELL (menu));
   xfce_gtk_toggle_menu_item_new_from_action_entry (get_action_entry (THUNAR_WINDOW_ACTION_VIEW_STATUSBAR), G_OBJECT (window),
                                                    gtk_widget_get_visible (window->statusbar), GTK_MENU_SHELL (menu));
   xfce_gtk_toggle_menu_item_new_from_action_entry (get_action_entry (THUNAR_WINDOW_ACTION_VIEW_MENUBAR), G_OBJECT (window),
@@ -1695,6 +1724,10 @@ thunar_window_update_view_menu (ThunarWindow *window,
   thunar_window_append_menu_item (window, GTK_MENU_SHELL (menu), THUNAR_WINDOW_ACTION_ZOOM_OUT);
   thunar_window_append_menu_item (window, GTK_MENU_SHELL (menu), THUNAR_WINDOW_ACTION_ZOOM_RESET);
   xfce_gtk_menu_append_separator (GTK_MENU_SHELL (menu));
+  item = xfce_gtk_toggle_menu_item_new_from_action_entry (get_action_entry (THUNAR_WINDOW_ACTION_VIEW_AS_COLUMNS),
+                                                          G_OBJECT (window), window->view_type == THUNAR_TYPE_COLUMNS_VIEW, GTK_MENU_SHELL (menu));
+  if (window->search_mode == TRUE)
+    gtk_widget_set_sensitive (item, FALSE);
   item = xfce_gtk_toggle_menu_item_new_from_action_entry (get_action_entry (THUNAR_WINDOW_ACTION_VIEW_AS_ICONS),
                                                           G_OBJECT (window), window->view_type == THUNAR_TYPE_ICON_VIEW, GTK_MENU_SHELL (menu));
   if (window->search_mode == TRUE)
@@ -1968,8 +2001,7 @@ thunar_window_delete (GtkWidget *widget,
       tab_uris_left = g_new0 (gchar *, n_tabsl + 1);
       for (int i = 0; i < n_tabsl; i++)
         {
-          /* Always get view from paned widget's first child */
-          ThunarNavigator *view = THUNAR_NAVIGATOR (gtk_paned_get_child1 (GTK_PANED (gtk_notebook_get_nth_page (GTK_NOTEBOOK (window->notebook_left), i))));
+          ThunarNavigator *view = THUNAR_NAVIGATOR (thunar_window_page_get_view (gtk_notebook_get_nth_page (GTK_NOTEBOOK (window->notebook_left), i)));
           gchar           *uri = g_file_get_uri (thunar_file_get_file (thunar_navigator_get_current_directory (view)));
           tab_uris_left[i] = g_strdup (uri);
           g_free (uri);
@@ -1978,8 +2010,7 @@ thunar_window_delete (GtkWidget *widget,
       tab_uris_right = g_new0 (gchar *, n_tabsr + 1);
       for (int i = 0; i < n_tabsr; i++)
         {
-          /* Always get view from paned widget's first child */
-          ThunarNavigator *view = THUNAR_NAVIGATOR (gtk_paned_get_child1 (GTK_PANED (gtk_notebook_get_nth_page (GTK_NOTEBOOK (window->notebook_right), i))));
+          ThunarNavigator *view = THUNAR_NAVIGATOR (thunar_window_page_get_view (gtk_notebook_get_nth_page (GTK_NOTEBOOK (window->notebook_right), i)));
           gchar           *uri = g_file_get_uri (thunar_file_get_file (thunar_navigator_get_current_directory (view)));
           tab_uris_right[i] = g_strdup (uri);
           g_free (uri);
@@ -2507,6 +2538,7 @@ thunar_window_switch_current_view (ThunarWindow *window,
   thunar_window_create_view_binding (window, new_view, "searching", window, "searching", G_BINDING_SYNC_CREATE);
   thunar_window_create_view_binding (window, new_view, "search-mode-active", window->location_toolbar_item_icon_view, "sensitive", G_BINDING_SYNC_CREATE | G_BINDING_INVERT_BOOLEAN);
   thunar_window_create_view_binding (window, new_view, "search-mode-active", window->location_toolbar_item_compact_view, "sensitive", G_BINDING_SYNC_CREATE | G_BINDING_INVERT_BOOLEAN);
+  thunar_window_create_view_binding (window, new_view, "search-mode-active", window->location_toolbar_item_columns_view, "sensitive", G_BINDING_SYNC_CREATE | G_BINDING_INVERT_BOOLEAN);
   thunar_window_create_view_binding (window, new_view, "search-mode-active", window->location_toolbar_item_view_switcher, "sensitive", G_BINDING_SYNC_CREATE | G_BINDING_INVERT_BOOLEAN);
   thunar_window_create_view_binding (window, new_view, "selected-files", window->action_mgr, "selected-files", G_BINDING_SYNC_CREATE);
   thunar_window_create_view_binding (window, new_view, "zoom-level", window, "zoom-level", G_BINDING_SYNC_CREATE | G_BINDING_BIDIRECTIONAL);
@@ -2531,6 +2563,9 @@ thunar_window_switch_current_view (ThunarWindow *window,
       thunar_window_create_view_binding (window, THUNAR_STANDARD_VIEW (new_view), "statusbar-text",
                                          window->statusbar, "text",
                                          G_BINDING_SYNC_CREATE);
+      thunar_window_create_view_binding (window, THUNAR_STANDARD_VIEW (new_view), "statusbar-text",
+                                         thunar_shelf_get_status_label (THUNAR_SHELF (window->shelf)), "label",
+                                         G_BINDING_SYNC_CREATE);
     }
 
 #ifdef HAVE_VTE
@@ -2551,17 +2586,21 @@ thunar_window_switch_current_view (ThunarWindow *window,
   /* before we can set which view button should be active we need to block the signals first */
   g_signal_handlers_block_by_func (window->location_toolbar_item_detailed_view, get_action_entry (THUNAR_WINDOW_ACTION_VIEW_AS_DETAILED_LIST)->callback, window);
   g_signal_handlers_block_by_func (window->location_toolbar_item_compact_view, get_action_entry (THUNAR_WINDOW_ACTION_VIEW_AS_COMPACT_LIST)->callback, window);
+  g_signal_handlers_block_by_func (window->location_toolbar_item_columns_view, get_action_entry (THUNAR_WINDOW_ACTION_VIEW_AS_COLUMNS)->callback, window);
   g_signal_handlers_block_by_func (window->location_toolbar_item_icon_view, get_action_entry (THUNAR_WINDOW_ACTION_VIEW_AS_ICONS)->callback, window);
 
   if (window->view_type == THUNAR_TYPE_DETAILS_VIEW)
     gtk_toggle_tool_button_set_active (GTK_TOGGLE_TOOL_BUTTON (window->location_toolbar_item_detailed_view), TRUE);
   else if (window->view_type == THUNAR_TYPE_COMPACT_VIEW)
     gtk_toggle_tool_button_set_active (GTK_TOGGLE_TOOL_BUTTON (window->location_toolbar_item_compact_view), TRUE);
+  else if (window->view_type == THUNAR_TYPE_COLUMNS_VIEW)
+    gtk_toggle_tool_button_set_active (GTK_TOGGLE_TOOL_BUTTON (window->location_toolbar_item_columns_view), TRUE);
   else if (window->view_type == THUNAR_TYPE_ICON_VIEW)
     gtk_toggle_tool_button_set_active (GTK_TOGGLE_TOOL_BUTTON (window->location_toolbar_item_icon_view), TRUE);
 
   g_signal_handlers_unblock_by_func (window->location_toolbar_item_detailed_view, get_action_entry (THUNAR_WINDOW_ACTION_VIEW_AS_DETAILED_LIST)->callback, window);
   g_signal_handlers_unblock_by_func (window->location_toolbar_item_compact_view, get_action_entry (THUNAR_WINDOW_ACTION_VIEW_AS_COMPACT_LIST)->callback, window);
+  g_signal_handlers_unblock_by_func (window->location_toolbar_item_columns_view, get_action_entry (THUNAR_WINDOW_ACTION_VIEW_AS_COLUMNS)->callback, window);
   g_signal_handlers_unblock_by_func (window->location_toolbar_item_icon_view, get_action_entry (THUNAR_WINDOW_ACTION_VIEW_AS_ICONS)->callback, window);
 
   thunar_window_view_switcher_update (window);
@@ -2609,6 +2648,15 @@ thunar_window_switch_current_view (ThunarWindow *window,
 
 
 
+/* The view of a tab, which stands below its icon path */
+static GtkWidget *
+thunar_window_page_get_view (GtkWidget *page)
+{
+  return GTK_WIDGET (thunar_icon_path_get_view (g_object_get_data (G_OBJECT (page), "icon-path")));
+}
+
+
+
 static void
 thunar_window_notebook_switch_page (GtkWidget    *notebook,
                                     GtkWidget    *page,
@@ -2620,8 +2668,7 @@ thunar_window_notebook_switch_page (GtkWidget    *notebook,
   _thunar_return_if_fail (THUNAR_IS_WINDOW (window));
   _thunar_return_if_fail (GTK_IS_NOTEBOOK (notebook));
 
-  /* Always get view from paned widget's first child */
-  view = gtk_paned_get_child1 (GTK_PANED (page));
+  view = thunar_window_page_get_view (page);
   _thunar_return_if_fail (THUNAR_IS_VIEW (view));
 
   /* leave if nothing changed or tab from other split-view is selected as
@@ -2707,8 +2754,7 @@ thunar_window_notebook_page_added (GtkWidget    *notebook,
   _thunar_return_if_fail (THUNAR_IS_WINDOW (window));
   _thunar_return_if_fail (GTK_IS_NOTEBOOK (notebook));
 
-  /* Always get view from paned widget's first child */
-  view = gtk_paned_get_child1 (GTK_PANED (page));
+  view = thunar_window_page_get_view (page);
   _thunar_return_if_fail (THUNAR_IS_VIEW (view));
   _thunar_return_if_fail (window->notebook_selected == notebook);
 
@@ -2739,8 +2785,7 @@ thunar_window_notebook_page_removed (GtkWidget    *notebook,
   _thunar_return_if_fail (THUNAR_IS_WINDOW (window));
   _thunar_return_if_fail (GTK_IS_NOTEBOOK (notebook));
 
-  /* Always get view from paned widget's first child */
-  view = gtk_paned_get_child1 (GTK_PANED (page));
+  view = thunar_window_page_get_view (page);
   _thunar_return_if_fail (THUNAR_IS_VIEW (view));
   _thunar_return_if_fail (window->notebook_left == notebook || window->notebook_right == notebook);
 
@@ -2894,8 +2939,7 @@ thunar_window_notebook_create_window (GtkWidget    *notebook,
   _thunar_return_val_if_fail (GTK_IS_NOTEBOOK (notebook), NULL);
   _thunar_return_val_if_fail (window->notebook_selected == notebook, NULL);
 
-  /* Always get view from paned widget's first child */
-  view = gtk_paned_get_child1 (GTK_PANED (page));
+  view = thunar_window_page_get_view (page);
   if (!THUNAR_IS_VIEW (view))
     return NULL;
 
@@ -3072,6 +3116,8 @@ thunar_window_notebook_insert_page (ThunarWindow *window,
   GtkWidget *spinner;
   GtkWidget *icon;
   GtkWidget *tab_content_paned;
+  GtkWidget *view_box;
+  GtkWidget *icon_path;
 #ifdef HAVE_VTE
   ThunarTerminalWidget *terminal;
   int                   saved_height;
@@ -3116,7 +3162,14 @@ thunar_window_notebook_insert_page (ThunarWindow *window,
 
   /* Create tab content - always use paned container */
   tab_content_paned = gtk_paned_new (GTK_ORIENTATION_VERTICAL);
-  gtk_paned_pack1 (GTK_PANED (tab_content_paned), view, TRUE, TRUE);
+  view_box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
+  gtk_paned_pack1 (GTK_PANED (tab_content_paned), view_box, TRUE, TRUE);
+
+  icon_path = thunar_icon_path_new ();
+  thunar_icon_path_set_view (THUNAR_ICON_PATH (icon_path), THUNAR_STANDARD_VIEW (view));
+  g_object_set_data (G_OBJECT (tab_content_paned), "icon-path", icon_path);
+  gtk_box_pack_start (GTK_BOX (view_box), icon_path, FALSE, FALSE, 0);
+  gtk_box_pack_start (GTK_BOX (view_box), view, TRUE, TRUE, 0);
 
 #ifdef HAVE_VTE
   /* With VTE: Add terminal widget */
@@ -3456,8 +3509,7 @@ thunar_window_update_directories (ThunarWindow *window,
 
   for (n = 0; n < n_pages; n++)
     {
-      /* Always get view from paned widget's first child */
-      view = gtk_paned_get_child1 (GTK_PANED (gtk_notebook_get_nth_page (GTK_NOTEBOOK (window->notebook_selected), n)));
+      view = thunar_window_page_get_view (gtk_notebook_get_nth_page (GTK_NOTEBOOK (window->notebook_selected), n));
       if (!THUNAR_IS_NAVIGATOR (view))
         continue;
 
@@ -4015,7 +4067,7 @@ thunar_window_action_detach_tab (ThunarWindow *window,
   _thunar_return_val_if_fail (THUNAR_IS_WINDOW (window), FALSE);
 
   /* Get the top-level container for the tab page, which is the GtkPaned. */
-  tab_page_container = gtk_widget_get_parent (view_to_move);
+  tab_page_container = gtk_widget_get_ancestor (view_to_move, GTK_TYPE_PANED);
   _thunar_return_val_if_fail (GTK_IS_PANED (tab_page_container), FALSE);
 
   /* Create a new window and get its notebook. */
@@ -4122,7 +4174,7 @@ thunar_window_action_close_tab (ThunarWindow *window,
   if (window->view != NULL)
     {
       /* Get the top-level container for the tab page, which is the GtkPaned. */
-      tab_page_to_destroy = gtk_widget_get_parent (window->view);
+      tab_page_to_destroy = gtk_widget_get_ancestor (window->view, GTK_TYPE_PANED);
 
       /* Sanity check that the parent is indeed a paned widget */
       if (!GTK_IS_PANED (tab_page_to_destroy))
@@ -4495,6 +4547,39 @@ image_preview_update (GtkWidget     *parent,
 
 
 static gboolean
+thunar_window_action_shelf_changed (ThunarWindow *window)
+{
+  ThunarShelf *shelf = THUNAR_SHELF (window->shelf);
+
+  thunar_shelf_set_rows (shelf, thunar_shelf_get_rows (shelf) > 0 ? 0 : 1);
+
+  /* required in case of shortcut activation, in order to signal that the accel key got handled */
+  return TRUE;
+}
+
+
+
+static gboolean
+thunar_window_action_add_to_shelf (ThunarWindow *window)
+{
+  g_autoptr (ThunarShelfModel) model = thunar_shelf_model_get ();
+  GList                       *files = thunar_view_get_selected_files (THUNAR_VIEW (window->view));
+
+  if (files == NULL)
+    thunar_shelf_model_add (model, thunar_file_get_file (window->current_directory), 0);
+  for (; files != NULL; files = files->next)
+    thunar_shelf_model_add (model, thunar_file_get_file (files->data), 0);
+
+  if (thunar_shelf_get_rows (THUNAR_SHELF (window->shelf)) == 0)
+    thunar_shelf_set_rows (THUNAR_SHELF (window->shelf), 1);
+
+  /* required in case of shortcut activation, in order to signal that the accel key got handled */
+  return TRUE;
+}
+
+
+
+static gboolean
 thunar_window_action_statusbar_changed (ThunarWindow *window)
 {
   gboolean statusbar_visible;
@@ -4627,6 +4712,18 @@ thunar_window_action_compact_view (ThunarWindow *window)
 
 
 
+static gboolean
+thunar_window_action_columns_view (ThunarWindow *window)
+{
+  if (window->search_mode == FALSE)
+    thunar_window_action_view_changed (window, THUNAR_TYPE_COLUMNS_VIEW);
+
+  /* required in case of shortcut activation, in order to signal that the accel key got handled */
+  return TRUE;
+}
+
+
+
 static void
 thunar_window_replace_view (ThunarWindow *window,
                             GtkWidget    *view_to_replace,
@@ -4666,7 +4763,8 @@ thunar_window_replace_view (ThunarWindow *window,
   _thunar_assert (current_directory != NULL);
 
   /* Replace the view in-place, preserving the paned container and terminal widget. */
-  GtkWidget *paned_container = gtk_widget_get_parent (view_to_replace);
+  GtkWidget *view_box = gtk_widget_get_parent (view_to_replace);
+  GtkWidget *paned_container = gtk_widget_get_parent (view_box);
 
 #ifdef HAVE_VTE
   ThunarTerminalWidget *terminal_to_reuse = thunar_window_get_view_terminal (view_to_replace);
@@ -4691,10 +4789,11 @@ thunar_window_replace_view (ThunarWindow *window,
   /* Create the new view. */
   new_view = thunar_window_create_view (window, current_directory, view_type);
 
-  /* Swap the view widgets inside the paned container. */
+  /* Swap the views below the icon path. */
   g_object_ref (view_to_replace); /* Keep old view alive for selection transfer. */
-  gtk_container_remove (GTK_CONTAINER (paned_container), view_to_replace);
-  gtk_paned_pack1 (GTK_PANED (paned_container), new_view, TRUE, TRUE);
+  gtk_container_remove (GTK_CONTAINER (view_box), view_to_replace);
+  gtk_box_pack_start (GTK_BOX (view_box), new_view, TRUE, TRUE, 0);
+  thunar_icon_path_set_view (g_object_get_data (G_OBJECT (paned_container), "icon-path"), THUNAR_STANDARD_VIEW (new_view));
   gtk_widget_show (new_view);
 
   /* Transfer the file selection from the old view to the new one. */
@@ -6059,8 +6158,7 @@ thunar_window_get_directories (ThunarWindow *window,
 
   for (n = 0; n < n_pages; n++)
     {
-      /* Always get view from paned widget's first child */
-      view = gtk_paned_get_child1 (GTK_PANED (gtk_notebook_get_nth_page (GTK_NOTEBOOK (window->notebook_selected), n)));
+      view = thunar_window_page_get_view (gtk_notebook_get_nth_page (GTK_NOTEBOOK (window->notebook_selected), n));
       if (THUNAR_IS_NAVIGATOR (view) == FALSE)
         continue;
 
@@ -6185,6 +6283,16 @@ thunar_window_get_action_manager (ThunarWindow *window)
   _thunar_return_val_if_fail (THUNAR_IS_WINDOW (window), NULL);
 
   return window->action_mgr;
+}
+
+
+
+GtkWidget *
+thunar_window_get_view (ThunarWindow *window)
+{
+  _thunar_return_val_if_fail (THUNAR_IS_WINDOW (window), NULL);
+
+  return window->view;
 }
 
 
@@ -6482,7 +6590,7 @@ thunar_window_view_type_for_directory (ThunarWindow *window,
 
   /* fallback view type, in case nothing was set */
   if (g_type_is_a (type, G_TYPE_NONE) || g_type_is_a (type, G_TYPE_INVALID))
-    type = THUNAR_TYPE_ICON_VIEW;
+    type = THUNAR_TYPE_COLUMNS_VIEW;
 
   return type;
 }
@@ -7147,6 +7255,23 @@ thunar_window_view_switcher_update (ThunarWindow *window)
     }
   g_free (icon_name);
 
+  action_entry = *(get_action_entry (THUNAR_WINDOW_ACTION_VIEW_AS_COLUMNS));
+  action_entry.menu_item_type = XFCE_GTK_IMAGE_MENU_ITEM;
+  icon_name = thunar_window_toolbar_get_icon_name (window, "view-dual");
+  action_entry.menu_item_icon_name = icon_name;
+  view_switcher_item = xfce_gtk_menu_item_new_from_action_entry (&action_entry, G_OBJECT (window), GTK_MENU_SHELL (view_switcher_menu));
+  gtk_widget_set_tooltip_markup (view_switcher_item, action_entry.menu_item_tooltip_text);
+  gtk_widget_show (view_switcher_item);
+
+  if (window->view_type == THUNAR_TYPE_COLUMNS_VIEW)
+    {
+      gtk_widget_set_sensitive (view_switcher_item, FALSE);
+      gtk_image_set_from_icon_name (GTK_IMAGE (image),
+                                    icon_name,
+                                    gtk_tool_item_get_icon_size (toolbar_item));
+    }
+  g_free (icon_name);
+
   gtk_menu_button_set_popup (GTK_MENU_BUTTON (menu_button), view_switcher_menu);
 
   g_list_free (children);
@@ -7211,6 +7336,7 @@ thunar_window_location_toolbar_create (ThunarWindow *window)
   window->location_toolbar_item_icon_view = thunar_window_create_toolbar_radio_item_from_action (window, THUNAR_WINDOW_ACTION_VIEW_AS_ICONS, window->view_type == THUNAR_TYPE_ICON_VIEW, NULL, item_order++);
   window->location_toolbar_item_detailed_view = thunar_window_create_toolbar_radio_item_from_action (window, THUNAR_WINDOW_ACTION_VIEW_AS_DETAILED_LIST, window->view_type == THUNAR_TYPE_DETAILS_VIEW, GTK_RADIO_TOOL_BUTTON (window->location_toolbar_item_icon_view), item_order++);
   window->location_toolbar_item_compact_view = thunar_window_create_toolbar_radio_item_from_action (window, THUNAR_WINDOW_ACTION_VIEW_AS_COMPACT_LIST, window->view_type == THUNAR_TYPE_COMPACT_VIEW, GTK_RADIO_TOOL_BUTTON (window->location_toolbar_item_icon_view), item_order++);
+  window->location_toolbar_item_columns_view = thunar_window_create_toolbar_radio_item_from_action (window, THUNAR_WINDOW_ACTION_VIEW_AS_COLUMNS, window->view_type == THUNAR_TYPE_COLUMNS_VIEW, GTK_RADIO_TOOL_BUTTON (window->location_toolbar_item_icon_view), item_order++);
   window->location_toolbar_item_view_switcher = thunar_window_create_toolbar_view_switcher (window, item_order++);
 
   g_signal_connect (window->location_toolbar_item_back, "button-press-event", G_CALLBACK (thunar_window_history_clicked), window);
@@ -7226,6 +7352,7 @@ thunar_window_location_toolbar_create (ThunarWindow *window)
   g_signal_connect_swapped (window->location_toolbar_item_icon_view, "toggled", get_action_entry (THUNAR_WINDOW_ACTION_VIEW_AS_ICONS)->callback, window);
   g_signal_connect_swapped (window->location_toolbar_item_detailed_view, "toggled", get_action_entry (THUNAR_WINDOW_ACTION_VIEW_AS_DETAILED_LIST)->callback, window);
   g_signal_connect_swapped (window->location_toolbar_item_compact_view, "toggled", get_action_entry (THUNAR_WINDOW_ACTION_VIEW_AS_COMPACT_LIST)->callback, window);
+  g_signal_connect_swapped (window->location_toolbar_item_columns_view, "toggled", get_action_entry (THUNAR_WINDOW_ACTION_VIEW_AS_COLUMNS)->callback, window);
 
   thunar_window_view_switcher_update (window);
 

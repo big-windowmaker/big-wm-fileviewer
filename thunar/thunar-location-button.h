@@ -20,6 +20,7 @@
 #ifndef __THUNAR_LOCATION_BUTTON_H__
 #define __THUNAR_LOCATION_BUTTON_H__
 
+#include "thunar/thunar-action-manager.h"
 #include "thunar/thunar-file.h"
 
 G_BEGIN_DECLS;
@@ -52,6 +53,18 @@ thunar_location_button_set_max_width (ThunarLocationButton *location_button,
                                       gint                  max_width);
 
 G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThunarLocationButton, g_object_unref)
+
+void
+thunar_location_button_set_icon_size (ThunarLocationButton *location_button,
+                                      gint                  icon_size);
+void
+thunar_location_button_set_placeholder (ThunarLocationButton *location_button,
+                                        const gchar          *icon_name,
+                                        const gchar          *text);
+GtkMenu *
+thunar_location_button_create_menu (ThunarLocationButton *location_button,
+                                    ThunarActionManager  *action_mgr,
+                                    ThunarFile           *current_directory);
 
 G_END_DECLS;
 

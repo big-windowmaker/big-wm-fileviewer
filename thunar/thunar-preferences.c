@@ -58,6 +58,8 @@ enum
   PROP_LAST_TABS_RIGHT,
   PROP_LAST_FOCUSED_TAB_LEFT,
   PROP_LAST_FOCUSED_TAB_RIGHT,
+  PROP_LAST_COLUMNS_VIEW_COLUMN_WIDTH,
+  PROP_LAST_COLUMNS_VIEW_ZOOM_LEVEL,
   PROP_LAST_COMPACT_VIEW_ZOOM_LEVEL,
   PROP_LAST_DETAILS_VIEW_COLUMN_ORDER,
   PROP_LAST_DETAILS_VIEW_COLUMN_WIDTHS,
@@ -73,6 +75,7 @@ enum
   PROP_LAST_SIDE_PANE,
   PROP_LAST_SORT_COLUMN,
   PROP_LAST_SORT_ORDER,
+  PROP_LAST_SHELF_ROWS,
   PROP_LAST_STATUSBAR_VISIBLE,
   PROP_LAST_IMAGE_PREVIEW_VISIBLE,
   PROP_LAST_VIEW,
@@ -353,6 +356,31 @@ thunar_preferences_class_init (ThunarPreferencesClass *klass)
                     G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
   /**
+   * ThunarPreferences:last-columns-view-column-width:
+   *
+   * The width a column of the #ThunarColumnsView should have.
+   **/
+  preferences_props[PROP_LAST_COLUMNS_VIEW_COLUMN_WIDTH] =
+  g_param_spec_int ("last-columns-view-column-width",
+                    "LastColumnsViewColumnWidth",
+                    NULL,
+                    80, G_MAXINT, 170,
+                    G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
+
+  /**
+   * ThunarPreferences:last-columns-view-zoom-level:
+   *
+   * The last selected #ThunarZoomLevel for the #ThunarColumnsView.
+   **/
+  preferences_props[PROP_LAST_COLUMNS_VIEW_ZOOM_LEVEL] =
+  g_param_spec_enum ("last-columns-view-zoom-level",
+                     "LastColumnsViewZoomLevel",
+                     NULL,
+                     THUNAR_TYPE_ZOOM_LEVEL,
+                     THUNAR_ZOOM_LEVEL_25_PERCENT,
+                     G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
+
+  /**
    * ThunarPreferences:last-compact-view-zoom-level:
    *
    * The last selected #ThunarZoomLevel for the #ThunarCompactView.
@@ -454,7 +482,7 @@ thunar_preferences_class_init (ThunarPreferencesClass *klass)
   g_param_spec_string ("last-location-bar",
                        "LastLocationBar",
                        NULL,
-                       "ThunarLocationEntry",
+                       "void",
                        G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
   /**
@@ -559,7 +587,7 @@ thunar_preferences_class_init (ThunarPreferencesClass *klass)
                      "LastSidePane",
                      NULL,
                      THUNAR_TYPE_SIDEPANE_TYPE,
-                     THUNAR_SIDEPANE_TYPE_SHORTCUTS,
+                     THUNAR_SIDEPANE_TYPE_HIDDEN_SHORTCUTS,
                      G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
   /**
@@ -587,6 +615,19 @@ thunar_preferences_class_init (ThunarPreferencesClass *klass)
                      GTK_TYPE_SORT_TYPE,
                      GTK_SORT_ASCENDING,
                      G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
+
+  /**
+   * ThunarPreferences:last-shelf-rows:
+   *
+   * The visible rows of the shelf in new windows, 0 hides it.
+   **/
+  preferences_props[PROP_LAST_SHELF_ROWS] =
+  g_param_spec_int ("last-shelf-rows",
+                    "LastShelfRows",
+                    NULL,
+                    0, 4, 1,
+                    G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
+
   /**
    * ThunarPreferences:last-statusbar-visible:
    *
@@ -596,7 +637,7 @@ thunar_preferences_class_init (ThunarPreferencesClass *klass)
   g_param_spec_boolean ("last-statusbar-visible",
                         "LastStatusbarVisible",
                         NULL,
-                        TRUE,
+                        FALSE,
                         G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
   /**
@@ -621,7 +662,7 @@ thunar_preferences_class_init (ThunarPreferencesClass *klass)
   g_param_spec_string ("last-view",
                        "LastView",
                        NULL,
-                       "ThunarIconView",
+                       "ThunarColumnsView",
                        G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
   /**
@@ -714,7 +755,7 @@ thunar_preferences_class_init (ThunarPreferencesClass *klass)
                        "menu:0,back:1,forward:1,open-parent:1,open-home:1,"
                        "new-tab:0,new-window:0,toggle-split-view:0,"
                        "undo:0,redo:0,zoom-out:0,zoom-in:0,zoom-reset:0,"
-                       "view-as-icons:0,view-as-detailed-list:0,view-as-compact-list:0,view-switcher:0,show-hidden:0,"
+                       "view-as-icons:0,view-as-detailed-list:0,view-as-compact-list:0,view-as-columns:0,view-switcher:0,show-hidden:0,"
                        "location-bar:1,reload:0,search:1",
                        G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
@@ -967,7 +1008,7 @@ thunar_preferences_class_init (ThunarPreferencesClass *klass)
   g_param_spec_boolean ("misc-resolve-links",
                         "MiscResolveLinks",
                         NULL,
-                        TRUE,
+                        FALSE,
                         G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
   /**
@@ -1020,7 +1061,7 @@ thunar_preferences_class_init (ThunarPreferencesClass *klass)
                      "MiscItemSelectionCheckboxMode",
                      NULL,
                      THUNAR_TYPE_ICON_SELECTION_CHECKBOX_MODE,
-                     THUNAR_ITEM_SELECTION_CHECKBOX_MODE_ON_HOVER,
+                     THUNAR_ITEM_SELECTION_CHECKBOX_MODE_DISABLED,
                      G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
   /**
@@ -1401,7 +1442,7 @@ thunar_preferences_class_init (ThunarPreferencesClass *klass)
   g_param_spec_boolean ("misc-highlighting-enabled",
                         "MiscHighlightingEnabled",
                         NULL,
-                        thunar_g_vfs_metadata_is_supported (),
+                        FALSE,
                         G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
   /**

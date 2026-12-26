@@ -9,6 +9,7 @@ thunar/thunar-chooser-dialog.c
 thunar/thunar-chooser-model.c
 thunar/thunar-clipboard-manager.c
 thunar/thunar-column-model.c
+thunar/thunar-columns-view.c
 thunar/thunar-column-order-editor.c
 thunar/thunar-compact-view.c
 thunar/thunar-component.c
@@ -31,6 +32,7 @@ thunar/thunar-gobject-extensions.c
 thunar/thunar-gtk-extensions.c
 thunar/thunar-history.c
 thunar/thunar-icon-factory.c
+thunar/thunar-icon-path.c
 thunar/thunar-icon-renderer.c
 thunar/thunar-icon-view.c
 thunar/thunar-image.c
@@ -62,6 +64,7 @@ thunar/thunar-renamer-pair.c
 thunar/thunar-renamer-progress.c
 thunar/thunar-sendto-model.c
 thunar/thunar-session-client.c
+thunar/thunar-shelf.c
 thunar/thunar-shortcuts-icon-renderer.c
 thunar/thunar-shortcuts-model.c
 thunar/thunar-shortcuts-pane.c

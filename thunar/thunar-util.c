@@ -1644,3 +1644,32 @@ thunar_util_get_backdrop_foreground_alpha (GtkStyleContext *context,
   gtk_style_context_get_color (context, GTK_STATE_FLAG_BACKDROP, &backdrop_color);
   return backdrop_color.alpha;
 }
+
+
+
+/**
+ * thunar_util_get_folder_chain:
+ * @folder : a #ThunarFile.
+ * @root   : a #ThunarFile or %NULL.
+ *
+ * Returns: (transfer full): the folders from @root down to @folder, both
+ *          included, or from the top of the file system if @root is %NULL or
+ *          does not contain @folder.
+ **/
+GPtrArray *
+thunar_util_get_folder_chain (ThunarFile *folder,
+                              ThunarFile *root)
+{
+  GPtrArray  *chain = g_ptr_array_new_with_free_func (g_object_unref);
+  ThunarFile *file = g_object_ref (folder);
+
+  while (file != NULL)
+    {
+      g_ptr_array_insert (chain, 0, file);
+      if (file == root)
+        break;
+      file = thunar_file_get_parent (file, NULL);
+    }
+
+  return chain;
+}

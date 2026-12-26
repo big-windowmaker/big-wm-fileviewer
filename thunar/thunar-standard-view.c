@@ -28,6 +28,7 @@
 
 #include "thunar/thunar-action-manager.h"
 #include "thunar/thunar-application.h"
+#include "thunar/thunar-column-pane.h"
 #include "thunar/thunar-context-menu-order-model.h"
 #include "thunar/thunar-details-view.h"
 #include "thunar/thunar-dialogs.h"
@@ -652,9 +653,9 @@ thunar_standard_view_action_sort_folders_first (ThunarStandardView *standard_vie
   if (standard_view->priv->directory_specific_settings)
     {
       if (folders_first)
-        thunar_file_set_metadata_setting (standard_view->priv->current_directory, "thunar-sort-folders-first", "FALSE", TRUE);
+        thunar_file_set_metadata_setting (standard_view->priv->current_directory, "big-wm-fileviewer-sort-folders-first", "FALSE", TRUE);
       else
-        thunar_file_set_metadata_setting (standard_view->priv->current_directory, "thunar-sort-folders-first", "TRUE", TRUE);
+        thunar_file_set_metadata_setting (standard_view->priv->current_directory, "big-wm-fileviewer-sort-folders-first", "TRUE", TRUE);
     }
   else
     {
@@ -677,9 +678,9 @@ thunar_standard_view_action_sort_hidden_last (ThunarStandardView *standard_view)
   if (standard_view->priv->directory_specific_settings)
     {
       if (hidden_last)
-        thunar_file_set_metadata_setting (standard_view->priv->current_directory, "thunar-sort-hidden-last", "FALSE", TRUE);
+        thunar_file_set_metadata_setting (standard_view->priv->current_directory, "big-wm-fileviewer-sort-hidden-last", "FALSE", TRUE);
       else
-        thunar_file_set_metadata_setting (standard_view->priv->current_directory, "thunar-sort-hidden-last", "TRUE", TRUE);
+        thunar_file_set_metadata_setting (standard_view->priv->current_directory, "big-wm-fileviewer-sort-hidden-last", "TRUE", TRUE);
     }
   else
     {
@@ -1136,24 +1137,11 @@ thunar_standard_view_store_sort_column (ThunarStandardView *standard_view)
 }
 
 
-static GObject *
-thunar_standard_view_constructor (GType                  type,
-                                  guint                  n_construct_properties,
-                                  GObjectConstructParam *construct_properties)
+/* Attaches the list model, keyboard and drag and drop to the tree or icon view */
+static void
+thunar_standard_view_setup_list_widget (ThunarStandardView *standard_view)
 {
-  ThunarStandardView *standard_view;
-  ThunarZoomLevel     zoom_level;
-  GtkWidget          *view;
-  GObject            *object;
-
-  /* let the GObject constructor create the instance */
-  object = G_OBJECT_CLASS (thunar_standard_view_parent_class)->constructor (type, n_construct_properties, construct_properties);
-
-  /* cast to standard_view for convenience */
-  standard_view = THUNAR_STANDARD_VIEW (object);
-
-  /* determine the real view widget (treeview or iconview) */
-  view = gtk_bin_get_child (GTK_BIN (object));
+  GtkWidget *view = gtk_bin_get_child (GTK_BIN (standard_view));
 
   /* apply our list model to the real view (the child of the scrolled window),
    * we therefore assume that all real views have the "model" property.
@@ -1164,6 +1152,68 @@ thunar_standard_view_constructor (GType                  type,
   g_object_bind_property (G_OBJECT (standard_view->preferences), "misc-single-click", G_OBJECT (view), "single-click", G_BINDING_SYNC_CREATE);
   g_object_bind_property (G_OBJECT (standard_view->preferences), "misc-single-click-timeout", G_OBJECT (view), "single-click-timeout", G_BINDING_SYNC_CREATE);
 
+  /* setup support to navigate using a horizontal mouse wheel and the back and forward buttons */
+  g_signal_connect (G_OBJECT (view), "scroll-event", G_CALLBACK (thunar_standard_view_scroll_event), standard_view);
+
+  /* need to catch certain keys for the internal view widget */
+  g_signal_connect (G_OBJECT (view), "key-press-event", G_CALLBACK (thunar_standard_view_key_press_event), standard_view);
+
+  /* setup the real view as drop site */
+  gtk_drag_dest_set (view, 0, drop_targets, G_N_ELEMENTS (drop_targets), GDK_ACTION_ASK | GDK_ACTION_COPY | GDK_ACTION_LINK | GDK_ACTION_MOVE);
+  g_signal_connect (G_OBJECT (view), "drag-drop", G_CALLBACK (thunar_standard_view_drag_drop), standard_view);
+  g_signal_connect (G_OBJECT (view), "drag-data-received", G_CALLBACK (thunar_standard_view_drag_data_received), standard_view);
+  g_signal_connect (G_OBJECT (view), "drag-leave", G_CALLBACK (thunar_standard_view_drag_leave), standard_view);
+  g_signal_connect (G_OBJECT (view), "drag-motion", G_CALLBACK (thunar_standard_view_drag_motion), standard_view);
+
+  /* setup the real view as drag source */
+  thunar_standard_view_update_file_drag_mode (standard_view);
+  g_signal_connect_swapped (G_OBJECT (standard_view->preferences), "notify::misc-file-drag-mode", G_CALLBACK (thunar_standard_view_update_file_drag_mode), standard_view);
+
+  g_signal_connect (G_OBJECT (view), "drag-begin", G_CALLBACK (thunar_standard_view_drag_begin), standard_view);
+  g_signal_connect (G_OBJECT (view), "drag-data-get", G_CALLBACK (thunar_standard_view_drag_data_get), standard_view);
+  g_signal_connect (G_OBJECT (view), "drag-data-delete", G_CALLBACK (thunar_standard_view_drag_data_delete), standard_view);
+  g_signal_connect (G_OBJECT (view), "drag-end", G_CALLBACK (thunar_standard_view_drag_end), standard_view);
+}
+
+
+
+static gboolean
+thunar_standard_view_is_composed (ThunarStandardView *standard_view)
+{
+  return THUNAR_STANDARD_VIEW_GET_CLASS (standard_view)->show_directory != NULL;
+}
+
+
+
+/* The view which holds the selection: @standard_view itself unless it is composed of others */
+static ThunarStandardView *
+thunar_standard_view_get_selection_view (ThunarStandardView *standard_view)
+{
+  if (!thunar_standard_view_is_composed (standard_view))
+    return standard_view;
+  return (*THUNAR_STANDARD_VIEW_GET_CLASS (standard_view)->get_selection_view) (standard_view);
+}
+
+
+
+static GObject *
+thunar_standard_view_constructor (GType                  type,
+                                  guint                  n_construct_properties,
+                                  GObjectConstructParam *construct_properties)
+{
+  ThunarStandardView *standard_view;
+  ThunarZoomLevel     zoom_level;
+  GObject            *object;
+
+  /* let the GObject constructor create the instance */
+  object = G_OBJECT_CLASS (thunar_standard_view_parent_class)->constructor (type, n_construct_properties, construct_properties);
+
+  /* cast to standard_view for convenience */
+  standard_view = THUNAR_STANDARD_VIEW (object);
+
+  if (!thunar_standard_view_is_composed (standard_view))
+    thunar_standard_view_setup_list_widget (standard_view);
+
   /* apply the default sort column and sort order */
   gtk_tree_sortable_set_sort_column_id (GTK_TREE_SORTABLE (standard_view->model), standard_view->priv->sort_column_default, standard_view->priv->sort_order_default);
 
@@ -1173,28 +1223,6 @@ thunar_standard_view_constructor (GType                  type,
 
   /* stay informed about changes to the sort column/order */
   g_signal_connect (G_OBJECT (standard_view->model), "sort-column-changed", G_CALLBACK (thunar_standard_view_sort_column_changed), standard_view);
-
-  /* setup support to navigate using a horizontal mouse wheel and the back and forward buttons */
-  g_signal_connect (G_OBJECT (view), "scroll-event", G_CALLBACK (thunar_standard_view_scroll_event), object);
-
-  /* need to catch certain keys for the internal view widget */
-  g_signal_connect (G_OBJECT (view), "key-press-event", G_CALLBACK (thunar_standard_view_key_press_event), object);
-
-  /* setup the real view as drop site */
-  gtk_drag_dest_set (view, 0, drop_targets, G_N_ELEMENTS (drop_targets), GDK_ACTION_ASK | GDK_ACTION_COPY | GDK_ACTION_LINK | GDK_ACTION_MOVE);
-  g_signal_connect (G_OBJECT (view), "drag-drop", G_CALLBACK (thunar_standard_view_drag_drop), object);
-  g_signal_connect (G_OBJECT (view), "drag-data-received", G_CALLBACK (thunar_standard_view_drag_data_received), object);
-  g_signal_connect (G_OBJECT (view), "drag-leave", G_CALLBACK (thunar_standard_view_drag_leave), object);
-  g_signal_connect (G_OBJECT (view), "drag-motion", G_CALLBACK (thunar_standard_view_drag_motion), object);
-
-  /* setup the real view as drag source */
-  thunar_standard_view_update_file_drag_mode (standard_view);
-  g_signal_connect_swapped (G_OBJECT (standard_view->preferences), "notify::misc-file-drag-mode", G_CALLBACK (thunar_standard_view_update_file_drag_mode), standard_view);
-
-  g_signal_connect (G_OBJECT (view), "drag-begin", G_CALLBACK (thunar_standard_view_drag_begin), object);
-  g_signal_connect (G_OBJECT (view), "drag-data-get", G_CALLBACK (thunar_standard_view_drag_data_get), object);
-  g_signal_connect (G_OBJECT (view), "drag-data-delete", G_CALLBACK (thunar_standard_view_drag_data_delete), object);
-  g_signal_connect (G_OBJECT (view), "drag-end", G_CALLBACK (thunar_standard_view_drag_end), object);
 
   /* synchronise the "directory-specific-settings" property with the global "misc-directory-specific-settings" property */
   g_object_bind_property (standard_view->preferences, "misc-directory-specific-settings",
@@ -1289,9 +1317,12 @@ thunar_standard_view_dispose (GObject *object)
   /* disconnect from file */
   if (standard_view->priv->current_directory != NULL)
     {
-      ThunarFolder *folder = thunar_folder_get_for_file (standard_view->priv->current_directory);
-      g_signal_handlers_disconnect_by_data (folder, standard_view);
-      g_object_unref (folder);
+      if (!thunar_standard_view_is_composed (standard_view))
+        {
+          ThunarFolder *folder = thunar_folder_get_for_file (standard_view->priv->current_directory);
+          g_signal_handlers_disconnect_by_data (folder, standard_view);
+          g_object_unref (folder);
+        }
 
       g_signal_handlers_disconnect_by_data (standard_view->priv->current_directory, standard_view);
       g_clear_object (&standard_view->priv->current_directory);
@@ -1672,7 +1703,7 @@ thunar_standard_view_draw (GtkWidget *widget,
 static GList *
 thunar_standard_view_get_selected_files_component (ThunarComponent *component)
 {
-  return THUNAR_STANDARD_VIEW (component)->priv->selected_files;
+  return thunar_standard_view_get_selection_view (THUNAR_STANDARD_VIEW (component))->priv->selected_files;
 }
 
 
@@ -1680,7 +1711,7 @@ thunar_standard_view_get_selected_files_component (ThunarComponent *component)
 static GList *
 thunar_standard_view_get_selected_files_view (ThunarView *view)
 {
-  return THUNAR_STANDARD_VIEW (view)->priv->selected_files;
+  return thunar_standard_view_get_selection_view (THUNAR_STANDARD_VIEW (view))->priv->selected_files;
 }
 
 
@@ -1870,72 +1901,12 @@ thunar_standard_view_restore_selection_from_history (ThunarStandardView *standar
 
 
 
+/* Lists @directory in the tree or icon view */
 static void
-thunar_standard_view_set_current_directory (ThunarNavigator *navigator,
-                                            ThunarFile      *current_directory,
-                                            gboolean         grab_focus)
+thunar_standard_view_load_directory (ThunarStandardView *standard_view,
+                                     ThunarFile         *current_directory)
 {
-  ThunarStandardView *standard_view = THUNAR_STANDARD_VIEW (navigator);
-  ThunarFolder       *folder;
-
-  _thunar_return_if_fail (THUNAR_IS_STANDARD_VIEW (standard_view));
-  _thunar_return_if_fail (current_directory == NULL || THUNAR_IS_FILE (current_directory));
-
-  /* get the current directory */
-  if (standard_view->priv->current_directory == current_directory)
-    return;
-
-  /* store the current scroll position */
-  if (current_directory != NULL)
-    thunar_standard_view_scroll_position_save (standard_view);
-
-  /* release previous directory */
-  if (standard_view->priv->current_directory != NULL)
-    {
-      folder = thunar_folder_get_for_file (standard_view->priv->current_directory);
-      g_signal_handlers_disconnect_by_data (standard_view->priv->current_directory, standard_view);
-      g_signal_handlers_disconnect_by_data (folder, standard_view);
-      g_object_unref (folder);
-      g_object_unref (standard_view->priv->current_directory);
-    }
-
-  /* check if we want to reset the directory */
-  if (G_UNLIKELY (current_directory == NULL))
-    {
-      /* unset */
-      standard_view->priv->current_directory = NULL;
-
-      /* resetting the folder for the model can take some time if the view has
-       * to update the selection every time (i.e. closing a window with a lot of
-       * selected files), so we temporarily disconnect the model from the view.
-       */
-      g_object_set (G_OBJECT (gtk_bin_get_child (GTK_BIN (standard_view))), "model", NULL, NULL);
-
-      /* reset the folder for the model */
-      thunar_tree_view_model_set_folder (standard_view->model, NULL, NULL);
-
-      /* reconnect the model to the view */
-      g_object_set (G_OBJECT (gtk_bin_get_child (GTK_BIN (standard_view))), "model", standard_view->model, NULL);
-
-      /* and we're done */
-      return;
-    }
-
-  /* take ref on new directory */
-  standard_view->priv->current_directory = g_object_ref (current_directory);
-  g_signal_connect_swapped (G_OBJECT (current_directory), "destroy", G_CALLBACK (thunar_standard_view_load_fallback_directory), standard_view);
-  g_signal_connect (G_OBJECT (current_directory), "changed", G_CALLBACK (thunar_standard_view_current_directory_changed), standard_view);
-
-  /* scroll to top-left when changing folder */
-  gtk_adjustment_set_value (gtk_scrolled_window_get_hadjustment (GTK_SCROLLED_WINDOW (standard_view)), 0.0);
-  gtk_adjustment_set_value (gtk_scrolled_window_get_vadjustment (GTK_SCROLLED_WINDOW (standard_view)), 0.0);
-
-  /* store the directory in the history */
-  thunar_navigator_set_current_directory (THUNAR_NAVIGATOR (standard_view->priv->history), current_directory, TRUE);
-
-  /* if directory specific settings are enabled, apply them */
-  if (standard_view->priv->directory_specific_settings)
-    thunar_standard_view_apply_directory_specific_settings (standard_view, current_directory);
+  ThunarFolder *folder;
 
   /* We drop the model from the view as a simple optimization to speed up
    * the process of disconnecting the model data from the view.
@@ -1970,6 +1941,94 @@ thunar_standard_view_set_current_directory (ThunarNavigator *navigator,
 
   /* reconnect our model to the view */
   g_object_set (G_OBJECT (gtk_bin_get_child (GTK_BIN (standard_view))), "model", standard_view->model, NULL);
+}
+
+
+
+static void
+thunar_standard_view_set_current_directory (ThunarNavigator *navigator,
+                                            ThunarFile      *current_directory,
+                                            gboolean         grab_focus)
+{
+  ThunarStandardView *standard_view = THUNAR_STANDARD_VIEW (navigator);
+  gboolean            composed = thunar_standard_view_is_composed (standard_view);
+  ThunarFolder       *folder;
+
+  _thunar_return_if_fail (THUNAR_IS_STANDARD_VIEW (standard_view));
+  _thunar_return_if_fail (current_directory == NULL || THUNAR_IS_FILE (current_directory));
+
+  /* get the current directory */
+  if (standard_view->priv->current_directory == current_directory)
+    return;
+
+  /* store the current scroll position */
+  if (current_directory != NULL && !composed)
+    thunar_standard_view_scroll_position_save (standard_view);
+
+  /* release previous directory */
+  if (standard_view->priv->current_directory != NULL)
+    {
+      g_signal_handlers_disconnect_by_data (standard_view->priv->current_directory, standard_view);
+      if (!composed)
+        {
+          folder = thunar_folder_get_for_file (standard_view->priv->current_directory);
+          g_signal_handlers_disconnect_by_data (folder, standard_view);
+          g_object_unref (folder);
+        }
+      g_object_unref (standard_view->priv->current_directory);
+    }
+
+  /* check if we want to reset the directory */
+  if (G_UNLIKELY (current_directory == NULL))
+    {
+      /* unset */
+      standard_view->priv->current_directory = NULL;
+
+      if (composed)
+        {
+          (*THUNAR_STANDARD_VIEW_GET_CLASS (standard_view)->show_directory) (standard_view, NULL);
+          return;
+        }
+
+      /* resetting the folder for the model can take some time if the view has
+       * to update the selection every time (i.e. closing a window with a lot of
+       * selected files), so we temporarily disconnect the model from the view.
+       */
+      g_object_set (G_OBJECT (gtk_bin_get_child (GTK_BIN (standard_view))), "model", NULL, NULL);
+
+      /* reset the folder for the model */
+      thunar_tree_view_model_set_folder (standard_view->model, NULL, NULL);
+
+      /* reconnect the model to the view */
+      g_object_set (G_OBJECT (gtk_bin_get_child (GTK_BIN (standard_view))), "model", standard_view->model, NULL);
+
+      /* and we're done */
+      return;
+    }
+
+  /* take ref on new directory */
+  standard_view->priv->current_directory = g_object_ref (current_directory);
+  g_signal_connect_swapped (G_OBJECT (current_directory), "destroy", G_CALLBACK (thunar_standard_view_load_fallback_directory), standard_view);
+  g_signal_connect (G_OBJECT (current_directory), "changed", G_CALLBACK (thunar_standard_view_current_directory_changed), standard_view);
+
+  /* scroll to top-left when changing folder */
+  if (!composed)
+    {
+      gtk_adjustment_set_value (gtk_scrolled_window_get_hadjustment (GTK_SCROLLED_WINDOW (standard_view)), 0.0);
+      gtk_adjustment_set_value (gtk_scrolled_window_get_vadjustment (GTK_SCROLLED_WINDOW (standard_view)), 0.0);
+    }
+
+  /* store the directory in the history */
+  thunar_navigator_set_current_directory (THUNAR_NAVIGATOR (standard_view->priv->history), current_directory, TRUE);
+
+  /* if directory specific settings are enabled, apply them */
+  if (standard_view->priv->directory_specific_settings)
+    thunar_standard_view_apply_directory_specific_settings (standard_view, current_directory);
+
+  if (composed)
+    (*THUNAR_STANDARD_VIEW_GET_CLASS (standard_view)->show_directory) (standard_view, current_directory);
+  else
+    thunar_standard_view_load_directory (standard_view, current_directory);
 
   /* notify all listeners about the new/old current directory */
   g_object_notify_by_pspec (G_OBJECT (standard_view), standard_view_props[PROP_CURRENT_DIRECTORY]);
@@ -1979,7 +2038,8 @@ thunar_standard_view_set_current_directory (ThunarNavigator *navigator,
   g_object_notify_by_pspec (G_OBJECT (standard_view), standard_view_props[PROP_FULL_PARSED_PATH]);
 
   /* restore the selection from the history */
-  thunar_standard_view_restore_selection_from_history (standard_view);
+  if (!composed)
+    thunar_standard_view_restore_selection_from_history (standard_view);
 }
 
 
@@ -2058,7 +2118,7 @@ thunar_standard_view_set_loading (ThunarStandardView *standard_view,
 
   /* check if we're done loading and have a scheduled scroll_to_file
    * scrolling after loading circumvents the scroll caused by gtk_tree_view_set_cell */
-  if (THUNAR_IS_DETAILS_VIEW (standard_view))
+  if (THUNAR_IS_DETAILS_VIEW (standard_view) || THUNAR_IS_COLUMN_PANE (standard_view))
     {
       g_autofree gchar *statusbar_text = g_strdup (_("Loading folder content..."));
 
@@ -2215,7 +2275,7 @@ thunar_standard_view_set_zoom_level (ThunarView     *view,
           if (zoom_level_name != NULL)
             {
               /* do not set it asynchronously to ensure the correct operation of thumbnails (check the commit message for more) */
-              zoom_level_attribute_name = g_strdup_printf ("thunar-zoom-level-%s", G_OBJECT_TYPE_NAME (standard_view));
+              zoom_level_attribute_name = g_strdup_printf ("big-wm-fileviewer-zoom-level-%s", G_OBJECT_TYPE_NAME (standard_view));
               thunar_file_set_metadata_setting (standard_view->priv->current_directory, zoom_level_attribute_name, zoom_level_name, FALSE);
               g_free (zoom_level_attribute_name);
             }
@@ -2266,18 +2326,18 @@ thunar_standard_view_apply_directory_specific_settings (ThunarStandardView *stan
   g_object_get (G_OBJECT (standard_view->preferences), "last-sort-column", &sort_column, "last-sort-order", &sort_order, NULL);
 
   /* get the stored directory specific settings (if any) */
-  sort_column_name = thunar_file_get_metadata_setting (directory, "thunar-sort-column");
-  sort_order_name = thunar_file_get_metadata_setting (directory, "thunar-sort-order");
-  sort_folders_first_name = thunar_file_get_metadata_setting (directory, "thunar-sort-folders-first");
-  sort_hidden_last_name = thunar_file_get_metadata_setting (directory, "thunar-sort-hidden-last");
+  sort_column_name = thunar_file_get_metadata_setting (directory, "big-wm-fileviewer-sort-column");
+  sort_order_name = thunar_file_get_metadata_setting (directory, "big-wm-fileviewer-sort-order");
+  sort_folders_first_name = thunar_file_get_metadata_setting (directory, "big-wm-fileviewer-sort-folders-first");
+  sort_hidden_last_name = thunar_file_get_metadata_setting (directory, "big-wm-fileviewer-sort-hidden-last");
 
-  zoom_level_attribute_name = g_strdup_printf ("thunar-zoom-level-%s", G_OBJECT_TYPE_NAME (standard_view));
+  zoom_level_attribute_name = g_strdup_printf ("big-wm-fileviewer-zoom-level-%s", G_OBJECT_TYPE_NAME (standard_view));
   zoom_level_name = thunar_file_get_metadata_setting (directory, zoom_level_attribute_name);
   g_free (zoom_level_attribute_name);
 
   /* View specific zoom level was added later on .. fall back to shared zoom-level if not found */
   if (zoom_level_name == NULL)
-    zoom_level_name = thunar_file_get_metadata_setting (directory, "thunar-zoom-level");
+    zoom_level_name = thunar_file_get_metadata_setting (directory, "big-wm-fileviewer-zoom-level");
 
   if (sort_hidden_last_name != NULL)
     {
@@ -3008,6 +3068,9 @@ thunar_standard_view_select_by_pattern (ThunarView *view)
   gint                row = 0;
 
   _thunar_return_val_if_fail (THUNAR_IS_STANDARD_VIEW (standard_view), FALSE);
+
+  if (thunar_standard_view_is_composed (standard_view))
+    standard_view = (*THUNAR_STANDARD_VIEW_GET_CLASS (standard_view)->activate_contents) (standard_view);
 
   window = gtk_widget_get_toplevel (GTK_WIDGET (standard_view));
   /* TRANSLATORS: Dialog allowing selection by wildcard ("*.c", etc.) */
@@ -4226,6 +4289,10 @@ thunar_standard_view_select_after_row_deleted (ThunarTreeViewModel *model,
   if (standard_view->priv->searching == TRUE)
     return;
 
+  /* in a column, selecting the next folder would open it */
+  if (THUNAR_IS_COLUMN_PANE (standard_view))
+    return;
+
   /* ignore if we have selected files */
   if (standard_view->priv->selected_files != NULL)
     return;
@@ -4250,6 +4317,12 @@ thunar_standard_view_error (ThunarTreeViewModel *model,
   _thunar_return_if_fail (THUNAR_IS_TREE_VIEW_MODEL (model));
   _thunar_return_if_fail (THUNAR_IS_STANDARD_VIEW (standard_view));
   _thunar_return_if_fail (standard_view->model == model);
+
+  if (THUNAR_STANDARD_VIEW_GET_CLASS (standard_view)->load_error != NULL)
+    {
+      (*THUNAR_STANDARD_VIEW_GET_CLASS (standard_view)->load_error) (standard_view, error);
+      return;
+    }
 
   /* determine the ThunarFile for the current directory */
   file = thunar_navigator_get_current_directory (THUNAR_NAVIGATOR (standard_view));
@@ -4313,7 +4386,7 @@ thunar_standard_view_sort_column_changed (GtkTreeSortable    *tree_sortable,
           /* save the sort column name */
           sort_column_name = thunar_column_string_from_value (sort_column);
           if (sort_column_name != NULL)
-            thunar_file_set_metadata_setting (standard_view->priv->current_directory, "thunar-sort-column", sort_column_name, TRUE);
+            thunar_file_set_metadata_setting (standard_view->priv->current_directory, "big-wm-fileviewer-sort-column", sort_column_name, TRUE);
 
           /* convert the sort order to a string */
           if (sort_order == GTK_SORT_ASCENDING)
@@ -4322,7 +4395,7 @@ thunar_standard_view_sort_column_changed (GtkTreeSortable    *tree_sortable,
             sort_order_name = "GTK_SORT_DESCENDING";
 
           /* save the sort order */
-          thunar_file_set_metadata_setting (standard_view->priv->current_directory, "thunar-sort-order", sort_order_name, TRUE);
+          thunar_file_set_metadata_setting (standard_view->priv->current_directory, "big-wm-fileviewer-sort-order", sort_order_name, TRUE);
         }
       else
         {
@@ -4700,6 +4773,21 @@ thunar_standard_view_selection_changed_timeout (ThunarStandardView *standard_vie
 
 
 
+/* Shows the contents of @directory, with nothing selected in it if it is shown already */
+void
+thunar_standard_view_show_contents (ThunarStandardView *standard_view,
+                                    ThunarFile         *directory)
+{
+  GList *selected_files = thunar_component_get_selected_files (THUNAR_COMPONENT (standard_view));
+
+  if (thunar_navigator_get_current_directory (THUNAR_NAVIGATOR (standard_view)) != directory)
+    thunar_navigator_change_directory (THUNAR_NAVIGATOR (standard_view), directory, FALSE);
+  else if (selected_files != NULL && selected_files->data != directory)
+    (*THUNAR_STANDARD_VIEW_GET_CLASS (standard_view)->unselect_all) (standard_view);
+}
+
+
+
 /**
  * thunar_standard_view_selection_changed:
  * @standard_view : a #ThunarStandardView instance.
@@ -4875,7 +4963,7 @@ thunar_standard_view_append_menu_item (ThunarStandardView      *standard_view,
   item = xfce_gtk_menu_item_new_from_action_entry (get_action_entry (action), G_OBJECT (standard_view), GTK_MENU_SHELL (menu));
 
   if (action == THUNAR_STANDARD_VIEW_ACTION_UNSELECT_ALL_FILES)
-    gtk_widget_set_sensitive (item, standard_view->priv->selected_files != NULL);
+    gtk_widget_set_sensitive (item, thunar_view_get_selected_files (THUNAR_VIEW (standard_view)) != NULL);
 
   return item;
 }
@@ -5022,6 +5110,10 @@ thunar_standard_view_set_searching (ThunarStandardView *standard_view,
   /* save the new query (used for switching between views) */
   g_set_str (&standard_view->priv->search_query, search_query);
 
+  /* the window searches in the detailed list */
+  if (thunar_standard_view_is_composed (standard_view))
+    return;
+
   /* initiate the search */
   /* set_folder() can emit a large number of row-deleted signals for large folders,
    * to the extent it degrades performance: https://gitlab.xfce.org/xfce/thunar/-/issues/914 */
@@ -5146,7 +5238,13 @@ thunar_standard_view_highlight_option_changed (ThunarStandardView *standard_view
   GdkRGBA              *background_color_selected_backdrop = NULL;
   GtkStyleContext      *context = gtk_widget_get_style_context (view);
 
-  if (GTK_IS_TREE_VIEW (view))
+  /* the columns of a composed view do this themselves */
+  if (thunar_standard_view_is_composed (standard_view))
+    return;
+
+  if (THUNAR_IS_COLUMN_PANE (standard_view))
+    layout = GTK_CELL_LAYOUT (gtk_tree_view_get_column (GTK_TREE_VIEW (view), 0));
+  else if (GTK_IS_TREE_VIEW (view))
     layout = GTK_CELL_LAYOUT (gtk_tree_view_get_column (GTK_TREE_VIEW (view), THUNAR_COLUMN_NAME));
   else
     layout = GTK_CELL_LAYOUT (view);
