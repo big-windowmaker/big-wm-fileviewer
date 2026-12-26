@@ -5390,3 +5390,27 @@ msgid ""
 msgstr ""
 "O File Viewer do NeXTSTEP e do GWorkspace\n"
 "para o Big WindowMaker, feito sobre o Thunar."
+
+msgid "Open Terminal Here"
+msgstr "Abrir terminal aqui"
+
+msgid "Open a terminal in this folder (example Thunar custom action)"
+msgstr "Abre um terminal nesta pasta (exemplo de ação personalizada do Thunar)"
+
+msgid "Big WM FileViewer Bulk Rename"
+msgstr "Renomear em lote do Big WM FileViewer"
+
+msgid "bulk;renamer;renaming;files;folders;directory;directories;"
+msgstr "lote;massa;renomear;renomeação;arquivos;pastas;diretório;diretórios;"
+
+msgid "Configure the Big WM FileViewer file manager"
+msgstr "Configura o gerenciador de arquivos Big WM FileViewer"
+
+msgid "settings;preferences;configure;thumbnails;file size;date format;shelf;columns;tabs;"
+msgstr "configurações;preferências;configurar;miniaturas;tamanho de arquivo;formato de data;prateleira;colunas;abas;"
+
+msgid "The classic File Viewer for Big WindowMaker"
+msgstr "O File Viewer clássico para o Big WindowMaker"
+
+msgid "A file manager with the shelf, the icon path and the browser columns of the NeXTSTEP File Viewer, built on the file operations, tabs and extensions of Thunar."
+msgstr "Um gerenciador de arquivos com a prateleira, o caminho em ícones e as colunas do File Viewer do NeXTSTEP, feito sobre as operações de arquivos, abas e extensões do Thunar."
