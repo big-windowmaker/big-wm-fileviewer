@@ -1,0 +1,55 @@
+#!/bin/bash
+# The laboratory of both file managers, from the desktop of the developer:
+#   lab/lab build            the image, the original GWorkspace and this checkout
+#   lab/lab x11              both side by side, Window Maker in a window
+#   lab/lab wayland          both side by side, wlmaker in a window
+#   lab/lab test [ARGS]      the graphical tests (SESSION=wayland for wlmaker)
+# Only needs Docker. The sessions have no network and see no file of the
+# person: their homes and builds live in LAB_CACHE.
+set -euo pipefail
+source=$(cd -- "$(dirname -- "$0")/.." && pwd)
+cache=${LAB_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/big-wm-fileviewer-lab}
+image=big-wm-fileviewer-lab
+reference=${LAB_REFERENCE:-gworkspace-base-20261208}
+mkdir -p "$cache"/{gworkspace,build,root,home-x11,home-wayland}
+
+lab() { docker run --rm --init -v "$source:/src:ro" -v "$cache:/work" -w /work "$@"; }
+
+build() {
+	docker build -t "$image" --build-arg LAB_UID="$(id -u)" "$source/lab/image"
+	if [[ ! -e $cache/gworkspace/usr ]]; then
+		rm -rf "$cache/gworkspace-source"
+		mkdir "$cache/gworkspace-source"
+		git -C "$source" archive "$reference" | tar x -C "$cache/gworkspace-source"
+		lab --user 0 -w /work/gworkspace-source "$image" bash -c '
+			. "$(gnustep-config --variable=GNUSTEP_MAKEFILES)/GNUstep.sh"
+			./configure && make -j"$(nproc)" && make install DESTDIR=/work/gworkspace
+			result=$?; chown -R lab: /work/gworkspace /work/gworkspace-source; exit $result' >"$cache/gworkspace.log" 2>&1 ||
+			{ tail -20 "$cache/gworkspace.log" >&2; exit 1; }
+	fi
+	lab --user lab "$image" bash -c '
+		[[ -e build/build.ninja ]] || meson setup build /src --prefix=/usr --buildtype=debugoptimized
+		meson compile -C build && DESTDIR=/work/root meson install -C build' >"$cache/fileviewer.log" 2>&1 ||
+		{ tail -20 "$cache/fileviewer.log" >&2; exit 1; }
+}
+
+show() {
+	local translations=/usr/share/locale/pt_BR/LC_MESSAGES/big-wm-fileviewer.mo
+	local number=${DISPLAY#*:}
+	number=${number%%.*}
+	# the cookie of this display alone, valid under the name the container sees
+	(umask 077; : >"$cache/xauthority")
+	xauth nlist "$DISPLAY" | sed 's/^..../ffff/' | xauth -f "$cache/xauthority" nmerge - 2>/dev/null
+	lab --user lab --network none --mount "type=bind,src=/tmp/.X11-unix/X$number,dst=/tmp/.X11-unix/X$number" \
+		-v "$cache/home-$1:/home/lab" -v "$cache/root$translations:$translations:ro" \
+		-e SHOW=":$number" -e XAUTHORITY=/work/xauthority -e LAB_HOME=/home/lab -e LANG=pt_BR.UTF-8 \
+		-e FILEVIEWER_ROOT=/work/root -e GWORKSPACE_ROOT=/work/gworkspace \
+		"$image" "/src/lab/bin/$1-session" -s "${SIZE:-1600x860}" /src/lab/bin/both
+}
+
+case ${1:-} in
+build) build ;;
+x11 | wayland) show "$1" ;;
+test) shift; lab --user lab --network none -e FILEVIEWER_ROOT=/work/root -e SESSION="${SESSION:-x11}" "$image" /src/lab/bin/gui-tests "$@" ;;
+*) sed -n '2,8s/^# \?//p' "$0"; exit 2 ;;
+esac

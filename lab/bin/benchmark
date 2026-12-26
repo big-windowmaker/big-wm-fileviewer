@@ -184,7 +184,8 @@ def times(folder, entries, runs):
 def main():
     cycles = sys.argv[1] == "cycles"
     entries = 100 if cycles else int(sys.argv[1])
-    with tempfile.TemporaryDirectory() as directory:
+    # the columns also show the folders above: /tmp changes all the time
+    with tempfile.TemporaryDirectory(dir="/var/tmp") as directory:
         folder = Path(directory) / "folder"
         folder.mkdir()
         for number in range(entries):

@@ -1,0 +1,16 @@
+#!/bin/bash
+# Opens the original File Viewer and Big WM FileViewer on the same synthetic
+# folders, for the inside of x11-session or wayland-session. Ends with the session.
+set -euo pipefail
+here=$(dirname -- "$(readlink -f -- "$0")")
+[[ -e $HOME/Projetos ]] || { "$here/make-tree" "$HOME/tree"; mv "$HOME"/tree/* "$HOME"; rmdir "$HOME/tree"; }
+"$here/gworkspace" >"$HOME/gworkspace.log" 2>&1 &
+product=${FILEVIEWER_ROOT:-}
+export XDG_DATA_DIRS=$product/usr/share:/usr/local/share:/usr/share
+"$product/usr/bin/big-wm-fileviewer" "$HOME" >"$HOME/fileviewer.log" 2>&1 &
+if [[ -z ${WAYLAND_DISPLAY:-} ]]; then
+	# one under the other would hide half of the comparison
+	window=$(timeout 20 xdotool search --sync --onlyvisible --class '^big-wm-fileviewer$' | head -1)
+	xdotool windowmove "$window" 700 60
+fi
+xprop -root -spy >/dev/null 2>&1 || true
