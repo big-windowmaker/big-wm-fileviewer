@@ -353,6 +353,24 @@ thunar_application_init (ThunarApplication *application)
 }
 
 
+/* libthunarx loads all extensions for each question and drops those without an
+ * answer, at every key pressed. The libraries they bring are read, relocated and
+ * leaked again each time, so they stay until the end. */
+static void
+thunar_application_keep_extensions (void)
+{
+  ThunarxProviderFactory *factory = thunarx_provider_factory_get_default ();
+  GList                  *providers = thunarx_provider_factory_list_providers (factory, G_TYPE_OBJECT);
+
+  for (GList *lp = providers; lp != NULL; lp = lp->next)
+    g_type_plugin_use (g_type_get_plugin (G_OBJECT_TYPE (lp->data)));
+
+  g_list_free_full (providers, g_object_unref);
+  g_object_unref (factory);
+}
+
+
+
 static void
 thunar_application_startup (GApplication *gapp)
 {
@@ -397,6 +415,7 @@ thunar_application_startup (GApplication *gapp)
 
   /* internal plugins */
   thunar_uca_plugin_init ();
+  thunar_application_keep_extensions ();
 }
 
 
