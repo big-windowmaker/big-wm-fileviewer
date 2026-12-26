@@ -61,9 +61,9 @@ terminal embutido, ações personalizadas e plugins são os dele.
 | **Feito em** | C e GTK 3, sobre o Thunar 4.21.9 |
 | **Idioma** | português do Brasil completo; os outros idiomas usam as traduções do Thunar |
 | **Paridade com o original** | 60 interações comparadas: 39 iguais, 11 diferentes de propósito, 8 extras, 2 lacunas ([matriz](docs/02-paridade.md)) |
-| **Testes** | 61 testes gráficos nas duas sessões, repetidos a cada mudança ([como](docs/06-testes.md)) |
+| **Testes** | 62 testes gráficos no Window Maker, 59 deles também no wlmaker, repetidos a cada mudança ([como](docs/06-testes.md)) |
 | **Memória** | cerca de 35 MiB em uma pasta pequena, 2 MiB a mais que o Thunar |
-| **Pasta de 100 mil arquivos** | 3,0 s nas colunas, contra 12,8 s na lista do Thunar ([medições](docs/07-desempenho.md)) |
+| **Pasta de 100 mil arquivos** | 3,0 s nas colunas, contra 12,8 s na lista do Thunar, medidos na 0.2.0 ([medições](docs/07-desempenho.md)) |
 
 > [!NOTE]
 > O programa foi testado em laboratório e em máquina virtual. Falta o uso em computadores de verdade, com placa de vídeo
@@ -160,9 +160,10 @@ cd big-wm-fileviewer/packaging
 makepkg -si
 ```
 
-O `makepkg` compila a versão publicada. Para compilar o que está no clone:
+O `makepkg` compila a versão publicada. Para compilar o que está no clone, apague antes a cópia que o comando acima deixou:
 
 ```sh
+rm -rf big-wm-fileviewer src
 FILEVIEWER_SOURCE="git+file://$PWD/..#commit=$(git rev-parse HEAD)" makepkg -si
 ```
 
@@ -197,8 +198,7 @@ O `pacman` instala as obrigatórias sozinho. A lista que vale é a do [packaging
 | `thunar-archive-plugin`, `file-roller` | criar e extrair arquivos compactados |
 | `catfish` | procurar dentro dos arquivos |
 
-Para compilar: `base-devel`, `git`, `meson`, `glib2-devel`, `libx11` e `xfce4-dev-tools`. Para os testes do Meson,
-`desktop-file-utils`.
+Para compilar: `base-devel`, `git`, `meson`, `glib2-devel`, `libx11` e `desktop-file-utils`.
 
 ## 🖱 Usar
 
@@ -234,7 +234,7 @@ os links de pastas passam a usá-lo só no ambiente em que você marcou. Desmarc
 | F2 | renomeia | Ctrl+I | inspetor |
 | Delete | lixeira | Ctrl+F | procura arquivos |
 | Alt+←, Alt+→ | histórico | Ctrl+L | digita o caminho |
-| Alt+↑ | pasta acima | Ctrl+H | mostra os ocultos |
+| Alt+↑ | pasta acima (no Window Maker, ←) | Ctrl+H | mostra os ocultos |
 | Alt+Home | pasta pessoal | Ctrl+Shift+D | põe na prateleira |
 | F5 | recarrega | Ctrl+1 a Ctrl+4 | ícones, lista, compacta, colunas |
 
