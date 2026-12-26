@@ -5248,3 +5248,145 @@ msgstr "Executar Thunar como root"
 #: org.xfce.thunar.policy.in.in:27
 msgid "Authentication is required to run Thunar as root."
 msgstr "A autenticação é necessária para executar o Thunar como root."
+
+msgid "Open as _Root of a new Window"
+msgstr "Abrir como _raiz de uma nova janela"
+
+msgid "Open the selected folder in a new window whose path starts at it"
+msgstr "Abre a pasta selecionada em uma nova janela cujo caminho começa nela"
+
+msgid "Open the preferences dialog"
+msgstr "Abrir a janela de preferências"
+
+msgid "One column for each folder of the path"
+msgstr "Uma coluna para cada pasta do caminho"
+
+msgid "Columns view"
+msgstr "Visão por colunas"
+
+msgid "Path"
+msgstr "Caminho"
+
+msgid "Failed to change the program that opens folders"
+msgstr "Falha ao mudar o programa que abre as pastas"
+
+msgid "Big WM FileViewer Preferences"
+msgstr "Preferências do Big WM FileViewer"
+
+msgid "Columns View"
+msgstr "Visão por colunas"
+
+msgid "Open _folders of this desktop with Big WM FileViewer"
+msgstr "Abrir as _pastas deste ambiente com o Big WM FileViewer"
+
+msgid "Programs and shortcuts of the current desktop open folders here. Unchecking gives back the file manager used before; other desktops never change."
+msgstr "Os programas e atalhos do ambiente atual abrem as pastas aqui. Desmarcar devolve o gerenciador de arquivos usado antes; outros ambientes nunca mudam."
+
+msgid "%s - Inspector"
+msgstr "%s - Inspetor"
+
+msgid "Inspector"
+msgstr "Inspetor"
+
+msgid "\"%s\" is not available"
+msgstr "\"%s\" não está disponível"
+
+msgid "Nothing was found at %s. It may be on a volume which is not mounted, or it was moved or deleted."
+msgstr "Nada foi encontrado em %s. O item pode estar em um volume que não está montado, ou foi movido ou excluído."
+
+msgid "_Remove from Shelf"
+msgstr "_Remover da prateleira"
+
+msgid "_Keep"
+msgstr "_Manter"
+
+msgid "Shelf"
+msgstr "Prateleira"
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "Dark"
+msgstr "Escuro"
+
+msgid "Light"
+msgstr "Claro"
+
+msgid "Solarized Dark"
+msgstr "Solarized escuro"
+
+msgid "Solarized Light"
+msgstr "Solarized claro"
+
+msgid "Matrix"
+msgstr "Matrix"
+
+msgid "One Half Dark"
+msgstr "One Half escuro"
+
+msgid "One Half Light"
+msgstr "One Half claro"
+
+msgid "Monokai"
+msgstr "Monokai"
+
+msgid "The terminal is in an active SSH session."
+msgstr "O terminal está em uma sessão SSH ativa."
+
+msgid "Auto Connect"
+msgstr "Conectar automaticamente"
+
+msgid "Auto Disconnect"
+msgstr "Desconectar automaticamente"
+
+msgid "Select _All"
+msgstr "Selecionar _tudo"
+
+msgid "Color Scheme"
+msgstr "Esquema de cores"
+
+msgid "Font Size"
+msgstr "Tamanho da fonte"
+
+msgid "SSH Options"
+msgstr "Opções de SSH"
+
+msgid "Disconnect from SSH"
+msgstr "Desconectar do SSH"
+
+msgid "Folder Synchronization"
+msgstr "Sincronização de pasta"
+
+msgid "Connect SSH to %s"
+msgstr "Conectar por SSH a %s"
+
+msgid "_Inspector"
+msgstr "_Inspetor"
+
+msgid "Show the properties of whatever is selected in this window"
+msgstr "Mostra as propriedades do que estiver selecionado nesta janela"
+
+msgid "S_helf"
+msgstr "P_rateleira"
+
+msgid "Change the visibility of this window's shelf"
+msgstr "Muda a visibilidade da prateleira desta janela"
+
+msgid "Add to S_helf"
+msgstr "Adicionar à p_rateleira"
+
+msgid "Put the selected files on the shelf. If nothing is selected, the current folder goes there."
+msgstr "Coloca os arquivos selecionados na prateleira. Se nada estiver selecionado, a pasta atual vai para lá."
+
+msgid "C_olumns View"
+msgstr "Visão por c_olunas"
+
+msgid "Display every folder of the path in its own column"
+msgstr "Mostra cada pasta do caminho em sua própria coluna"
+
+msgid ""
+"The File Viewer of NeXTSTEP and GWorkspace\n"
+"for Big WindowMaker, built on Thunar."
+msgstr ""
+"O File Viewer do NeXTSTEP e do GWorkspace\n"
+"para o Big WindowMaker, feito sobre o Thunar."
