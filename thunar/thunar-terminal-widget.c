@@ -394,7 +394,7 @@ thunar_terminal_widget_handle_show (ThunarTerminalWidget *self)
     }
 
   /* the terminal of a tab in the background would take keys that it cannot get */
-  if (gtk_widget_get_mapped (GTK_WIDGET (priv->terminal)))
+  if (gtk_widget_get_mapped (gtk_widget_get_parent (GTK_WIDGET (self))))
     gtk_widget_grab_focus (GTK_WIDGET (priv->terminal));
 }
 

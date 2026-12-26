@@ -7,7 +7,7 @@ import time
 from pathlib import Path
 
 import pytest
-from conftest import CHANNEL, PROGRAM, ROOT, WAYLAND, Role, wait_for, xdotool
+from conftest import CHANNEL, PROGRAM, ROOT, WAYLAND, Role, State, wait_for, xdotool
 
 HOME = Path(os.environ["HOME"])
 SHELF = HOME / ".config/big-wm-fileviewer/shelf"
@@ -302,6 +302,10 @@ def test_terminal_follows_the_folder_and_leads_it(viewer, tree):
     viewer.start(folder, size=(900, 600))
     viewer.key("F4")
     terminal = viewer.find(Role.TERMINAL)
+    wait_for(lambda: terminal.get_state_set().contains(State.FOCUSED), "the keys")
+    viewer.type("touch zero")
+    viewer.key("Return")
+    wait_for((folder / "zero").is_file, "the shell without a click")
 
     def run(command):
         viewer.click(terminal)
