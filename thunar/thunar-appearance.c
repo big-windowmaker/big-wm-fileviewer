@@ -56,6 +56,10 @@ thunar_appearance_init (void)
   g_autoptr (GtkCssProvider) provider = gtk_css_provider_new ();
   GtkSettings               *settings = gtk_settings_get_default ();
 
+  /* the File Viewer has no fades or gliding scrolls: each redraws a window for
+   * a fifth of a second after a click */
+  g_object_set (settings, "gtk-enable-animations", FALSE, NULL);
+
   gtk_icon_theme_add_resource_path (gtk_icon_theme_get_default (), RESOURCES "icons");
   gtk_style_context_add_provider_for_screen (gdk_screen_get_default (), GTK_STYLE_PROVIDER (provider), GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
 

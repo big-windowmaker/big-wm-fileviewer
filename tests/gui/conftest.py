@@ -12,7 +12,7 @@ import gi
 import pytest
 
 gi.require_version("Atspi", "2.0")
-from gi.repository import Atspi, GLib  # noqa: E402
+from gi.repository import Atspi, GLib
 
 REPOSITORY = Path(__file__).resolve().parents[2]
 ROOT = Path(os.environ["FILEVIEWER_ROOT"])
