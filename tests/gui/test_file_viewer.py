@@ -292,6 +292,23 @@ def test_location_is_typed_and_escape_leaves(viewer, tree):
 # commands of the viewer
 
 
+def frame(viewer, title):
+    return next((node for node in viewer.frames() if node.get_name().startswith(title)), None)
+
+
+def test_inspector_follows_the_selection(viewer, tree):
+    viewer.start(tree / "Projetos/BigWM/Ícones", size=(700, 500))
+    viewer.click(viewer.file("Ícones", "dock.ppm"))
+    viewer.key("ctrl+i")
+    wait_for(lambda: frame(viewer, "dock.ppm - Inspector"), "the inspector")
+    viewer.click(viewer.file("Ícones", "menu.ppm"))
+    wait_for(lambda: frame(viewer, "menu.ppm - Inspector"), "the next file inspected")
+    viewer.key("Delete")
+    wait_for(lambda: frame(viewer, "Ícones - Inspector"), "the folder inspected")
+    viewer.key("ctrl+i")
+    wait_for(lambda: len(viewer.frames()) == 1, "the inspector closed")
+
+
 def test_folder_opens_as_the_root_of_a_window(viewer, tree):
     viewer.start(tree / "Projetos/BigWM")
     viewer.key("ctrl+alt+o")

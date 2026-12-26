@@ -53,6 +53,7 @@
 #include "thunar/thunar-preferences-dialog.h"
 #include "thunar/thunar-preferences.h"
 #include "thunar/thunar-private.h"
+#include "thunar/thunar-properties-dialog.h"
 #include "thunar/thunar-shelf-model.h"
 #include "thunar/thunar-shelf.h"
 #include "thunar/thunar-shortcuts-pane.h"
@@ -291,6 +292,10 @@ static gboolean
 thunar_window_action_tree_changed (ThunarWindow *window);
 static gboolean
 thunar_window_action_image_preview (ThunarWindow *window);
+static gboolean
+thunar_window_action_inspector (ThunarWindow *window);
+static void
+thunar_window_queue_inspector_update (ThunarWindow *window);
 static gboolean
 thunar_window_action_shelf_changed (ThunarWindow *window);
 static gboolean
@@ -606,6 +611,10 @@ struct _ThunarWindow
   GtkWidget *right_pane_size_value;
   gboolean   image_preview_visible;
 
+  /* the properties of the selection, while shown */
+  GtkWidget *inspector;
+  guint      inspector_update_id;
+
   /* split view panes */
   GtkWidget *paned_notebooks;
   GtkWidget *notebook_selected;
@@ -712,6 +721,7 @@ static XfceGtkActionEntry thunar_window_action_entries[] =
     { THUNAR_WINDOW_ACTION_VIEW_SIDE_PANE_TREE,            "<Actions>/ThunarWindow/view-side-pane-tree",             "<Primary>e",           XFCE_GTK_CHECK_MENU_ITEM, N_ ("_Tree"),                  N_ ("Toggles the visibility of the tree pane"),                                      NULL,                      G_CALLBACK (thunar_window_action_tree_changed),       },
     { THUNAR_WINDOW_ACTION_TOGGLE_SIDE_PANE,               "<Actions>/ThunarWindow/toggle-side-pane",                "F9",                   XFCE_GTK_MENU_ITEM,       NULL,                          NULL,                                                                                NULL,                      G_CALLBACK (thunar_window_toggle_sidepane),           },
     { THUNAR_WINDOW_ACTION_TOGGLE_IMAGE_PREVIEW,           "<Actions>/ThunarWindow/toggle-image-preview",            "",                     XFCE_GTK_CHECK_MENU_ITEM, N_ ("_Image Preview"),          N_ ("Change the visibility of this window's image preview"),                         NULL,                     G_CALLBACK (thunar_window_action_image_preview),  },
+    { THUNAR_WINDOW_ACTION_INSPECTOR,                      "<Actions>/ThunarWindow/inspector",                       "<Primary>i",           XFCE_GTK_CHECK_MENU_ITEM, N_ ("_Inspector"),              N_ ("Show the properties of whatever is selected in this window"),                   NULL,                      G_CALLBACK (thunar_window_action_inspector),          },
     { THUNAR_WINDOW_ACTION_VIEW_SHELF,                     "<Actions>/ThunarWindow/view-shelf",                      "",                     XFCE_GTK_CHECK_MENU_ITEM, N_ ("S_helf"),                 N_ ("Change the visibility of this window's shelf"),                                 NULL,                      G_CALLBACK (thunar_window_action_shelf_changed),      },
     { THUNAR_WINDOW_ACTION_ADD_TO_SHELF,                   "<Actions>/ThunarWindow/add-to-shelf",                    "<Primary><shift>D",    XFCE_GTK_IMAGE_MENU_ITEM, N_ ("Add to S_helf"),          N_ ("Put the selected files on the shelf. If nothing is selected, the current folder goes there."), "bookmark-new", G_CALLBACK (thunar_window_action_add_to_shelf),  },
     { THUNAR_WINDOW_ACTION_VIEW_STATUSBAR,                 "<Actions>/ThunarWindow/view-statusbar",                  "",                     XFCE_GTK_CHECK_MENU_ITEM, N_ ("St_atusbar"),             N_ ("Change the visibility of this window's statusbar"),                             NULL,                      G_CALLBACK (thunar_window_action_statusbar_changed),  },
@@ -1691,6 +1701,8 @@ thunar_window_update_view_menu (ThunarWindow *window,
   xfce_gtk_toggle_menu_item_new_from_action_entry (get_action_entry (THUNAR_WINDOW_ACTION_TOGGLE_IMAGE_PREVIEW), G_OBJECT (window),
                                                    window->image_preview_visible, GTK_MENU_SHELL (sub_items));
   gtk_menu_item_set_submenu (GTK_MENU_ITEM (item), GTK_WIDGET (sub_items));
+  xfce_gtk_toggle_menu_item_new_from_action_entry (get_action_entry (THUNAR_WINDOW_ACTION_INSPECTOR), G_OBJECT (window),
+                                                   window->inspector != NULL, GTK_MENU_SHELL (menu));
   xfce_gtk_toggle_menu_item_new_from_action_entry (get_action_entry (THUNAR_WINDOW_ACTION_VIEW_SHELF), G_OBJECT (window),
                                                    thunar_shelf_get_rows (THUNAR_SHELF (window->shelf)) > 0, GTK_MENU_SHELL (menu));
   xfce_gtk_toggle_menu_item_new_from_action_entry (get_action_entry (THUNAR_WINDOW_ACTION_VIEW_STATUSBAR), G_OBJECT (window),
@@ -1875,6 +1887,8 @@ thunar_window_dispose (GObject *object)
   /* destroy the save geometry timer source */
   if (G_UNLIKELY (window->save_geometry_timer_id != 0))
     g_source_remove (window->save_geometry_timer_id);
+
+  g_clear_handle_id (&window->inspector_update_id, g_source_remove);
 
   /* disconnect from the current-directory */
   g_clear_object (&window->current_directory);
@@ -4472,6 +4486,88 @@ thunar_window_action_tree_changed (ThunarWindow *window)
 
 
 static gboolean
+thunar_window_update_inspector (gpointer user_data)
+{
+  ThunarWindow *window = THUNAR_WINDOW (user_data);
+  GList        *files = thunar_view_get_selected_files (THUNAR_VIEW (window->view));
+
+  window->inspector_update_id = 0;
+
+  if (files != NULL)
+    thunar_properties_dialog_set_files (THUNAR_PROPERTIES_DIALOG (window->inspector), files);
+  else if (window->current_directory != NULL)
+    thunar_properties_dialog_set_file (THUNAR_PROPERTIES_DIALOG (window->inspector), window->current_directory);
+
+  return G_SOURCE_REMOVE;
+}
+
+
+
+/* Waits for the selection to rest: each file fills all the pages again */
+static void
+thunar_window_queue_inspector_update (ThunarWindow *window)
+{
+  g_clear_handle_id (&window->inspector_update_id, g_source_remove);
+  if (window->inspector != NULL)
+    window->inspector_update_id = g_timeout_add (100, thunar_window_update_inspector, window);
+}
+
+
+
+static void
+thunar_window_inspector_destroyed (ThunarWindow *window)
+{
+  g_clear_handle_id (&window->inspector_update_id, g_source_remove);
+  window->inspector = NULL;
+}
+
+
+
+/* Beside the window when the monitor has room, so that the files stay in reach.
+ * A Wayland compositor places the inspector by itself. */
+static void
+thunar_window_place_inspector (ThunarWindow *window)
+{
+  GdkWindow   *gdk_window = gtk_widget_get_window (GTK_WIDGET (window));
+  GdkRectangle frame;
+  GdkRectangle workarea;
+  gint         width;
+
+  gdk_window_get_frame_extents (gdk_window, &frame);
+  gdk_monitor_get_workarea (gdk_display_get_monitor_at_window (gdk_window_get_display (gdk_window), gdk_window), &workarea);
+  gtk_widget_get_preferred_width (window->inspector, NULL, &width);
+
+  if (frame.x + frame.width + width <= workarea.x + workarea.width)
+    gtk_window_move (GTK_WINDOW (window->inspector), frame.x + frame.width, frame.y);
+  else if (frame.x - width >= workarea.x)
+    gtk_window_move (GTK_WINDOW (window->inspector), frame.x - width, frame.y);
+}
+
+
+
+static gboolean
+thunar_window_action_inspector (ThunarWindow *window)
+{
+  if (window->inspector != NULL)
+    {
+      gtk_widget_destroy (window->inspector);
+      return TRUE;
+    }
+
+  window->inspector = thunar_properties_dialog_new (GTK_WINDOW (window), THUNAR_PROPERTIES_DIALOG_SHOW_HIGHLIGHT | THUNAR_PROPERTIES_DIALOG_INSPECTOR);
+  g_signal_connect_object (window->inspector, "destroy", G_CALLBACK (thunar_window_inspector_destroyed), window, G_CONNECT_SWAPPED);
+  gtk_window_set_focus_on_map (GTK_WINDOW (window->inspector), FALSE);
+  thunar_window_update_inspector (window);
+  thunar_window_place_inspector (window);
+  gtk_widget_show (window->inspector);
+
+  /* required in case of shortcut activation, in order to signal that the accel key got handled */
+  return TRUE;
+}
+
+
+
+static gboolean
 thunar_window_action_image_preview (ThunarWindow *window)
 {
   _thunar_return_val_if_fail (THUNAR_IS_WINDOW (window), FALSE);
@@ -6720,6 +6816,8 @@ static void
 thunar_window_selection_changed (ThunarWindow *window)
 {
   GList *selected_files = thunar_view_get_selected_files (THUNAR_VIEW (window->view));
+
+  thunar_window_queue_inspector_update (window);
 
   /* update the `Restore` button specific to the trash location */
   if (thunar_file_is_trashed (window->current_directory))
