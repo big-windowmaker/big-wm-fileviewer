@@ -302,8 +302,9 @@ def test_inspector_follows_the_selection(viewer, tree):
     viewer.click(viewer.file("Ícones", "dock.ppm"))
     viewer.key("ctrl+i")
     wait_for(lambda: frame(viewer, "dock.ppm - Inspector"), "the inspector")
-    viewer.click(viewer.file("Ícones", "menu.ppm"))
-    wait_for(lambda: frame(viewer, "menu.ppm - Inspector"), "the next file inspected")
+    # the keyboard stays with the files
+    viewer.key("Down")
+    wait_for(lambda: frame(viewer, "gaveta.ppm - Inspector"), "the next file inspected")
     viewer.key("Delete")
     wait_for(lambda: frame(viewer, "Ícones - Inspector"), "the folder inspected")
     viewer.key("ctrl+i")

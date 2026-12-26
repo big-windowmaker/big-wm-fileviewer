@@ -4523,24 +4523,30 @@ thunar_window_inspector_destroyed (ThunarWindow *window)
 
 
 
-/* Beside the window when the monitor has room, so that the files stay in reach.
- * A Wayland compositor places the inspector by itself. */
+/* Beside the window, on the side with more room, so that the files stay in
+ * reach. A Wayland compositor places the inspector by itself. */
 static void
 thunar_window_place_inspector (ThunarWindow *window)
 {
   GdkWindow   *gdk_window = gtk_widget_get_window (GTK_WIDGET (window));
   GdkRectangle frame;
   GdkRectangle workarea;
+  gint         room_left;
+  gint         room_right;
   gint         width;
+  gint         x;
 
   gdk_window_get_frame_extents (gdk_window, &frame);
   gdk_monitor_get_workarea (gdk_display_get_monitor_at_window (gdk_window_get_display (gdk_window), gdk_window), &workarea);
   gtk_widget_get_preferred_width (window->inspector, NULL, &width);
 
-  if (frame.x + frame.width + width <= workarea.x + workarea.width)
-    gtk_window_move (GTK_WINDOW (window->inspector), frame.x + frame.width, frame.y);
-  else if (frame.x - width >= workarea.x)
-    gtk_window_move (GTK_WINDOW (window->inspector), frame.x - width, frame.y);
+  room_left = frame.x - workarea.x;
+  room_right = workarea.x + workarea.width - (frame.x + frame.width);
+  if (room_right >= room_left)
+    x = MIN (frame.x + frame.width, workarea.x + workarea.width - width);
+  else
+    x = frame.x - width;
+  gtk_window_move (GTK_WINDOW (window->inspector), MAX (x, workarea.x), frame.y);
 }
 
 
@@ -4556,7 +4562,8 @@ thunar_window_action_inspector (ThunarWindow *window)
 
   window->inspector = thunar_properties_dialog_new (GTK_WINDOW (window), THUNAR_PROPERTIES_DIALOG_SHOW_HIGHLIGHT | THUNAR_PROPERTIES_DIALOG_INSPECTOR);
   g_signal_connect_object (window->inspector, "destroy", G_CALLBACK (thunar_window_inspector_destroyed), window, G_CONNECT_SWAPPED);
-  gtk_window_set_focus_on_map (GTK_WINDOW (window->inspector), FALSE);
+  /* the keyboard keeps moving through the files that the inspector follows */
+  g_signal_connect_object (window->inspector, "map-event", G_CALLBACK (gtk_window_present), window, G_CONNECT_SWAPPED | G_CONNECT_AFTER);
   thunar_window_update_inspector (window);
   thunar_window_place_inspector (window);
   gtk_widget_show (window->inspector);
