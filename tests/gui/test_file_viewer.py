@@ -83,6 +83,45 @@ def test_arrows_walk_the_columns(viewer, tree):
     assert selected(viewer, "BigWM") == []
 
 
+def test_typed_letters_find_a_name_and_f2_changes_it(viewer, tree):
+    viewer.start(tree / "Projetos")
+    viewer.key("Right", "Right")
+    wait_for(lambda: viewer.path()[-1] == "Ícones", "the first folder of the first folder")
+    viewer.type("te")
+    wait_for(lambda: viewer.path()[-1] == "Temas", "the folder with these letters")
+    viewer.type("ic")
+    wait_for(lambda: viewer.path()[-1] == "Ícones", "the folder without its accent")
+    viewer.type("te")
+    wait_for(lambda: viewer.path()[-1] == "Temas", "the folder of the new letters")
+    viewer.key("F2")
+    wait_for(lambda: len(viewer.frames()) == 2, "the question for a name")
+    viewer.key("ctrl+a")
+    viewer.type("Estilos")
+    viewer.key("Return")
+    wait_for(lambda: selected(viewer, "BigWM") == ["Estilos"], "the new name in its column")
+    assert (tree / "Projetos/BigWM/Estilos/OPENSTEP.style").is_file()
+
+
+def test_history_returns_to_the_folders_seen(viewer, tree):
+    viewer.start(tree / "Projetos/BigWM/Ícones")
+    viewer.click(viewer.file("BigWM", "Temas"))
+    wait_for(lambda: viewer.path()[-1] == "Temas", "the second folder")
+    viewer.click(viewer.tile("Casa"))
+    wait_for(lambda: viewer.path()[-1] == "Casa", "the third folder")
+    for name, last in (("alt+Left", "Temas"), ("alt+Left", "Ícones"), ("alt+Right", "Temas")):
+        viewer.key(name)
+        wait_for(lambda last=last: viewer.path()[-1] == last, f"{last} after {name}")
+    assert selected(viewer, "BigWM") == ["Temas"]
+
+
+def test_menu_of_the_path_belongs_to_its_icon(viewer, tree):
+    viewer.start(tree / "Projetos/BigWM/Ícones")
+    viewer.click(viewer.file("Ícones", "dock.ppm"))
+    viewer.click(viewer.tile("Projetos"), button=3)
+    viewer.click(viewer.find(Role.MENU_ITEM, "Open as Root of a new Window"))
+    wait_for(lambda: frame(viewer, "Projetos"), "a window of the folder of the icon")
+
+
 def test_a_link_cycle_and_a_broken_link_are_listed_once(viewer, tree):
     viewer.start(tree)
     assert "Quebrado" in names(viewer, "Casa")

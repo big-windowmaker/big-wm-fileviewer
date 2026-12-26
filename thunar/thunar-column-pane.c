@@ -21,6 +21,7 @@
 #include "thunar/thunar-column-pane.h"
 
 #include "thunar/thunar-action-manager.h"
+#include "thunar/thunar-gobject-extensions.h"
 #include "thunar/thunar-gtk-extensions.h"
 #include "thunar/thunar-private.h"
 #include "thunar/thunar-tree-view-model.h"
@@ -28,6 +29,10 @@
 
 #include <gdk/gdkkeysyms.h>
 
+
+
+/* Milliseconds in which a letter still belongs to the name being typed */
+#define TYPING_TIME (5000)
 
 
 static void
@@ -81,8 +86,6 @@ thunar_column_pane_load_error (ThunarStandardView *standard_view,
 static void
 thunar_column_pane_notify_loading (ThunarColumnPane *pane);
 static void
-thunar_column_pane_notify_model (GtkTreeView *tree_view);
-static void
 thunar_column_pane_zoom_level_changed (ThunarColumnPane *pane);
 static void
 thunar_column_pane_arrow_data_func (GtkTreeViewColumn *column,
@@ -113,6 +116,10 @@ struct _ThunarColumnPane
 
   /* GtkTreeView may not change the selection */
   gboolean frozen;
+
+  /* the beginning of the name being typed, and the time of its last letter */
+  GString *typed;
+  guint32  typed_time;
 
   /* why the folder could not be listed, shown in place of its files */
   gchar *message;
@@ -200,9 +207,9 @@ thunar_column_pane_init (ThunarColumnPane *pane)
   pane->tree_view = GTK_TREE_VIEW (tree_view);
   gtk_tree_view_set_headers_visible (pane->tree_view, FALSE);
   gtk_tree_view_set_show_expanders (pane->tree_view, FALSE);
-  gtk_tree_view_set_enable_search (pane->tree_view, TRUE);
+  gtk_tree_view_set_enable_search (pane->tree_view, FALSE);
+  pane->typed = g_string_new (NULL);
   gtk_tree_view_set_rubber_banding (pane->tree_view, TRUE);
-  g_signal_connect (tree_view, "notify::model", G_CALLBACK (thunar_column_pane_notify_model), NULL);
   g_signal_connect (tree_view, "button-press-event", G_CALLBACK (thunar_column_pane_button_press_event), pane);
   g_signal_connect (tree_view, "button-release-event", G_CALLBACK (thunar_column_pane_button_release_event), pane);
   g_signal_connect_swapped (tree_view, "drag-begin", G_CALLBACK (thunar_column_pane_thaw), pane);
@@ -265,6 +272,7 @@ static void
 thunar_column_pane_finalize (GObject *object)
 {
   g_free (THUNAR_COLUMN_PANE (object)->message);
+  g_string_free (THUNAR_COLUMN_PANE (object)->typed, TRUE);
 
   (*G_OBJECT_CLASS (thunar_column_pane_parent_class)->finalize) (object);
 }
@@ -468,15 +476,6 @@ thunar_column_pane_notify_loading (ThunarColumnPane *pane)
 
 
 static void
-thunar_column_pane_notify_model (GtkTreeView *tree_view)
-{
-  /* GtkTreeView resets the search column whenever a model is set */
-  gtk_tree_view_set_search_column (tree_view, THUNAR_COLUMN_NAME);
-}
-
-
-
-static void
 thunar_column_pane_zoom_level_changed (ThunarColumnPane *pane)
 {
   /* makes the tree view measure the fixed row height again */
@@ -600,6 +599,73 @@ thunar_column_pane_button_release_event (GtkTreeView      *tree_view,
 
 
 
+/* Selects the first name that begins with the letters, whatever their case and accents */
+static gboolean
+thunar_column_pane_select_prefix (ThunarColumnPane *pane,
+                                  const gchar      *letters)
+{
+  GtkTreeModel     *model = gtk_tree_view_get_model (pane->tree_view);
+  g_autofree gchar *prefix = thunar_g_utf8_normalize_for_search (letters, TRUE, TRUE);
+  gboolean          found = FALSE;
+  GtkTreeIter       iter;
+
+  if (model == NULL || !gtk_tree_model_get_iter_first (model, &iter))
+    return FALSE;
+
+  do
+    {
+      g_autofree gchar *name = NULL;
+      g_autofree gchar *normalized_name = NULL;
+
+      gtk_tree_model_get (model, &iter, THUNAR_COLUMN_NAME, &name, -1);
+      normalized_name = name != NULL ? thunar_g_utf8_normalize_for_search (name, TRUE, TRUE) : NULL;
+      if (normalized_name != NULL && g_str_has_prefix (normalized_name, prefix))
+        {
+          g_autoptr (GtkTreePath) path = gtk_tree_model_get_path (model, &iter);
+
+          gtk_tree_view_set_cursor (pane->tree_view, path, NULL, FALSE);
+          found = TRUE;
+        }
+    }
+  while (!found && gtk_tree_model_iter_next (model, &iter));
+
+  return found;
+}
+
+
+
+/* As in the original, the letters show nowhere and take no key from the window,
+ * which the search of GtkTreeView does. A letter that fits no name begins another. */
+static gboolean
+thunar_column_pane_type (ThunarColumnPane *pane,
+                         GdkEventKey      *event)
+{
+  gunichar letter = gdk_keyval_to_unicode (event->keyval);
+
+  if ((event->state & gtk_accelerator_get_default_mod_mask () & ~GDK_SHIFT_MASK) != 0 || !g_unichar_isprint (letter))
+    return FALSE;
+
+  if (event->time - pane->typed_time > TYPING_TIME)
+    g_string_truncate (pane->typed, 0);
+  if (pane->typed->len == 0 && letter == ' ')
+    return FALSE;
+
+  pane->typed_time = event->time;
+  g_string_append_unichar (pane->typed, letter);
+  if (thunar_column_pane_select_prefix (pane, pane->typed->str))
+    return TRUE;
+
+  g_string_truncate (pane->typed, 0);
+  g_string_append_unichar (pane->typed, letter);
+  if (thunar_column_pane_select_prefix (pane, pane->typed->str))
+    return TRUE;
+
+  g_string_truncate (pane->typed, 0);
+  return FALSE;
+}
+
+
+
 static gboolean
 thunar_column_pane_key_press_event (GtkTreeView      *tree_view,
                                     GdkEventKey      *event,
@@ -611,7 +677,7 @@ thunar_column_pane_key_press_event (GtkTreeView      *tree_view,
       return TRUE;
     }
 
-  return FALSE;
+  return thunar_column_pane_type (pane, event);
 }
 
 
