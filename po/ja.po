@@ -518,8 +518,8 @@ msgid "Run in daemon mode"
 msgstr "デーモンモードで実行する"
 
 #: thunar/thunar-application.c:96
-msgid "Quit a running Thunar instance"
-msgstr "実行中の Thunar インスタンスを終了させる"
+msgid "Quit a running Big WM FileViewer instance"
+msgstr "実行中の Big WM FileViewer インスタンスを終了させる"
 
 #: thunar/thunar-application.c:97
 msgid "Print version information and exit"
@@ -2200,8 +2200,8 @@ msgstr "カスタムウィンドウ装飾を使用する（新しいウィンド
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Thunar windows"
-msgstr "グローバルなサーバー側のウィンドウ装飾の代わりに、カスタムしたクライアント側のウィンドウ装飾を使用します。- 新しい Thunar ウィンドウにのみ適用されます"
+"ones. - Only applied to new Big WM FileViewer windows"
+msgstr "グローバルなサーバー側のウィンドウ装飾の代わりに、カスタムしたクライアント側のウィンドウ装飾を使用します。- 新しい Big WM FileViewer ウィンドウにのみ適用されます"
 
 #: thunar/thunar-preferences-dialog.c:338
 msgid "Use current folder icon as window icon"
@@ -2611,14 +2611,14 @@ msgid ""
 msgstr "このオプションを選択すると、ミドルクリックで新しいウィンドウではなく新しいタブが開きます"
 
 #: thunar/thunar-preferences-dialog.c:1174
-msgid "Open new thunar instances as tabs"
-msgstr "新しい thunar インスタンスをタブとして開く"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "新しい Big WM FileViewer インスタンスをタブとして開く"
 
 #: thunar/thunar-preferences-dialog.c:1180
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "既存の thunar ウィンドウにタブとして新しい thunar インスタンスを開く場合には、このオプションを選択する。"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "既存の Big WM FileViewer ウィンドウにタブとして新しい Big WM FileViewer インスタンスを開く場合には、このオプションを選択する。"
 
 #: thunar/thunar-preferences-dialog.c:1188
 msgid "Show full directory paths in tab titles"
@@ -2637,8 +2637,8 @@ msgstr "起動時にタブを復元する"
 #: thunar/thunar-preferences-dialog.c:1207
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Thunar"
-msgstr "前回 Thunar を使用したときのタブを復元するには、このオプションを選択する"
+"Big WM FileViewer"
+msgstr "前回 Big WM FileViewer を使用したときのタブを復元するには、このオプションを選択する"
 
 #: thunar/thunar-preferences-dialog.c:1216
 msgid "Directory Path"
@@ -2800,8 +2800,8 @@ msgid "Status Bar"
 msgstr "ステータスバー"
 
 #: thunar/thunar-preferences-dialog.c:1612
-msgid "The Shortcuts Editor requires a Thunar window to be present."
-msgstr "ショートカットエディターには Thunar のウィンドウが存在している必要があります。"
+msgid "The Shortcuts Editor requires a Big WM FileViewer window to be present."
+msgstr "ショートカットエディターには Big WM FileViewer のウィンドウが存在している必要があります。"
 
 #. tell the user that we failed to come up with the thunar-volman
 #. configuration dialog
@@ -3041,8 +3041,8 @@ msgid "_About"
 msgstr "このプログラムについて(_A)"
 
 #: thunar/thunar-renamer-dialog.c:232
-msgid "Display information about Thunar Bulk Rename"
-msgstr "Thunar の名前一括変更についての情報を表示します。"
+msgid "Display information about Big WM FileViewer Bulk Rename"
+msgstr "Big WM FileViewer の名前一括変更についての情報を表示します。"
 
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1838
 #: thunar-bulk-rename.desktop.in:4
@@ -3117,9 +3117,9 @@ msgstr "名前を一括変更"
 
 #: thunar/thunar-renamer-dialog.c:1266
 msgid ""
-"Thunar Bulk Rename is a powerful and extensible\n"
+"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
-msgstr "Thunar の名前一括変更は、一度に複数のファイル名を\n変更する、強力で柔軟性のあるツールです。"
+msgstr "Big WM FileViewer の名前一括変更は、一度に複数のファイル名を\n変更する、強力で柔軟性のあるツールです。"
 
 #. change title to reflect the standalone status
 #: thunar/thunar-renamer-dialog.c:1838
@@ -4054,7 +4054,7 @@ msgid "New _Window"
 msgstr "新しいウィンドウ(_W)"
 
 #: thunar/thunar-window.c:673
-msgid "Open a new Thunar window for the displayed location"
+msgid "Open a new Big WM FileViewer window for the displayed location"
 msgstr "表示されている場所を新しいウィンドウで開きます。"
 
 #: thunar/thunar-window.c:674
@@ -4086,8 +4086,8 @@ msgid "Close _All Windows"
 msgstr "全ウィンドウを閉じる(_A)"
 
 #: thunar/thunar-window.c:677
-msgid "Close all Thunar windows"
-msgstr "Thunar のすべてのウィンドウを閉じます。"
+msgid "Close all Big WM FileViewer windows"
+msgstr "Big WM FileViewer のすべてのウィンドウを閉じます。"
 
 #: thunar/thunar-window.c:679
 msgid "_Edit"
@@ -4106,8 +4106,8 @@ msgid "Pr_eferences..."
 msgstr "設定(_E)..."
 
 #: thunar/thunar-window.c:682
-msgid "Edit Thunar's Preferences"
-msgstr "Thunarの設定を編集する"
+msgid "Edit Big WM FileViewer's Preferences"
+msgstr "Big WM FileViewerの設定を編集する"
 
 #: thunar/thunar-window.c:684
 msgid "_View"
@@ -4381,8 +4381,8 @@ msgid "Display Thunar user manual"
 msgstr "Thunar のユーザーマニュアルを表示します。"
 
 #: thunar/thunar-window.c:736
-msgid "Display information about Thunar"
-msgstr "Thunar についての情報を表示します。"
+msgid "Display information about Big WM FileViewer"
+msgstr "Big WM FileViewer についての情報を表示します。"
 
 #: thunar/thunar-window.c:738
 msgid "_Back"

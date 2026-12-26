@@ -73,6 +73,25 @@ struct _ThunarStandardViewClass
 {
   GtkScrolledWindowClass __parent__;
 
+  /* Set only by views composed of other views, like ThunarColumnsView,
+   * which have no file list of their own: shows @directory, the new
+   * current directory of the view. */
+  void (*show_directory) (ThunarStandardView *standard_view,
+                          ThunarFile         *directory);
+
+  /* Set together with show_directory: the view whose selection is the
+   * selection of @standard_view. */
+  ThunarStandardView *(*get_selection_view) (ThunarStandardView *standard_view);
+
+  /* Set together with show_directory: the view which lists the current
+   * directory, made the selection view. */
+  ThunarStandardView *(*activate_contents) (ThunarStandardView *standard_view);
+
+  /* Reports in place that the directory could not be loaded. Views which
+   * leave it unset go back in the history and show a dialog. */
+  void (*load_error) (ThunarStandardView *standard_view,
+                      const GError       *error);
+
   /* Returns the list of currently selected GtkTreePath's, where
    * both the list and the items are owned by the caller. */
   GList *(*get_selected_items) (ThunarStandardView *standard_view);
@@ -194,6 +213,11 @@ thunar_standard_view_context_menu (ThunarStandardView *standard_view);
 void
 thunar_standard_view_queue_popup (ThunarStandardView *standard_view,
                                   GdkEventButton     *event);
+gboolean
+thunar_standard_view_is_drag_source (ThunarStandardView *standard_view);
+void
+thunar_standard_view_show_contents (ThunarStandardView *standard_view,
+                                    ThunarFile         *directory);
 void
 thunar_standard_view_selection_changed (ThunarStandardView *standard_view);
 void
@@ -239,8 +263,13 @@ thunar_standard_view_get_action_entries (void);
 void
 thunar_standard_view_queue_redraw (ThunarStandardView *standard_view);
 void
+thunar_standard_view_apply_directory_specific_settings (ThunarStandardView *standard_view,
+                                                        ThunarFile         *directory);
+void
 thunar_standard_view_set_statusbar_text (ThunarStandardView *standard_view,
                                          const gchar        *text);
+ThunarFile *
+thunar_standard_view_get_root (ThunarStandardView *standard_view);
 void
 thunar_standard_view_transfer_selection (ThunarStandardView *standard_view,
                                          ThunarStandardView *old_view);

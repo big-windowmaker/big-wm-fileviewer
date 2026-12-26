@@ -477,6 +477,7 @@ thunar_terminal_widget_init (ThunarTerminalWidget *self)
 
   /* Build UI */
   priv->scrolled_window = gtk_scrolled_window_new (NULL, NULL);
+  gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (priv->scrolled_window), GTK_SHADOW_IN);
   gtk_widget_set_vexpand (priv->scrolled_window, TRUE);
   gtk_widget_set_hexpand (priv->scrolled_window, TRUE);
 

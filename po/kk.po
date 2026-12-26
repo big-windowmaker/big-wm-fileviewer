@@ -540,8 +540,8 @@ msgid "Run in daemon mode"
 msgstr "Фондық қызмет ретінде іске қосу"
 
 #: thunar/thunar-application.c:96
-msgid "Quit a running Thunar instance"
-msgstr "Іске қосылған Thunar данасынан шығу"
+msgid "Quit a running Big WM FileViewer instance"
+msgstr "Іске қосылған Big WM FileViewer данасынан шығу"
 
 #: thunar/thunar-application.c:97
 msgid "Print version information and exit"
@@ -2225,8 +2225,8 @@ msgstr "Терезелердің пайдаланушылық безендіру
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Thunar windows"
-msgstr "Сервердің барлық терезеге ортақ безендіруінің орнына клиенттің пайдаланушылық безендіруін қолдану. Тек Thunar-дың жаңа терезелеріне қолданылады."
+"ones. - Only applied to new Big WM FileViewer windows"
+msgstr "Сервердің барлық терезеге ортақ безендіруінің орнына клиенттің пайдаланушылық безендіруін қолдану. Тек Big WM FileViewer-дың жаңа терезелеріне қолданылады."
 
 #: thunar/thunar-preferences-dialog.c:338
 msgid "Use current folder icon as window icon"
@@ -2636,14 +2636,14 @@ msgid ""
 msgstr "Тышқанның ортаңғы батырмасымен шерткенде жаңа терезенің орнына жаңа бет ашу үшін осы опцияны таңдаңыз"
 
 #: thunar/thunar-preferences-dialog.c:1174
-msgid "Open new thunar instances as tabs"
-msgstr "Thunar-дың жаңа даналарын беттер ретінде ашу"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Big WM FileViewer-дың жаңа даналарын беттер ретінде ашу"
 
 #: thunar/thunar-preferences-dialog.c:1180
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "Thunar-дың жаңа даналарын ашық тұрған Thunar терезесінде жаңа беттер ретінде ашу үшін осы опцияны таңдаңыз"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "Big WM FileViewer-дың жаңа даналарын ашық тұрған Big WM FileViewer терезесінде жаңа беттер ретінде ашу үшін осы опцияны таңдаңыз"
 
 #: thunar/thunar-preferences-dialog.c:1188
 msgid "Show full directory paths in tab titles"
@@ -2662,8 +2662,8 @@ msgstr "Іске қосылғанда беттерді қалпына келті
 #: thunar/thunar-preferences-dialog.c:1207
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Thunar"
-msgstr "Thunar қолданбасын соңғы рет пайдаланған кездегі беттерді қалпына келтіру үшін осы опцияны таңдаңыз"
+"Big WM FileViewer"
+msgstr "Big WM FileViewer қолданбасын соңғы рет пайдаланған кездегі беттерді қалпына келтіру үшін осы опцияны таңдаңыз"
 
 #: thunar/thunar-preferences-dialog.c:1216
 msgid "Directory Path"
@@ -2825,8 +2825,8 @@ msgid "Status Bar"
 msgstr "Қалып-күй жолағы"
 
 #: thunar/thunar-preferences-dialog.c:1612
-msgid "The Shortcuts Editor requires a Thunar window to be present."
-msgstr "Пернелер тіркесімдерінің өңдегішін қолдану үшін Thunar терезесі ашық болуы керек."
+msgid "The Shortcuts Editor requires a Big WM FileViewer window to be present."
+msgstr "Пернелер тіркесімдерінің өңдегішін қолдану үшін Big WM FileViewer терезесі ашық болуы керек."
 
 #. tell the user that we failed to come up with the thunar-volman
 #. configuration dialog
@@ -3066,8 +3066,8 @@ msgid "_About"
 msgstr "Осы т_уралы"
 
 #: thunar/thunar-renamer-dialog.c:232
-msgid "Display information about Thunar Bulk Rename"
-msgstr "Thunar Bulk Rename туралы ақпаратты көрсету"
+msgid "Display information about Big WM FileViewer Bulk Rename"
+msgstr "Big WM FileViewer Bulk Rename туралы ақпаратты көрсету"
 
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1838
 #: thunar-bulk-rename.desktop.in:4
@@ -3144,9 +3144,9 @@ msgstr "Thunar арқылы файлдардың атын топтап өзге�
 
 #: thunar/thunar-renamer-dialog.c:1266
 msgid ""
-"Thunar Bulk Rename is a powerful and extensible\n"
+"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
-msgstr "Thunar Bulk Rename — бірнеше файлдың атын бірден өзгертуге\nарналған қуатты әрі кеңейтілетін сайман."
+msgstr "Big WM FileViewer Bulk Rename — бірнеше файлдың атын бірден өзгертуге\nарналған қуатты әрі кеңейтілетін сайман."
 
 #. change title to reflect the standalone status
 #: thunar/thunar-renamer-dialog.c:1838
@@ -4090,8 +4090,8 @@ msgid "New _Window"
 msgstr "Жаңа _терезе"
 
 #: thunar/thunar-window.c:673
-msgid "Open a new Thunar window for the displayed location"
-msgstr "Көрсетілген жол үшін жаңа Thunar терезесін ашу"
+msgid "Open a new Big WM FileViewer window for the displayed location"
+msgstr "Көрсетілген жол үшін жаңа Big WM FileViewer терезесін ашу"
 
 #: thunar/thunar-window.c:674
 msgid "Detac_h Tab"
@@ -4122,8 +4122,8 @@ msgid "Close _All Windows"
 msgstr "Б_арлық терезелерді жабу"
 
 #: thunar/thunar-window.c:677
-msgid "Close all Thunar windows"
-msgstr "Барлық Thunar терезелерін жабу"
+msgid "Close all Big WM FileViewer windows"
+msgstr "Барлық Big WM FileViewer терезелерін жабу"
 
 #: thunar/thunar-window.c:679
 msgid "_Edit"
@@ -4142,8 +4142,8 @@ msgid "Pr_eferences..."
 msgstr "Ба_птаулар..."
 
 #: thunar/thunar-window.c:682
-msgid "Edit Thunar's Preferences"
-msgstr "Thunar баптауларын түзету"
+msgid "Edit Big WM FileViewer's Preferences"
+msgstr "Big WM FileViewer баптауларын түзету"
 
 #: thunar/thunar-window.c:684
 msgid "_View"
@@ -4417,8 +4417,8 @@ msgid "Display Thunar user manual"
 msgstr "Thunar пайдаланушы нұсқаулығын көрсету"
 
 #: thunar/thunar-window.c:736
-msgid "Display information about Thunar"
-msgstr "Thunar туралы ақпаратты көрсету"
+msgid "Display information about Big WM FileViewer"
+msgstr "Big WM FileViewer туралы ақпаратты көрсету"
 
 #: thunar/thunar-window.c:738
 msgid "_Back"

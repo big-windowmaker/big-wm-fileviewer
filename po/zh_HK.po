@@ -519,8 +519,8 @@ msgid "Run in daemon mode"
 msgstr "以幕後模式執行"
 
 #: thunar/thunar-application.c:96
-msgid "Quit a running Thunar instance"
-msgstr "結束一執行中的 Thunar 實體"
+msgid "Quit a running Big WM FileViewer instance"
+msgstr "結束一執行中的 Big WM FileViewer 實體"
 
 #: thunar/thunar-application.c:97
 msgid "Print version information and exit"
@@ -2195,7 +2195,7 @@ msgstr ""
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Thunar windows"
+"ones. - Only applied to new Big WM FileViewer windows"
 msgstr ""
 
 #: thunar/thunar-preferences-dialog.c:338
@@ -2585,13 +2585,13 @@ msgid ""
 msgstr ""
 
 #: thunar/thunar-preferences-dialog.c:1127
-msgid "Open new thunar instances as tabs"
+msgid "Open new Big WM FileViewer instances as tabs"
 msgstr ""
 
 #: thunar/thunar-preferences-dialog.c:1133
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
 msgstr ""
 
 #: thunar/thunar-preferences-dialog.c:1141
@@ -2611,7 +2611,7 @@ msgstr ""
 #: thunar/thunar-preferences-dialog.c:1160
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Thunar"
+"Big WM FileViewer"
 msgstr ""
 
 #: thunar/thunar-preferences-dialog.c:1171
@@ -2772,7 +2772,7 @@ msgid "Status Bar"
 msgstr ""
 
 #: thunar/thunar-preferences-dialog.c:1568
-msgid "The Shortcuts Editor requires a Thunar window to be present."
+msgid "The Shortcuts Editor requires a Big WM FileViewer window to be present."
 msgstr ""
 
 #. tell the user that we failed to come up with the thunar-volman
@@ -3013,8 +3013,8 @@ msgid "_About"
 msgstr "關於(_A)"
 
 #: thunar/thunar-renamer-dialog.c:232
-msgid "Display information about Thunar Bulk Rename"
-msgstr "顯示 Thunar 批次改名工具的資訊"
+msgid "Display information about Big WM FileViewer Bulk Rename"
+msgstr "顯示 Big WM FileViewer 批次改名工具的資訊"
 
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1841
 #: thunar-bulk-rename.desktop.in:4
@@ -3089,9 +3089,9 @@ msgstr "批次改名"
 
 #: thunar/thunar-renamer-dialog.c:1267
 msgid ""
-"Thunar Bulk Rename is a powerful and extensible\n"
+"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
-msgstr "「Thunar 批次改名」功能強大又富延展性，讓您可以\n一次過為多個檔案改名。"
+msgstr "「Big WM FileViewer 批次改名」功能強大又富延展性，讓您可以\n一次過為多個檔案改名。"
 
 #. change title to reflect the standalone status
 #: thunar/thunar-renamer-dialog.c:1841
@@ -4047,8 +4047,8 @@ msgid "New _Window"
 msgstr "新視窗(_W)"
 
 #: thunar/thunar-window.c:669
-msgid "Open a new Thunar window for the displayed location"
-msgstr "為顯示的位置開啟新的 Thunar 視窗"
+msgid "Open a new Big WM FileViewer window for the displayed location"
+msgstr "為顯示的位置開啟新的 Big WM FileViewer 視窗"
 
 #: thunar/thunar-window.c:670
 msgid "Detac_h Tab"
@@ -4079,8 +4079,8 @@ msgid "Close _All Windows"
 msgstr "關閉所有視窗(_A)"
 
 #: thunar/thunar-window.c:673
-msgid "Close all Thunar windows"
-msgstr "關閉所有 Thunar 視窗"
+msgid "Close all Big WM FileViewer windows"
+msgstr "關閉所有 Big WM FileViewer 視窗"
 
 #: thunar/thunar-window.c:675
 msgid "_Edit"
@@ -4099,7 +4099,7 @@ msgid "Pr_eferences..."
 msgstr "偏好設定(_E)..."
 
 #: thunar/thunar-window.c:678
-msgid "Edit Thunar's Preferences"
+msgid "Edit Big WM FileViewer's Preferences"
 msgstr ""
 
 #: thunar/thunar-window.c:680
@@ -4374,8 +4374,8 @@ msgid "Display Thunar user manual"
 msgstr "顯示 Thunar 使用手冊"
 
 #: thunar/thunar-window.c:732
-msgid "Display information about Thunar"
-msgstr "顯示 Thunar 相關資訊"
+msgid "Display information about Big WM FileViewer"
+msgstr "顯示 Big WM FileViewer 相關資訊"
 
 #: thunar/thunar-window.c:734
 msgid "_Back"

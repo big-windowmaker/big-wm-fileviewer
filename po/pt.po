@@ -568,8 +568,8 @@ msgid "Run in daemon mode"
 msgstr "Executar como serviço"
 
 #: thunar/thunar-application.c:96
-msgid "Quit a running Thunar instance"
-msgstr "Termina uma instância do Thunar em execução"
+msgid "Quit a running Big WM FileViewer instance"
+msgstr "Termina uma instância do Big WM FileViewer em execução"
 
 #: thunar/thunar-application.c:97
 msgid "Print version information and exit"
@@ -2256,8 +2256,8 @@ msgstr "Utilizar decorações de janela personalizadas (só se aplica a novas ja
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Thunar windows"
-msgstr "Utiliza decorações de janela personalizadas \"client-side\" em vez de decorações globais \"server-side\". - Aplicado apenas a novas janelas Thunar"
+"ones. - Only applied to new Big WM FileViewer windows"
+msgstr "Utiliza decorações de janela personalizadas \"client-side\" em vez de decorações globais \"server-side\". - Aplicado apenas a novas janelas Big WM FileViewer"
 
 #: thunar/thunar-preferences-dialog.c:338
 msgid "Use current folder icon as window icon"
@@ -2667,13 +2667,13 @@ msgid ""
 msgstr "Selecionar esta opção para abrir um novo separador com o botão do meio, em vez de uma nova janela"
 
 #: thunar/thunar-preferences-dialog.c:1174
-msgid "Open new thunar instances as tabs"
-msgstr "Abrir novas visualizações do Thunar como separadores"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Abrir novas visualizações do Big WM FileViewer como separadores"
 
 #: thunar/thunar-preferences-dialog.c:1180
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
 msgstr "Selecionar esta opção para abrir em novos separadores numa janela já aberta"
 
 #: thunar/thunar-preferences-dialog.c:1188
@@ -2693,8 +2693,8 @@ msgstr "Restaurar separadores no arranque"
 #: thunar/thunar-preferences-dialog.c:1207
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Thunar"
-msgstr "Selecionar esta opção para restaurar os separadores como da última vez que utilizou o Thunar"
+"Big WM FileViewer"
+msgstr "Selecionar esta opção para restaurar os separadores como da última vez que utilizou o Big WM FileViewer"
 
 #: thunar/thunar-preferences-dialog.c:1216
 msgid "Directory Path"
@@ -2856,8 +2856,8 @@ msgid "Status Bar"
 msgstr "Barra de estado"
 
 #: thunar/thunar-preferences-dialog.c:1612
-msgid "The Shortcuts Editor requires a Thunar window to be present."
-msgstr "O Editor de Atalhos requer a presença de uma janela Thunar."
+msgid "The Shortcuts Editor requires a Big WM FileViewer window to be present."
+msgstr "O Editor de Atalhos requer a presença de uma janela Big WM FileViewer."
 
 #. tell the user that we failed to come up with the thunar-volman
 #. configuration dialog
@@ -3097,8 +3097,8 @@ msgid "_About"
 msgstr "_Sobre"
 
 #: thunar/thunar-renamer-dialog.c:232
-msgid "Display information about Thunar Bulk Rename"
-msgstr "Mostrar informações do renomear em massa do Thunar"
+msgid "Display information about Big WM FileViewer Bulk Rename"
+msgstr "Mostrar informações do renomear em massa do Big WM FileViewer"
 
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1838
 #: thunar-bulk-rename.desktop.in:4
@@ -3177,9 +3177,9 @@ msgstr "Renomear em massa"
 
 #: thunar/thunar-renamer-dialog.c:1266
 msgid ""
-"Thunar Bulk Rename is a powerful and extensible\n"
+"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
-msgstr "Renomear em massa do Thunar é uma ferramenta\npoderosa e extensível para renomear vários ficheiros duma vez."
+msgstr "Renomear em massa do Big WM FileViewer é uma ferramenta\npoderosa e extensível para renomear vários ficheiros duma vez."
 
 #. change title to reflect the standalone status
 #: thunar/thunar-renamer-dialog.c:1838
@@ -4132,8 +4132,8 @@ msgid "New _Window"
 msgstr "Nova _janela"
 
 #: thunar/thunar-window.c:673
-msgid "Open a new Thunar window for the displayed location"
-msgstr "Abrir uma nova janela do Thunar na localização exibida"
+msgid "Open a new Big WM FileViewer window for the displayed location"
+msgstr "Abrir uma nova janela do Big WM FileViewer na localização exibida"
 
 #: thunar/thunar-window.c:674
 msgid "Detac_h Tab"
@@ -4164,8 +4164,8 @@ msgid "Close _All Windows"
 msgstr "Fechar t_odas as janelas"
 
 #: thunar/thunar-window.c:677
-msgid "Close all Thunar windows"
-msgstr "Fechar todas as janelas do Thunar"
+msgid "Close all Big WM FileViewer windows"
+msgstr "Fechar todas as janelas do Big WM FileViewer"
 
 #: thunar/thunar-window.c:679
 msgid "_Edit"
@@ -4184,8 +4184,8 @@ msgid "Pr_eferences..."
 msgstr "Pr_eferências..."
 
 #: thunar/thunar-window.c:682
-msgid "Edit Thunar's Preferences"
-msgstr "Editar preferências do Thunar"
+msgid "Edit Big WM FileViewer's Preferences"
+msgstr "Editar preferências do Big WM FileViewer"
 
 #: thunar/thunar-window.c:684
 msgid "_View"
@@ -4459,8 +4459,8 @@ msgid "Display Thunar user manual"
 msgstr "Mostrar manual de utilizador do Thunar"
 
 #: thunar/thunar-window.c:736
-msgid "Display information about Thunar"
-msgstr "Mostrar informação sobre o Thunar"
+msgid "Display information about Big WM FileViewer"
+msgstr "Mostrar informação sobre o Big WM FileViewer"
 
 #: thunar/thunar-window.c:738
 msgid "_Back"

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Big WM FileViewer Bulk Rename
+Comment=Rename Multiple Files
+GenericName=Bulk Rename
+Keywords=bulk;renamer;renaming;files;folders;directory;directories;
+Exec=big-wm-fileviewer --bulk-rename %F
+Icon=big-wm-fileviewer
+Terminal=false
+StartupNotify=true
+Type=Application
+Categories=Utility;Core;GTK;Filesystem;

@@ -552,8 +552,8 @@ msgid "Run in daemon mode"
 msgstr "Kör i demonläge"
 
 #: thunar/thunar-application.c:96
-msgid "Quit a running Thunar instance"
-msgstr "Avsluta en körande instans av Thunar"
+msgid "Quit a running Big WM FileViewer instance"
+msgstr "Avsluta en körande instans av Big WM FileViewer"
 
 #: thunar/thunar-application.c:97
 msgid "Print version information and exit"
@@ -2237,8 +2237,8 @@ msgstr "Använd anpassade fönsterdekorationer (tillämpas endast på nya fönst
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Thunar windows"
-msgstr "Använd anpassade, fönsterdekorationer på klientsidan istället för globala, på server sidan. - Gäller endast nya Thunar-fönster"
+"ones. - Only applied to new Big WM FileViewer windows"
+msgstr "Använd anpassade, fönsterdekorationer på klientsidan istället för globala, på server sidan. - Gäller endast nya Big WM FileViewer-fönster"
 
 #: thunar/thunar-preferences-dialog.c:338
 msgid "Use current folder icon as window icon"
@@ -2648,14 +2648,14 @@ msgid ""
 msgstr "Välj detta alternativ för att öppna en ny flik vid mittenklick istället för ett nytt fönster"
 
 #: thunar/thunar-preferences-dialog.c:1174
-msgid "Open new thunar instances as tabs"
-msgstr "Öppna nya thunar-instanser som flikar"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Öppna nya Big WM FileViewer-instanser som flikar"
 
 #: thunar/thunar-preferences-dialog.c:1180
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "Välj detta alternativ för att öppna nya thunar-instanser som flikar i ett befintligt thunar-fönster"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "Välj detta alternativ för att öppna nya Big WM FileViewer-instanser som flikar i ett befintligt Big WM FileViewer-fönster"
 
 #: thunar/thunar-preferences-dialog.c:1188
 msgid "Show full directory paths in tab titles"
@@ -2674,8 +2674,8 @@ msgstr "Återställ flikar vid start"
 #: thunar/thunar-preferences-dialog.c:1207
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Thunar"
-msgstr "Välj det här alternativet för att återställa dina flikar som dom var förra gången som du använde Thunar"
+"Big WM FileViewer"
+msgstr "Välj det här alternativet för att återställa dina flikar som dom var förra gången som du använde Big WM FileViewer"
 
 #: thunar/thunar-preferences-dialog.c:1216
 msgid "Directory Path"
@@ -2837,8 +2837,8 @@ msgid "Status Bar"
 msgstr "Statusfält"
 
 #: thunar/thunar-preferences-dialog.c:1612
-msgid "The Shortcuts Editor requires a Thunar window to be present."
-msgstr "Genvägsredigeraren kräver att ett Thunar-fönster finns tillgängligt."
+msgid "The Shortcuts Editor requires a Big WM FileViewer window to be present."
+msgstr "Genvägsredigeraren kräver att ett Big WM FileViewer-fönster finns tillgängligt."
 
 #. tell the user that we failed to come up with the thunar-volman
 #. configuration dialog
@@ -3078,8 +3078,8 @@ msgid "_About"
 msgstr "_Om"
 
 #: thunar/thunar-renamer-dialog.c:232
-msgid "Display information about Thunar Bulk Rename"
-msgstr "Visa information om Thunars massomdöpningsverktyg"
+msgid "Display information about Big WM FileViewer Bulk Rename"
+msgstr "Visa information om Big WM FileViewers massomdöpningsverktyg"
 
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1838
 #: thunar-bulk-rename.desktop.in:4
@@ -3156,9 +3156,9 @@ msgstr "Massomdöpning"
 
 #: thunar/thunar-renamer-dialog.c:1266
 msgid ""
-"Thunar Bulk Rename is a powerful and extensible\n"
+"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
-msgstr "Thunar massomdöpning är ett kraftfullt och\nutbyggbart verktyg som kan byta namn på\nflera filer samtidigt."
+msgstr "Big WM FileViewer massomdöpning är ett kraftfullt och\nutbyggbart verktyg som kan byta namn på\nflera filer samtidigt."
 
 #. change title to reflect the standalone status
 #: thunar/thunar-renamer-dialog.c:1838
@@ -4102,8 +4102,8 @@ msgid "New _Window"
 msgstr "Nytt f_önster"
 
 #: thunar/thunar-window.c:673
-msgid "Open a new Thunar window for the displayed location"
-msgstr "Öppna ett nytt Thunar-fönster för den visade platsen"
+msgid "Open a new Big WM FileViewer window for the displayed location"
+msgstr "Öppna ett nytt Big WM FileViewer-fönster för den visade platsen"
 
 #: thunar/thunar-window.c:674
 msgid "Detac_h Tab"
@@ -4134,8 +4134,8 @@ msgid "Close _All Windows"
 msgstr "Stäng _alla fönster"
 
 #: thunar/thunar-window.c:677
-msgid "Close all Thunar windows"
-msgstr "Stäng alla Thunar fönster"
+msgid "Close all Big WM FileViewer windows"
+msgstr "Stäng alla Big WM FileViewer fönster"
 
 #: thunar/thunar-window.c:679
 msgid "_Edit"
@@ -4154,8 +4154,8 @@ msgid "Pr_eferences..."
 msgstr "Inställninga_r..."
 
 #: thunar/thunar-window.c:682
-msgid "Edit Thunar's Preferences"
-msgstr "Redigera Thunars inställningar"
+msgid "Edit Big WM FileViewer's Preferences"
+msgstr "Redigera Big WM FileViewers inställningar"
 
 #: thunar/thunar-window.c:684
 msgid "_View"
@@ -4429,8 +4429,8 @@ msgid "Display Thunar user manual"
 msgstr "Visa Thunars användarhandbok"
 
 #: thunar/thunar-window.c:736
-msgid "Display information about Thunar"
-msgstr "Visa information om Thunar"
+msgid "Display information about Big WM FileViewer"
+msgstr "Visa information om Big WM FileViewer"
 
 #: thunar/thunar-window.c:738
 msgid "_Back"

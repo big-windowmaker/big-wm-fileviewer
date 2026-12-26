@@ -1,0 +1,307 @@
+/* The look of the File Viewer window. The colors come from light.css or
+ * dark.css, which import this file. */
+
+.thunar,
+.thunar notebook,
+.thunar notebook > stack,
+.thunar paned,
+.thunar toolbar,
+.thunar .view,
+.thunar iconview,
+.thunar statusbar {
+  background-color: @fv_body;
+  background-image: none;
+  color: @fv_text;
+}
+
+/* reliefs */
+
+.thunar iconpath,
+.thunar .standard-view,
+.thunar .sidebar,
+.thunar .preview-pane {
+  border: 1px solid;
+  border-color: @fv_shade @fv_shine @fv_shine @fv_shade;
+  border-radius: 0;
+  box-shadow: inset 1px 1px @fv_line;
+  padding: 1px 0 0 1px;
+  background-color: @fv_body;
+}
+
+.thunar .standard-view:drop(active) {
+  border-color: @fv_line;
+}
+
+.thunar .column-pane {
+  border-width: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+/* scrollers: a raised knob in a flat trough, with both arrows at one end */
+
+.thunar scrollbar {
+  -GtkScrollbar-has-backward-stepper: false;
+  -GtkScrollbar-has-forward-stepper: true;
+  -GtkScrollbar-has-secondary-backward-stepper: true;
+  -GtkScrollbar-has-secondary-forward-stepper: false;
+  background-color: @fv_body;
+  background-image: none;
+  border: none;
+  padding: 0;
+}
+
+.thunar scrollbar.horizontal {
+  -GtkScrollbar-has-backward-stepper: true;
+  -GtkScrollbar-has-forward-stepper: false;
+  -GtkScrollbar-has-secondary-backward-stepper: false;
+  -GtkScrollbar-has-secondary-forward-stepper: true;
+  border-top: 1px solid @fv_line;
+}
+
+.thunar scrollbar.vertical {
+  border-right: 1px solid @fv_line;
+}
+
+.thunar scrollbar trough {
+  background-color: @fv_trough;
+  background-image: none;
+  border: none;
+  border-radius: 0;
+  margin: 1px;
+  padding: 0;
+  min-width: 14px;
+  min-height: 14px;
+}
+
+.thunar scrollbar slider,
+.thunar scrollbar button {
+  background-color: @fv_body;
+  border: 1px solid;
+  border-color: @fv_shine @fv_line @fv_line @fv_shine;
+  border-radius: 0;
+  box-shadow: inset -1px -1px @fv_shade;
+  margin: 0;
+  min-width: 12px;
+  min-height: 12px;
+}
+
+.thunar scrollbar slider {
+  background-image: radial-gradient(circle 3px at center, @fv_shade 0, @fv_shade 2px, alpha(@fv_shade, 0) 3px);
+  background-clip: border-box;
+}
+
+.thunar scrollbar.vertical slider {
+  min-height: 24px;
+}
+
+.thunar scrollbar.horizontal slider {
+  min-width: 24px;
+}
+
+.thunar scrollbar slider:disabled {
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.thunar scrollbar button {
+  background-image: none;
+  color: @fv_line;
+  padding: 0;
+  -gtk-icon-shadow: none;
+}
+
+.thunar scrollbar button:active {
+  background-color: @fv_shine;
+}
+
+.thunar scrollbar button:disabled {
+  color: @fv_trough;
+}
+
+.thunar scrollbar.vertical button.up {
+  -gtk-icon-source: -gtk-icontheme("fileviewer-up-symbolic");
+}
+
+.thunar scrollbar.vertical button.down {
+  -gtk-icon-source: -gtk-icontheme("fileviewer-down-symbolic");
+}
+
+.thunar scrollbar.horizontal button.up {
+  -gtk-icon-source: -gtk-icontheme("fileviewer-left-symbolic");
+}
+
+.thunar scrollbar.horizontal button.down {
+  -gtk-icon-source: -gtk-icontheme("fileviewer-right-symbolic");
+}
+
+.thunar scrollbar:disabled button.up,
+.thunar scrollbar:disabled button.down {
+  -gtk-icon-source: none;
+  background: @fv_trough;
+  border-color: @fv_trough;
+  box-shadow: none;
+}
+
+/* menu bar */
+
+.thunar menubar,
+.thunar menubar:backdrop {
+  border-bottom: none;
+  background: none;
+}
+
+.thunar menubar spinner:not(:checked) {
+  opacity: 0;
+}
+
+/* shelf */
+
+.thunar .shelf-cells {
+  background-color: transparent;
+}
+
+.thunar .drop-cell {
+  border: 1px dotted @fv_text;
+}
+
+.thunar .shelf-divider {
+  color: @fv_dim_text;
+  font-size: smaller;
+  padding-bottom: 2px;
+  background-image: radial-gradient(circle 3px at center, @fv_line 0, @fv_line 1px, @fv_shine 2px, alpha(@fv_shine, 0) 3px);
+}
+
+/* a long text covers the dimple instead of crossing it */
+.thunar .shelf-divider label {
+  padding-right: 6px;
+  background-color: @fv_body;
+}
+
+.thunar .unavailable {
+  opacity: 0.5;
+}
+
+/* a file with its name below, in the shelf and in the icon path */
+
+.thunar .file-tile {
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  color: @fv_text;
+  padding: 2px;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+}
+
+.thunar .file-tile image {
+  padding: 2px 8px;
+}
+
+.thunar .file-tile label {
+  padding: 0 2px;
+}
+
+.thunar .file-tile:checked image,
+.thunar .file-tile:drop(active) image {
+  background-color: @fv_selection;
+  border-radius: 5px;
+}
+
+.thunar .file-tile:checked label,
+.thunar .file-tile:drop(active) label {
+  background-color: @fv_selection;
+  color: @fv_selection_text;
+}
+
+.thunar .file-tile:focus {
+  outline: 1px dotted @fv_text;
+  outline-offset: -1px;
+}
+
+/* files */
+
+.thunar .view:selected,
+.thunar .view:selected:focus,
+.thunar iconview:selected {
+  background-color: @fv_selection;
+  background-image: none;
+  color: @fv_selection_text;
+}
+
+.thunar .selected-icon {
+  background-color: @fv_selection;
+  background-image: none;
+  border-radius: 5px;
+}
+
+.thunar treeview.view {
+  -GtkTreeView-vertical-separator: 0;
+  border-color: @fv_shade;
+}
+
+.thunar treeview.view:selected:focus {
+  outline: 1px dotted @fv_selection_text;
+  outline-offset: -1px;
+}
+
+.thunar treeview.view:drop(active) {
+  border: 1px solid @fv_text;
+  box-shadow: none;
+}
+
+.thunar treeview.view header button {
+  background-color: @fv_header;
+  background-image: none;
+  border: 1px solid;
+  border-color: @fv_shine @fv_line @fv_line @fv_shine;
+  border-radius: 0;
+  box-shadow: none;
+  color: @fv_header_text;
+  font-weight: bold;
+  padding: 1px 4px;
+  text-shadow: none;
+}
+
+.thunar rubberband,
+.thunar .rubberband {
+  background-color: alpha(@fv_selection, 0.3);
+  border: 1px solid @fv_text;
+}
+
+/* tabs */
+
+.thunar notebook > header {
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0 8px;
+}
+
+.thunar notebook > header tab {
+  background-color: @fv_trough;
+  background-image: none;
+  border: 1px solid;
+  border-color: @fv_shine @fv_line @fv_shine @fv_shine;
+  border-radius: 0;
+  box-shadow: none;
+  color: @fv_text;
+  margin: 0;
+  min-height: 0;
+  padding: 2px 8px;
+}
+
+.thunar notebook > header tab:checked {
+  background-color: @fv_body;
+  border-bottom-color: @fv_body;
+}
+
+/* the pane without the focus */
+
+.thunar .split-view-inactive-pane .view:selected,
+.thunar .split-view-inactive-pane .file-tile:checked image,
+.thunar .split-view-inactive-pane .file-tile:checked label {
+  background-color: mix(@fv_selection, @fv_body, 0.6);
+}

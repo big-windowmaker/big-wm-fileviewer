@@ -99,7 +99,7 @@ thunar_io_scan_directory (ThunarJob          *job,
 
   /* determine the namespace */
   if (return_thunar_files)
-  namespace = THUNARX_FILE_INFO_NAMESPACE;
+    namespace = THUNAR_FILE_INFO_NAMESPACE;
   else namespace = G_FILE_ATTRIBUTE_STANDARD_TYPE "," G_FILE_ATTRIBUTE_STANDARD_NAME ", recent::*";
 
   /* try to read from the direectory */

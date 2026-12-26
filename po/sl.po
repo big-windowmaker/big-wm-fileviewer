@@ -601,8 +601,8 @@ msgid "Run in daemon mode"
 msgstr "Zaženi v pritajenem načinu"
 
 #: thunar/thunar-application.c:96
-msgid "Quit a running Thunar instance"
-msgstr "Končaj zagnani Thunar primerek"
+msgid "Quit a running Big WM FileViewer instance"
+msgstr "Končaj zagnani Big WM FileViewer primerek"
 
 #: thunar/thunar-application.c:97
 msgid "Print version information and exit"
@@ -2286,8 +2286,8 @@ msgstr "Uporabi okraske okna po meri (velja samo za nova okna)"
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Thunar windows"
-msgstr "Uporabi okenske okraske s strani odjemalca (CSD) namesto globalnih, s strani strežnika. - Velja le za nova Thunar okna"
+"ones. - Only applied to new Big WM FileViewer windows"
+msgstr "Uporabi okenske okraske s strani odjemalca (CSD) namesto globalnih, s strani strežnika. - Velja le za nova Big WM FileViewer okna"
 
 #: thunar/thunar-preferences-dialog.c:338
 msgid "Use current folder icon as window icon"
@@ -2686,14 +2686,14 @@ msgid ""
 msgstr "Izberite to možnost za odpiranje novega zavihka namesto okna, ob pritisku na srednjo tipko miške"
 
 #: thunar/thunar-preferences-dialog.c:1141
-msgid "Open new thunar instances as tabs"
-msgstr "Nove thunar instance odpri kot zavihke"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Nove Big WM FileViewer instance odpri kot zavihke"
 
 #: thunar/thunar-preferences-dialog.c:1147
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "Izberite to možnost, da se nove instance thunarja odprejo kot zavihki v obstoječem thunar oknu"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "Izberite to možnost, da se nove instance Big WM FileViewerja odprejo kot zavihki v obstoječem Big WM FileViewer oknu"
 
 #: thunar/thunar-preferences-dialog.c:1155
 msgid "Show full directory paths in tab titles"
@@ -2712,8 +2712,8 @@ msgstr "Obnovi zavihke ob zagonu"
 #: thunar/thunar-preferences-dialog.c:1174
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Thunar"
-msgstr "Izberite to možnost za obnovo zavihkov, kakršni so bili nazadnje, ko ste uporabljali Thunar"
+"Big WM FileViewer"
+msgstr "Izberite to možnost za obnovo zavihkov, kakršni so bili nazadnje, ko ste uporabljali Big WM FileViewer"
 
 #: thunar/thunar-preferences-dialog.c:1183
 msgid "Directory Path"
@@ -2875,8 +2875,8 @@ msgid "Status Bar"
 msgstr "Vrstica stanja"
 
 #: thunar/thunar-preferences-dialog.c:1579
-msgid "The Shortcuts Editor requires a Thunar window to be present."
-msgstr "Urejevalnik bližnjic potrebuje odprto Thunar okno."
+msgid "The Shortcuts Editor requires a Big WM FileViewer window to be present."
+msgstr "Urejevalnik bližnjic potrebuje odprto Big WM FileViewer okno."
 
 #. tell the user that we failed to come up with the thunar-volman
 #. configuration dialog
@@ -3116,8 +3116,8 @@ msgid "_About"
 msgstr "_O programu"
 
 #: thunar/thunar-renamer-dialog.c:232
-msgid "Display information about Thunar Bulk Rename"
-msgstr "Pokaži informacije o Thunar vstavku za masovno preimenovanje"
+msgid "Display information about Big WM FileViewer Bulk Rename"
+msgstr "Pokaži informacije o Big WM FileViewer vstavku za masovno preimenovanje"
 
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1841
 #: thunar-bulk-rename.desktop.in:4
@@ -3198,9 +3198,9 @@ msgstr "Paketno preimenovanje"
 
 #: thunar/thunar-renamer-dialog.c:1267
 msgid ""
-"Thunar Bulk Rename is a powerful and extensible\n"
+"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
-msgstr "Thunarjevo paketno preimenovanje je močno in razširljivo\norodje za preimenovanje večih datotek na enkrat."
+msgstr "Big WM FileViewerjevo paketno preimenovanje je močno in razširljivo\norodje za preimenovanje večih datotek na enkrat."
 
 #. change title to reflect the standalone status
 #: thunar/thunar-renamer-dialog.c:1841
@@ -4161,8 +4161,8 @@ msgid "New _Window"
 msgstr "Novo o_kno"
 
 #: thunar/thunar-window.c:669
-msgid "Open a new Thunar window for the displayed location"
-msgstr "Odpri prikazano mesto v novem Thunar oknu"
+msgid "Open a new Big WM FileViewer window for the displayed location"
+msgstr "Odpri prikazano mesto v novem Big WM FileViewer oknu"
 
 #: thunar/thunar-window.c:670
 msgid "Detac_h Tab"
@@ -4193,8 +4193,8 @@ msgid "Close _All Windows"
 msgstr "Z_apri vsa okna"
 
 #: thunar/thunar-window.c:673
-msgid "Close all Thunar windows"
-msgstr "Zapri vsa Thunar okna"
+msgid "Close all Big WM FileViewer windows"
+msgstr "Zapri vsa Big WM FileViewer okna"
 
 #: thunar/thunar-window.c:675
 msgid "_Edit"
@@ -4213,8 +4213,8 @@ msgid "Pr_eferences..."
 msgstr "_Nastavitve ..."
 
 #: thunar/thunar-window.c:678
-msgid "Edit Thunar's Preferences"
-msgstr "Uredite Thunarjeve nastavitve"
+msgid "Edit Big WM FileViewer's Preferences"
+msgstr "Uredite Big WM FileViewerjeve nastavitve"
 
 #: thunar/thunar-window.c:680
 msgid "_View"
@@ -4488,8 +4488,8 @@ msgid "Display Thunar user manual"
 msgstr "Pokaži Thunarjev uporabniški priročnik"
 
 #: thunar/thunar-window.c:732
-msgid "Display information about Thunar"
-msgstr "Pokaži informacije o Thunarju"
+msgid "Display information about Big WM FileViewer"
+msgstr "Pokaži informacije o Big WM FileViewerju"
 
 #: thunar/thunar-window.c:734
 msgid "_Back"

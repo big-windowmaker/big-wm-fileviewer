@@ -229,7 +229,7 @@ static XfceGtkActionEntry thunar_renamer_action_entries[] =
     { THUNAR_RENAMER_ACTION_ADD_FILES,    "<Actions>/ThunarRenamerDialog/add-files",    "", XFCE_GTK_IMAGE_MENU_ITEM, N_ ("_Add Files..."), N_ ("Include additional files in the list of files to be renamed"), "list-add",    G_CALLBACK (thunar_renamer_dialog_action_add_files),   },
     { THUNAR_RENAMER_ACTION_REMOVE_FILES, "<Actions>/ThunarRenamerDialog/remove-files", "", XFCE_GTK_IMAGE_MENU_ITEM, NULL,                 NULL,                                                               "list-remove", G_CALLBACK (thunar_renamer_dialog_action_remove_files),},
     { THUNAR_RENAMER_ACTION_CLEAR,        "",                                           "", XFCE_GTK_IMAGE_MENU_ITEM, N_ ("Clear"),         N_ ("Clear the file list below"),                                   "edit-clear",  G_CALLBACK (thunar_renamer_dialog_action_clear),       },
-    { THUNAR_RENAMER_ACTION_ABOUT,        "",                                           "", XFCE_GTK_IMAGE_MENU_ITEM, N_ ("_About"),        N_ ("Display information about Thunar Bulk Rename"),                "help-about",  G_CALLBACK (thunar_renamer_dialog_action_about),       },
+    { THUNAR_RENAMER_ACTION_ABOUT,        "",                                           "", XFCE_GTK_IMAGE_MENU_ITEM, N_ ("_About"),        N_ ("Display information about Big WM FileViewer Bulk Rename"),                "help-about",  G_CALLBACK (thunar_renamer_dialog_action_about),       },
 };
 /* clang-format on */
 
@@ -544,7 +544,7 @@ thunar_renamer_dialog_init (ThunarRenamerDialog *renamer_dialog)
       renamers = g_list_sort (renamers, trd_renamer_compare);
 
       /* open the config file, xfce_rc_config_open() should never return NULL */
-      rc = xfce_rc_config_open (XFCE_RESOURCE_CONFIG, "Thunar/renamerrc", TRUE);
+      rc = xfce_rc_config_open (XFCE_RESOURCE_CONFIG, CONFIG_DIR_NAME "/renamerrc", TRUE);
       xfce_rc_set_group (rc, "Configuration");
 
       /* create the renamer combo box for the renamer selection */
@@ -1032,7 +1032,7 @@ thunar_renamer_dialog_save (ThunarRenamerDialog *renamer_dialog)
   _thunar_return_if_fail (THUNAR_IS_RENAMER_DIALOG (renamer_dialog));
 
   /* try to open the config handle for writing */
-  rc = xfce_rc_config_open (XFCE_RESOURCE_CONFIG, "Thunar/renamerrc", FALSE);
+  rc = xfce_rc_config_open (XFCE_RESOURCE_CONFIG, CONFIG_DIR_NAME "/renamerrc", FALSE);
   if (G_UNLIKELY (rc == NULL))
     return;
 
@@ -1263,7 +1263,7 @@ thunar_renamer_dialog_action_about (ThunarRenamerDialog *renamer_dialog)
   _thunar_return_val_if_fail (THUNAR_IS_RENAMER_DIALOG (renamer_dialog), FALSE);
 
   /* just popup the about dialog */
-  thunar_dialogs_show_about (GTK_WINDOW (renamer_dialog), _("Bulk Rename"), _("Thunar Bulk Rename is a powerful and extensible\n"
+  thunar_dialogs_show_about (GTK_WINDOW (renamer_dialog), _("Bulk Rename"), _("Big WM FileViewer Bulk Rename is a powerful and extensible\n"
                                "tool to rename multiple files at once."));
 
   /* required in case of shortcut activation, in order to signal that the accel key got handled */

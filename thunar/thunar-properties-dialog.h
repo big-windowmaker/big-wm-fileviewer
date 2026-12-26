@@ -28,6 +28,7 @@ G_BEGIN_DECLS;
  * ThunarPropertiesDialogFlags:
  * @THUNAR_PROPERTIES_DIALOG_NONE: No flags set.
  * @THUNAR_PROPERTIES_DIALOG_SHOW_HIGHLIGHT: SHow the file highlight tab
+ * @THUNAR_PROPERTIES_DIALOG_INSPECTOR: The files change with a selection, and one of them going away does not close the dialog
  *
  * Flags used when creating a #ThunarPropertiesDialog
  */
@@ -35,6 +36,7 @@ typedef enum
 {
   THUNAR_PROPERTIES_DIALOG_NONE = 0,
   THUNAR_PROPERTIES_DIALOG_SHOW_HIGHLIGHT = (1 << 0),
+  THUNAR_PROPERTIES_DIALOG_INSPECTOR = (1 << 1),
 } ThunarPropertiesDialogFlags;
 
 typedef struct _ThunarPropertiesDialogClass ThunarPropertiesDialogClass;

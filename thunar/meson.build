@@ -5,6 +5,8 @@ thunar_sources = [
   'thunar-abstract-icon-view.h',
   'thunar-action-manager.c',
   'thunar-action-manager.h',
+  'thunar-appearance.c',
+  'thunar-appearance.h',
   'thunar-application.c',
   'thunar-application.h',
   'thunar-browser.c',
@@ -19,6 +21,12 @@ thunar_sources = [
   'thunar-clipboard-manager.h',
   'thunar-column-model.c',
   'thunar-column-model.h',
+  'thunar-column-pane.c',
+  'thunar-column-pane.h',
+  'thunar-column-strip.c',
+  'thunar-column-strip.h',
+  'thunar-columns-view.c',
+  'thunar-columns-view.h',
   'thunar-column-order-editor.c',
   'thunar-column-order-editor.h',
   'thunar-compact-view.c',
@@ -31,6 +39,8 @@ thunar_sources = [
   'thunar-context-menu-order-model.h',
   'thunar-dbus-service.c',
   'thunar-dbus-service.h',
+  'thunar-default-handler.c',
+  'thunar-default-handler.h',
   'thunar-deep-count-job.c',
   'thunar-deep-count-job.h',
   'thunar-details-view.c',
@@ -63,6 +73,8 @@ thunar_sources = [
   'thunar-history.h',
   'thunar-icon-factory.c',
   'thunar-icon-factory.h',
+  'thunar-icon-path.c',
+  'thunar-icon-path.h',
   'thunar-icon-renderer.c',
   'thunar-icon-renderer.h',
   'thunar-icon-view.c',
@@ -126,6 +138,10 @@ thunar_sources = [
   'thunar-sendto-model.h',
   'thunar-session-client.c',
   'thunar-session-client.h',
+  'thunar-shelf-model.c',
+  'thunar-shelf-model.h',
+  'thunar-shelf.c',
+  'thunar-shelf.h',
   'thunar-shortcuts-icon-renderer.c',
   'thunar-shortcuts-icon-renderer.h',
   'thunar-shortcuts-model.c',
@@ -223,8 +239,8 @@ thunar_dependencies = [
     libxfce4util,
     libxfce4session_client,
     xfconf,
+    thunarx,
     x11_deps,
-    gudev,
     libcanberra,
     libnotify,
     pango,
@@ -246,21 +262,19 @@ libthunar = static_library(
   ],
   dependencies: thunar_dependencies,
   link_with: [
-    libthunarx,
     libthunar_uca,
   ],
   install: false,
 )
 
 executable(
-  'thunar',
+  meson.project_name(),
   'main.c',
   c_args: thunar_c_args,
   include_directories: [
     include_directories('..'),
   ],
   dependencies: thunar_dependencies,
-  link_with: libthunarx,
 
   # `link_whole` is necessary because `link_with` strips unused symbols from
   # static libraries; this can result in `gresources` being removed from the
@@ -269,25 +283,4 @@ executable(
 
   install: true,
   install_dir: get_option('prefix') / get_option('bindir'),
-)
-
-i18n.merge_file(
-  input: 'thunar-settings.desktop.in',
-  output: 'thunar-settings.desktop',
-  po_dir: '..' / 'po',
-  type: 'desktop',
-  install: true,
-  install_dir: get_option('prefix') / get_option('datadir') / 'applications',
-)
-
-install_symlink(
-  'Thunar',
-  install_dir: get_option('prefix') / get_option('bindir'),
-  pointing_to: 'thunar',
-)
-
-install_data(
-  'thunar-settings',
-  install_dir: get_option('prefix') / get_option('bindir'),
-  install_mode: 'rwxr-xr-x',
 )

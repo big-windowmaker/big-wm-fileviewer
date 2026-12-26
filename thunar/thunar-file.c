@@ -838,8 +838,10 @@ thunar_file_monitor (GFileMonitor     *monitor,
         case G_FILE_MONITOR_EVENT_CHANGES_DONE_HINT:
           break;
         case G_FILE_MONITOR_EVENT_DELETED:
-          thunar_file_signal_destroy (file);
-          return;
+          /* it may be the old name of a file that was renamed, see "thunar_folder_monitor" */
+          if (!thunar_file_reload (file))
+            return;
+          break;
         case G_FILE_MONITOR_EVENT_CREATED:
         case G_FILE_MONITOR_EVENT_ATTRIBUTE_CHANGED:
         case G_FILE_MONITOR_EVENT_PRE_UNMOUNT:
@@ -1147,18 +1149,26 @@ thunar_file_get_async_finish (GObject      *object,
   /* finish querying the file information */
   file_info = g_file_query_info_finish (location, result, &error);
 
-  /* allocate a new file object */
-  file = g_object_new (THUNAR_TYPE_FILE, NULL);
-  file->gfile = g_object_ref (location);
-
-  /* reset the file */
-  thunar_file_info_clear (file);
-
-  /* set the file information */
-  file->info = file_info;
-
-  /* update the file from the information */
-  thunar_file_info_reload (file, data->cancellable);
+  /* a folder listed in the meantime has put the file into the cache, and a
+   * second object for one location would never match the first */
+  G_REC_LOCK (file_cache_mutex);
+  file = thunar_file_cache_lookup (location);
+  if (file != NULL)
+    {
+      g_clear_object (&file_info);
+    }
+  else
+    {
+      file = g_object_new (THUNAR_TYPE_FILE, NULL);
+      file->gfile = g_object_ref (location);
+      thunar_file_info_clear (file);
+      file->info = file_info;
+      thunar_file_info_reload (file, data->cancellable);
+      g_hash_table_insert (file_cache,
+                           g_object_ref (file->gfile),
+                           weak_ref_new (G_OBJECT (file)));
+    }
+  G_REC_UNLOCK (file_cache_mutex);
 
   /* update the mounted info */
   if (error != NULL
@@ -1168,13 +1178,6 @@ thunar_file_get_async_finish (GObject      *object,
       FLAG_UNSET (file, THUNAR_FILE_FLAG_IS_MOUNTED);
       g_clear_error (&error);
     }
-
-  /* insert the file into the cache */
-  G_REC_LOCK (file_cache_mutex);
-  g_hash_table_insert (file_cache,
-                       g_object_ref (file->gfile),
-                       weak_ref_new (G_OBJECT (file)));
-  G_REC_UNLOCK (file_cache_mutex);
 
   /* pass the loaded file and possible errors to the return function */
   (data->func) (location, file, error, data->user_data);
@@ -1229,7 +1232,7 @@ thunar_file_load (ThunarFile   *file,
 
   /* query a new file info */
   info = g_file_query_info (file->gfile,
-                            THUNARX_FILE_INFO_NAMESPACE,
+                            THUNAR_FILE_INFO_NAMESPACE,
                             G_FILE_QUERY_INFO_NONE,
                             cancellable, &err);
 
@@ -1490,7 +1493,7 @@ thunar_file_get_async (GFile            *location,
 
       /* load the file information asynchronously */
       g_file_query_info_async (location,
-                               THUNARX_FILE_INFO_NAMESPACE,
+                               THUNAR_FILE_INFO_NAMESPACE,
                                G_FILE_QUERY_INFO_NONE,
                                G_PRIORITY_DEFAULT,
                                cancellable,
@@ -4968,6 +4971,23 @@ thunar_file_clear_metadata_setting (ThunarFile  *file,
 
 
 
+/* what a folder remembers of its own view */
+static const gchar *const directory_specific_attributes[] = {
+  "metadata::big-wm-fileviewer-view-type",
+  "metadata::big-wm-fileviewer-sort-column",
+  "metadata::big-wm-fileviewer-sort-order",
+  "metadata::big-wm-fileviewer-sort-folders-first",
+  "metadata::big-wm-fileviewer-sort-hidden-last",
+  "metadata::big-wm-fileviewer-zoom-level",
+  "metadata::big-wm-fileviewer-zoom-level-ThunarColumnsView",
+  "metadata::big-wm-fileviewer-zoom-level-ThunarColumnPane",
+  "metadata::big-wm-fileviewer-zoom-level-ThunarDetailsView",
+  "metadata::big-wm-fileviewer-zoom-level-ThunarIconView",
+  "metadata::big-wm-fileviewer-zoom-level-ThunarCompactView",
+};
+
+
+
 /**
  * thunar_file_clear_directory_specific_settings:
  * @file : a #ThunarFile instance.
@@ -4982,31 +5002,12 @@ thunar_file_clear_directory_specific_settings (ThunarFile *file)
   if (file->info == NULL)
     return;
 
-  g_file_info_remove_attribute (file->info, "metadata::thunar-view-type");
-  g_file_info_remove_attribute (file->info, "metadata::thunar-sort-column");
-  g_file_info_remove_attribute (file->info, "metadata::thunar-sort-folders-first");
-  g_file_info_remove_attribute (file->info, "metadata::thunar-sort-order");
-  g_file_info_remove_attribute (file->info, "metadata::thunar-zoom-level");
-  g_file_info_remove_attribute (file->info, "metadata::thunar-zoom-level-ThunarDetailsView");
-  g_file_info_remove_attribute (file->info, "metadata::thunar-zoom-level-ThunarIconView");
-  g_file_info_remove_attribute (file->info, "metadata::thunar-zoom-level-ThunarCompactView");
-
-  g_file_set_attribute (file->gfile, "metadata::thunar-view-type", G_FILE_ATTRIBUTE_TYPE_INVALID,
-                        NULL, G_FILE_QUERY_INFO_NONE, NULL, NULL);
-  g_file_set_attribute (file->gfile, "metadata::thunar-sort-column", G_FILE_ATTRIBUTE_TYPE_INVALID,
-                        NULL, G_FILE_QUERY_INFO_NONE, NULL, NULL);
-  g_file_set_attribute (file->gfile, "metadata::thunar-sort-folders-first", G_FILE_ATTRIBUTE_TYPE_INVALID,
-                        NULL, G_FILE_QUERY_INFO_NONE, NULL, NULL);
-  g_file_set_attribute (file->gfile, "metadata::thunar-sort-order", G_FILE_ATTRIBUTE_TYPE_INVALID,
-                        NULL, G_FILE_QUERY_INFO_NONE, NULL, NULL);
-  g_file_set_attribute (file->gfile, "metadata::thunar-zoom-level", G_FILE_ATTRIBUTE_TYPE_INVALID,
-                        NULL, G_FILE_QUERY_INFO_NONE, NULL, NULL);
-  g_file_set_attribute (file->gfile, "metadata::thunar-zoom-level-ThunarDetailsView", G_FILE_ATTRIBUTE_TYPE_INVALID,
-                        NULL, G_FILE_QUERY_INFO_NONE, NULL, NULL);
-  g_file_set_attribute (file->gfile, "metadata::thunar-zoom-level-ThunarIconView", G_FILE_ATTRIBUTE_TYPE_INVALID,
-                        NULL, G_FILE_QUERY_INFO_NONE, NULL, NULL);
-  g_file_set_attribute (file->gfile, "metadata::thunar-zoom-level-ThunarCompactView", G_FILE_ATTRIBUTE_TYPE_INVALID,
-                        NULL, G_FILE_QUERY_INFO_NONE, NULL, NULL);
+  for (guint n = 0; n < G_N_ELEMENTS (directory_specific_attributes); ++n)
+    {
+      g_file_info_remove_attribute (file->info, directory_specific_attributes[n]);
+      g_file_set_attribute (file->gfile, directory_specific_attributes[n], G_FILE_ATTRIBUTE_TYPE_INVALID,
+                            NULL, G_FILE_QUERY_INFO_NONE, NULL, NULL);
+    }
 
   thunar_file_changed (file);
 }
@@ -5029,22 +5030,9 @@ thunar_file_has_directory_specific_settings (ThunarFile *file)
   if (file->info == NULL)
     return FALSE;
 
-  if (g_file_info_has_attribute (file->info, "metadata::thunar-view-type"))
-    return TRUE;
-  if (g_file_info_has_attribute (file->info, "metadata::thunar-sort-column"))
-    return TRUE;
-  if (g_file_info_has_attribute (file->info, "metadata::thunar-sort-folders-first"))
-    return TRUE;
-  if (g_file_info_has_attribute (file->info, "metadata::thunar-sort-order"))
-    return TRUE;
-  if (g_file_info_has_attribute (file->info, "metadata::thunar-zoom-level"))
-    return TRUE;
-  if (g_file_info_has_attribute (file->info, "metadata::thunar-zoom-level-ThunarDetailsView"))
-    return TRUE;
-  if (g_file_info_has_attribute (file->info, "metadata::thunar-zoom-level-ThunarIconView"))
-    return TRUE;
-  if (g_file_info_has_attribute (file->info, "metadata::thunar-zoom-level-ThunarCompactView"))
-    return TRUE;
+  for (guint n = 0; n < G_N_ELEMENTS (directory_specific_attributes); ++n)
+    if (g_file_info_has_attribute (file->info, directory_specific_attributes[n]))
+      return TRUE;
 
   return FALSE;
 }

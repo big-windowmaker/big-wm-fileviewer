@@ -529,8 +529,8 @@ msgid "Run in daemon mode"
 msgstr "Jalankan di mode jurik (daemon)"
 
 #: thunar/thunar-application.c:96
-msgid "Quit a running Thunar instance"
-msgstr "Keluar dari aplikasi Thunar yang sedang berjalan"
+msgid "Quit a running Big WM FileViewer instance"
+msgstr "Keluar dari aplikasi Big WM FileViewer yang sedang berjalan"
 
 #: thunar/thunar-application.c:97
 msgid "Print version information and exit"
@@ -2205,8 +2205,8 @@ msgstr "Gunakan dekorasi jendela kustom (hanya diterapkan pada jendela baru)"
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Thunar windows"
-msgstr "Gunakan dekorasi jendela kustom di sisi klien, bukan yang global di sisi server. - Hanya diterapkan pada jendela Thunar baru"
+"ones. - Only applied to new Big WM FileViewer windows"
+msgstr "Gunakan dekorasi jendela kustom di sisi klien, bukan yang global di sisi server. - Hanya diterapkan pada jendela Big WM FileViewer baru"
 
 #: thunar/thunar-preferences-dialog.c:338
 msgid "Use current folder icon as window icon"
@@ -2595,14 +2595,14 @@ msgid ""
 msgstr "Pilih opsi ini untuk membuka tab baru ketimbang jendela baru dengan klik tengah"
 
 #: thunar/thunar-preferences-dialog.c:1127
-msgid "Open new thunar instances as tabs"
-msgstr "Buka aplikasi thunar baru sebagai tab"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Buka aplikasi Big WM FileViewer baru sebagai tab"
 
 #: thunar/thunar-preferences-dialog.c:1133
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "Pilih opsi ini untuk membuka aplikasi thunar baru sebagai tab pada jendela thunar yang ada"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "Pilih opsi ini untuk membuka aplikasi Big WM FileViewer baru sebagai tab pada jendela Big WM FileViewer yang ada"
 
 #: thunar/thunar-preferences-dialog.c:1141
 msgid "Show full directory paths in tab titles"
@@ -2621,8 +2621,8 @@ msgstr "Kembalikan tab saat mulai"
 #: thunar/thunar-preferences-dialog.c:1160
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Thunar"
-msgstr "Pilih opsi ini untuk mengembalikan tab Anda seperti saat terakhir kali menggunakan Thunar"
+"Big WM FileViewer"
+msgstr "Pilih opsi ini untuk mengembalikan tab Anda seperti saat terakhir kali menggunakan Big WM FileViewer"
 
 #. Advanced
 #: thunar/thunar-preferences-dialog.c:1168
@@ -2770,8 +2770,8 @@ msgid "Status Bar"
 msgstr "Bilah Status"
 
 #: thunar/thunar-preferences-dialog.c:1534
-msgid "The Shortcuts Editor requires a Thunar window to be present."
-msgstr "Editor Pintasan memerlukan adanya sebuah jendela Thunar."
+msgid "The Shortcuts Editor requires a Big WM FileViewer window to be present."
+msgstr "Editor Pintasan memerlukan adanya sebuah jendela Big WM FileViewer."
 
 #. tell the user that we failed to come up with the thunar-volman
 #. configuration dialog
@@ -3011,8 +3011,8 @@ msgid "_About"
 msgstr "_Tentang"
 
 #: thunar/thunar-renamer-dialog.c:232
-msgid "Display information about Thunar Bulk Rename"
-msgstr "Tampilkan informasi tentang Ganti Nama Bulk Thunar"
+msgid "Display information about Big WM FileViewer Bulk Rename"
+msgstr "Tampilkan informasi tentang Ganti Nama Bulk Big WM FileViewer"
 
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1841
 #: thunar-bulk-rename.desktop.in:4
@@ -3087,9 +3087,9 @@ msgstr "Ganti Nama Bulk"
 
 #: thunar/thunar-renamer-dialog.c:1267
 msgid ""
-"Thunar Bulk Rename is a powerful and extensible\n"
+"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
-msgstr "Ganti Nama Bulk Thunar adalah alat yang perkasa dan\ncanggih untuk menamai ulang banyak berkas sekaligus."
+msgstr "Ganti Nama Bulk Big WM FileViewer adalah alat yang perkasa dan\ncanggih untuk menamai ulang banyak berkas sekaligus."
 
 #. change title to reflect the standalone status
 #: thunar/thunar-renamer-dialog.c:1841
@@ -4023,8 +4023,8 @@ msgid "New _Window"
 msgstr "_Jendela Baru"
 
 #: thunar/thunar-window.c:669
-msgid "Open a new Thunar window for the displayed location"
-msgstr "Buka jendela baru Thunar untuk lokasi yang ditampilkan"
+msgid "Open a new Big WM FileViewer window for the displayed location"
+msgstr "Buka jendela baru Big WM FileViewer untuk lokasi yang ditampilkan"
 
 #: thunar/thunar-window.c:670
 msgid "Detac_h Tab"
@@ -4055,8 +4055,8 @@ msgid "Close _All Windows"
 msgstr "Tutup _Semua Jendela"
 
 #: thunar/thunar-window.c:673
-msgid "Close all Thunar windows"
-msgstr "Tutup semua jendela Thunar"
+msgid "Close all Big WM FileViewer windows"
+msgstr "Tutup semua jendela Big WM FileViewer"
 
 #: thunar/thunar-window.c:675
 msgid "_Edit"
@@ -4075,8 +4075,8 @@ msgid "Pr_eferences..."
 msgstr "P_engaturan..."
 
 #: thunar/thunar-window.c:678
-msgid "Edit Thunar's Preferences"
-msgstr "Edit Preferensi Thunar"
+msgid "Edit Big WM FileViewer's Preferences"
+msgstr "Edit Preferensi Big WM FileViewer"
 
 #: thunar/thunar-window.c:680
 msgid "_View"
@@ -4350,8 +4350,8 @@ msgid "Display Thunar user manual"
 msgstr "Tampilkan manual pengguna Thunar"
 
 #: thunar/thunar-window.c:732
-msgid "Display information about Thunar"
-msgstr "Tampilkan informasi mengenai Thunar"
+msgid "Display information about Big WM FileViewer"
+msgstr "Tampilkan informasi mengenai Big WM FileViewer"
 
 #: thunar/thunar-window.c:734
 msgid "_Back"

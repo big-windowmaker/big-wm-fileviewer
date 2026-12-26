@@ -1,0 +1,33 @@
+#!/bin/bash
+# Runs a command inside a throwaway X11 session with Window Maker, on its own
+# display, bus and home: x11-session [-s WIDTHxHEIGHT] COMMAND [ARGUMENT...]
+# The caller's HOME becomes the home of the session, so it can be kept between
+# runs to check what an application saved. Set WM=none to run without Window Maker,
+# and SHOW=:N to see the session in a window of the X display :N.
+set -euo pipefail
+size=1366x768
+if [[ ${1:-} == -s ]]; then size=$2; shift 2; fi
+session=$(mktemp -d /tmp/session.XXXXXX)
+mkdir -m 700 "$session"/{home,run}
+export HOME=${LAB_HOME:-$session/home} XDG_RUNTIME_DIR=$session/run
+export GDK_BACKEND=x11 XDG_CURRENT_DESKTOP=WindowMaker NO_AT_BRIDGE=${NO_AT_BRIDGE:-1}
+export LANG=${LANG:-pt_BR.UTF-8}
+unset WAYLAND_DISPLAY
+if [[ -n ${SHOW:-} ]]; then
+	command=(env DISPLAY="$SHOW" XEPHYR_NO_SHM=1 Xephyr -screen "$size" -title "Window Maker")
+else
+	command=(Xvfb -screen 0 "${size}x24")
+fi
+exec 3< <(exec "${command[@]}" -displayfd 1 -noreset -nolisten tcp 2>/dev/null)
+server=$!
+read -r number <&3
+export DISPLAY=:$number
+# the services of the bus save their state as they leave, after the bus is gone
+trap 'kill "$server" 2>/dev/null; rm -rf "$session" 2>/dev/null || { sleep 1; rm -rf "$session"; }' EXIT
+dbus-run-session -- bash -c '
+if [[ ${WM:-wmaker} != none ]]; then
+	wmaker.inst >/dev/null 2>&1 || true
+	wmaker >"$HOME/wmaker.log" 2>&1 &
+	for _ in {1..50}; do xprop -root _NET_SUPPORTING_WM_CHECK 2>/dev/null | grep -q window && break; sleep 0.1; done
+fi
+"$@"' session "$@"

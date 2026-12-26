@@ -27,6 +27,10 @@ G_BEGIN_DECLS
 
 #define THUNAR_METADATA_STRING_DELIMETER "|"
 
+/* What is read of every file. The list of Thunarx has only the metadata keys of
+ * Thunar, and this program saves the settings of a folder under its own. */
+#define THUNAR_FILE_INFO_NAMESPACE THUNARX_FILE_INFO_NAMESPACE ",metadata::*"
+
 typedef enum
 {
   THUNAR_GTYPE_STRING,

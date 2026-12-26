@@ -1,0 +1,38 @@
+# Maintainer: Big WindowMaker <https://github.com/big-windowmaker>
+#
+# FILEVIEWER_SOURCE builds something other than the released tag, a checkout for
+# example: FILEVIEWER_SOURCE="git+file://$PWD#branch=dev" makepkg
+
+pkgname=big-wm-fileviewer
+pkgver=0.2.0
+pkgrel=1
+pkgdesc='File manager with the columns, icon path and shelf of the NeXTSTEP File Viewer, built on Thunar'
+arch=('x86_64')
+url='https://github.com/big-windowmaker/big-wm-fileviewer'
+license=('GPL-2.0-or-later' 'LGPL-2.0-or-later')
+# thunar owns libthunarx and the extensions, which both file managers load
+depends=('at-spi2-core' 'cairo' 'gdk-pixbuf2' 'glib2' 'glibc' 'gtk3' 'hicolor-icon-theme'
+         'libcanberra' 'libnotify' 'libxfce4ui>=4.21.8' 'libxfce4util' 'pango' 'thunar>=4.21.8'
+         'vte3' 'xfconf')
+makedepends=('git' 'glib2-devel' 'meson' 'xfce4-dev-tools')
+checkdepends=('desktop-file-utils')
+optdepends=('gvfs: trash, mounting volumes and remote folders'
+            'tumbler: thumbnails'
+            'thunar-archive-plugin: create and extract archives'
+            'catfish: search inside files')
+backup=('etc/xdg/big-wm-fileviewer/uca.xml')
+source=("$pkgname::${FILEVIEWER_SOURCE:-git+$url.git#tag=v$pkgver}")
+sha256sums=('SKIP')
+
+build() {
+  arch-meson "$pkgname" build -D session-management=disabled
+  meson compile -C build
+}
+
+check() {
+  meson test -C build --print-errorlogs
+}
+
+package() {
+  meson install -C build --destdir "$pkgdir"
+}

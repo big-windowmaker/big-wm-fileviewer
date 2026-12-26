@@ -539,7 +539,7 @@ msgid "Run in daemon mode"
 msgstr "데몬 모드로 실행"
 
 #: ../thunar/thunar-application.c:82
-msgid "Quit a running Thunar instance"
+msgid "Quit a running Big WM FileViewer instance"
 msgstr "실행중인 투나 인스턴스를 끝내기"
 
 #: ../thunar/thunar-application.c:83
@@ -2406,13 +2406,13 @@ msgid ""
 msgstr "가운데 단추를 눌러 새 창 대신 새 탭에서 열려면 이 옵션을 선택하십시오"
 
 #: ../thunar/thunar-preferences-dialog.c:934
-msgid "Open new thunar instances as tabs"
+msgid "Open new Big WM FileViewer instances as tabs"
 msgstr "탭으로 새로운 투나 인스턴스 열기"
 
 #: ../thunar/thunar-preferences-dialog.c:940
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
 msgstr "새 투나 인스턴스를 기존 창에 탭으로 열려면 이 옵션을 선택하십시오"
 
 #: ../thunar/thunar-preferences-dialog.c:948
@@ -2432,7 +2432,7 @@ msgstr "시작시 탭 복원"
 #: ../thunar/thunar-preferences-dialog.c:967
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Thunar"
+"Big WM FileViewer"
 msgstr "이 옵션을 활용하면 투나를 마지막에 사용한 시점에 열려있던 탭을 복원합니다"
 
 #: ../thunar/thunar-preferences-dialog.c:978
@@ -2769,7 +2769,7 @@ msgid "_About"
 msgstr "정보(_A)"
 
 #: ../thunar/thunar-renamer-dialog.c:195
-msgid "Display information about Thunar Bulk Rename"
+msgid "Display information about Big WM FileViewer Bulk Rename"
 msgstr "투나 일괄 이름 바꾸기에 대한 정보를 표시합니다"
 
 #: ../thunar/thunar-renamer-dialog.c:354
@@ -2846,7 +2846,7 @@ msgstr "일괄 이름 바꾸기"
 
 #: ../thunar/thunar-renamer-dialog.c:1205
 msgid ""
-"Thunar Bulk Rename is a powerful and extensible\n"
+"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
 msgstr "투나 일괄 이름 바꾸기은 많은 파일의 이름을 한번에\n바꾸기에 유용하고 확장가능한 툴입니다."
 
@@ -3399,7 +3399,7 @@ msgid "New _Window"
 msgstr "새 창(_W)"
 
 #: ../thunar/thunar-window.c:488
-msgid "Open a new Thunar window for the displayed location"
+msgid "Open a new Big WM FileViewer window for the displayed location"
 msgstr "표시한 위치에 새 투나 창을 엽니다"
 
 #: ../thunar/thunar-window.c:489
@@ -3431,7 +3431,7 @@ msgid "Close _All Windows"
 msgstr "모든 창 닫기(_A)"
 
 #: ../thunar/thunar-window.c:492
-msgid "Close all Thunar windows"
+msgid "Close all Big WM FileViewer windows"
 msgstr "모든 투나 창을 닫습니다"
 
 #: ../thunar/thunar-window.c:494
@@ -3698,7 +3698,7 @@ msgid "Display Thunar user manual"
 msgstr "투나 사용자 설명서를 보여줍니다"
 
 #: ../thunar/thunar-window.c:545
-msgid "Display information about Thunar"
+msgid "Display information about Big WM FileViewer"
 msgstr "투나의 정보를 보여줍니다"
 
 #: ../thunar/thunar-window.c:546

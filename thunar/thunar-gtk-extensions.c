@@ -760,3 +760,15 @@ out:
 
   return defined;
 }
+
+
+
+/* A scroller which is always there tells by this that all is visible already */
+void
+thunar_gtk_range_update_sensitive (GtkRange *scroller)
+{
+  GtkAdjustment *adjustment = gtk_range_get_adjustment (scroller);
+
+  gtk_widget_set_sensitive (GTK_WIDGET (scroller),
+                            gtk_adjustment_get_upper (adjustment) - gtk_adjustment_get_lower (adjustment) > gtk_adjustment_get_page_size (adjustment));
+}

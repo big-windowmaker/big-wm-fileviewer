@@ -596,8 +596,8 @@ msgid "Run in daemon mode"
 msgstr "Spustiť v režime služby"
 
 #: thunar/thunar-application.c:96
-msgid "Quit a running Thunar instance"
-msgstr "Ukončiť spustenú inštanciu Thunaru"
+msgid "Quit a running Big WM FileViewer instance"
+msgstr "Ukončiť spustenú inštanciu Big WM FileVieweru"
 
 #: thunar/thunar-application.c:97
 msgid "Print version information and exit"
@@ -2287,8 +2287,8 @@ msgstr "Použiť vlastné dekorácie okna (použité len nové okná)"
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Thunar windows"
-msgstr "Použiť vlastné (na strane klienta) dekorácie okna namiesto globálnych (na strane servera). Použité len na nové okná Thunar"
+"ones. - Only applied to new Big WM FileViewer windows"
+msgstr "Použiť vlastné (na strane klienta) dekorácie okna namiesto globálnych (na strane servera). Použité len na nové okná Big WM FileViewer"
 
 #: thunar/thunar-preferences-dialog.c:338
 msgid "Use current folder icon as window icon"
@@ -2698,13 +2698,13 @@ msgid ""
 msgstr "Výberom tejto voľby budete stredným tlačidlom otvárať na novej karte namiesto v novom okne."
 
 #: thunar/thunar-preferences-dialog.c:1174
-msgid "Open new thunar instances as tabs"
-msgstr "Nové inštancie programu thunar otvoriť ako karty."
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Nové inštancie programu Big WM FileViewer otvoriť ako karty."
 
 #: thunar/thunar-preferences-dialog.c:1180
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
 msgstr "Výberom tejto voľby budete otvárať nové inštancie ako nové karty v existujúcom okne."
 
 #: thunar/thunar-preferences-dialog.c:1188
@@ -2724,8 +2724,8 @@ msgstr "Obnoviť karty pri štarte"
 #: thunar/thunar-preferences-dialog.c:1207
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Thunar"
-msgstr "Výberom tejto voľby obnovíte svoje karty tak, ako boli pri poslednom použití Thunar"
+"Big WM FileViewer"
+msgstr "Výberom tejto voľby obnovíte svoje karty tak, ako boli pri poslednom použití Big WM FileViewer"
 
 #: thunar/thunar-preferences-dialog.c:1216
 msgid "Directory Path"
@@ -2887,8 +2887,8 @@ msgid "Status Bar"
 msgstr "Stavový riadok"
 
 #: thunar/thunar-preferences-dialog.c:1612
-msgid "The Shortcuts Editor requires a Thunar window to be present."
-msgstr "Editor skratiek vyžaduje, aby bolo prítomné okno Thunar."
+msgid "The Shortcuts Editor requires a Big WM FileViewer window to be present."
+msgstr "Editor skratiek vyžaduje, aby bolo prítomné okno Big WM FileViewer."
 
 #. tell the user that we failed to come up with the thunar-volman
 #. configuration dialog
@@ -3128,7 +3128,7 @@ msgid "_About"
 msgstr "_O programe"
 
 #: thunar/thunar-renamer-dialog.c:232
-msgid "Display information about Thunar Bulk Rename"
+msgid "Display information about Big WM FileViewer Bulk Rename"
 msgstr "Zobraziť informácie o hromadnom premenovaní"
 
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1838
@@ -3210,9 +3210,9 @@ msgstr "Hromadné premenovanie"
 
 #: thunar/thunar-renamer-dialog.c:1266
 msgid ""
-"Thunar Bulk Rename is a powerful and extensible\n"
+"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
-msgstr "Hromadné premenovanie Thunar je mocný a rozšíriteľný\nnástroj na premenovanie viacerých súborov naraz."
+msgstr "Hromadné premenovanie Big WM FileViewer je mocný a rozšíriteľný\nnástroj na premenovanie viacerých súborov naraz."
 
 #. change title to reflect the standalone status
 #: thunar/thunar-renamer-dialog.c:1838
@@ -4174,8 +4174,8 @@ msgid "New _Window"
 msgstr "Nové _okno"
 
 #: thunar/thunar-window.c:673
-msgid "Open a new Thunar window for the displayed location"
-msgstr "Otvorí nové Thunar okno so zobrazeným miestom"
+msgid "Open a new Big WM FileViewer window for the displayed location"
+msgstr "Otvorí nové Big WM FileViewer okno so zobrazeným miestom"
 
 #: thunar/thunar-window.c:674
 msgid "Detac_h Tab"
@@ -4206,8 +4206,8 @@ msgid "Close _All Windows"
 msgstr "Zatvoriť všetky _okná"
 
 #: thunar/thunar-window.c:677
-msgid "Close all Thunar windows"
-msgstr "Zatvoriť všetky okná správcu súborov Thunar"
+msgid "Close all Big WM FileViewer windows"
+msgstr "Zatvoriť všetky okná správcu súborov Big WM FileViewer"
 
 #: thunar/thunar-window.c:679
 msgid "_Edit"
@@ -4226,8 +4226,8 @@ msgid "Pr_eferences..."
 msgstr "_Nastavenia..."
 
 #: thunar/thunar-window.c:682
-msgid "Edit Thunar's Preferences"
-msgstr "Upraviť nastavenia Thunar"
+msgid "Edit Big WM FileViewer's Preferences"
+msgstr "Upraviť nastavenia Big WM FileViewer"
 
 #: thunar/thunar-window.c:684
 msgid "_View"
@@ -4501,8 +4501,8 @@ msgid "Display Thunar user manual"
 msgstr "Zobraziť používateľský manuál"
 
 #: thunar/thunar-window.c:736
-msgid "Display information about Thunar"
-msgstr "Zobraziť informáciu o správcovi súborov Thunar"
+msgid "Display information about Big WM FileViewer"
+msgstr "Zobraziť informáciu o správcovi súborov Big WM FileViewer"
 
 #: thunar/thunar-window.c:738
 msgid "_Back"

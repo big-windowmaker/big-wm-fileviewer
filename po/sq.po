@@ -547,8 +547,8 @@ msgid "Run in daemon mode"
 msgstr "Xhiro nën mënyrën demon"
 
 #: thunar/thunar-application.c:96
-msgid "Quit a running Thunar instance"
-msgstr "Dil nga një instancë e Thunar-it që është duke xhiruar"
+msgid "Quit a running Big WM FileViewer instance"
+msgstr "Dil nga një instancë e Big WM FileViewer-it që është duke xhiruar"
 
 #: thunar/thunar-application.c:97
 msgid "Print version information and exit"
@@ -2232,8 +2232,8 @@ msgstr "Përdor zbukurime vetjake dritaresh (aplikohet vetëm për dritare të r
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Thunar windows"
-msgstr "Përdor zbukurime vetjake, më anë të klientit, në vend se ato globale, më anë të shërbyesit. - Aplikohet vetëm për dritare të reja Thunar-i"
+"ones. - Only applied to new Big WM FileViewer windows"
+msgstr "Përdor zbukurime vetjake, më anë të klientit, në vend se ato globale, më anë të shërbyesit. - Aplikohet vetëm për dritare të reja Big WM FileViewer-i"
 
 #: thunar/thunar-preferences-dialog.c:338
 msgid "Use current folder icon as window icon"
@@ -2643,14 +2643,14 @@ msgid ""
 msgstr "Përzgjidheni këtë mundësi për hapje të një skede të re, kur klikohet me të mesit, në vend se të një dritareje të re"
 
 #: thunar/thunar-preferences-dialog.c:1174
-msgid "Open new thunar instances as tabs"
-msgstr "Instanca të reja të Thunar-it hapi si skeda"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Instanca të reja të Big WM FileViewer-it hapi si skeda"
 
 #: thunar/thunar-preferences-dialog.c:1180
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "Përzgjidheni këtë mundësi që instancat e reja të Thunar-it të hapen si skeda në një dritare Thunar ekzistuese"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "Përzgjidheni këtë mundësi që instancat e reja të Big WM FileViewer-it të hapen si skeda në një dritare Big WM FileViewer ekzistuese"
 
 #: thunar/thunar-preferences-dialog.c:1188
 msgid "Show full directory paths in tab titles"
@@ -2669,8 +2669,8 @@ msgstr "Riktheji skedat gjatë nisjesh"
 #: thunar/thunar-preferences-dialog.c:1207
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Thunar"
-msgstr "Përzgjidheni këtë mundësi që të rikthehen skedat tuaja siç qenë herën e fundit kur përdorët Thunar-in"
+"Big WM FileViewer"
+msgstr "Përzgjidheni këtë mundësi që të rikthehen skedat tuaja siç qenë herën e fundit kur përdorët Big WM FileViewer-in"
 
 #: thunar/thunar-preferences-dialog.c:1216
 msgid "Directory Path"
@@ -2832,8 +2832,8 @@ msgid "Status Bar"
 msgstr "Shtyllë Gjendjesh"
 
 #: thunar/thunar-preferences-dialog.c:1612
-msgid "The Shortcuts Editor requires a Thunar window to be present."
-msgstr "Që të jetë i pranishëm, Përpunuesi i Shkurtoreve lyp një dritare Thunar-i."
+msgid "The Shortcuts Editor requires a Big WM FileViewer window to be present."
+msgstr "Që të jetë i pranishëm, Përpunuesi i Shkurtoreve lyp një dritare Big WM FileViewer-i."
 
 #. tell the user that we failed to come up with the thunar-volman
 #. configuration dialog
@@ -3073,8 +3073,8 @@ msgid "_About"
 msgstr "_Rreth"
 
 #: thunar/thunar-renamer-dialog.c:232
-msgid "Display information about Thunar Bulk Rename"
-msgstr "Shfaq të dhëna rreth Riemërtimi Në Masë te Thunar-i"
+msgid "Display information about Big WM FileViewer Bulk Rename"
+msgstr "Shfaq të dhëna rreth Riemërtimi Në Masë te Big WM FileViewer-i"
 
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1838
 #: thunar-bulk-rename.desktop.in:4
@@ -3151,9 +3151,9 @@ msgstr "Riemërtim Në Masë"
 
 #: thunar/thunar-renamer-dialog.c:1266
 msgid ""
-"Thunar Bulk Rename is a powerful and extensible\n"
+"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
-msgstr "Riemërtimi Në Masë te Thunar-i është një mjet i fuqishëm\ndhe i zgjerueshëm për riemërtim të shumë kartelave njëherazi."
+msgstr "Riemërtimi Në Masë te Big WM FileViewer-i është një mjet i fuqishëm\ndhe i zgjerueshëm për riemërtim të shumë kartelave njëherazi."
 
 #. change title to reflect the standalone status
 #: thunar/thunar-renamer-dialog.c:1838
@@ -4097,8 +4097,8 @@ msgid "New _Window"
 msgstr "_Dritare e Re"
 
 #: thunar/thunar-window.c:673
-msgid "Open a new Thunar window for the displayed location"
-msgstr "Hap një dritare të re Thunar për vendndodhjen e shfaqur"
+msgid "Open a new Big WM FileViewer window for the displayed location"
+msgstr "Hap një dritare të re Big WM FileViewer për vendndodhjen e shfaqur"
 
 #: thunar/thunar-window.c:674
 msgid "Detac_h Tab"
@@ -4129,8 +4129,8 @@ msgid "Close _All Windows"
 msgstr "Mbylli _Krejt Dritaret"
 
 #: thunar/thunar-window.c:677
-msgid "Close all Thunar windows"
-msgstr "Mbylli tërë dritaret Thunar"
+msgid "Close all Big WM FileViewer windows"
+msgstr "Mbylli tërë dritaret Big WM FileViewer"
 
 #: thunar/thunar-window.c:679
 msgid "_Edit"
@@ -4149,8 +4149,8 @@ msgid "Pr_eferences..."
 msgstr "_Parapëlqime…"
 
 #: thunar/thunar-window.c:682
-msgid "Edit Thunar's Preferences"
-msgstr "Përpunoni Parapëlqime për Thunar-in"
+msgid "Edit Big WM FileViewer's Preferences"
+msgstr "Përpunoni Parapëlqime për Big WM FileViewer-in"
 
 #: thunar/thunar-window.c:684
 msgid "_View"
@@ -4424,8 +4424,8 @@ msgid "Display Thunar user manual"
 msgstr "Shfaq doracak përdoruesi për Thunar-in"
 
 #: thunar/thunar-window.c:736
-msgid "Display information about Thunar"
-msgstr "Shfaq të dhëna rreth Thunar-it"
+msgid "Display information about Big WM FileViewer"
+msgstr "Shfaq të dhëna rreth Big WM FileViewer-it"
 
 #: thunar/thunar-window.c:738
 msgid "_Back"

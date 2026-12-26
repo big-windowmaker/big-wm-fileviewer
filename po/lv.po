@@ -570,8 +570,8 @@ msgid "Run in daemon mode"
 msgstr "Palaist dēmona režīmā"
 
 #: thunar/thunar-application.c:96
-msgid "Quit a running Thunar instance"
-msgstr "Beigt darbojošās Thunar instances darbu"
+msgid "Quit a running Big WM FileViewer instance"
+msgstr "Beigt darbojošās Big WM FileViewer instances darbu"
 
 #: thunar/thunar-application.c:97
 msgid "Print version information and exit"
@@ -2258,8 +2258,8 @@ msgstr "Izmantot pielāgotu logu noformējumu (tikai jauniem logiem)"
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Thunar windows"
-msgstr "Izmantot pielāgotu klienta puses logu noformējumu, nevis globālo servera puses noformējumu. Tiek lietots tikai jauniem Thunar logiem"
+"ones. - Only applied to new Big WM FileViewer windows"
+msgstr "Izmantot pielāgotu klienta puses logu noformējumu, nevis globālo servera puses noformējumu. Tiek lietots tikai jauniem Big WM FileViewer logiem"
 
 #: thunar/thunar-preferences-dialog.c:338
 msgid "Use current folder icon as window icon"
@@ -2669,14 +2669,14 @@ msgid ""
 msgstr "Atzīmējiet šo opciju, lai ar vidējo klikšķi atvērtu jaunu cilni, nevis jaunu logu"
 
 #: thunar/thunar-preferences-dialog.c:1174
-msgid "Open new thunar instances as tabs"
-msgstr "Atvērt jaunas Thunar instances kā cilnes"
+msgid "Open new Big WM FileViewer instances as tabs"
+msgstr "Atvērt jaunas Big WM FileViewer instances kā cilnes"
 
 #: thunar/thunar-preferences-dialog.c:1180
 msgid ""
-"Select this option to open new thunar instances as tabs in an existing "
-"thunar window"
-msgstr "Atzīmējiet šo opciju, lai jaunas Thunar instances atvērtu kā cilnes esošā Thunar logā"
+"Select this option to open new Big WM FileViewer instances as tabs in an existing "
+"Big WM FileViewer window"
+msgstr "Atzīmējiet šo opciju, lai jaunas Big WM FileViewer instances atvērtu kā cilnes esošā Big WM FileViewer logā"
 
 #: thunar/thunar-preferences-dialog.c:1188
 msgid "Show full directory paths in tab titles"
@@ -2695,8 +2695,8 @@ msgstr "Atjaunot cilnes startējot"
 #: thunar/thunar-preferences-dialog.c:1207
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Thunar"
-msgstr "Atzīmējiet šo opciju, lai atjaunotu cilnes tādas, kādas tās bija, kad pēdējo reizi lietojāt Thunar"
+"Big WM FileViewer"
+msgstr "Atzīmējiet šo opciju, lai atjaunotu cilnes tādas, kādas tās bija, kad pēdējo reizi lietojāt Big WM FileViewer"
 
 #: thunar/thunar-preferences-dialog.c:1216
 msgid "Directory Path"
@@ -2858,8 +2858,8 @@ msgid "Status Bar"
 msgstr "Statusa josla"
 
 #: thunar/thunar-preferences-dialog.c:1612
-msgid "The Shortcuts Editor requires a Thunar window to be present."
-msgstr "Saīsņu redaktoram vajadzīgs Thunar logs."
+msgid "The Shortcuts Editor requires a Big WM FileViewer window to be present."
+msgstr "Saīsņu redaktoram vajadzīgs Big WM FileViewer logs."
 
 #. tell the user that we failed to come up with the thunar-volman
 #. configuration dialog
@@ -3099,8 +3099,8 @@ msgid "_About"
 msgstr "_Par"
 
 #: thunar/thunar-renamer-dialog.c:232
-msgid "Display information about Thunar Bulk Rename"
-msgstr "Parādīt informāciju par Thunar grupveida pārdēvēšanu"
+msgid "Display information about Big WM FileViewer Bulk Rename"
+msgstr "Parādīt informāciju par Big WM FileViewer grupveida pārdēvēšanu"
 
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1838
 #: thunar-bulk-rename.desktop.in:4
@@ -3179,9 +3179,9 @@ msgstr "Grupveida pārdēvēšana"
 
 #: thunar/thunar-renamer-dialog.c:1266
 msgid ""
-"Thunar Bulk Rename is a powerful and extensible\n"
+"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
-msgstr "Thunar grupveida pārdēvēšana ir jaudīgs un paplašināms\nrīks vairāku datņu vienlaicīgai pārdēvēšanai."
+msgstr "Big WM FileViewer grupveida pārdēvēšana ir jaudīgs un paplašināms\nrīks vairāku datņu vienlaicīgai pārdēvēšanai."
 
 #. change title to reflect the standalone status
 #: thunar/thunar-renamer-dialog.c:1838
@@ -4134,8 +4134,8 @@ msgid "New _Window"
 msgstr "Jauns _logs"
 
 #: thunar/thunar-window.c:673
-msgid "Open a new Thunar window for the displayed location"
-msgstr "Atvērt jaunu Thunar logu ar redzamo vietu"
+msgid "Open a new Big WM FileViewer window for the displayed location"
+msgstr "Atvērt jaunu Big WM FileViewer logu ar redzamo vietu"
 
 #: thunar/thunar-window.c:674
 msgid "Detac_h Tab"
@@ -4166,8 +4166,8 @@ msgid "Close _All Windows"
 msgstr "Aizvērt _visus logus"
 
 #: thunar/thunar-window.c:677
-msgid "Close all Thunar windows"
-msgstr "Aizvērt visus Thunar logus"
+msgid "Close all Big WM FileViewer windows"
+msgstr "Aizvērt visus Big WM FileViewer logus"
 
 #: thunar/thunar-window.c:679
 msgid "_Edit"
@@ -4186,8 +4186,8 @@ msgid "Pr_eferences..."
 msgstr "Ie_statījumi..."
 
 #: thunar/thunar-window.c:682
-msgid "Edit Thunar's Preferences"
-msgstr "Rediģēt Thunar iestatījumus"
+msgid "Edit Big WM FileViewer's Preferences"
+msgstr "Rediģēt Big WM FileViewer iestatījumus"
 
 #: thunar/thunar-window.c:684
 msgid "_View"
@@ -4461,8 +4461,8 @@ msgid "Display Thunar user manual"
 msgstr "Rādīt Thunar lietotāja rokasgrāmatu"
 
 #: thunar/thunar-window.c:736
-msgid "Display information about Thunar"
-msgstr "Rādīt informāciju par Thunar"
+msgid "Display information about Big WM FileViewer"
+msgstr "Rādīt informāciju par Big WM FileViewer"
 
 #: thunar/thunar-window.c:738
 msgid "_Back"

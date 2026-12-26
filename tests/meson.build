@@ -14,7 +14,7 @@ foreach bin : test_bins
       include_directories('..'),
     ],
     dependencies: thunar_dependencies,
-    link_with: [ libthunar, libthunarx ],
+    link_with: libthunar,
     install: false,
   )
 

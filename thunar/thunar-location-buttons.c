@@ -1280,54 +1280,12 @@ static gboolean
 thunar_location_buttons_context_menu (ThunarLocationButton  *button,
                                       ThunarLocationButtons *buttons)
 {
-  ThunarFile *file;
-  GtkWidget  *window;
-  GList      *files;
-  ThunarMenu *context_menu;
-  gboolean    is_current_directory;
-
   _thunar_return_val_if_fail (THUNAR_IS_LOCATION_BUTTONS (buttons), FALSE);
   _thunar_return_val_if_fail (THUNAR_IS_LOCATION_BUTTON (button), FALSE);
 
-  /* determine the file for the button */
-  file = thunar_location_button_get_file (button);
-  if (G_UNLIKELY (file == NULL))
+  if (G_UNLIKELY (thunar_location_button_get_file (button) == NULL))
     return FALSE;
 
-  files = g_list_append (NULL, file);
-  g_object_set (G_OBJECT (buttons->action_mgr), "current-directory", file, NULL);
-  g_object_set (G_OBJECT (buttons->action_mgr), "selected-files", files, NULL);
-  g_list_free (files);
-  is_current_directory = g_file_equal (thunar_file_get_file (file), thunar_file_get_file (buttons->current_directory));
-  context_menu = g_object_new (THUNAR_TYPE_MENU, "menu-type", THUNAR_MENU_TYPE_CONTEXT_LOCATION_BUTTONS,
-                               "action-mgr", buttons->action_mgr,
-                               "force-section-open", TRUE,
-                               "change-directory-support-disabled", is_current_directory, NULL);
-  if (is_current_directory)
-    {
-      /* context menu on current directory */
-      thunar_menu_add_sections (context_menu, THUNAR_MENU_SECTION_OPEN
-                                              | THUNAR_MENU_SECTION_SENDTO);
-      thunar_menu_add_sections (context_menu, THUNAR_MENU_SECTION_CREATE_NEW_FILES
-                                              | THUNAR_MENU_SECTION_COPY_PASTE
-                                              | THUNAR_MENU_SECTION_EMPTY_TRASH
-                                              | THUNAR_MENU_SECTION_CUSTOM_ACTIONS
-                                              | THUNAR_MENU_SECTION_PROPERTIES);
-    }
-  else
-    {
-      /* context menu on some other location button */
-      thunar_menu_add_sections (context_menu, THUNAR_MENU_SECTION_OPEN
-                                              | THUNAR_MENU_SECTION_SENDTO
-                                              | THUNAR_MENU_SECTION_COPY_PASTE
-                                              | THUNAR_MENU_SECTION_CUSTOM_ACTIONS
-                                              | THUNAR_MENU_SECTION_PROPERTIES);
-    }
-  thunar_gtk_menu_hide_accel_labels (GTK_MENU (context_menu));
-  gtk_widget_show_all (GTK_WIDGET (context_menu));
-  window = gtk_widget_get_toplevel (GTK_WIDGET (buttons));
-  thunar_window_redirect_menu_tooltips_to_statusbar (THUNAR_WINDOW (window), GTK_MENU (context_menu));
-
-  thunar_gtk_menu_run (GTK_MENU (context_menu));
+  thunar_gtk_menu_run (thunar_location_button_create_menu (button, buttons->action_mgr, buttons->current_directory));
   return TRUE;
 }

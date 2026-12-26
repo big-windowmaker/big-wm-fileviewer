@@ -134,6 +134,10 @@ thunar_util_get_statusbar_text_for_single_file (ThunarFile *file);
 gchar *
 thunar_util_accel_path_to_id (const gchar *accel_path);
 
+GPtrArray *
+thunar_util_get_folder_chain (ThunarFile *folder,
+                              ThunarFile *root);
+
 gdouble
 thunar_util_get_backdrop_foreground_alpha (GtkStyleContext *context,
                                            GtkCssProvider  *provider);

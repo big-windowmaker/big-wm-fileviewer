@@ -66,6 +66,9 @@ typedef enum
   THUNAR_WINDOW_ACTION_VIEW_SIDE_PANE_TREE,
   THUNAR_WINDOW_ACTION_TOGGLE_SIDE_PANE,
   THUNAR_WINDOW_ACTION_TOGGLE_IMAGE_PREVIEW,
+  THUNAR_WINDOW_ACTION_INSPECTOR,
+  THUNAR_WINDOW_ACTION_VIEW_SHELF,
+  THUNAR_WINDOW_ACTION_ADD_TO_SHELF,
   THUNAR_WINDOW_ACTION_VIEW_STATUSBAR,
   THUNAR_WINDOW_ACTION_VIEW_MENUBAR,
   THUNAR_WINDOW_ACTION_VIEW_TERMINAL,
@@ -84,6 +87,7 @@ typedef enum
   THUNAR_WINDOW_ACTION_VIEW_AS_ICONS,
   THUNAR_WINDOW_ACTION_VIEW_AS_DETAILED_LIST,
   THUNAR_WINDOW_ACTION_VIEW_AS_COMPACT_LIST,
+  THUNAR_WINDOW_ACTION_VIEW_AS_COLUMNS,
   THUNAR_WINDOW_ACTION_GO_MENU,
   THUNAR_WINDOW_ACTION_OPEN_PARENT,
   THUNAR_WINDOW_ACTION_BACK,
@@ -125,6 +129,9 @@ void
 thunar_window_set_current_directory (ThunarWindow *window,
                                      ThunarFile   *current_directory,
                                      gboolean      grab_focus);
+void
+thunar_window_set_root (ThunarWindow *window,
+                        ThunarFile   *root);
 GList *
 thunar_window_get_directories (ThunarWindow *window,
                                gint         *active_page);
@@ -165,6 +172,8 @@ thunar_window_append_menu_item (ThunarWindow      *window,
                                 ThunarWindowAction action);
 ThunarActionManager *
 thunar_window_get_action_manager (ThunarWindow *window);
+GtkWidget *
+thunar_window_get_view (ThunarWindow *window);
 void
 thunar_window_redirect_menu_tooltips_to_statusbar (ThunarWindow *window,
                                                    GtkMenu      *menu);
@@ -206,6 +215,11 @@ thunar_window_reconnect_accelerators (ThunarWindow *window);
 void
 thunar_window_focus_view (ThunarWindow *window,
                           GtkWidget    *view);
+void
+thunar_window_set_opening_for_drag (ThunarWindow *window,
+                                    gboolean      opening_for_drag);
+gboolean
+thunar_window_is_opening_for_drag (GtkWidget *toplevel);
 void
 thunar_window_queue_redraw (ThunarWindow *window);
 

@@ -1,0 +1,27 @@
+# No MimeType here: a desktop without a chosen file manager takes the first name
+# in the alphabet, so listing folders would take them from Thunar on install.
+[Desktop Entry]
+Type=Application
+Name=Big WM FileViewer
+GenericName=File Manager
+Comment=Browse the filesystem with the file manager
+Keywords=file manager;explorer;finder;browser;folders;directory;directories;partitions;drives;network;devices;rename;move;copy;delete;permissions;home;trash;
+Exec=big-wm-fileviewer %U
+Icon=big-wm-fileviewer
+Terminal=false
+StartupNotify=true
+StartupWMClass=big-wm-fileviewer
+Categories=System;Core;GTK;FileTools;FileManager;
+Actions=open-home;open-computer;open-trash;
+
+[Desktop Action open-home]
+Name=Home
+Exec=big-wm-fileviewer %U
+
+[Desktop Action open-computer]
+Name=Computer
+Exec=big-wm-fileviewer computer:///
+
+[Desktop Action open-trash]
+Name=Trash
+Exec=big-wm-fileviewer trash:///

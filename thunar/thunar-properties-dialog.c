@@ -159,6 +159,7 @@ struct _ThunarPropertiesDialog
   GList   *files;
   gboolean file_size_binary;
   gboolean show_file_highlight_tab;
+  gboolean inspector;
 
   XfceFilenameInput *name_entry;
 
@@ -1372,7 +1373,9 @@ thunar_properties_dialog_update_single (ThunarPropertiesDialog *dialog)
   gtk_window_set_icon_name (GTK_WINDOW (dialog), thunar_file_get_icon_name (file, THUNAR_FILE_ICON_STATE_DEFAULT, icon_theme));
 
   /* update the properties dialog title */
-  if (g_strcmp0 (thunar_file_get_display_name (file), thunar_file_get_basename (file)) != 0)
+  if (dialog->inspector)
+    str = g_strdup_printf (_("%s - Inspector"), thunar_file_get_display_name (file));
+  else if (g_strcmp0 (thunar_file_get_display_name (file), thunar_file_get_basename (file)) != 0)
     str = g_strdup_printf (_("%s (%s) - Properties"), thunar_file_get_display_name (file), thunar_file_get_basename (file));
   else
     str = g_strdup_printf (_("%s - Properties"), thunar_file_get_display_name (file));
@@ -1655,7 +1658,7 @@ thunar_properties_dialog_update_multiple (ThunarPropertiesDialog *dialog)
   _thunar_return_if_fail (g_list_length (dialog->files) > 1);
 
   /* update the properties dialog title */
-  gtk_window_set_title (GTK_WINDOW (dialog), _("Properties"));
+  gtk_window_set_title (GTK_WINDOW (dialog), dialog->inspector ? _("Inspector") : _("Properties"));
 
   /* widgets not used with > 1 file selected */
   gtk_widget_hide (dialog->created_label);
@@ -1885,13 +1888,17 @@ GtkWidget *
 thunar_properties_dialog_new (GtkWindow                  *parent,
                               ThunarPropertiesDialogFlags flags)
 {
+  ThunarPropertiesDialog *dialog;
+
   _thunar_return_val_if_fail (parent == NULL || GTK_IS_WINDOW (parent), NULL);
 
-  return g_object_new (THUNAR_TYPE_PROPERTIES_DIALOG,
-                       "transient-for", parent,
-                       "destroy-with-parent", parent != NULL,
-                       "show-file-hightlight-tab", flags & THUNAR_PROPERTIES_DIALOG_SHOW_HIGHLIGHT,
-                       NULL);
+  dialog = g_object_new (THUNAR_TYPE_PROPERTIES_DIALOG,
+                         "transient-for", parent,
+                         "destroy-with-parent", parent != NULL,
+                         "show-file-hightlight-tab", flags & THUNAR_PROPERTIES_DIALOG_SHOW_HIGHLIGHT,
+                         NULL);
+  dialog->inspector = (flags & THUNAR_PROPERTIES_DIALOG_INSPECTOR) != 0;
+  return GTK_WIDGET (dialog);
 }
 
 
@@ -1967,7 +1974,8 @@ thunar_properties_dialog_set_files (ThunarPropertiesDialog *dialog,
 
       /* install signal handlers */
       g_signal_connect_swapped (G_OBJECT (file), "changed", G_CALLBACK (thunar_properties_dialog_update), dialog);
-      g_signal_connect_swapped (G_OBJECT (file), "destroy", G_CALLBACK (gtk_widget_destroy), dialog);
+      if (!dialog->inspector)
+        g_signal_connect_swapped (G_OBJECT (file), "destroy", G_CALLBACK (gtk_widget_destroy), dialog);
     }
 
   /* update the dialog contents */

@@ -51,8 +51,8 @@ main (int argc, char **argv)
   xfce_textdomain (GETTEXT_PACKAGE, PACKAGE_LOCALE_DIR, "UTF-8");
 
   /* setup application name and prgname */
-  g_set_application_name (_("Thunar"));
-  g_set_prgname ("Thunar");
+  g_set_application_name (_("Big WM FileViewer"));
+  g_set_prgname (PACKAGE_NAME);
 
   /* initialize xfconf */
   xfconf_initialized = xfconf_init (&error);
@@ -72,7 +72,7 @@ main (int argc, char **argv)
   application = thunar_application_get ();
 
   /* use the Thunar icon as default for new windows */
-  gtk_window_set_default_icon_name ("org.xfce.thunar");
+  gtk_window_set_default_icon_name (PACKAGE_NAME);
 
   /* override default handler for some common signals */
   thunar_application_posix_signal_init (application);

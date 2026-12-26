@@ -58,6 +58,8 @@ enum
   PROP_LAST_TABS_RIGHT,
   PROP_LAST_FOCUSED_TAB_LEFT,
   PROP_LAST_FOCUSED_TAB_RIGHT,
+  PROP_LAST_COLUMNS_VIEW_COLUMN_WIDTH,
+  PROP_LAST_COLUMNS_VIEW_ZOOM_LEVEL,
   PROP_LAST_COMPACT_VIEW_ZOOM_LEVEL,
   PROP_LAST_DETAILS_VIEW_COLUMN_ORDER,
   PROP_LAST_DETAILS_VIEW_COLUMN_WIDTHS,
@@ -73,6 +75,7 @@ enum
   PROP_LAST_SIDE_PANE,
   PROP_LAST_SORT_COLUMN,
   PROP_LAST_SORT_ORDER,
+  PROP_LAST_SHELF_ROWS,
   PROP_LAST_STATUSBAR_VISIBLE,
   PROP_LAST_IMAGE_PREVIEW_VISIBLE,
   PROP_LAST_VIEW,
@@ -87,7 +90,6 @@ enum
   PROP_LAST_TOOLBAR_ITEMS,
   PROP_MISC_DIRECTORY_SPECIFIC_SETTINGS,
   PROP_MISC_ALWAYS_SHOW_TABS,
-  PROP_MISC_VOLUME_MANAGEMENT,
   PROP_MISC_CASE_SENSITIVE,
   PROP_MISC_DATE_STYLE,
   PROP_MISC_DATE_CUSTOM_STYLE,
@@ -184,8 +186,6 @@ thunar_preferences_prop_changed (XfconfChannel     *channel,
                                  const gchar       *prop_name,
                                  const GValue      *value,
                                  ThunarPreferences *preferences);
-static void
-thunar_preferences_load_rc_file (ThunarPreferences *preferences);
 
 
 
@@ -355,6 +355,31 @@ thunar_preferences_class_init (ThunarPreferencesClass *klass)
                     G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
   /**
+   * ThunarPreferences:last-columns-view-column-width:
+   *
+   * The width a column of the #ThunarColumnsView should have.
+   **/
+  preferences_props[PROP_LAST_COLUMNS_VIEW_COLUMN_WIDTH] =
+  g_param_spec_int ("last-columns-view-column-width",
+                    "LastColumnsViewColumnWidth",
+                    NULL,
+                    80, G_MAXINT, 170,
+                    G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
+
+  /**
+   * ThunarPreferences:last-columns-view-zoom-level:
+   *
+   * The last selected #ThunarZoomLevel for the #ThunarColumnsView.
+   **/
+  preferences_props[PROP_LAST_COLUMNS_VIEW_ZOOM_LEVEL] =
+  g_param_spec_enum ("last-columns-view-zoom-level",
+                     "LastColumnsViewZoomLevel",
+                     NULL,
+                     THUNAR_TYPE_ZOOM_LEVEL,
+                     THUNAR_ZOOM_LEVEL_25_PERCENT,
+                     G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
+
+  /**
    * ThunarPreferences:last-compact-view-zoom-level:
    *
    * The last selected #ThunarZoomLevel for the #ThunarCompactView.
@@ -456,7 +481,7 @@ thunar_preferences_class_init (ThunarPreferencesClass *klass)
   g_param_spec_string ("last-location-bar",
                        "LastLocationBar",
                        NULL,
-                       "ThunarLocationEntry",
+                       "void",
                        G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
   /**
@@ -561,7 +586,7 @@ thunar_preferences_class_init (ThunarPreferencesClass *klass)
                      "LastSidePane",
                      NULL,
                      THUNAR_TYPE_SIDEPANE_TYPE,
-                     THUNAR_SIDEPANE_TYPE_SHORTCUTS,
+                     THUNAR_SIDEPANE_TYPE_HIDDEN_SHORTCUTS,
                      G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
   /**
@@ -589,6 +614,19 @@ thunar_preferences_class_init (ThunarPreferencesClass *klass)
                      GTK_TYPE_SORT_TYPE,
                      GTK_SORT_ASCENDING,
                      G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
+
+  /**
+   * ThunarPreferences:last-shelf-rows:
+   *
+   * The visible rows of the shelf in new windows, 0 hides it.
+   **/
+  preferences_props[PROP_LAST_SHELF_ROWS] =
+  g_param_spec_int ("last-shelf-rows",
+                    "LastShelfRows",
+                    NULL,
+                    0, 4, 1,
+                    G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
+
   /**
    * ThunarPreferences:last-statusbar-visible:
    *
@@ -598,7 +636,7 @@ thunar_preferences_class_init (ThunarPreferencesClass *klass)
   g_param_spec_boolean ("last-statusbar-visible",
                         "LastStatusbarVisible",
                         NULL,
-                        TRUE,
+                        FALSE,
                         G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
   /**
@@ -623,7 +661,7 @@ thunar_preferences_class_init (ThunarPreferencesClass *klass)
   g_param_spec_string ("last-view",
                        "LastView",
                        NULL,
-                       "ThunarIconView",
+                       "ThunarColumnsView",
                        G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
   /**
@@ -716,7 +754,7 @@ thunar_preferences_class_init (ThunarPreferencesClass *klass)
                        "menu:0,back:1,forward:1,open-parent:1,open-home:1,"
                        "new-tab:0,new-window:0,toggle-split-view:0,"
                        "undo:0,redo:0,zoom-out:0,zoom-in:0,zoom-reset:0,"
-                       "view-as-icons:0,view-as-detailed-list:0,view-as-compact-list:0,view-switcher:0,show-hidden:0,"
+                       "view-as-icons:0,view-as-detailed-list:0,view-as-compact-list:0,view-as-columns:0,view-switcher:0,show-hidden:0,"
                        "location-bar:1,reload:0,search:1",
                        G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
@@ -730,19 +768,6 @@ thunar_preferences_class_init (ThunarPreferencesClass *klass)
                         NULL,
                         NULL,
                         FALSE,
-                        G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
-
-  /**
-   * ThunarPreferences:misc-volume-management:
-   *
-   * Whether to enable volume management capabilities (requires HAL and the
-   * thunar-volman package).
-   **/
-  preferences_props[PROP_MISC_VOLUME_MANAGEMENT] =
-  g_param_spec_boolean ("misc-volume-management",
-                        "MiscVolumeManagement",
-                        NULL,
-                        TRUE,
                         G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
   /**
@@ -969,7 +994,7 @@ thunar_preferences_class_init (ThunarPreferencesClass *klass)
   g_param_spec_boolean ("misc-resolve-links",
                         "MiscResolveLinks",
                         NULL,
-                        TRUE,
+                        FALSE,
                         G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
   /**
@@ -1022,7 +1047,7 @@ thunar_preferences_class_init (ThunarPreferencesClass *klass)
                      "MiscItemSelectionCheckboxMode",
                      NULL,
                      THUNAR_TYPE_ICON_SELECTION_CHECKBOX_MODE,
-                     THUNAR_ITEM_SELECTION_CHECKBOX_MODE_ON_HOVER,
+                     THUNAR_ITEM_SELECTION_CHECKBOX_MODE_DISABLED,
                      G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
   /**
@@ -1403,7 +1428,7 @@ thunar_preferences_class_init (ThunarPreferencesClass *klass)
   g_param_spec_boolean ("misc-highlighting-enabled",
                         "MiscHighlightingEnabled",
                         NULL,
-                        thunar_g_vfs_metadata_is_supported (),
+                        FALSE,
                         G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
   /**
@@ -1544,7 +1569,7 @@ thunar_preferences_class_init (ThunarPreferencesClass *klass)
                      "misc-file-drag-mode",
                      NULL,
                      THUNAR_TYPE_FILE_DRAG_MODE,
-                     THUNAR_FILE_DRAG_MODE_MENU_ALWAYS,
+                     THUNAR_FILE_DRAG_MODE_MENU_CONDITIONAL,
                      G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
   /**
@@ -1683,25 +1708,12 @@ thunar_preferences_class_init (ThunarPreferencesClass *klass)
 static void
 thunar_preferences_init (ThunarPreferences *preferences)
 {
-  const gchar check_prop[] = "/last-view";
-
   /* don't set a channel if xfconf init failed */
   if (no_xfconf)
     return;
 
   /* load the channel */
-  preferences->channel = xfconf_channel_get ("thunar");
-
-  /* check one of the property to see if there are values */
-  if (!xfconf_channel_has_property (preferences->channel, check_prop))
-    {
-      /* try to load the old config file */
-      thunar_preferences_load_rc_file (preferences);
-
-      /* set the string we check */
-      if (!xfconf_channel_has_property (preferences->channel, check_prop))
-        xfconf_channel_set_string (preferences->channel, check_prop, "ThunarIconView");
-    }
+  preferences->channel = xfconf_channel_get (PACKAGE_NAME);
 
   preferences->property_changed_id =
   g_signal_connect (G_OBJECT (preferences->channel), "property-changed",
@@ -1757,7 +1769,7 @@ thunar_preferences_get_property (GObject    *object,
       if (G_VALUE_TYPE (value) == G_VALUE_TYPE (&src))
         g_value_copy (&src, value);
       else if (!g_value_transform (&src, value))
-        g_warning ("Thunar: Failed to transform property %s", prop_name);
+        g_warning ("Failed to transform property %s", prop_name);
       g_value_unset (&src);
     }
   else
@@ -1852,102 +1864,6 @@ thunar_preferences_prop_changed (XfconfChannel     *channel,
   pspec = g_object_class_find_property (G_OBJECT_GET_CLASS (preferences), prop_name + 1);
   if (G_LIKELY (pspec != NULL))
     g_object_notify_by_pspec (G_OBJECT (preferences), pspec);
-}
-
-
-
-static void
-thunar_preferences_load_rc_file (ThunarPreferences *preferences)
-{
-  GParamSpec **pspecs;
-  GParamSpec  *pspec;
-  XfceRc      *rc;
-  guint        nspecs, n;
-  const gchar *string;
-  GValue       dst = {
-    0,
-  };
-  GValue src = {
-    0,
-  };
-  gchar        prop_name[64];
-  const gchar *nick;
-  gchar       *filename;
-
-  /* find file */
-  filename = xfce_resource_lookup (XFCE_RESOURCE_CONFIG, "Thunar/thunarrc");
-  if (G_UNLIKELY (filename == NULL))
-    return;
-
-  /* look for preferences */
-  rc = xfce_rc_simple_open (filename, TRUE);
-  if (G_UNLIKELY (rc == NULL))
-    return;
-
-  xfce_rc_set_group (rc, "Configuration");
-
-  pspecs = g_object_class_list_properties (G_OBJECT_GET_CLASS (preferences), &nspecs);
-  for (n = 0; n < nspecs; ++n)
-    {
-      pspec = pspecs[n];
-
-      /* continue if the nick is null */
-      nick = g_param_spec_get_nick (pspec);
-      if (G_UNLIKELY (nick == NULL))
-        continue;
-
-      /* read the value from the rc file */
-      string = xfce_rc_read_entry (rc, nick, NULL);
-      if (G_UNLIKELY (string == NULL))
-        continue;
-
-      /* xfconf property name, continue if exists */
-      g_snprintf (prop_name, sizeof (prop_name), "/%s", g_param_spec_get_name (pspec));
-      if (xfconf_channel_has_property (preferences->channel, prop_name))
-        continue;
-
-      /* source property */
-      g_value_init (&src, G_TYPE_STRING);
-      g_value_set_static_string (&src, string);
-
-      /* store string and enums directly */
-      if (G_IS_PARAM_SPEC_STRING (pspec) || G_IS_PARAM_SPEC_ENUM (pspec))
-        {
-          xfconf_channel_set_property (preferences->channel, prop_name, &src);
-        }
-      else if (g_value_type_transformable (G_TYPE_STRING, G_PARAM_SPEC_VALUE_TYPE (pspec)))
-        {
-          g_value_init (&dst, G_PARAM_SPEC_VALUE_TYPE (pspec));
-          if (g_value_transform (&src, &dst))
-            xfconf_channel_set_property (preferences->channel, prop_name, &dst);
-          g_value_unset (&dst);
-        }
-      else
-        {
-          g_warning ("Failed to migrate property \"%s\"", g_param_spec_get_name (pspec));
-        }
-
-      g_value_unset (&src);
-    }
-
-  /* manually migrate the thumbnails property */
-  if (!xfce_rc_read_bool_entry (rc, "MiscShowThumbnails", TRUE))
-    {
-      xfconf_channel_set_string (preferences->channel,
-                                 "/misc-thumbnail-mode",
-                                 "THUNAR_THUMBNAIL_MODE_NEVER");
-    }
-
-  g_free (pspecs);
-  xfce_rc_close (rc);
-
-  g_print ("\n\n"
-           "Your Thunar settings have been migrated to Xfconf.\n"
-           "The config file \"%s\"\n"
-           "is not used anymore.\n\n",
-           filename);
-
-  g_free (filename);
 }
 
 

@@ -28,11 +28,15 @@
 #include "thunar/thunar-application.h"
 #include "thunar/thunar-dnd.h"
 #include "thunar/thunar-gio-extensions.h"
+#include "thunar/thunar-gtk-extensions.h"
 #include "thunar/thunar-icon-factory.h"
+#include "thunar/thunar-icon-path.h"
 #include "thunar/thunar-location-button.h"
+#include "thunar/thunar-menu.h"
 #include "thunar/thunar-pango-extensions.h"
 #include "thunar/thunar-preferences.h"
 #include "thunar/thunar-private.h"
+#include "thunar/thunar-window.h"
 
 #include <libxfce4util/libxfce4util.h>
 
@@ -141,9 +145,13 @@ struct _ThunarLocationButton
 {
   GtkToggleButton __parent__;
 
+  GtkWidget *box;
   GtkWidget *image;
   GtkWidget *label;
   GtkWidget *bold_label;
+
+  /* size of the icon above the name, 0 for a button of the path bar */
+  gint icon_size;
 
   /* the current icon state (i.e. accepting drops) */
   ThunarFileIconState file_icon_state;
@@ -255,8 +263,6 @@ thunar_location_button_class_init (ThunarLocationButtonClass *klass)
 static void
 thunar_location_button_init (ThunarLocationButton *button)
 {
-  GtkWidget *hbox;
-
   /* initialize the toggle button */
   g_signal_connect (button, "notify::active", G_CALLBACK (thunar_location_button_active_changed), NULL);
   g_signal_connect (button, "clicked", G_CALLBACK (thunar_location_button_clicked), NULL);
@@ -277,25 +283,26 @@ thunar_location_button_init (ThunarLocationButton *button)
   g_signal_connect (G_OBJECT (button), "drag-motion", G_CALLBACK (thunar_location_button_drag_motion), NULL);
 
   /* create the horizontal box */
-  hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 2);
-  gtk_container_add (GTK_CONTAINER (button), hbox);
-  gtk_widget_show (hbox);
+  button->box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 2);
+  gtk_container_add (GTK_CONTAINER (button), button->box);
+  gtk_widget_show (button->box);
 
   /* create the button image */
   button->image = gtk_image_new ();
-  gtk_box_pack_start (GTK_BOX (hbox), button->image, TRUE, FALSE, 0);
+  gtk_box_pack_start (GTK_BOX (button->box), button->image, TRUE, FALSE, 0);
   gtk_widget_show (button->image);
 
   /* create the button label */
   button->label = g_object_new (GTK_TYPE_LABEL, "xalign", 0.5f, "yalign", 0.5f, NULL);
-  gtk_box_pack_start (GTK_BOX (hbox), button->label, TRUE, TRUE, 0);
+  gtk_box_pack_start (GTK_BOX (button->box), button->label, TRUE, TRUE, 0);
   gtk_widget_show (button->label);
 
   /* create the bold label */
   button->bold_label = g_object_new (GTK_TYPE_LABEL, "xalign", 0.5f, "yalign", 0.5f, NULL);
-  gtk_box_pack_start (GTK_BOX (hbox), button->bold_label, TRUE, TRUE, 0);
+  gtk_box_pack_start (GTK_BOX (button->box), button->bold_label, TRUE, TRUE, 0);
   gtk_label_set_attributes (GTK_LABEL (button->bold_label), thunar_pango_attr_list_bold ());
   /* but don't show it, as it is only a fake to retrieve the bold size */
+  gtk_widget_set_no_show_all (button->bold_label, TRUE);
 
   /* add widget to css class which matches all buttons in the path-bar */
   /* keep as well the old name 'path-bar-button'. It might be used by themes */
@@ -403,8 +410,17 @@ thunar_location_button_get_dest_actions (ThunarLocationButton *location_button,
                                          GtkWidget            *button,
                                          guint                 timestamp)
 {
+  GtkWidget    *source = gtk_drag_get_source_widget (context);
   GdkDragAction actions = 0;
   GdkDragAction action = 0;
+
+  /* moving an icon among its neighbors does not move files */
+  if (location_button->icon_size > 0 && source != NULL
+      && gtk_widget_get_parent (source) == gtk_widget_get_parent (button))
+    {
+      gdk_drag_status (context, 0, timestamp);
+      return 0;
+    }
 
   /* check if we can drop here */
   if (G_LIKELY (location_button->file != NULL))
@@ -417,6 +433,34 @@ thunar_location_button_get_dest_actions (ThunarLocationButton *location_button,
   gdk_drag_status (context, action, timestamp);
 
   return actions;
+}
+
+
+
+/* Shows the icon and the name of the file as the views do */
+static void
+thunar_location_button_update_tile (ThunarLocationButton *location_button)
+{
+  g_autoptr (ThunarIconFactory) icon_factory = NULL;
+  g_autoptr (GdkPixbuf)         icon = NULL;
+  GtkWidget                    *widget = GTK_WIDGET (location_button);
+  const gchar                  *name = thunar_file_get_display_name (location_button->file);
+  gint                          scale_factor = gtk_widget_get_scale_factor (widget);
+
+  icon_factory = thunar_icon_factory_get_for_icon_theme (gtk_icon_theme_get_for_screen (gtk_widget_get_screen (widget)));
+  icon = thunar_icon_factory_load_file_icon (icon_factory, location_button->file, location_button->file_icon_state,
+                                             location_button->icon_size, scale_factor, FALSE, gtk_widget_get_style_context (widget));
+  if (icon != NULL)
+    {
+      cairo_surface_t *surface = gdk_cairo_surface_create_from_pixbuf (icon, scale_factor, gtk_widget_get_window (widget));
+
+      gtk_image_set_from_surface (GTK_IMAGE (location_button->image), surface);
+      gtk_drag_source_set_icon_pixbuf (widget, icon);
+      cairo_surface_destroy (surface);
+    }
+
+  gtk_label_set_text (GTK_LABEL (location_button->label), name);
+  gtk_widget_set_tooltip_text (widget, name);
 }
 
 
@@ -434,6 +478,12 @@ thunar_location_button_file_changed (ThunarLocationButton *location_button,
   _thunar_return_if_fail (THUNAR_IS_LOCATION_BUTTON (location_button));
   _thunar_return_if_fail (location_button->file == file);
   _thunar_return_if_fail (THUNAR_IS_FILE (file));
+
+  if (location_button->icon_size > 0)
+    {
+      thunar_location_button_update_tile (location_button);
+      return;
+    }
 
   /* Retrieve the icon theme */
   icon_theme = gtk_icon_theme_get_for_screen (gtk_widget_get_screen (GTK_WIDGET (location_button)));
@@ -524,6 +574,10 @@ thunar_location_button_apply_label_size (ThunarLocationButton *location_button)
   GtkRequisition bold_size;
   gint           width, height;
   const gchar   *text;
+
+  /* the name below an icon has the width of the button */
+  if (location_button->icon_size > 0)
+    return;
 
   text = gtk_label_get_text (GTK_LABEL (location_button->label));
 
@@ -692,6 +746,34 @@ thunar_location_button_drag_data_get (GtkWidget        *button,
 
 
 static void
+thunar_location_button_update_drop (ThunarLocationButton *location_button,
+                                    GdkDragContext       *context,
+                                    guint                 timestamp)
+{
+  ThunarFileIconState file_icon_state;
+  GdkDragAction       actions;
+
+  /* check whether we can drop into the buttons' folder */
+  actions = thunar_location_button_get_dest_actions (location_button, context, GTK_WIDGET (location_button), timestamp);
+
+  /* determine the new file icon state */
+  file_icon_state = (actions == 0) ? THUNAR_FILE_ICON_STATE_DEFAULT : THUNAR_FILE_ICON_STATE_DROP;
+
+  /* check if we need to update the user interface */
+  if (G_UNLIKELY (location_button->file_icon_state != file_icon_state))
+    {
+      /* apply the new icon state */
+      location_button->file_icon_state = file_icon_state;
+
+      /* update the user interface if we have a file */
+      if (G_LIKELY (location_button->file != NULL))
+        thunar_location_button_file_changed (location_button, location_button->file);
+    }
+}
+
+
+
+static void
 thunar_location_button_drag_data_received (GtkWidget        *button,
                                            GdkDragContext   *context,
                                            gint              x,
@@ -747,6 +829,11 @@ thunar_location_button_drag_data_received (GtkWidget        *button,
       /* disable the highlighting and release the drag data */
       thunar_location_button_drag_leave (button, context, timestamp);
     }
+  else
+    {
+      /* a pointer already at rest sends no further motion to answer */
+      thunar_location_button_update_drop (location_button, context, timestamp);
+    }
 }
 
 
@@ -796,8 +883,6 @@ thunar_location_button_drag_motion (GtkWidget      *button,
                                     gint            y,
                                     guint           timestamp)
 {
-  ThunarFileIconState   file_icon_state;
-  GdkDragAction         actions;
   GdkAtom               target;
   gint                  delay;
   ThunarLocationButton *location_button;
@@ -808,7 +893,8 @@ thunar_location_button_drag_motion (GtkWidget      *button,
   location_button = THUNAR_LOCATION_BUTTON (button);
 
   /* schedule the enter timeout if not already done */
-  if (G_UNLIKELY (location_button->enter_timeout_id == 0))
+  if (G_UNLIKELY (location_button->enter_timeout_id == 0) && gtk_drag_get_source_widget (context) != button
+      && location_button->file != NULL && thunar_file_is_directory (location_button->file))
     {
       /* we used to use gtk-menu-popdown-delay here, but this was never right and is now deprecated */
       /* therefore, we hardcode the value instead. */
@@ -824,6 +910,10 @@ thunar_location_button_drag_motion (GtkWidget      *button,
   /* request the drop on-demand (if we don't have it already) */
   if (G_UNLIKELY (!location_button->drop_data_ready))
     {
+      /* tell GDK that it cannot drop here (yet!), before the data of a source
+       * in this process arrives within the request */
+      gdk_drag_status (context, 0, timestamp);
+
       /* check if we can handle that drag data (can only drop text/uri-list) */
       target = gtk_drag_dest_find_target (button, context, NULL);
       if (G_LIKELY (target == gdk_atom_intern_static_string ("text/uri-list")))
@@ -831,28 +921,10 @@ thunar_location_button_drag_motion (GtkWidget      *button,
           /* request the drop data from the source */
           gtk_drag_get_data (button, context, target, timestamp);
         }
-
-      /* tell GDK that it cannot drop here (yet!) */
-      gdk_drag_status (context, 0, timestamp);
     }
   else
     {
-      /* check whether we can drop into the buttons' folder */
-      actions = thunar_location_button_get_dest_actions (location_button, context, button, timestamp);
-
-      /* determine the new file icon state */
-      file_icon_state = (actions == 0) ? THUNAR_FILE_ICON_STATE_DEFAULT : THUNAR_FILE_ICON_STATE_DROP;
-
-      /* check if we need to update the user interface */
-      if (G_UNLIKELY (location_button->file_icon_state != file_icon_state))
-        {
-          /* apply the new icon state */
-          location_button->file_icon_state = file_icon_state;
-
-          /* update the user interface if we have a file */
-          if (G_LIKELY (location_button->file != NULL))
-            thunar_location_button_file_changed (location_button, location_button->file);
-        }
+      thunar_location_button_update_drop (location_button, context, timestamp);
     }
 
   return FALSE;
@@ -864,6 +936,8 @@ static gboolean
 thunar_location_button_enter_timeout (gpointer user_data)
 {
   ThunarLocationButton *location_button = THUNAR_LOCATION_BUTTON (user_data);
+  GtkWidget            *window = gtk_widget_get_toplevel (GTK_WIDGET (location_button));
+  gboolean              in_path = gtk_widget_get_ancestor (GTK_WIDGET (location_button), THUNAR_TYPE_ICON_PATH) != NULL;
 
   /* We emulate a "clicked" event here, because else the buttons
    * would be destroyed and replaced by new buttons, which causes
@@ -873,7 +947,9 @@ thunar_location_button_enter_timeout (gpointer user_data)
    * Besides that, handling this as "clicked" event allows the user
    * to go back to the initial directory.
    */
+  thunar_window_set_opening_for_drag (THUNAR_WINDOW (window), in_path);
   gtk_button_clicked (GTK_BUTTON (location_button));
+  thunar_window_set_opening_for_drag (THUNAR_WINDOW (window), FALSE);
 
   return FALSE;
 }
@@ -909,6 +985,10 @@ thunar_location_button_active_changed (ThunarLocationButton *location_button)
   gboolean active;
 
   _thunar_return_if_fail (THUNAR_IS_LOCATION_BUTTON (location_button));
+
+  /* the style tells which icon is active */
+  if (location_button->icon_size > 0)
+    return;
 
   active = gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (location_button));
 
@@ -1047,4 +1127,136 @@ thunar_location_button_clicked (ThunarLocationButton *location_button)
 {
   _thunar_return_if_fail (THUNAR_IS_LOCATION_BUTTON (location_button));
   g_signal_emit (G_OBJECT (location_button), location_button_signals[CLICKED], 0, FALSE);
+}
+
+
+
+/**
+ * thunar_location_button_set_icon_size:
+ * @location_button : a #ThunarLocationButton.
+ * @icon_size       : size of the icon, in pixels.
+ *
+ * Makes @location_button show the icon of the file with its name below, as
+ * in the icon path and the shelf, instead of the look of the path bar.
+ **/
+void
+thunar_location_button_set_icon_size (ThunarLocationButton *location_button,
+                                      gint                  icon_size)
+{
+  GtkStyleContext *context = gtk_widget_get_style_context (GTK_WIDGET (location_button));
+
+  if (location_button->icon_size == icon_size)
+    return;
+
+  if (location_button->icon_size == 0)
+    {
+      gtk_orientable_set_orientation (GTK_ORIENTABLE (location_button->box), GTK_ORIENTATION_VERTICAL);
+      gtk_box_set_child_packing (GTK_BOX (location_button->box), location_button->image, FALSE, FALSE, 0, GTK_PACK_START);
+      gtk_box_set_child_packing (GTK_BOX (location_button->box), location_button->label, FALSE, FALSE, 0, GTK_PACK_START);
+      gtk_widget_set_halign (location_button->image, GTK_ALIGN_CENTER);
+      gtk_widget_set_halign (location_button->label, GTK_ALIGN_CENTER);
+      gtk_widget_set_size_request (location_button->label, -1, -1);
+      gtk_label_set_ellipsize (GTK_LABEL (location_button->label), PANGO_ELLIPSIZE_MIDDLE);
+      gtk_button_set_relief (GTK_BUTTON (location_button), GTK_RELIEF_NONE);
+
+      gtk_style_context_remove_class (context, "location-button");
+      gtk_style_context_remove_class (context, "path-bar-button");
+      gtk_style_context_add_class (context, "file-tile");
+
+      /* the icon stands for the file, as in the views */
+      gtk_drag_source_set (GTK_WIDGET (location_button), GDK_BUTTON1_MASK, NULL, 0,
+                           GDK_ACTION_COPY | GDK_ACTION_MOVE | GDK_ACTION_LINK | GDK_ACTION_ASK);
+      gtk_drag_source_add_uri_targets (GTK_WIDGET (location_button));
+    }
+
+  location_button->icon_size = icon_size;
+  gtk_widget_set_size_request (location_button->image, icon_size, icon_size);
+  if (location_button->file != NULL)
+    thunar_location_button_update_tile (location_button);
+}
+
+
+
+/**
+ * thunar_location_button_set_placeholder:
+ * @location_button : a #ThunarLocationButton with an icon size.
+ * @icon_name       : name of the icon to show.
+ * @text            : the text below the icon.
+ *
+ * Shows something which is not one file, like several selected files or a
+ * location which cannot be reached.
+ **/
+void
+thunar_location_button_set_placeholder (ThunarLocationButton *location_button,
+                                        const gchar          *icon_name,
+                                        const gchar          *text)
+{
+  _thunar_return_if_fail (location_button->icon_size > 0);
+
+  thunar_location_button_set_file (location_button, NULL);
+  gtk_image_set_from_icon_name (GTK_IMAGE (location_button->image), icon_name, GTK_ICON_SIZE_DIALOG);
+  gtk_image_set_pixel_size (GTK_IMAGE (location_button->image), location_button->icon_size);
+  gtk_drag_source_set_icon_name (GTK_WIDGET (location_button), icon_name);
+  gtk_label_set_text (GTK_LABEL (location_button->label), text);
+  gtk_widget_set_tooltip_text (GTK_WIDGET (location_button), text);
+}
+
+
+
+/**
+ * thunar_location_button_create_menu:
+ * @location_button   : a #ThunarLocationButton which has a file.
+ * @action_mgr        : the #ThunarActionManager to act on the file.
+ * @current_directory : the folder which is shown.
+ *
+ * Return value: the context menu for the folder of @location_button.
+ **/
+GtkMenu *
+thunar_location_button_create_menu (ThunarLocationButton *location_button,
+                                    ThunarActionManager  *action_mgr,
+                                    ThunarFile           *current_directory)
+{
+  g_autoptr (ThunarFile) folder = NULL;
+  GtkWidget             *window = gtk_widget_get_toplevel (GTK_WIDGET (location_button));
+  GList                  files = { .data = location_button->file };
+  ThunarMenu            *context_menu;
+  gboolean               is_current_directory;
+
+  if (thunar_file_is_directory (location_button->file))
+    folder = g_object_ref (location_button->file);
+  else
+    folder = thunar_file_get_parent (location_button->file, NULL);
+
+  g_object_set (G_OBJECT (action_mgr), "current-directory", folder, NULL);
+  g_object_set (G_OBJECT (action_mgr), "selected-files", &files, NULL);
+  is_current_directory = g_file_equal (thunar_file_get_file (location_button->file), thunar_file_get_file (current_directory));
+  context_menu = g_object_new (THUNAR_TYPE_MENU, "menu-type", THUNAR_MENU_TYPE_CONTEXT_LOCATION_BUTTONS,
+                               "action-mgr", action_mgr,
+                               "force-section-open", TRUE,
+                               "change-directory-support-disabled", is_current_directory, NULL);
+  if (is_current_directory)
+    {
+      /* context menu on current directory */
+      thunar_menu_add_sections (context_menu, THUNAR_MENU_SECTION_OPEN
+                                              | THUNAR_MENU_SECTION_SENDTO);
+      thunar_menu_add_sections (context_menu, THUNAR_MENU_SECTION_CREATE_NEW_FILES
+                                              | THUNAR_MENU_SECTION_COPY_PASTE
+                                              | THUNAR_MENU_SECTION_EMPTY_TRASH
+                                              | THUNAR_MENU_SECTION_CUSTOM_ACTIONS
+                                              | THUNAR_MENU_SECTION_PROPERTIES);
+    }
+  else
+    {
+      /* context menu on some other location button */
+      thunar_menu_add_sections (context_menu, THUNAR_MENU_SECTION_OPEN
+                                              | THUNAR_MENU_SECTION_SENDTO
+                                              | THUNAR_MENU_SECTION_COPY_PASTE
+                                              | THUNAR_MENU_SECTION_CUSTOM_ACTIONS
+                                              | THUNAR_MENU_SECTION_PROPERTIES);
+    }
+  thunar_gtk_menu_hide_accel_labels (GTK_MENU (context_menu));
+  gtk_widget_show_all (GTK_WIDGET (context_menu));
+  thunar_window_redirect_menu_tooltips_to_statusbar (THUNAR_WINDOW (window), GTK_MENU (context_menu));
+
+  return GTK_MENU (context_menu);
 }

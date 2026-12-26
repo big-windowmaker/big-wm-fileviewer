@@ -1,0 +1,37 @@
+#!/bin/bash
+# Runs the graphical tests over an installed tree, inside the laboratory, in
+# several sessions at once:
+# FILEVIEWER_ROOT=/path [JOBS=4] [SESSION=wayland] gui-tests [pytest arguments]
+set -euo pipefail
+here=$(dirname -- "$(readlink -f -- "$0")")
+tests=$(readlink -f -- "$here/../../tests/gui")
+export FILEVIEWER_ROOT=${FILEVIEWER_ROOT:-/} NO_AT_BRIDGE=0 LANG=en_US.UTF-8 LANGUAGE=en
+export PYTHONDONTWRITEBYTECODE=1
+pytest=(python3 -m pytest -p no:cacheprovider -q --tb=short)
+jobs=${JOBS:-4}
+export SESSION=${SESSION:-x11}
+case $SESSION in
+x11) session=("$here/x11-session" -s 1920x1080) ;;
+wayland) session=("$here/wayland-session" -s 1700x700) ;;
+*) echo "no session named $SESSION" >&2; exit 2 ;;
+esac
+logs=$(mktemp -d)
+trap 'rm -rf "$logs"' EXIT
+
+cd -- "$tests"
+mapfile -t names < <("${pytest[@]}" --collect-only "$@" | grep ::)
+((${#names[@]} > 0)) || { echo "no test matches" >&2; exit 1; }
+sessions=()
+for ((job = 0; job < jobs; job++)); do
+	share=()
+	for ((n = job; n < ${#names[@]}; n += jobs)); do share+=("${names[n]##*/}"); done
+	((${#share[@]} > 0)) || break
+	"${session[@]}" "${pytest[@]}" "${share[@]}" >"$logs/$job" 2>"$logs/$job.err" &
+	sessions+=($!)
+done
+status=0
+for job in "${!sessions[@]}"; do
+	wait "${sessions[job]}" || { status=1; tail -n 20 "$logs/$job.err" >&2; }
+	grep -v '^\.*$' "$logs/$job" || true
+done
+exit "$status"

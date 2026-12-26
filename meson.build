@@ -1,19 +1,17 @@
 project(
-  'thunar',
+  'big-wm-fileviewer',
   'c',
-version : '4.21.9-dev',
+  version : '0.2.0',
   license : 'GPL-2.0-or-later',
   meson_version : '>= 0.61.0',
   default_options : ['c_std=gnu11', 'buildtype=debugoptimized', 'warning_level=2']
 )
 
-project_namespace = 'xfce'
+application_id = 'io.github.big_windowmaker.FileViewer'
 pkgdatadir = get_option('prefix') / get_option('datadir') / meson.project_name()
 copyright_year = '2026'
-thunarx_version_api = '3'
 
 cc = meson.get_compiler('c')
-pkgconfig = import('pkgconfig')
 gnome = import('gnome')
 i18n = import('i18n')
 fs = import('fs')
@@ -27,33 +25,27 @@ dependency_versions = {
   'libxfce4session-client': '>= 4.21.2',
   'pango': '>= 1.52.1',
 
+  # extensions are shared with Thunar, which owns the library and the plugins
+  'thunarx': '>= 4.21.8',
+
   'libx11': '>= 1.8.7',
 
-  'gir': '>= 1.80.1',
-  'gudev': '>= 238',
   'libcanberra': '>= 0.30',
   'libnotify': '>= 0.8.3',
-  'polkit': '>= 124',
   'vte': '>= 0.76.0',
-
-  'gexiv2': '>= 0.14.2',
-  'pcre2': '>= 10.42',
 }
 
 glib = dependency('glib-2.0', version: dependency_versions['glib'])
 gio = dependency('gio-2.0', version: dependency_versions['glib'])
 gthread = dependency('gthread-2.0', version: dependency_versions['glib'])
-gmodule = dependency('gmodule-2.0', version: dependency_versions['glib'])
 gtk = dependency('gtk+-3.0', version: dependency_versions['gtk'])
 gdk_pixbuf = dependency('gdk-pixbuf-2.0', version: dependency_versions['gdk-pixbuf'])
 libxfce4ui = dependency('libxfce4ui-2', version: dependency_versions['libxfce4ui'])
 libxfce4kbd = dependency('libxfce4kbd-private-3', version: dependency_versions['libxfce4ui'])
 libxfce4util = dependency('libxfce4util-1.0', version: dependency_versions['xfce4'])
 xfconf = dependency('libxfconf-0', version: dependency_versions['xfce4'])
+thunarx = dependency('thunarx-3', version: dependency_versions['thunarx'])
 pango = dependency('pango', version: dependency_versions['pango'])
-
-xdt_gen_visibility = find_program('xdt-gen-visibility', required: true)
-xsltproc = find_program('xsltproc', required: true)
 
 x11_deps = []
 x11_deps += dependency('gdk-x11-3.0', version: dependency_versions['gtk'], required: get_option('x11'))
@@ -84,11 +76,6 @@ if vte.found()
   feature_cflags += '-DHAVE_VTE=1'
 endif
 
-gudev = dependency('gudev-1.0', version: dependency_versions['gudev'], required: get_option('gudev'))
-if gudev.found()
-  feature_cflags += '-DHAVE_GUDEV=1'
-endif
-
 libcanberra = dependency('libcanberra', version: dependency_versions['libcanberra'], required: get_option('libcanberra'))
 if libcanberra.found()
   feature_cflags += '-DHAVE_LIBCANBERRA=1'
@@ -97,42 +84,6 @@ endif
 libnotify = dependency('libnotify', version: dependency_versions['libnotify'], required: get_option('libnotify'))
 if libnotify.found()
   feature_cflags += '-DHAVE_LIBNOTIFY=1'
-endif
-
-polkit = dependency('polkit-gobject-1', version: dependency_versions['polkit'], required: get_option('polkit'))
-gir = dependency('gobject-introspection-1.0', version: dependency_versions['gir'], required: get_option('introspection'))
-
-if not get_option('gexiv2').disabled()
-  gexiv2 = dependency('gexiv2-0.16', required: false)
-  if not gexiv2.found()
-    gexiv2 = dependency('gexiv2', version: dependency_versions['gexiv2'], required: get_option('gexiv2'))
-  endif
-  if gexiv2.found()
-    feature_cflags += '-DHAVE_GEXIV2=1'
-  endif
-endif
-
-pcre2 = dependency('libpcre2-8', version: dependency_versions['pcre2'], required: get_option('pcre2'))
-if pcre2.found()
-  feature_cflags += '-DHAVE_PCRE2=1'
-endif
-
-libxfce4panel = dependency('libxfce4panel-2.0', version: dependency_versions['xfce4'], required: get_option('thunar-tpa'))
-
-gnu_symbol_visibility = 'default'
-if get_option('visibility')
-  gnu_symbol_visibility = 'hidden'
-  feature_cflags += '-DENABLE_SYMBOL_VISIBILITY=1'
-endif
-
-helper_path_prefix = get_option('helper-path-prefix')
-if helper_path_prefix == ''
-  helper_path_prefix = get_option('prefix') / get_option('libdir')
-endif
-
-thunarx_dirs = get_option('thunarx-dirs')
-if thunarx_dirs == ''
-  thunarx_dirs = get_option('prefix') / get_option('libdir') / 'thunarx-@0@'.format(thunarx_version_api)
 endif
 
 if cc.has_function('bind_textdomain_codeset')
@@ -252,7 +203,9 @@ extra_cflags += [
   '-DPACKAGE_DATADIR="@0@"'.format(pkgdatadir),
   '-DCOPYRIGHT_YEAR="@0@"'.format(copyright_year),
   '-DPACKAGE_LOCALE_DIR="@0@"'.format(get_option('prefix') / get_option('localedir')),
-  '-DPACKAGE_BUGREPORT="https://gitlab.xfce.org/@0@/@1@/-/issues"'.format(project_namespace, meson.project_name()),
+  '-DPACKAGE_BUGREPORT="https://github.com/big-windowmaker/@0@/issues"'.format(meson.project_name()),
+  '-DAPPLICATION_ID="@0@"'.format(application_id),
+  '-DCONFIG_DIR_NAME="@0@"'.format(meson.project_name()),
   '-DGETTEXT_PACKAGE="@0@"'.format(meson.project_name()),
   '-DPREFIX="@0@"'.format(get_option('prefix')),
   '-DBINDIR="@0@"'.format(get_option('prefix') / get_option('bindir')),
@@ -279,97 +232,47 @@ xfce_revision_h = vcs_tag(
   replace_string: '@REVISION@',
 )
 
-service_files = [
-  'org.xfce.FileManager.service.in',
-  'org.xfce.Thunar.FileManager1.service.in',
-  'org.xfce.Thunar.service.in',
-  'thunar.service.in',
-]
-foreach file : service_files
-  if file == 'thunar.service.in'
-    install_dir = get_option('prefix') / 'lib' / 'systemd' / 'user'
-  else
-    install_dir = get_option('prefix') / get_option('datadir') / 'dbus-1' / 'services'
-  endif
+configure_file(
+  configuration: configuration_data({
+    'bindir': get_option('prefix') / get_option('bindir'),
+  }),
+  input: '@0@.service.in'.format(application_id),
+  output: '@0@.service'.format(application_id),
+  install: true,
+  install_dir: get_option('prefix') / get_option('datadir') / 'dbus-1' / 'services',
+)
 
-  configure_file(
-    configuration: configuration_data({
-      'bindir': get_option('prefix') / get_option('bindir'),
-    }),
-    input: file,
-    output: fs.stem(file),
-    install: true,
-    install_dir: install_dir,
-  )
-endforeach
-
+desktop_file_validate = find_program('desktop-file-validate', required: get_option('tests'))
 desktop_files = [
-  'thunar-bulk-rename.desktop.in',
-  'thunar.desktop.in',
+  'big-wm-fileviewer.desktop',
+  'big-wm-fileviewer-bulk-rename.desktop',
+  'big-wm-fileviewer-settings.desktop',
 ]
 foreach file : desktop_files
-  i18n.merge_file(
-    input: file,
-    output: fs.stem(file),
+  desktop_file = i18n.merge_file(
+    input: '@0@.in'.format(file),
+    output: file,
     po_dir: 'po',
     type: 'desktop',
     install: true,
     install_dir: get_option('prefix') / get_option('datadir') / 'applications',
   )
+  if get_option('tests')
+    test('validate-@0@'.format(file), desktop_file_validate, args: desktop_file)
+  endif
 endforeach
 
-if polkit.found()
-  thunar_policy_in = configure_file(
-    configuration: configuration_data({
-      'bindir': get_option('prefix') / get_option('bindir'),
-    }),
-    input: 'org.xfce.thunar.policy.in.in',
-    output: 'org.xfce.thunar.policy.in',
-    install: false,
-  )
-  i18n.merge_file(
-    input: thunar_policy_in,
-    output: 'org.xfce.thunar.policy',
-    po_dir: 'po',
-    type: 'xml',
-    install: true,
-    install_dir: get_option('prefix') / get_option('datadir') / 'polkit-1' / 'actions',
-  )
-endif
-
 i18n.merge_file(
-  input: 'org.xfce.thunar.appdata.xml.in',
-  output: 'org.xfce.thunar.appdata.xml',
+  input: 'big-wm-fileviewer.metainfo.xml.in',
+  output: 'big-wm-fileviewer.metainfo.xml',
   po_dir: 'po',
   type: 'xml',
   install: true,
   install_dir: get_option('prefix') / get_option('datadir') / 'metainfo',
 )
 
-subdir('docs')
-subdir('thunarx')
-if get_option('gtk-doc')
-  subdir('docs' / 'reference' / 'thunarx')
-endif
-
 subdir('thunar-uca')
-subdir('plugins' / 'thunar-uca')
-
-subdir('examples' / 'tex-open-terminal')
 subdir('icons')
-if not get_option('thunar-apr').disabled()
-  subdir('plugins' / 'thunar-apr')
-endif
-if not get_option('thunar-sbr').disabled()
-  subdir('plugins' / 'thunar-sbr')
-endif
-subdir('plugins' / 'thunar-sendto-email')
-if not get_option('thunar-tpa').disabled() and libxfce4panel.found()
-  subdir('plugins' / 'thunar-tpa')
-endif
-if not get_option('thunar-wallpaper').disabled()
-  subdir('plugins' / 'thunar-wallpaper')
-endif
 subdir('po')
 subdir('thunar')
 if get_option('tests')

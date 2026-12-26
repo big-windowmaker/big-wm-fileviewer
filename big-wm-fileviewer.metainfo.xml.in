@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.big_windowmaker.FileViewer</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-2.0-or-later</project_license>
+  <launchable type="desktop-id">big-wm-fileviewer.desktop</launchable>
+  <name>Big WM FileViewer</name>
+  <summary>The classic File Viewer for Big WindowMaker</summary>
+  <developer id="io.github.big_windowmaker">
+    <name>Big WindowMaker</name>
+  </developer>
+  <description>
+    <p>
+      A file manager with the shelf, the icon path and the browser columns of the NeXTSTEP
+      File Viewer, built on the file operations, tabs and extensions of Thunar.
+    </p>
+  </description>
+  <url type="homepage">https://github.com/big-windowmaker/big-wm-fileviewer</url>
+  <url type="bugtracker">https://github.com/big-windowmaker/big-wm-fileviewer/issues</url>
+  <provides>
+    <binary>big-wm-fileviewer</binary>
+  </provides>
+  <translation type="gettext">big-wm-fileviewer</translation>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.2.0" date="2026-12-26"/>
+  </releases>
+</component>
