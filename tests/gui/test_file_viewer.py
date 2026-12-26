@@ -777,6 +777,19 @@ def test_location_is_typed_and_escape_leaves(viewer, tree):
     wait_for(lambda: viewer.path()[-1] == "Documentos", "the typed folder")
 
 
+@pytest.mark.skipif(WAYLAND, reason="the compositor sets the size there")
+def test_location_is_typed_in_a_narrow_window(viewer, tree):
+    viewer.start(tree / "Projetos", size=(900, 500))
+    viewer.key("asciitilde")
+    viewer.find(Role.TEXT)
+    xdotool("windowsize", viewer.window(), 200, 400)
+    wait_for(lambda: viewer.box(viewer.frames()[0])[2] < 400, "the narrow window")
+    viewer.key("ctrl+a")
+    viewer.type(str(tree / "Documentos"))
+    viewer.key("Return")
+    wait_for(lambda: viewer.path()[-1] == "Documentos", "the typed folder")
+
+
 # file operations
 
 

@@ -50,6 +50,8 @@ enum
 static void
 thunar_location_entry_navigator_init (ThunarNavigatorIface *iface);
 static void
+thunar_location_entry_dispose (GObject *object);
+static void
 thunar_location_entry_finalize (GObject *object);
 static void
 thunar_location_entry_get_property (GObject    *object,
@@ -100,6 +102,7 @@ struct _ThunarLocationEntry
   GtkWidget  *path_entry;
 
   gboolean right_click_occurred;
+  guint    focus_out_source_id;
 };
 
 
@@ -117,6 +120,7 @@ thunar_location_entry_class_init (ThunarLocationEntryClass *klass)
   GObjectClass  *gobject_class;
 
   gobject_class = G_OBJECT_CLASS (klass);
+  gobject_class->dispose = thunar_location_entry_dispose;
   gobject_class->finalize = thunar_location_entry_finalize;
   gobject_class->get_property = thunar_location_entry_get_property;
   gobject_class->set_property = thunar_location_entry_set_property;
@@ -182,6 +186,8 @@ thunar_location_entry_init (ThunarLocationEntry *location_entry)
   gtk_orientable_set_orientation (GTK_ORIENTABLE (location_entry), GTK_ORIENTATION_HORIZONTAL);
 
   location_entry->path_entry = thunar_path_entry_new ();
+  /* an entry which does not fit drops out of the toolbar of a narrow window */
+  gtk_entry_set_width_chars (GTK_ENTRY (location_entry->path_entry), 1);
   g_object_bind_property (G_OBJECT (location_entry), "current-directory",
                           G_OBJECT (location_entry->path_entry), "current-file",
                           G_BINDING_SYNC_CREATE);
@@ -193,6 +199,18 @@ thunar_location_entry_init (ThunarLocationEntry *location_entry)
   location_entry->right_click_occurred = FALSE;
   g_signal_connect (G_OBJECT (location_entry->path_entry), "button-press-event",
                     G_CALLBACK (thunar_location_entry_button_press_event), location_entry);
+}
+
+
+
+static void
+thunar_location_entry_dispose (GObject *object)
+{
+  ThunarLocationEntry *location_entry = THUNAR_LOCATION_ENTRY (object);
+
+  g_clear_handle_id (&location_entry->focus_out_source_id, g_source_remove);
+
+  (*G_OBJECT_CLASS (thunar_location_entry_parent_class)->dispose) (object);
 }
 
 
@@ -467,6 +485,35 @@ thunar_location_entry_reset (ThunarLocationEntry *location_entry)
 
 
 
+static gboolean
+thunar_location_entry_focus_lost (gpointer user_data)
+{
+  ThunarLocationEntry *location_entry = THUNAR_LOCATION_ENTRY (user_data);
+
+  location_entry->focus_out_source_id = 0;
+
+  if (!gtk_widget_has_focus (location_entry->path_entry))
+    thunar_location_entry_emit_edit_done (location_entry);
+
+  return G_SOURCE_REMOVE;
+}
+
+
+
+static gboolean
+thunar_location_entry_focus_out_event (GtkWidget           *path_entry,
+                                       GdkEventFocus       *event,
+                                       ThunarLocationEntry *location_entry)
+{
+  /* the toolbar takes the focus away while it is allocated: it cannot be hidden from here */
+  if (location_entry->focus_out_source_id == 0 && !gtk_widget_in_destruction (GTK_WIDGET (location_entry)))
+    location_entry->focus_out_source_id = g_idle_add_full (G_PRIORITY_HIGH_IDLE, thunar_location_entry_focus_lost, location_entry, NULL);
+
+  return GDK_EVENT_PROPAGATE;
+}
+
+
+
 /**
  * thunar_location_entry_enable_edit_done_once:
  * @entry: The #ThunarLocationEntry
@@ -476,7 +523,7 @@ thunar_location_entry_reset (ThunarLocationEntry *location_entry)
 void
 thunar_location_entry_enable_edit_done_once (ThunarLocationEntry *location_entry)
 {
-  g_signal_connect_swapped (location_entry->path_entry, "focus-out-event", G_CALLBACK (thunar_location_entry_emit_edit_done), location_entry);
+  g_signal_connect (location_entry->path_entry, "focus-out-event", G_CALLBACK (thunar_location_entry_focus_out_event), location_entry);
 }
 
 
@@ -494,7 +541,7 @@ thunar_location_entry_emit_edit_done (ThunarLocationEntry *entry)
   if (entry->right_click_occurred == FALSE
       && GTK_IS_WINDOW (window) && gtk_window_has_toplevel_focus (GTK_WINDOW (window)) == TRUE)
     {
-      g_signal_handlers_disconnect_by_func (entry->path_entry, G_CALLBACK (thunar_location_entry_emit_edit_done), entry);
+      g_signal_handlers_disconnect_by_func (entry->path_entry, G_CALLBACK (thunar_location_entry_focus_out_event), entry);
 
       if (!thunar_path_entry_get_search_mode (THUNAR_PATH_ENTRY (entry->path_entry)))
         g_signal_emit_by_name (entry, "edit-done");
