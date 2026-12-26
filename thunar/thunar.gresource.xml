@@ -8,6 +8,7 @@
     <file compressed="true" alias="style/light.css">style/light.css</file>
     <file compressed="true" alias="icons/16x16/actions/fileviewer-down-symbolic.svg">style/icons/fileviewer-down-symbolic.svg</file>
     <file compressed="true" alias="icons/16x16/actions/fileviewer-folder-symbolic.svg">style/icons/fileviewer-folder-symbolic.svg</file>
+    <file compressed="true" alias="icons/16x16/actions/fileviewer-folder-symbolic-rtl.svg">style/icons/fileviewer-folder-symbolic-rtl.svg</file>
     <file compressed="true" alias="icons/16x16/actions/fileviewer-left-symbolic.svg">style/icons/fileviewer-left-symbolic.svg</file>
     <file compressed="true" alias="icons/16x16/actions/fileviewer-right-symbolic.svg">style/icons/fileviewer-right-symbolic.svg</file>
     <file compressed="true" alias="icons/16x16/actions/fileviewer-up-symbolic.svg">style/icons/fileviewer-up-symbolic.svg</file>
