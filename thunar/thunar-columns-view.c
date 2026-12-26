@@ -125,6 +125,9 @@ struct _ThunarColumnsView
   gboolean updating;
 
   GBinding *contents_loading;
+
+  /* a column entered by keyboard before its files were known */
+  ThunarStandardView *entered;
 };
 
 static ThunarViewIface *parent_view_iface;
@@ -343,6 +346,7 @@ thunar_columns_view_dispose (GObject *object)
   ThunarColumnsView *columns_view = THUNAR_COLUMNS_VIEW (object);
 
   columns_view->updating = TRUE;
+  columns_view->entered = NULL;
   g_clear_object (&columns_view->contents_loading);
   thunar_columns_view_truncate (columns_view, 0);
 
@@ -521,6 +525,21 @@ thunar_columns_view_enter_folder (ThunarColumnsView *columns_view,
 
 
 
+static void
+thunar_columns_view_select_entered (ThunarColumnsView  *columns_view,
+                                    GParamSpec         *pspec,
+                                    ThunarStandardView *pane)
+{
+  if (pane != columns_view->entered || pane->loading)
+    return;
+
+  columns_view->entered = NULL;
+  if (gtk_container_get_focus_child (GTK_CONTAINER (columns_view->strip)) == GTK_WIDGET (pane))
+    thunar_standard_view_select_first_file (pane);
+}
+
+
+
 static gboolean
 thunar_columns_view_key_press_event (ThunarColumnsView *columns_view,
                                      GdkEventKey       *event,
@@ -553,8 +572,12 @@ thunar_columns_view_key_press_event (ThunarColumnsView *columns_view,
   else if (thunar_columns_view_enter_folder (columns_view, nth))
     {
       pane = thunar_columns_view_get_pane (columns_view, nth + 1);
-      if (!pane->loading)
-        thunar_standard_view_select_first_file (pane);
+      columns_view->entered = pane;
+      thunar_columns_view_select_entered (columns_view, NULL, pane);
+    }
+  else if (thunar_columns_view_get_column (columns_view, nth)->selection == NULL)
+    {
+      thunar_standard_view_select_first_file (thunar_columns_view_get_pane (columns_view, nth));
     }
 
   return TRUE;
@@ -693,6 +716,7 @@ thunar_columns_view_append (ThunarColumnsView *columns_view,
     thunar_columns_view_copy_sort (GTK_TREE_SORTABLE (THUNAR_STANDARD_VIEW (columns_view)->model), GTK_TREE_SORTABLE (column->view->model));
 
   g_signal_connect_swapped (pane, "notify::selected-files", G_CALLBACK (thunar_columns_view_pane_selection_changed), columns_view);
+  g_signal_connect_swapped (pane, "notify::loading", G_CALLBACK (thunar_columns_view_select_entered), columns_view);
   g_signal_connect_swapped (pane, "notify::statusbar-text", G_CALLBACK (thunar_columns_view_pane_statusbar_changed), columns_view);
   g_signal_connect_swapped (pane, "change-directory", G_CALLBACK (thunar_navigator_change_directory), columns_view);
   g_signal_connect_swapped (pane, "open-new-tab", G_CALLBACK (thunar_navigator_open_new_tab), columns_view);
