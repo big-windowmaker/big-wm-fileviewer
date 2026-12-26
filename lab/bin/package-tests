@@ -43,6 +43,8 @@ step "remove while chosen for folders"
 install -d -o "$person" "$home/.config"
 printf '[Default Applications]\ninode/directory=%s.desktop;\n' "$name" >"$home/.config/windowmaker-mimeapps.list"
 [[ $(folder_handler) == "$name.desktop" ]] || fail "the choice has no effect"
+runuser -u "$person" -- env HOME="$home" XDG_CURRENT_DESKTOP=WindowMaker gio mime inode/directory |
+  head -1 | grep -q "$name.desktop" || fail "GIO does not follow the choice"
 [[ $(folder_handler KDE) != "$name.desktop" ]] || fail "the choice reached another desktop"
 pacman -Rn --noconfirm "$name" >/dev/null 2>&1
 rm -f "/etc/xdg/$name/uca.xml.pacsave"
