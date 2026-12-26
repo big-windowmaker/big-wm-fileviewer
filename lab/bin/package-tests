@@ -26,7 +26,8 @@ step "install"
 pacman -U --noconfirm "$package" >/dev/null
 [[ $(thunar_files) == "$thunar_before" ]] || fail "a file of Thunar changed"
 [[ $(folder_handler) == "$handler_before" ]] || fail "installing changed the program that opens folders"
-"$name" --version
+version=$("$name" --version 2>/dev/null)
+echo "${version%%$'\n'*}"
 ldd "/usr/bin/$name" | grep -q "not found" && fail "a library is missing"
 [[ $(ldd "/usr/bin/$name" | awk '/libthunarx/ { print $3 }') == /usr/lib/libthunarx-3.so.0 ]] || fail "not the library of Thunar"
 
@@ -43,8 +44,8 @@ step "remove while chosen for folders"
 install -d -o "$person" "$home/.config"
 printf '[Default Applications]\ninode/directory=%s.desktop;\n' "$name" >"$home/.config/windowmaker-mimeapps.list"
 [[ $(folder_handler) == "$name.desktop" ]] || fail "the choice has no effect"
-runuser -u "$person" -- env HOME="$home" XDG_CURRENT_DESKTOP=WindowMaker gio mime inode/directory |
-  head -1 | grep -q "$name.desktop" || fail "GIO does not follow the choice"
+gio_answer=$(runuser -u "$person" -- env HOME="$home" LC_ALL=C XDG_CURRENT_DESKTOP=WindowMaker gio mime inode/directory)
+[[ ${gio_answer%%$'\n'*} == *": $name.desktop" ]] || fail "GIO does not follow the choice"
 [[ $(folder_handler KDE) != "$name.desktop" ]] || fail "the choice reached another desktop"
 pacman -Rn --noconfirm "$name" >/dev/null 2>&1
 rm -f "/etc/xdg/$name/uca.xml.pacsave"
@@ -52,5 +53,5 @@ rm -f "/etc/xdg/$name/uca.xml.pacsave"
 [[ $(thunar_files) == "$thunar_before" ]] || fail "a file of Thunar changed"
 left=$(comm -13 <(echo "$files_before") <(find /etc /usr -xdev \( -type f -o -type l \) | sort))
 [[ -z $left ]] || fail "files left behind: $left"
-thunar --version | head -1
+thunar --version >/dev/null 2>&1 || fail "Thunar does not start"
 echo "all passed"
