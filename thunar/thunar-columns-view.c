@@ -1048,6 +1048,15 @@ thunar_columns_view_reload (ThunarView *view,
   ThunarColumnsView   *columns_view = THUNAR_COLUMNS_VIEW (view);
   g_autoptr (GPtrArray) panes = g_ptr_array_new_with_free_func (g_object_unref);
 
+  /* the menu shows the settings of this view, which may just have been cleared */
+  if (thunar_columns_view_get_directory_specific_settings (columns_view))
+    {
+      columns_view->updating = TRUE;
+      thunar_standard_view_apply_directory_specific_settings (THUNAR_STANDARD_VIEW (columns_view),
+                                                              thunar_navigator_get_current_directory (THUNAR_NAVIGATOR (columns_view)));
+      columns_view->updating = FALSE;
+    }
+
   /* reloading a folder which is gone changes the columns */
   for (guint n = 0; n < columns_view->columns->len; ++n)
     g_ptr_array_add (panes, g_object_ref (thunar_columns_view_get_pane (columns_view, n)));

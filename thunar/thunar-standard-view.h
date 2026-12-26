@@ -263,6 +263,9 @@ thunar_standard_view_get_action_entries (void);
 void
 thunar_standard_view_queue_redraw (ThunarStandardView *standard_view);
 void
+thunar_standard_view_apply_directory_specific_settings (ThunarStandardView *standard_view,
+                                                        ThunarFile         *directory);
+void
 thunar_standard_view_set_statusbar_text (ThunarStandardView *standard_view,
                                          const gchar        *text);
 ThunarFile *

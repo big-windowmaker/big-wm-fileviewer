@@ -22,6 +22,10 @@
 #define DIVIDER_WIDTH (4)
 #define MINIMUM_CELL_WIDTH (80)
 
+/* what scrolls below a drag: so close to the edge, a column in eight steps */
+#define SCROLL_EDGE (12)
+#define SCROLL_STEPS (8)
+
 
 
 static void
@@ -74,7 +78,7 @@ struct _ThunarColumnStrip
   /* empty cells after the last child */
   guint n_trailing;
 
-  /* cells on the screen, and how many there have to be at least */
+  /* cells laid out, and how many there have to be at least */
   guint n_cells;
   guint n_held;
 
@@ -502,4 +506,23 @@ thunar_column_strip_hold (ThunarColumnStrip *strip)
 {
   strip->shown_cell = -1;
   strip->n_held = strip->n_cells;
+}
+
+
+
+/* Scrolls one step if @pointer is at an edge, for a drag that rests there */
+void
+thunar_column_strip_scroll_at_edge (ThunarColumnStrip *strip,
+                                    GdkDevice         *pointer)
+{
+  GtkAdjustment *adjustment = gtk_scrollable_get_hadjustment (GTK_SCROLLABLE (strip));
+  gint           width = gtk_widget_get_allocated_width (GTK_WIDGET (strip));
+  gint           step = MAX (strip->cell_width / SCROLL_STEPS, 1);
+  gint           x;
+
+  gdk_window_get_device_position (gtk_widget_get_window (GTK_WIDGET (strip)), pointer, &x, NULL, NULL);
+  if (x >= 0 && x < SCROLL_EDGE)
+    gtk_adjustment_set_value (adjustment, gtk_adjustment_get_value (adjustment) - step);
+  else if (x < width && x >= width - SCROLL_EDGE)
+    gtk_adjustment_set_value (adjustment, gtk_adjustment_get_value (adjustment) + step);
 }

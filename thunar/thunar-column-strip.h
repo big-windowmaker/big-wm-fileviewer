@@ -49,6 +49,9 @@ thunar_column_strip_show_cell (ThunarColumnStrip *strip,
                                gint               nth);
 void
 thunar_column_strip_hold (ThunarColumnStrip *strip);
+void
+thunar_column_strip_scroll_at_edge (ThunarColumnStrip *strip,
+                                    GdkDevice         *pointer);
 
 G_END_DECLS;
 

@@ -342,10 +342,9 @@ thunar_icon_path_update (ThunarIconPath *icon_path)
 
   thunar_icon_path_update_active (icon_path);
 
-  /* the columns view moves the path together with the columns */
   if (thunar_window_is_opening_for_drag (gtk_widget_get_toplevel (GTK_WIDGET (icon_path))))
     thunar_column_strip_hold (icon_path->strip);
-  else
+  else /* with columns below, the path moves together with them */
     thunar_column_strip_show_cell (icon_path->strip, icon_path->columns_adjustment == NULL ? (gint) n_tiles - 1 : -1);
 }
 

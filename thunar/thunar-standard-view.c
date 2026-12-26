@@ -29,6 +29,7 @@
 #include "thunar/thunar-action-manager.h"
 #include "thunar/thunar-application.h"
 #include "thunar/thunar-column-pane.h"
+#include "thunar/thunar-column-strip.h"
 #include "thunar/thunar-context-menu-order-model.h"
 #include "thunar/thunar-details-view.h"
 #include "thunar/thunar-dialogs.h"
@@ -181,9 +182,6 @@ thunar_standard_view_set_zoom_level (ThunarView     *view,
                                      ThunarZoomLevel zoom_level);
 static void
 thunar_standard_view_reset_zoom_level (ThunarView *view);
-static void
-thunar_standard_view_apply_directory_specific_settings (ThunarStandardView *standard_view,
-                                                        ThunarFile         *directory);
 static void
 thunar_standard_view_set_directory_specific_settings (ThunarStandardView *standard_view,
                                                       gboolean            directory_specific_settings);
@@ -2345,7 +2343,7 @@ thunar_standard_view_reset_zoom_level (ThunarView *view)
 
 
 
-static void
+void
 thunar_standard_view_apply_directory_specific_settings (ThunarStandardView *standard_view,
                                                         ThunarFile         *directory)
 {
@@ -3315,14 +3313,14 @@ thunar_standard_view_new_files (ThunarStandardView *standard_view,
           /* select the files, unless they went to a folder that is not shown here */
           paths = thunar_tree_view_model_get_paths_for_files (standard_view->model, file_list);
           if (belongs_here || paths != NULL)
-            thunar_component_set_selected_files (THUNAR_COMPONENT (standard_view), file_list);
+            {
+              thunar_component_set_selected_files (THUNAR_COMPONENT (standard_view), file_list);
+              gtk_widget_grab_focus (gtk_bin_get_child (GTK_BIN (standard_view)));
+            }
           g_list_free_full (paths, (GDestroyNotify) gtk_tree_path_free);
 
           /* release the file list */
           g_list_free_full (file_list, g_object_unref);
-
-          /* grab the focus to the view widget */
-          gtk_widget_grab_focus (gtk_bin_get_child (GTK_BIN (standard_view)));
         }
       else if (belongs_here)
         {
@@ -4481,6 +4479,7 @@ thunar_standard_view_drag_scroll_timer (gpointer user_data)
 {
   ThunarStandardView *standard_view = THUNAR_STANDARD_VIEW (user_data);
   GtkAdjustment      *adjustment;
+  GtkWidget          *strip;
   GdkWindow          *window;
   GdkSeat            *seat;
   GdkDevice          *pointer;
@@ -4535,6 +4534,11 @@ thunar_standard_view_drag_scroll_timer (gpointer user_data)
           /* apply the new value */
           gtk_adjustment_set_value (adjustment, value);
         }
+
+      /* a column scrolls the row of columns */
+      strip = gtk_widget_get_ancestor (GTK_WIDGET (standard_view), THUNAR_TYPE_COLUMN_STRIP);
+      if (strip != NULL)
+        thunar_column_strip_scroll_at_edge (THUNAR_COLUMN_STRIP (strip), pointer);
     }
 
   return TRUE;
