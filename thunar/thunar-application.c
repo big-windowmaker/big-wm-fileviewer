@@ -42,7 +42,6 @@
 
 #include <stdlib.h>
 
-
 #ifdef HAVE_LIBCANBERRA
 #include <canberra.h>
 #endif

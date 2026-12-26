@@ -585,7 +585,7 @@ thunar_uca_model_item_free (gpointer data)
 
 
 
-/* gettext writes the languages of XML as "pt-BR", and people as "pt_BR" */
+/* gettext writes "pt-BR" in xml:lang, and a locale is named "pt_BR" */
 static gint
 match_language (const gchar *locale,
                 const gchar *language)
