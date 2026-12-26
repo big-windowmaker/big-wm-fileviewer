@@ -1150,9 +1150,12 @@ thunar_standard_view_setup_list_widget (ThunarStandardView *standard_view)
    */
   g_object_set (G_OBJECT (view), "model", standard_view->model, NULL);
 
-  /* apply the single-click settings to the view */
-  g_object_bind_property (G_OBJECT (standard_view->preferences), "misc-single-click", G_OBJECT (view), "single-click", G_BINDING_SYNC_CREATE);
-  g_object_bind_property (G_OBJECT (standard_view->preferences), "misc-single-click-timeout", G_OBJECT (view), "single-click-timeout", G_BINDING_SYNC_CREATE);
+  /* apply the single-click settings to the view; a column always opens folders with one click */
+  if (!THUNAR_IS_COLUMN_PANE (standard_view))
+    {
+      g_object_bind_property (G_OBJECT (standard_view->preferences), "misc-single-click", G_OBJECT (view), "single-click", G_BINDING_SYNC_CREATE);
+      g_object_bind_property (G_OBJECT (standard_view->preferences), "misc-single-click-timeout", G_OBJECT (view), "single-click-timeout", G_BINDING_SYNC_CREATE);
+    }
 
   /* setup support to navigate using a horizontal mouse wheel and the back and forward buttons */
   g_signal_connect (G_OBJECT (view), "scroll-event", G_CALLBACK (thunar_standard_view_scroll_event), standard_view);

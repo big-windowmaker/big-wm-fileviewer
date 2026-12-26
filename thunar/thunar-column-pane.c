@@ -27,7 +27,6 @@
 #include "thunar/thunar-window.h"
 
 #include <gdk/gdkkeysyms.h>
-#include <libxfce4ui/libxfce4ui.h>
 
 
 
@@ -96,6 +95,10 @@ thunar_column_pane_button_press_event (GtkTreeView      *tree_view,
                                        GdkEventButton   *event,
                                        ThunarColumnPane *pane);
 static gboolean
+thunar_column_pane_button_release_event (GtkTreeView      *tree_view,
+                                         GdkEventButton   *event,
+                                         ThunarColumnPane *pane);
+static gboolean
 thunar_column_pane_key_press_event (GtkTreeView      *tree_view,
                                     GdkEventKey      *event,
                                     ThunarColumnPane *pane);
@@ -107,6 +110,9 @@ struct _ThunarColumnPane
   ThunarStandardView __parent__;
 
   GtkTreeView *tree_view;
+
+  /* GtkTreeView may not change the selection */
+  gboolean frozen;
 
   /* why the folder could not be listed, shown in place of its files */
   gchar *message;
@@ -148,6 +154,37 @@ thunar_column_pane_class_init (ThunarColumnPaneClass *klass)
 
 
 static void
+thunar_column_pane_row_deleted (GtkTreeModel     *model,
+                                GtkTreePath      *path,
+                                ThunarColumnPane *pane)
+{
+  /* it would select the row after a deleted one, and that opens the folder */
+  pane->frozen = TRUE;
+}
+
+
+
+static void
+thunar_column_pane_thaw (ThunarColumnPane *pane)
+{
+  pane->frozen = FALSE;
+}
+
+
+
+static gboolean
+thunar_column_pane_can_select (GtkTreeSelection *selection,
+                               GtkTreeModel     *model,
+                               GtkTreePath      *path,
+                               gboolean          selected,
+                               gpointer          user_data)
+{
+  return !THUNAR_COLUMN_PANE (user_data)->frozen;
+}
+
+
+
+static void
 thunar_column_pane_init (ThunarColumnPane *pane)
 {
   ThunarStandardView *standard_view = THUNAR_STANDARD_VIEW (pane);
@@ -159,7 +196,7 @@ thunar_column_pane_init (ThunarColumnPane *pane)
   gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (pane), GTK_POLICY_NEVER, GTK_POLICY_ALWAYS);
   gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (pane), GTK_SHADOW_NONE);
 
-  tree_view = xfce_tree_view_new ();
+  tree_view = gtk_tree_view_new ();
   pane->tree_view = GTK_TREE_VIEW (tree_view);
   gtk_tree_view_set_headers_visible (pane->tree_view, FALSE);
   gtk_tree_view_set_show_expanders (pane->tree_view, FALSE);
@@ -167,6 +204,8 @@ thunar_column_pane_init (ThunarColumnPane *pane)
   gtk_tree_view_set_rubber_banding (pane->tree_view, TRUE);
   g_signal_connect (tree_view, "notify::model", G_CALLBACK (thunar_column_pane_notify_model), NULL);
   g_signal_connect (tree_view, "button-press-event", G_CALLBACK (thunar_column_pane_button_press_event), pane);
+  g_signal_connect (tree_view, "button-release-event", G_CALLBACK (thunar_column_pane_button_release_event), pane);
+  g_signal_connect_swapped (tree_view, "drag-begin", G_CALLBACK (thunar_column_pane_thaw), pane);
   g_signal_connect (tree_view, "key-press-event", G_CALLBACK (thunar_column_pane_key_press_event), pane);
   gtk_container_add (GTK_CONTAINER (pane), tree_view);
   gtk_widget_show (tree_view);
@@ -192,7 +231,12 @@ thunar_column_pane_init (ThunarColumnPane *pane)
   gtk_tree_view_append_column (pane->tree_view, column);
   gtk_tree_view_set_fixed_height_mode (pane->tree_view, TRUE);
 
+  /* the first handler runs before the one of the tree view, which gets the model later */
+  g_signal_connect (standard_view->model, "row-deleted", G_CALLBACK (thunar_column_pane_row_deleted), pane);
+  g_signal_connect_data (standard_view->model, "row-deleted", G_CALLBACK (thunar_column_pane_thaw), pane, NULL, G_CONNECT_AFTER | G_CONNECT_SWAPPED);
+
   selection = gtk_tree_view_get_selection (pane->tree_view);
+  gtk_tree_selection_set_select_function (selection, thunar_column_pane_can_select, pane, NULL);
   gtk_tree_selection_set_mode (selection, GTK_SELECTION_MULTIPLE);
   g_signal_connect_swapped (selection, "changed", G_CALLBACK (thunar_standard_view_selection_changed), pane);
 
@@ -456,6 +500,23 @@ thunar_column_pane_arrow_data_func (GtkTreeViewColumn *column,
 
 
 
+/* Replaces the selection in one step: emptying it first would show the folder
+ * of this column for a moment and add it to the history */
+static void
+thunar_column_pane_select_only (ThunarColumnPane *pane,
+                                GtkTreePath      *path)
+{
+  GtkTreeSelection *selection = gtk_tree_view_get_selection (pane->tree_view);
+
+  thunar_column_pane_block_selection (THUNAR_STANDARD_VIEW (pane));
+  gtk_tree_selection_unselect_all (selection);
+  gtk_tree_selection_select_path (selection, path);
+  thunar_column_pane_unblock_selection (THUNAR_STANDARD_VIEW (pane));
+  thunar_standard_view_selection_changed (THUNAR_STANDARD_VIEW (pane));
+}
+
+
+
 static gboolean
 thunar_column_pane_button_press_event (GtkTreeView      *tree_view,
                                        GdkEventButton   *event,
@@ -482,13 +543,7 @@ thunar_column_pane_button_press_event (GtkTreeView      *tree_view,
            && (event->button != 1 || !modified)
            && !gtk_tree_selection_path_is_selected (selection, path))
     {
-      /* replaces the selection in one step: emptying it first would show the
-       * folder of this column for a moment and add it to the history */
-      thunar_column_pane_block_selection (standard_view);
-      gtk_tree_selection_unselect_all (selection);
-      gtk_tree_selection_select_path (selection, path);
-      thunar_column_pane_unblock_selection (standard_view);
-      thunar_standard_view_selection_changed (standard_view);
+      thunar_column_pane_select_only (pane, path);
     }
 
   if (event->type == GDK_BUTTON_PRESS && event->button == 3)
@@ -509,6 +564,35 @@ thunar_column_pane_button_press_event (GtkTreeView      *tree_view,
       gtk_tree_path_free (path);
       return TRUE;
     }
+
+  /* several files are pressed to drag them: the tree view would keep only the
+   * pressed one. The release, or the drag that takes its place, ends this. */
+  pane->frozen = path != NULL && !modified && gtk_tree_selection_count_selected_rows (selection) > 1;
+
+  gtk_tree_path_free (path);
+  return FALSE;
+}
+
+
+
+/* A click that did not become a drag leaves one of several selected rows */
+static gboolean
+thunar_column_pane_button_release_event (GtkTreeView      *tree_view,
+                                         GdkEventButton   *event,
+                                         ThunarColumnPane *pane)
+{
+  GtkTreeSelection *selection = gtk_tree_view_get_selection (tree_view);
+  GtkTreePath      *path = NULL;
+
+  pane->frozen = FALSE;
+
+  if (event->button == 1 && event->window == gtk_tree_view_get_bin_window (tree_view)
+      && (event->state & gtk_accelerator_get_default_mod_mask ()) == 0
+      && !gtk_tree_view_is_rubber_banding_active (tree_view)
+      && gtk_tree_selection_count_selected_rows (selection) > 1
+      && gtk_tree_view_get_path_at_pos (tree_view, event->x, event->y, &path, NULL, NULL, NULL)
+      && gtk_tree_selection_path_is_selected (selection, path))
+    thunar_column_pane_select_only (pane, path);
 
   gtk_tree_path_free (path);
   return FALSE;
