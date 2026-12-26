@@ -90,7 +90,6 @@ enum
   PROP_LAST_TOOLBAR_ITEMS,
   PROP_MISC_DIRECTORY_SPECIFIC_SETTINGS,
   PROP_MISC_ALWAYS_SHOW_TABS,
-  PROP_MISC_VOLUME_MANAGEMENT,
   PROP_MISC_CASE_SENSITIVE,
   PROP_MISC_DATE_STYLE,
   PROP_MISC_DATE_CUSTOM_STYLE,
@@ -769,19 +768,6 @@ thunar_preferences_class_init (ThunarPreferencesClass *klass)
                         NULL,
                         NULL,
                         FALSE,
-                        G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
-
-  /**
-   * ThunarPreferences:misc-volume-management:
-   *
-   * Whether to enable volume management capabilities (requires HAL and the
-   * thunar-volman package).
-   **/
-  preferences_props[PROP_MISC_VOLUME_MANAGEMENT] =
-  g_param_spec_boolean ("misc-volume-management",
-                        "MiscVolumeManagement",
-                        NULL,
-                        TRUE,
                         G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
   /**

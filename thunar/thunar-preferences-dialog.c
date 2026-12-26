@@ -48,8 +48,6 @@ thunar_preferences_dialog_finalize (GObject *object);
 static void
 thunar_preferences_dialog_response (GtkDialog *dialog,
                                     gint       response);
-static void
-thunar_preferences_dialog_configure (ThunarPreferencesDialog *dialog);
 
 
 
@@ -1543,52 +1541,6 @@ thunar_preferences_dialog_init (ThunarPreferencesDialog *dialog)
 
   g_signal_connect (G_OBJECT (combo), "changed", G_CALLBACK (on_execute_shell_scripts_changed), image);
 
-  frame = g_object_new (GTK_TYPE_FRAME, "border-width", 0, "shadow-type", GTK_SHADOW_NONE, NULL);
-  gtk_box_pack_start (GTK_BOX (vbox), frame, FALSE, TRUE, 0);
-  gtk_widget_show (frame);
-
-  label = gtk_label_new (_("Volume Management"));
-  gtk_label_set_attributes (GTK_LABEL (label), thunar_pango_attr_list_bold ());
-  gtk_frame_set_label_widget (GTK_FRAME (frame), label);
-  gtk_widget_show (label);
-
-  /* new grid */
-  row = 0;
-
-  grid = gtk_grid_new ();
-  gtk_grid_set_column_spacing (GTK_GRID (grid), 12);
-  gtk_grid_set_row_spacing (GTK_GRID (grid), 6);
-  gtk_widget_set_margin_top (GTK_WIDGET (grid), 6);
-  gtk_widget_set_margin_start (GTK_WIDGET (grid), 12);
-  gtk_container_add (GTK_CONTAINER (frame), grid);
-  gtk_widget_show (grid);
-
-  /* add check button to enable/disable auto mounting */
-  button = gtk_check_button_new_with_mnemonic (_("Enable _volume management"));
-  g_object_bind_property (G_OBJECT (dialog->preferences),
-                          "misc-volume-management",
-                          G_OBJECT (button),
-                          "active",
-                          G_BINDING_BIDIRECTIONAL | G_BINDING_SYNC_CREATE);
-  gtk_widget_set_hexpand (button, TRUE);
-  gtk_grid_attach (GTK_GRID (grid), button, 0, row, 1, 1);
-  gtk_widget_show (button);
-
-  /* next row */
-  row++;
-
-  label = gtk_label_new (NULL);
-  gtk_label_set_xalign (GTK_LABEL (label), 0.0f);
-  g_object_bind_property (G_OBJECT (button), "active",
-                          G_OBJECT (label), "sensitive",
-                          G_BINDING_SYNC_CREATE);
-  g_signal_connect_swapped (G_OBJECT (label), "activate-link", G_CALLBACK (thunar_preferences_dialog_configure), dialog);
-  gtk_label_set_markup (GTK_LABEL (label), _("<a href=\"volman-config:\">Configure</a> the management of removable drives,\n"
-                                             "devices and media."));
-  gtk_widget_set_hexpand (label, TRUE);
-  gtk_grid_attach (GTK_GRID (grid), label, 0, row, 1, 1);
-  gtk_widget_show (label);
-
   /* check the most important gvfs-backends, and inform if they are missing */
   if (!thunar_g_vfs_is_uri_scheme_supported ("trash") || !thunar_g_vfs_is_uri_scheme_supported ("computer") || /* support for removable media */
       !thunar_g_vfs_is_uri_scheme_supported ("sftp"))
@@ -1683,37 +1635,4 @@ thunar_preferences_dialog_response (GtkDialog *dialog,
       /* close the preferences dialog */
       gtk_widget_destroy (GTK_WIDGET (dialog));
     }
-}
-
-
-
-static void
-thunar_preferences_dialog_configure (ThunarPreferencesDialog *dialog)
-{
-  GError    *err = NULL;
-  gchar     *argv[3];
-  GdkScreen *screen;
-  char      *display = NULL;
-
-  _thunar_return_if_fail (THUNAR_IS_PREFERENCES_DIALOG (dialog));
-
-  /* prepare the argument vector */
-  argv[0] = (gchar *) "thunar-volman";
-  argv[1] = (gchar *) "--configure";
-  argv[2] = NULL;
-
-  screen = gtk_widget_get_screen (GTK_WIDGET (dialog));
-
-  if (screen != NULL)
-    display = g_strdup (gdk_display_get_name (gdk_screen_get_display (screen)));
-
-  /* invoke the configuration interface of thunar-volman */
-  if (!g_spawn_async (NULL, argv, NULL, G_SPAWN_SEARCH_PATH, thunar_setup_display_cb, display, NULL, &err))
-    {
-      /* tell the user that we failed to come up with the thunar-volman configuration dialog */
-      thunar_dialogs_show_error (dialog, err, _("Failed to display the volume management settings"));
-      g_error_free (err);
-    }
-
-  g_free (display);
 }

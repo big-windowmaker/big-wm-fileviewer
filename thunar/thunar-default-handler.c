@@ -20,6 +20,7 @@
 
 #include "thunar/thunar-default-handler.h"
 
+#include <errno.h>
 #include <glib/gstdio.h>
 
 #define GROUP "Default Applications"
