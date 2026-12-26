@@ -809,6 +809,40 @@ def test_hard_names_are_copied_trashed_and_restored(viewer, tree):
     wait_for(lambda: contents(target) == before, "the files restored")
 
 
+@pytest.mark.parametrize("operation, answer", [("copy", "Skip"), ("cut", "Close")])
+def test_a_file_that_is_gone_is_named_when_pasted(viewer, tree, operation, answer):
+    folder = tree / "Projetos/BigWM/Vazia"
+    viewer.start(folder)
+    # The viewer forgets its own files when they go: this list is from elsewhere.
+    subprocess.run(
+        (["wl-copy"] if WAYLAND else ["xclip", "-selection", "clipboard"])
+        + ["-t", "x-special/gnome-copied-files"],
+        input=f"{operation}\n{(tree / 'Sumiu.txt').as_uri()}".encode(),
+        env=viewer.environment,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        check=True,
+        timeout=10,
+    )
+    viewer.key("ctrl+v")
+    button = viewer.find(Role.PUSH_BUTTON, answer)
+    assert any("Sumiu.txt" in label.get_name() for label in viewer.find_all(Role.LABEL))
+    viewer.press(button)
+    assert os.listdir(folder) == []
+
+
+def test_a_window_opens_while_undo_shows_a_message(viewer, tree):
+    viewer.start(tree)
+    viewer.key("ctrl+z")
+    close = viewer.find(Role.PUSH_BUTTON, "Close")
+    before = len(viewer.frames())
+    subprocess.run(
+        [PROGRAM, tree / "Projetos"], env=viewer.environment, check=True, timeout=10
+    )
+    wait_for(lambda: len(viewer.frames()) == before + 1, "the second window")
+    viewer.press(close)
+
+
 def test_a_collision_asks_before_replacing(viewer, tree):
     folder = tree / "Projetos/BigWM"
     (folder / "Vazia/clip.ppm").write_bytes(b"mine")
