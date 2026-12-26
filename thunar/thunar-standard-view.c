@@ -1058,10 +1058,12 @@ thunar_standard_view_init (ThunarStandardView *standard_view)
   /* grab a reference on the preferences */
   standard_view->preferences = thunar_preferences_get ();
 
-  /* initialize the scrolled window */
+  /* the scroller stands to the left of the files, and always, so that the
+   * width of the names does not depend on how many there are */
   gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (standard_view),
                                   GTK_POLICY_AUTOMATIC,
-                                  GTK_POLICY_AUTOMATIC);
+                                  GTK_POLICY_ALWAYS);
+  gtk_scrolled_window_set_placement (GTK_SCROLLED_WINDOW (standard_view), GTK_CORNER_TOP_RIGHT);
   gtk_scrolled_window_set_hadjustment (GTK_SCROLLED_WINDOW (standard_view), NULL);
   gtk_scrolled_window_set_vadjustment (GTK_SCROLLED_WINDOW (standard_view), NULL);
   gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (standard_view), GTK_SHADOW_IN);
@@ -1210,6 +1212,9 @@ thunar_standard_view_constructor (GType                  type,
 
   /* cast to standard_view for convenience */
   standard_view = THUNAR_STANDARD_VIEW (object);
+
+  g_signal_connect_object (gtk_scrolled_window_get_vadjustment (GTK_SCROLLED_WINDOW (standard_view)), "changed", G_CALLBACK (thunar_gtk_range_update_sensitive),
+                           gtk_scrolled_window_get_vscrollbar (GTK_SCROLLED_WINDOW (standard_view)), G_CONNECT_SWAPPED);
 
   if (!thunar_standard_view_is_composed (standard_view))
     thunar_standard_view_setup_list_widget (standard_view);

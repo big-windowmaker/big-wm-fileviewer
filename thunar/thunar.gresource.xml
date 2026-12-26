@@ -3,5 +3,14 @@
   <gresource prefix="/org/xfce/thunar">
     <file compressed="true" alias="thumbnail-frame.png">thunar-thumbnail-frame.png</file>
     <file compressed="true" alias="uca-editor.ui">thunar-uca-editor.ui</file>
+    <file compressed="true" alias="style/dark.css">style/dark.css</file>
+    <file compressed="true" alias="style/file-viewer.css">style/file-viewer.css</file>
+    <file compressed="true" alias="style/light.css">style/light.css</file>
+    <file compressed="true" alias="icons/16x16/actions/fileviewer-down-symbolic.svg">style/icons/fileviewer-down-symbolic.svg</file>
+    <file compressed="true" alias="icons/16x16/actions/fileviewer-folder-symbolic.svg">style/icons/fileviewer-folder-symbolic.svg</file>
+    <file compressed="true" alias="icons/16x16/actions/fileviewer-left-symbolic.svg">style/icons/fileviewer-left-symbolic.svg</file>
+    <file compressed="true" alias="icons/16x16/actions/fileviewer-right-symbolic.svg">style/icons/fileviewer-right-symbolic.svg</file>
+    <file compressed="true" alias="icons/16x16/actions/fileviewer-up-symbolic.svg">style/icons/fileviewer-up-symbolic.svg</file>
+    <file compressed="true" alias="icons/48x48/actions/fileviewer-multiple.svg">style/icons/fileviewer-multiple.svg</file>
   </gresource>
 </gresources>

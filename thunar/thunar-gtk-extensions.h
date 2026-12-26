@@ -76,6 +76,9 @@ thunar_gtk_style_context_is_css_attribute_defined (GtkCssProvider  *provider,
                                                    GtkStateFlags    state,
                                                    const gchar     *attribute_name);
 
+void
+thunar_gtk_range_update_sensitive (GtkRange *scroller);
+
 G_END_DECLS;
 
 #endif /* !__THUNAR_GTK_EXTENSIONS_H__ */

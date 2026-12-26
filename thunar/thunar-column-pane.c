@@ -156,10 +156,8 @@ thunar_column_pane_init (ThunarColumnPane *pane)
   GtkTreeSelection   *selection;
   GtkWidget          *tree_view;
 
-  /* the scroller stands to the left of the list, and always, so that the
-   * width of the names does not depend on the number of files */
-  gtk_scrolled_window_set_placement (GTK_SCROLLED_WINDOW (pane), GTK_CORNER_TOP_RIGHT);
   gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (pane), GTK_POLICY_NEVER, GTK_POLICY_ALWAYS);
+  gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (pane), GTK_SHADOW_NONE);
 
   tree_view = xfce_tree_view_new ();
   pane->tree_view = GTK_TREE_VIEW (tree_view);
@@ -187,7 +185,7 @@ thunar_column_pane_init (ThunarColumnPane *pane)
   gtk_tree_view_column_set_attributes (column, standard_view->name_renderer, "text", THUNAR_COLUMN_NAME, NULL);
 
   arrow_renderer = gtk_cell_renderer_pixbuf_new ();
-  g_object_set (arrow_renderer, "icon-name", "pan-end-symbolic", NULL);
+  g_object_set (arrow_renderer, "icon-name", "fileviewer-folder-symbolic", NULL);
   gtk_tree_view_column_pack_end (column, arrow_renderer, FALSE);
   gtk_tree_view_column_set_cell_data_func (column, arrow_renderer, thunar_column_pane_arrow_data_func, NULL, NULL);
 

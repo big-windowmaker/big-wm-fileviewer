@@ -1,0 +1,14 @@
+@import url("file-viewer.css");
+
+/* the grays of the NeXTSTEP File Viewer */
+@define-color fv_body #aaaaaa;
+@define-color fv_text #000000;
+@define-color fv_dim_text #3c3c3c;
+@define-color fv_trough #808080;
+@define-color fv_shine #ffffff;
+@define-color fv_shade #555555;
+@define-color fv_line #000000;
+@define-color fv_selection #ffffff;
+@define-color fv_selection_text #000000;
+@define-color fv_header #555555;
+@define-color fv_header_text #ffffff;

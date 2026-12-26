@@ -301,6 +301,7 @@ thunar_location_button_init (ThunarLocationButton *button)
   gtk_box_pack_start (GTK_BOX (button->box), button->bold_label, TRUE, TRUE, 0);
   gtk_label_set_attributes (GTK_LABEL (button->bold_label), thunar_pango_attr_list_bold ());
   /* but don't show it, as it is only a fake to retrieve the bold size */
+  gtk_widget_set_no_show_all (button->bold_label, TRUE);
 
   /* add widget to css class which matches all buttons in the path-bar */
   /* keep as well the old name 'path-bar-button'. It might be used by themes */
@@ -1147,6 +1148,7 @@ thunar_location_button_set_icon_size (ThunarLocationButton *location_button,
     }
 
   location_button->icon_size = icon_size;
+  gtk_widget_set_size_request (location_button->image, icon_size, icon_size);
   if (location_button->file != NULL)
     thunar_location_button_update_tile (location_button);
 }

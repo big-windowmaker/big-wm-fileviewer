@@ -5,6 +5,8 @@ thunar_sources = [
   'thunar-abstract-icon-view.h',
   'thunar-action-manager.c',
   'thunar-action-manager.h',
+  'thunar-appearance.c',
+  'thunar-appearance.h',
   'thunar-application.c',
   'thunar-application.h',
   'thunar-browser.c',

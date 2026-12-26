@@ -46,7 +46,7 @@ thunar_column_strip_set_trailing (ThunarColumnStrip *strip,
                                   guint              n_cells);
 void
 thunar_column_strip_show_cell (ThunarColumnStrip *strip,
-                               guint              nth);
+                               gint               nth);
 
 G_END_DECLS;
 

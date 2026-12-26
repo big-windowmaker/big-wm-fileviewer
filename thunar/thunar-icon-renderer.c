@@ -49,6 +49,7 @@ enum
 
 #define THUNAR_ICON_RENDERER_CHECKBOX_ICON_SIZE 24
 #define THUNAR_ICON_RENDERER_CHECKBOX_SPACING 4
+#define SELECTION_MARGIN 6
 
 
 
@@ -521,28 +522,24 @@ thunar_icon_renderer_color_insensitive (cairo_t   *cr,
 
 
 
+/* A selected file is lit from behind, and its icon keeps its colors */
 static void
-thunar_icon_renderer_color_selected (cairo_t   *cr,
-                                     GtkWidget *widget)
+thunar_icon_renderer_draw_selection (cairo_t            *cr,
+                                     GtkWidget          *widget,
+                                     const GdkRectangle *cell_area,
+                                     gint                icon_size)
 {
-  cairo_pattern_t *source;
-  GtkStateFlags    state;
-  GdkRGBA         *color;
   GtkStyleContext *context = gtk_widget_get_style_context (widget);
+  gint             size = icon_size + 2 * SELECTION_MARGIN;
+  gint             width = MIN (size, cell_area->width);
+  gint             height = MIN (size, cell_area->height);
 
-  cairo_save (cr);
-
-  source = cairo_pattern_reference (cairo_get_source (cr));
-  state = gtk_widget_has_focus (widget) ? GTK_STATE_FLAG_SELECTED : GTK_STATE_FLAG_ACTIVE;
-  gtk_style_context_get (context, state, GTK_STYLE_PROPERTY_BACKGROUND_COLOR, &color, NULL);
-  gdk_cairo_set_source_rgba (cr, color);
-  gdk_rgba_free (color);
-  cairo_set_operator (cr, CAIRO_OPERATOR_MULTIPLY);
-
-  cairo_mask (cr, source);
-
-  cairo_pattern_destroy (source);
-  cairo_restore (cr);
+  gtk_style_context_save (context);
+  gtk_style_context_add_class (context, "selected-icon");
+  gtk_render_background (context, cr,
+                         cell_area->x + (cell_area->width - width) / 2,
+                         cell_area->y + (cell_area->height - height) / 2, width, height);
+  gtk_style_context_restore (context);
 }
 
 
@@ -814,6 +811,9 @@ thunar_icon_renderer_render (GtkCellRenderer     *renderer,
         }
       g_object_unref (G_OBJECT (clipboard));
 
+      if (color_selected)
+        thunar_icon_renderer_draw_selection (cr, widget, cell_area, icon_renderer->size);
+
       /* render the invalid parts of the icon */
       thunar_gdk_cairo_set_source_pixbuf (cr, icon, icon_area.x, icon_area.y, scale_factor);
       cairo_paint_with_alpha (cr, alpha);
@@ -825,10 +825,6 @@ thunar_icon_renderer_render (GtkCellRenderer     *renderer,
       /* paint the lighten mask */
       if (color_lighten)
         thunar_icon_renderer_color_lighten (cr, widget);
-
-      /* paint the selected mask */
-      if (color_selected)
-        thunar_icon_renderer_color_selected (cr, widget);
     }
 
   /* release the file's icon */
@@ -915,10 +911,6 @@ thunar_icon_renderer_render (GtkCellRenderer     *renderer,
                   /* paint the lighten mask */
                   if (color_lighten)
                     thunar_icon_renderer_color_lighten (cr, widget);
-
-                  /* paint the selected mask */
-                  if (color_selected)
-                    thunar_icon_renderer_color_selected (cr, widget);
                 }
 
               /* release the emblem */

@@ -107,6 +107,10 @@ thunar_icon_path_init (ThunarIconPath *icon_path)
 
   icon_path->tiles = g_ptr_array_new ();
 
+  gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (icon_path), GTK_POLICY_ALWAYS, GTK_POLICY_NEVER);
+  gtk_scrolled_window_set_overlay_scrolling (GTK_SCROLLED_WINDOW (icon_path), FALSE);
+  gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (icon_path), GTK_SHADOW_IN);
+
   icon_path->action_mgr = g_object_new (THUNAR_TYPE_ACTION_MANAGER, "widget", GTK_WIDGET (icon_path), NULL);
   g_signal_connect_swapped (icon_path->action_mgr, "change-directory", G_CALLBACK (thunar_icon_path_change_directory), icon_path);
   g_signal_connect_swapped (icon_path->action_mgr, "open-new-tab", G_CALLBACK (thunar_icon_path_open_new_tab), icon_path);
@@ -118,7 +122,7 @@ thunar_icon_path_init (ThunarIconPath *icon_path)
 
   /* the columns can be known to scroll further than the path until both have
    * their new size */
-  g_signal_connect_object (gtk_scrolled_window_get_hadjustment (GTK_SCROLLED_WINDOW (icon_path)), "changed",
+  g_signal_connect_object (gtk_scrollable_get_hadjustment (GTK_SCROLLABLE (icon_path->strip)), "changed",
                            G_CALLBACK (thunar_icon_path_follow_columns), icon_path, G_CONNECT_SWAPPED);
 
   atk_object_set_name (gtk_widget_get_accessible (GTK_WIDGET (icon_path)), _("Path"));
@@ -145,7 +149,7 @@ static void
 thunar_icon_path_follow_columns (ThunarIconPath *icon_path)
 {
   if (icon_path->columns_adjustment != NULL)
-    gtk_adjustment_set_value (gtk_scrolled_window_get_hadjustment (GTK_SCROLLED_WINDOW (icon_path)),
+    gtk_adjustment_set_value (gtk_scrollable_get_hadjustment (GTK_SCROLLABLE (icon_path->strip)),
                               gtk_adjustment_get_value (icon_path->columns_adjustment));
 }
 
@@ -253,7 +257,7 @@ thunar_icon_path_append_tile (ThunarIconPath *icon_path)
 {
   GtkWidget *tile = thunar_location_button_new ();
   GtkWidget *cell = gtk_overlay_new ();
-  GtkWidget *arrow = gtk_image_new_from_icon_name ("pan-end-symbolic", GTK_ICON_SIZE_MENU);
+  GtkWidget *arrow = gtk_image_new_from_icon_name ("fileviewer-folder-symbolic", GTK_ICON_SIZE_MENU);
 
   thunar_location_button_set_icon_size (THUNAR_LOCATION_BUTTON (tile), ICON_SIZE);
   gtk_widget_set_halign (tile, GTK_ALIGN_CENTER);
@@ -319,7 +323,7 @@ thunar_icon_path_update (ThunarIconPath *icon_path)
       guint            n_files = g_list_length (selection);
       g_autofree gchar *text = g_strdup_printf (ngettext ("%u item", "%u items", n_files), n_files);
 
-      thunar_location_button_set_placeholder (g_ptr_array_index (icon_path->tiles, chain->len), "edit-copy", text);
+      thunar_location_button_set_placeholder (g_ptr_array_index (icon_path->tiles, chain->len), "fileviewer-multiple", text);
     }
 
   thunar_icon_path_update_active (icon_path);
@@ -351,9 +355,12 @@ void
 thunar_icon_path_set_view (ThunarIconPath     *icon_path,
                            ThunarStandardView *view)
 {
+  GtkRange *scroller = GTK_RANGE (gtk_scrolled_window_get_hscrollbar (GTK_SCROLLED_WINDOW (icon_path)));
+
   if (icon_path->view == view)
     return;
 
+  g_signal_handlers_disconnect_by_func (gtk_range_get_adjustment (scroller), thunar_gtk_range_update_sensitive, scroller);
   if (icon_path->columns_adjustment != NULL)
     {
       g_signal_handlers_disconnect_by_data (icon_path->columns_adjustment, icon_path);
@@ -371,15 +378,19 @@ thunar_icon_path_set_view (ThunarIconPath     *icon_path,
 
   if (THUNAR_IS_COLUMNS_VIEW (view))
     {
-      /* the scroller of the columns view, right below, moves both */
-      gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (icon_path), GTK_POLICY_EXTERNAL, GTK_POLICY_NEVER);
+      /* the scroller moves the columns, which the path follows */
       icon_path->columns_adjustment = g_object_ref (gtk_scrolled_window_get_hadjustment (GTK_SCROLLED_WINDOW (view)));
+      gtk_range_set_adjustment (scroller, icon_path->columns_adjustment);
+      thunar_column_strip_show_cell (icon_path->strip, -1);
       g_signal_connect_swapped (icon_path->columns_adjustment, "value-changed", G_CALLBACK (thunar_icon_path_follow_columns), icon_path);
     }
   else
     {
-      gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (icon_path), GTK_POLICY_ALWAYS, GTK_POLICY_NEVER);
+      gtk_range_set_adjustment (scroller, gtk_scrollable_get_hadjustment (GTK_SCROLLABLE (icon_path->strip)));
     }
+
+  g_signal_connect_object (gtk_range_get_adjustment (scroller), "changed", G_CALLBACK (thunar_gtk_range_update_sensitive), scroller, G_CONNECT_SWAPPED);
+  thunar_gtk_range_update_sensitive (scroller);
 
   thunar_icon_path_update (icon_path);
 }

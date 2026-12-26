@@ -50,6 +50,7 @@
 #include <canberra.h>
 #endif
 
+#include "thunar/thunar-appearance.h"
 #include "thunar/thunar-application.h"
 #include "thunar/thunar-browser.h"
 #include "thunar/thunar-dbus-service.h"
@@ -392,6 +393,7 @@ thunar_application_startup (GApplication *gapp)
   application->accel_map = NULL;
 
   thunar_application_load_css ();
+  thunar_appearance_init ();
 
   /* internal plugins */
   thunar_uca_plugin_init ();

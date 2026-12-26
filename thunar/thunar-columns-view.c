@@ -286,10 +286,8 @@ thunar_columns_view_init (ThunarColumnsView *columns_view)
 
   columns_view->columns = g_ptr_array_new_with_free_func (thunar_columns_view_column_free);
 
-  /* the scroller stands between the icon path and the columns */
-  gtk_scrolled_window_set_placement (GTK_SCROLLED_WINDOW (columns_view), GTK_CORNER_BOTTOM_LEFT);
-  gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (columns_view), GTK_POLICY_ALWAYS, GTK_POLICY_NEVER);
-  gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (columns_view), GTK_SHADOW_NONE);
+  /* the icon path above has the scroller */
+  gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (columns_view), GTK_POLICY_EXTERNAL, GTK_POLICY_NEVER);
 
   strip = thunar_column_strip_new ();
   columns_view->strip = THUNAR_COLUMN_STRIP (strip);

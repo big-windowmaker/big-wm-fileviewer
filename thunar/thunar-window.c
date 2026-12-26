@@ -75,6 +75,9 @@
 
 #define DEFAULT_LOCATION_BAR_MARGIN 5
 
+/* the space around the shelf, the icon path and the view */
+#define AREA_MARGIN 8
+
 
 
 /* Property identifiers */
@@ -1122,6 +1125,7 @@ thunar_window_init (ThunarWindow *window)
     }
 
   window->shelf = thunar_shelf_new ();
+  g_object_set (window->shelf, "margin-start", AREA_MARGIN, "margin-end", AREA_MARGIN, NULL);
   gtk_grid_attach (GTK_GRID (window->grid), window->shelf, 0, 3, 1, 1);
   gtk_widget_show (window->shelf);
 
@@ -3162,7 +3166,7 @@ thunar_window_notebook_insert_page (ThunarWindow *window,
 
   /* Create tab content - always use paned container */
   tab_content_paned = gtk_paned_new (GTK_ORIENTATION_VERTICAL);
-  view_box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
+  view_box = gtk_box_new (GTK_ORIENTATION_VERTICAL, AREA_MARGIN);
   gtk_paned_pack1 (GTK_PANED (tab_content_paned), view_box, TRUE, TRUE);
 
   icon_path = thunar_icon_path_new ();
@@ -3170,6 +3174,7 @@ thunar_window_notebook_insert_page (ThunarWindow *window,
   g_object_set_data (G_OBJECT (tab_content_paned), "icon-path", icon_path);
   gtk_box_pack_start (GTK_BOX (view_box), icon_path, FALSE, FALSE, 0);
   gtk_box_pack_start (GTK_BOX (view_box), view, TRUE, TRUE, 0);
+  g_object_set (view_box, "margin-start", AREA_MARGIN, "margin-end", AREA_MARGIN, "margin-bottom", AREA_MARGIN, NULL);
 
 #ifdef HAVE_VTE
   /* With VTE: Add terminal widget */
