@@ -92,7 +92,7 @@ def test_a_remote_favorite_is_mounted_when_it_opens(viewer, server):
     go_to(viewer, address)
     wait_for(lambda: viewer.columns()[-1][0] == "Casa", "the remote folder")
     viewer.drag(viewer.file("Casa", "Projetos"), viewer.cell(1))
-    mount(viewer, "-u", address)
+    assert mount(viewer, "-u", address).returncode == 0
     viewer.restart()
     viewer.click(viewer.tile("Projetos", "Shelf"))
     wait_for(lambda: viewer.columns()[-1][0] == "Projetos", "the favorite")
