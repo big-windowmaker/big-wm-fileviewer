@@ -32,7 +32,7 @@ def arrange(viewer, choice):
         time.sleep(0.4)
 
 
-def setting(name, value):
+def setting(name, value, kind="bool"):
     subprocess.run(
         [
             "xfconf-query",
@@ -42,9 +42,9 @@ def setting(name, value):
             f"/{name}",
             "-n",
             "-t",
-            "bool",
+            kind,
             "-s",
-            value,
+            str(value),
         ],
         check=True,
     )
@@ -256,6 +256,24 @@ def test_each_folder_keeps_its_own_order(viewer, tree):
     assert viewer.path()[-1] == "BigWM"
 
 
+def test_cleared_settings_of_a_folder_can_be_set_again(viewer, tree):
+    setting("misc-directory-specific-settings", "true")
+    viewer.start(tree / "Projetos/BigWM/Ícones")
+    height = viewer.box(viewer.file("Ícones", "dock.ppm"))[3]
+    for _ in range(2):
+        arrange(viewer, "Descending")
+        wait_for(lambda: names(viewer, "Ícones")[0] == "menu.ppm", "the new order")
+        viewer.key("ctrl+plus", "ctrl+plus")
+        wait_for(
+            lambda: viewer.box(viewer.file("Ícones", "dock.ppm"))[3] > height,
+            "larger rows",
+        )
+        viewer.click(viewer.find(Role.MENU, "View"))
+        viewer.click(viewer.find(Role.MENU_ITEM, "Clear Saved Folder View Settings"))
+        wait_for(lambda: names(viewer, "Ícones")[0] == "clip.ppm", "the usual order")
+        assert viewer.box(viewer.file("Ícones", "dock.ppm"))[3] == height
+
+
 def test_zoom_changes_all_the_columns(viewer, tree):
     viewer.start(tree / "Projetos/BigWM")
 
@@ -454,7 +472,7 @@ def test_a_shelf_that_cannot_be_read_is_not_replaced(viewer, tree):
     viewer.stop()
     saved = SHELF.read_text()
     SHELF.chmod(0)
-    viewer.start(tree / "Projetos")
+    viewer.start(tree / "Projetos", message=True)
     viewer.key("ctrl+shift+d")
     wait_for(lambda: viewer.shelf() == ["Projetos"], "a favorite for this time")
     viewer.stop()
@@ -505,6 +523,39 @@ def test_columns_stay_below_a_drag_that_opens_a_folder(viewer, tree):
         viewer.file("Ícones", "dock.ppm"), viewer.file("BigWM", "Vazia"), hover=2
     )
     wait_for((tree / "Projetos/BigWM/Vazia/dock.ppm").is_file, "the file moved")
+
+
+def test_a_drag_at_the_edge_scrolls_to_the_folder_it_opened(viewer, tree):
+    inner = tree / "Projetos/BigWM/Vazia/Dentro"
+    (inner / "Fundo").mkdir(parents=True)
+    setting("last-columns-view-column-width", 400, "int")  # few columns fit
+    viewer.start(tree / "Projetos/BigWM", size=(1200, 600))
+
+    def edge():
+        x, y, width, height = viewer.box(
+            viewer.find(name="Vazia", role=Role.TREE_TABLE)
+        )
+        return x + width - 4, y + height // 2
+
+    viewer.drag(
+        viewer.file("BigWM", "LEIAME.txt"),
+        lambda: viewer.file("Dentro", "Fundo"),
+        hover=2,
+        through=[
+            viewer.file("BigWM", "Vazia"),
+            lambda: viewer.file("Vazia", "Dentro"),
+            edge,
+        ],
+    )
+    wait_for((inner / "Fundo/LEIAME.txt").is_file, "the file moved")
+
+
+def test_a_drop_on_an_open_folder_leaves_the_columns(viewer, tree):
+    viewer.start(tree / "Projetos/BigWM/Ícones")
+    viewer.drag(viewer.file("Ícones", "dock.ppm"), viewer.file("Projetos", "BigWM"))
+    wait_for((tree / "Projetos/BigWM/dock.ppm").is_file, "the file moved")
+    time.sleep(0.5)
+    assert viewer.path()[-1] == "Ícones"
 
 
 def test_path_stays_below_a_drag_that_opens_a_folder(viewer, tree):

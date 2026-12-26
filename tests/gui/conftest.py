@@ -67,7 +67,8 @@ class Viewer:
 
     # process
 
-    def start(self, *arguments, size=(900, 560)):
+    def start(self, *arguments, size=(900, 560), message=False):
+        """Opens a window, and first closes the message that comes with it, if any."""
         with self.log.open("a") as log:
             self.process = subprocess.Popen(
                 [PROGRAM, *arguments],
@@ -77,6 +78,9 @@ class Viewer:
                 stderr=log,
             )
         wait_for(self.frames, "the window", 30)
+        if message:
+            self.find(Role.PUSH_BUTTON, "Close").do_action(0)
+            wait_for(lambda: len(self.frames()) == 1, "the message closed")
         if WAYLAND:
             # a client only knows positions inside its window: fill the screen with it
             _, _, width, height = self.box(self.frames()[0])
@@ -313,23 +317,43 @@ class Viewer:
         time.sleep(0.15)
         return True
 
-    def drag(self, source, target, modifier=None, cancel=False, hover=0.3, button=1):
-        x, y = source if isinstance(source, tuple) else self.center(source)
-        to_x, to_y = target if isinstance(target, tuple) else self.center(target)
+    def point(self, place):
+        if callable(place):
+            place = place()
+        return place if isinstance(place, tuple) else self.center(place)
+
+    def drag(
+        self,
+        source,
+        target,
+        modifier=None,
+        cancel=False,
+        hover=0.3,
+        button=1,
+        through=(),
+    ):
+        """Drags to a place: a widget, a point or a function that finds one once
+        the pointer has rested at each place it goes through."""
+        x, y = self.point(source)
         xdotool("mousemove", x, y)
         time.sleep(0.15)
         xdotool("mousedown", button)
         time.sleep(0.15)
         if modifier:
             xdotool("keydown", modifier)
-        for step in range(1, 11):
-            xdotool(
-                "mousemove", x + (to_x - x) * step // 10, y + (to_y - y) * step // 10
-            )
-            time.sleep(0.03)
-        self.frames()  # answers once the program has seen the drag begin
-        time.sleep(hover)
-        self.frames()
+        for place in (*through, target):
+            to_x, to_y = self.point(place)
+            for step in range(1, 11):
+                xdotool(
+                    "mousemove",
+                    x + (to_x - x) * step // 10,
+                    y + (to_y - y) * step // 10,
+                )
+                time.sleep(0.03)
+            self.frames()  # answers once the program has seen the drag begin
+            time.sleep(hover)
+            self.frames()
+            x, y = to_x, to_y
         if cancel:
             xdotool("key", "Escape")
             time.sleep(0.1)
