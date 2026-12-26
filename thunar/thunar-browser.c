@@ -19,11 +19,13 @@
  */
 
 #include "thunar/thunar-browser.h"
+
 #include "thunar/thunar-file.h"
 #include "thunar/thunar-gtk-extensions.h"
 #include "thunar/thunar-private.h"
 #include "thunar/thunar-util.h"
 
+#include <errno.h>
 #include <glib-object.h>
 #include <libxfce4util/libxfce4util.h>
 
@@ -245,20 +247,21 @@ thunar_browser_poke_mountable_finish (GObject      *object,
         }
     }
 
+  /* the volume may have left again */
+  if (error == NULL && !thunar_file_reload (poke_data->file))
+    error = g_error_new_literal (G_IO_ERROR, G_IO_ERROR_NOT_FOUND, g_strerror (ENOENT));
+
   if (error == NULL)
     {
-      if (thunar_file_reload (poke_data->file))
-        {
-          location = thunar_file_get_target_location (poke_data->file);
+      location = thunar_file_get_target_location (poke_data->file);
 
-          /* resolve the ThunarFile for the target location asynchronously
-           * and defer cleaning up the poke data until that has finished */
-          thunar_file_get_async (location, NULL,
-                                 thunar_browser_poke_mountable_file_finish,
-                                 poke_data);
+      /* resolve the ThunarFile for the target location asynchronously
+       * and defer cleaning up the poke data until that has finished */
+      thunar_file_get_async (location, NULL,
+                             thunar_browser_poke_mountable_file_finish,
+                             poke_data);
 
-          g_object_unref (location);
-        }
+      g_object_unref (location);
     }
   else
     {
@@ -310,14 +313,9 @@ thunar_browser_poke_file_finish (GObject      *object,
         }
     }
 
-  if (error == NULL)
-    {
-      if (thunar_file_reload (poke_data->file) == FALSE)
-        {
-          thunar_browser_poke_file_data_free (poke_data);
-          return;
-        }
-    }
+  /* the volume may be back without the file, or not be the one that holds it */
+  if (error == NULL && (!thunar_file_reload (poke_data->file) || !thunar_file_is_mounted (poke_data->file)))
+    error = g_error_new_literal (G_IO_ERROR, G_IO_ERROR_NOT_FOUND, g_strerror (ENOENT));
 
   file = error ? NULL : poke_data->file;
 

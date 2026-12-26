@@ -10,25 +10,24 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/vers%C3%A3o-0.2.0-informational" alt="Versão 0.2.0">
+  <a href="https://github.com/big-windowmaker/big-wm-fileviewer/actions/workflows/ci.yml"><img src="https://github.com/big-windowmaker/big-wm-fileviewer/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/big-windowmaker/big-wm-fileviewer/releases/latest"><img src="https://img.shields.io/badge/vers%C3%A3o-0.2.1-informational" alt="Versão 0.2.1"></a>
   <img src="https://img.shields.io/badge/licen%C3%A7a-GPL--2.0--or--later-blue" alt="Licença GPL-2.0-or-later">
   <img src="https://img.shields.io/badge/sess%C3%B5es-X11%20%7C%20Wayland-555" alt="X11 e Wayland">
+  <img src="https://img.shields.io/badge/GTK-3-4a86cf" alt="GTK 3">
 </p>
 
 <p align="center">
-  <img src="docs/capturas/janela-claro.png" width="862" alt="Big WM FileViewer: em cima a prateleira com cinco pastas favoritas, no meio o caminho de ícones Casa, Projetos, BigWM e Ícones, embaixo quatro colunas com o conteúdo de cada pasta do caminho">
+  <img src="docs/capturas/navegacao.gif" width="666" alt="Animação: uma pasta é escolhida em cada coluna, o caminho de ícones acompanha, a pasta Temas é arrastada para a prateleira e um clique no caminho volta para Projetos">
 </p>
-<p align="center"><sub>Prateleira, caminho de ícones e colunas. Cada ícone do caminho fica sobre a sua coluna.</sub></p>
+<p align="center"><sub>Escolher uma pasta abre a próxima coluna. Arrastar guarda na prateleira. Um clique no caminho volta.</sub></p>
 
 ## 📑 Sumário
 
-- [O que é](#-o-que-é)
-- [Capturas](#-capturas)
-- [Instalar](#-instalar)
-- [Usar](#-usar)
-- [Comparar com o original](#-comparar-com-o-original)
-- [Compilar](#-compilar)
-- [Documentação](#-documentação)
+- [O que é](#-o-que-é) · [Dados gerais](#-dados-gerais) · [Capturas](#-capturas)
+- [Instalar](#-instalar) · [Dependências](#-dependências) · [Usar](#-usar) · [Teclado](#-teclado)
+- [Ajuda e problemas](#-ajuda-e-problemas)
+- [Comparar com o original](#-comparar-com-o-original) · [Compilar](#-compilar) · [Documentação](#-documentação)
 - [Contribuir](#-contribuir) · [Créditos](#-créditos) · [Licença](#-licença) · [In English](#-in-english)
 
 ## ✨ O que é
@@ -37,61 +36,228 @@ Um gerenciador de arquivos com a aparência e os gestos do File Viewer clássico
 [Thunar](https://docs.xfce.org/xfce/thunar/start): copiar, mover, lixeira, conflitos, progresso, desfazer, miniaturas,
 terminal embutido, ações personalizadas e plugins são os dele.
 
-| Área | O que faz |
-|---|---|
-| **Prateleira** | Guarda pastas, arquivos e programas. Arraste para pôr, mudar de lugar ou tirar. Um favorito de um volume desmontado fica apagado e volta quando o volume volta. |
-| **Caminho de ícones** | Mostra da raiz até o item atual. Um clique volta a uma pasta acima. Aceita arquivos arrastados. |
-| **Colunas** | Uma coluna por pasta. Escolher uma pasta mostra o conteúdo dela à direita. |
-| **Ícones, lista e compacta** | As visões do Thunar com a mesma aparência. |
-| **Inspetor** | Ctrl+I: a janela de propriedades acompanha a seleção. |
-| **Abas e painel dividido** | Ctrl+T e F3, cada um com a sua pasta e o seu histórico. |
-| **Terminal embutido** | F4: o terminal do Thunar, dentro da janela. Ele acompanha a pasta, e um `cd` nele muda a janela. |
+| | Área | O que faz |
+|---|---|---|
+| 🗄️ | **Prateleira** | Guarda pastas, arquivos e programas. Arraste para pôr, mudar de lugar ou tirar. Um favorito de um volume desmontado fica apagado e volta quando o volume volta. |
+| 🧭 | **Caminho de ícones** | Mostra da raiz até o item atual. Um clique volta a uma pasta acima. Aceita arquivos arrastados. |
+| 🏛️ | **Colunas** | Uma coluna por pasta. Escolher uma pasta mostra o conteúdo dela à direita. |
+| 🖼️ | **Ícones, lista e compacta** | As visões do Thunar com a mesma aparência. |
+| 🔍 | **Inspetor** | Ctrl+I: a janela de propriedades acompanha a seleção. |
+| 🗂️ | **Abas e painel dividido** | Ctrl+T e F3, cada um com a sua pasta e o seu histórico. |
+| 💻 | **Terminal embutido** | F4: o terminal do Thunar, dentro da janela. Ele acompanha a pasta, e um `cd` nele muda a janela. |
+| 🌐 | **Pastas de rede** | SFTP, SMB e NFS pelo GVfs. Um favorito remoto conecta antes de abrir. |
+| 🌗 | **Claro e escuro** | Os cinzas do NeXTSTEP, ou a mesma janela em tons escuros, conforme o tema do sistema. |
 
-Ele convive com o Thunar: outro nome, outra configuração, outro ícone. Instalar não muda o gerenciador padrão.
+🤝 Ele convive com o Thunar: outro nome, outra configuração, outro ícone. **Instalar não muda o gerenciador padrão.**
+
+## 📊 Dados gerais
+
+| | |
+|---|---|
+| **Pacote e comando** | `big-wm-fileviewer` |
+| **Versão** | 0.2.1, de 26 de dezembro de 2026 ([Releases](https://github.com/big-windowmaker/big-wm-fileviewer/releases)) |
+| **Sistema** | Big WindowMaker, BigLinux e Manjaro, `x86_64`, com o repositório `[big-wm]` |
+| **Sessões** | Window Maker (X11) e wlmaker (Wayland nativo) |
+| **Feito em** | C e GTK 3, sobre o Thunar 4.21.9 |
+| **Idioma** | português do Brasil completo; os outros idiomas usam as traduções do Thunar |
+| **Paridade com o original** | 60 interações comparadas: 39 iguais, 11 diferentes de propósito, 8 extras, 2 lacunas ([matriz](docs/02-paridade.md)) |
+| **Testes** | 63 testes gráficos no Window Maker, 60 deles também no wlmaker, repetidos a cada mudança ([como](docs/06-testes.md)) |
+| **Memória** | cerca de 35 MiB em uma pasta pequena, 2 MiB a mais que o Thunar |
+| **Pasta de 100 mil arquivos** | 3,0 s nas colunas, contra 12,8 s na lista do Thunar, medidos na 0.2.0 ([medições](docs/07-desempenho.md)) |
+
+> [!NOTE]
+> O programa foi testado em laboratório e em máquina virtual. Falta o uso em computadores de verdade, com placa de vídeo
+> e dois monitores. Por isso ele ainda não é o gerenciador padrão do Big WindowMaker.
 
 ## 📸 Capturas
 
 <p align="center">
-  <img src="docs/capturas/janela-escuro.png" width="862" alt="A mesma janela no tema escuro">
-  <br><sub>O estilo escuro segue o tema do Big WindowMaker.</sub>
+  <img src="docs/capturas/janela-claro.png" width="862" alt="Big WM FileViewer: em cima a prateleira com sete favoritos, no meio o caminho de ícones usuario, Projetos, BigWM e Ícones, embaixo quatro colunas com o conteúdo de cada pasta do caminho">
+  <br><sub>☀️ Prateleira, caminho de ícones e colunas. Cada ícone do caminho fica sobre a sua coluna.</sub>
 </p>
 
 <p align="center">
-  <img src="docs/capturas/terminal.png" width="862" alt="A janela com o terminal embutido embaixo das colunas, na mesma pasta">
-  <br><sub>O terminal embutido (F4), na mesma pasta da janela.</sub>
+  <img src="docs/capturas/janela-escuro.png" width="862" alt="A mesma janela no tema escuro">
+  <br><sub>🌙 O estilo escuro segue o tema do Big WindowMaker.</sub>
+</p>
+
+<p align="center">
+  <img src="docs/capturas/terminal.png" width="862" alt="A janela com o terminal embutido embaixo das colunas, na mesma pasta, com a saída de ls -l">
+  <br><sub>💻 O terminal embutido (F4), na mesma pasta da janela.</sub>
+</p>
+
+<p align="center">
+  <img src="docs/capturas/painel-dividido.png" width="100%" alt="Janela dividida em dois painéis: à esquerda as abas Temas e Recibos, à direita a pasta Viagem">
+  <br><sub>🗂️ Abas e painel dividido (Ctrl+T e F3), cada um com o seu caminho.</sub>
+</p>
+
+| 🖼️ Ícones, com miniaturas | 📋 Lista |
+|---|---|
+| <img src="docs/capturas/icones.png" alt="A pasta Viagem na visão de ícones, com cinco miniaturas"> | <img src="docs/capturas/lista.png" alt="A pasta Documentos na visão de lista, com tamanho, tipo e data"> |
+
+| ⚙️ Preferências | ℹ️ Sobre |
+|---|---|
+| <img src="docs/capturas/preferencias.png" width="430" alt="A aba Comportamento das preferências, com a opção de abrir as pastas do ambiente com o Big WM FileViewer"> | <img src="docs/capturas/sobre.png" width="320" alt="A janela Sobre o Big WM FileViewer, com os créditos"> |
+
+<p align="center">
+  <img src="docs/capturas/sessao-x11.png" width="100%" alt="Área de trabalho do Window Maker com o Big WM FileViewer na pasta Viagem e o inspetor mostrando os dados da foto praia.jpg">
+  <br><sub>🖥️ No Window Maker (X11), com o inspetor (Ctrl+I) acompanhando a seleção.</sub>
+</p>
+
+<p align="center">
+  <img src="docs/capturas/sessao-wayland.png" width="80%" alt="O Big WM FileViewer em uma sessão do wlmaker">
+  <br><sub>🖥️ No wlmaker (Wayland nativo).</sub>
 </p>
 
 <p align="center">
   <img src="docs/capturas/comparacao-pasta.png" width="100%" alt="À esquerda o File Viewer do GWorkspace, à direita o Big WM FileViewer, na mesma pasta">
-  <br><sub>À esquerda o File Viewer original do GWorkspace, à direita o Big WM FileViewer, com a mesma pasta, fonte e tamanho.</sub>
+  <br><sub>🔬 À esquerda o File Viewer original do GWorkspace, à direita o Big WM FileViewer, com a mesma pasta, fonte e tamanho.</sub>
 </p>
 
 ## 📥 Instalar
 
-O pacote ainda não está no repositório `[big-wm]`. Gere-o a partir de um clone:
+### 1. Ative o repositório `[big-wm]`
+
+No **Big WindowMaker** ele já vem ativado: vá para o passo 2.
+
+O programa usa o `thunar` e a `libxfce4ui` 4.21.8 ou mais novos, que no Manjaro e no BigLinux vêm do repositório assinado
+`[big-wm]`. O passo a passo completo está no [README do repositório](https://github.com/big-windowmaker/repo#ativar):
+
+```sh
+curl -fsSLO https://raw.githubusercontent.com/big-windowmaker/repo/main/keys/big-wm.asc
+gpg --show-keys big-wm.asc      # 2F36 D64F 633B BA80 052F  4893 4AF5 FC29 61C2 E4AF
+sudo pacman-key --add big-wm.asc
+sudo pacman-key --lsign-key 2F36D64F633BBA80052F48934AF5FC2961C2E4AF
+```
+
+Em `/etc/pacman.conf`, **antes** do primeiro repositório (`[core]`, ou `[biglinux-priority]` no BigLinux):
+
+```ini
+[big-wm]
+SigLevel = Required
+Server = https://github.com/big-windowmaker/repo/releases/download/$arch
+```
+
+### 2. Baixe e instale o pacote
+
+O pacote ainda não está no `[big-wm]`. Ele fica nos
+[Releases](https://github.com/big-windowmaker/big-wm-fileviewer/releases/latest):
+
+```sh
+endereco=https://github.com/big-windowmaker/big-wm-fileviewer/releases/download/v0.2.1
+curl -fLO $endereco/big-wm-fileviewer-0.2.1-1-x86_64.pkg.tar.zst
+curl -fLO $endereco/SHA256SUMS
+sha256sum -c SHA256SUMS
+sudo pacman -Syu
+sudo pacman -U big-wm-fileviewer-0.2.1-1-x86_64.pkg.tar.zst
+```
+
+### Ou gere o pacote do código
 
 ```sh
 git clone https://github.com/big-windowmaker/big-wm-fileviewer.git
 cd big-wm-fileviewer/packaging
-FILEVIEWER_SOURCE="git+file://$PWD/..#commit=$(git rev-parse HEAD)" makepkg -si
+makepkg -si
 ```
 
-Para desfazer: `sudo pacman -Rn big-wm-fileviewer`. Os detalhes estão em
+O `makepkg` compila a versão publicada. Para compilar o que está no clone, apague antes a cópia que o comando acima deixou:
+
+```sh
+rm -rf big-wm-fileviewer src
+FILEVIEWER_SOURCE="git+file://$PWD/..#commit=$(git rev-parse HEAD)" makepkg -fsi
+```
+
+### Remover
+
+```sh
+sudo pacman -Rn big-wm-fileviewer
+```
+
+Os seus arquivos, a lixeira e o Thunar não são tocados. Os detalhes estão em
 [docs/08-instalacao-e-reversao.md](docs/08-instalacao-e-reversao.md).
+
+## 📦 Dependências
+
+O `pacman` instala as obrigatórias sozinho. A lista que vale é a do [packaging/PKGBUILD](packaging/PKGBUILD).
+
+| Obrigatória | Para quê |
+|---|---|
+| `gtk3`, `glib2`, `cairo`, `pango`, `gdk-pixbuf2`, `at-spi2-core` | janela, arquivos, desenho e acessibilidade |
+| `thunar` 4.21.8 ou mais novo | a biblioteca de plugins, a mesma dos dois programas |
+| `libxfce4ui` 4.21.8 ou mais nova, `libxfce4util`, `xfconf` | menus, atalhos e preferências |
+| `vte3` | o terminal embutido |
+| `libnotify`, `libcanberra` | avisos ao ejetar volumes e sons |
+| `glibc`, `libgcc`, `hicolor-icon-theme` | base e ícones |
+
+| Opcional | O que acrescenta |
+|---|---|
+| `gvfs` | lixeira, volumes e pastas remotas |
+| `gvfs-smb`, `gvfs-nfs`, `gvfs-mtp` | pastas do Windows e do Samba, NFS, e arquivos do celular |
+| `openssh` | pastas SFTP e o terminal nelas |
+| `tumbler`, `ffmpegthumbnailer` | miniaturas de imagens e de vídeos |
+| `thunar-archive-plugin`, `file-roller` | criar e extrair arquivos compactados |
+| `catfish` | procurar dentro dos arquivos |
+
+Para compilar: `base-devel`, `git`, `meson`, `glib2-devel`, `libx11` e `desktop-file-utils`.
 
 ## 🖱 Usar
 
-- **Navegar**: clique nas colunas ou use as setas. ← vai para o pai, → entra na pasta. Digite as primeiras letras para
-  achar um nome.
-- **Guardar na prateleira**: arraste, ou Ctrl+Shift+D.
-- **Mover e copiar**: arraste para outra coluna, para o caminho, para um favorito ou para o outro painel. Ctrl copia. Com o
-  botão direito, um menu pergunta.
-- **Terminal**: F4 abre e fecha, um por aba. O clique direito muda a fonte, as cores e a sincronia com a pasta.
-- **Abrir uma pasta como raiz de outra janela**: Ctrl+Alt+O.
-- **Super+E e links de pastas**: em **Editar → Preferências → Comportamento**, marque "Abrir as pastas deste ambiente com
-  o Big WM FileViewer". Desmarcar devolve o que havia antes.
+Abra pelo menu **Aplicativos**, ou pelo terminal:
 
-A lista de teclas está em [docs/04-design.md](docs/04-design.md#acessibilidade).
+```sh
+big-wm-fileviewer ~/Documentos
+```
+
+- 🧭 **Navegar**: clique nas colunas ou use as setas. ← vai para o pai, → entra na pasta. Digite as primeiras letras para
+  achar um nome.
+- 🗄️ **Guardar na prateleira**: arraste, ou Ctrl+Shift+D. Para tirar, arraste para fora ou use Delete no favorito.
+- 📋 **Mover e copiar**: arraste para outra coluna, para o caminho, para um favorito ou para o outro painel. Ctrl copia.
+  Com o botão direito, um menu pergunta.
+- ↩️ **Desfazer**: Ctrl+Z desfaz a última operação de arquivos, Ctrl+Shift+Z refaz.
+- 💻 **Terminal**: F4 abre e fecha, um por aba. O clique direito muda a fonte, as cores e a sincronia com a pasta.
+- 🌐 **Pasta de rede**: Ctrl+L e o endereço, por exemplo `sftp://usuario@servidor/pasta` ou `smb://servidor/pasta`.
+- 🪟 **Abrir uma pasta como raiz de outra janela**: Ctrl+Alt+O.
+
+### 🏠 Abrir as pastas com ele
+
+Em **Editar → Preferências → Comportamento**, marque "Abrir as pastas deste ambiente com o Big WM FileViewer". O Super+E e
+os links de pastas passam a usá-lo só no ambiente em que você marcou. Desmarcar devolve o que havia antes.
+
+## ⌨ Teclado
+
+| Tecla | Ação | Tecla | Ação |
+|---|---|---|---|
+| ↑ ↓ ← → | andam nas colunas | Ctrl+T, Ctrl+W | aba nova, fechar a aba |
+| letras | acham um nome | Ctrl+N | janela nova |
+| Tab | troca de área | F3 | painel dividido |
+| Enter | abre | F4 | terminal |
+| F2 | renomeia | Ctrl+I | inspetor |
+| Delete | lixeira | Ctrl+F | procura arquivos |
+| Alt+←, Alt+→ | histórico | Ctrl+L | digita o caminho |
+| Alt+↑ | pasta acima (no Window Maker, ←) | Ctrl+H | mostra os ocultos |
+| Alt+Home | pasta pessoal | Ctrl+Shift+D | põe na prateleira |
+| F5 | recarrega | Ctrl+1 a Ctrl+4 | ícones, lista, compacta, colunas |
+
+Os atalhos mudam em **Editar → Preferências → Atalhos**.
+
+## 🆘 Ajuda e problemas
+
+| O que acontece | O que fazer |
+|---|---|
+| O `pacman` não encontra `thunar>=4.21.8` ou `libxfce4ui>=4.21.8` | ative o [`[big-wm]`](#1-ative-o-repositório-big-wm) antes do `[core]` e rode `sudo pacman -Syu` |
+| Não há miniaturas | instale o `tumbler` e, para vídeos, o `ffmpegthumbnailer` |
+| Pastas de rede não abrem | instale o `gvfs` e o complemento do tipo de pasta: `gvfs-smb` ou `gvfs-nfs`; para SFTP, o `openssh` |
+| Um favorito está apagado | o volume está desmontado, ou a pasta mudou de lugar; o clique pergunta se ele fica |
+| No Wayland, arrastar um favorito para fora não o tira | use Delete ou o menu do botão direito: o Wayland não informa onde ele foi solto |
+| As pastas ainda abrem no Thunar | marque a opção em [Abrir as pastas com ele](#-abrir-as-pastas-com-ele) |
+
+Não resolveu? Abra uma [issue](https://github.com/big-windowmaker/big-wm-fileviewer/issues) com a sessão (X11 ou Wayland),
+os passos e a saída destes comandos:
+
+```sh
+big-wm-fileviewer --version
+pacman -Q thunar-git libxfce4ui gtk3
+```
 
 ## 🔬 Comparar com o original
 
@@ -116,7 +282,7 @@ meson compile -C build
 meson test -C build
 ```
 
-As dependências estão em [packaging/PKGBUILD](packaging/PKGBUILD).
+O que instalar antes está em [Dependências](#-dependências).
 
 ## 📚 Documentação
 
@@ -134,15 +300,22 @@ As dependências estão em [packaging/PKGBUILD](packaging/PKGBUILD).
 
 ## 🤝 Contribuir
 
-Abra uma [issue](https://github.com/big-windowmaker/big-wm-fileviewer/issues) com a sessão (X11 ou Wayland), a versão
-(`big-wm-fileviewer --version`) e os passos. Para mudar o código, rode `lab/lab test` nas duas sessões antes do pull
-request. Para ver tudo o que difere do Thunar:
+Encontrou um defeito? Veja [o que mandar na issue](#-ajuda-e-problemas). Para mudar o código, rode `lab/lab test` nas duas
+sessões antes do pull request. Para ver tudo o que difere do Thunar:
 
 ```sh
 git diff thunar-base-4.21.9-r21...HEAD
 ```
 
 ## 🙏 Créditos
+
+### 👤 Melhorias de 2026
+
+**Rafael Ruscher** <<rruscher@gmail.com>> é o autor e mantenedor do Big WM FileViewer: a prateleira, o caminho de ícones, as
+colunas, os estilos claro e escuro, a integração com o Window Maker e o wlmaker, o pacote, o laboratório, os testes e a
+documentação.
+
+### 🏗️ Sobre o trabalho de
 
 - [Thunar](https://gitlab.xfce.org/xfce/thunar), de Benedikt Meurer e da equipe do Xfce, é a base deste programa. Autores
   em [AUTHORS](AUTHORS) e [THANKS](THANKS).
@@ -156,6 +329,17 @@ GPL-2.0-or-later, com partes LGPL-2.0-or-later herdadas do Thunar. Veja [COPYING
 
 ## 🌐 In English
 
-Big WM FileViewer brings the NeXTSTEP File Viewer (shelf, icon path and browser columns) to Window Maker and wlmaker, on
-top of the Thunar code. File operations, thumbnails, the embedded terminal and plugins are Thunar's. It installs beside Thunar and changes no
-default. `lab/lab build && lab/lab x11` opens the original GNUstep GWorkspace and this program side by side.
+**Big WM FileViewer** brings the NeXTSTEP File Viewer (shelf, icon path and browser columns) to Window Maker (X11) and
+wlmaker (Wayland), on top of the Thunar code. File operations, thumbnails, the embedded terminal and plugins are Thunar's.
+It installs beside Thunar and changes no default.
+
+- **Install:** enable the signed [`[big-wm]` repository](https://github.com/big-windowmaker/repo#ativar) (already there on
+  Big WindowMaker), download the package from
+  [Releases](https://github.com/big-windowmaker/big-wm-fileviewer/releases/latest) and run `sudo pacman -U` on it.
+- **Build:** `meson setup build --prefix=/usr && meson compile -C build && meson test -C build`; package with
+  `packaging/PKGBUILD`.
+- **Use:** click through the columns or use the arrows; drag to the shelf to keep a favorite; F4 opens the terminal and F3
+  splits the window.
+- **Compare:** `lab/lab build && lab/lab x11` opens the original GNUstep GWorkspace and this program side by side.
+
+2026 improvements and maintenance: Rafael Ruscher <<rruscher@gmail.com>>. License: GPL-2.0-or-later.

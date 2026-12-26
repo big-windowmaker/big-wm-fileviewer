@@ -882,6 +882,19 @@ thunar_file_watch_destroyed (gpointer data)
 
 
 
+/* g_file_monitor() would ask the file system for the type, which is known */
+static GFileMonitor *
+thunar_file_create_monitor (ThunarFile *file,
+                            GError    **error)
+{
+  if (thunar_file_is_directory (file))
+    return g_file_monitor_directory (file->gfile, G_FILE_MONITOR_WATCH_MOUNTS, NULL, error);
+  else
+    return g_file_monitor_file (file->gfile, G_FILE_MONITOR_WATCH_MOUNTS, NULL, error);
+}
+
+
+
 static void
 thunar_file_watch_reconnect (ThunarFile *file)
 {
@@ -899,7 +912,7 @@ thunar_file_watch_reconnect (ThunarFile *file)
         }
 
       /* create a file or directory monitor */
-      file_watch->monitor = g_file_monitor (file->gfile, G_FILE_MONITOR_WATCH_MOUNTS, NULL, NULL);
+      file_watch->monitor = thunar_file_create_monitor (file, NULL);
       if (G_LIKELY (file_watch->monitor != NULL))
         {
           /* watch monitor for file changes */
@@ -995,7 +1008,7 @@ thunar_file_info_reload (ThunarFile   *file,
   if (G_LIKELY (file->info != NULL))
     {
       /* this is requested so often, cache it */
-      file->kind = g_file_info_get_file_type (file->info);
+      file->kind = thunar_g_file_info_get_file_type (file->info);
 
       if (file->kind == G_FILE_TYPE_MOUNTABLE)
         {
@@ -4333,7 +4346,7 @@ thunar_file_watch (ThunarFile *file)
       if (thunar_file_watch_total_count < THUNAR_FILE_WATCH_MAX)
         {
           /* try to create a file or directory monitor */
-          file_watch->monitor = g_file_monitor (file->gfile, G_FILE_MONITOR_WATCH_MOUNTS, NULL, &error);
+          file_watch->monitor = thunar_file_create_monitor (file, &error);
 
           if (G_UNLIKELY (file_watch->monitor == NULL))
             {

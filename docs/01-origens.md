@@ -31,6 +31,8 @@ Também serviram de referência o [guia do GWorkspace](http://gnustep.made-it.co
 | `lab/`, `tests/gui/`, `packaging/`, `docs/` | escritos para este projeto | GPL-2.0-or-later |
 | GWorkspace em `reference/gworkspace` | GNUstep, sem alteração | GPL-2.0-or-later (`COPYING` daquele ramo) |
 
+O que foi escrito ou desenhado para este projeto, em 2026, é de Rafael Ruscher <rruscher@gmail.com>.
+
 Nenhum código, ícone, fonte ou imagem do GWorkspace entra no produto. As capturas em `docs/capturas/` mostram os dois
 programas em execução. O programa usa as fontes e os ícones de pasta e arquivo do tema do sistema.
 

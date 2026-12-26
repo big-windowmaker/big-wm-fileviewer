@@ -7,7 +7,7 @@ import time
 from pathlib import Path
 
 import pytest
-from conftest import CHANNEL, ROOT, WAYLAND, Role, wait_for
+from conftest import CHANNEL, PROGRAM, ROOT, WAYLAND, Role, State, wait_for, xdotool
 
 HOME = Path(os.environ["HOME"])
 SHELF = HOME / ".config/big-wm-fileviewer/shelf"
@@ -302,6 +302,10 @@ def test_terminal_follows_the_folder_and_leads_it(viewer, tree):
     viewer.start(folder, size=(900, 600))
     viewer.key("F4")
     terminal = viewer.find(Role.TERMINAL)
+    wait_for(lambda: terminal.get_state_set().contains(State.FOCUSED), "the keys")
+    viewer.type("touch zero")
+    viewer.key("Return")
+    wait_for((folder / "zero").is_file, "the shell without a click")
 
     def run(command):
         viewer.click(terminal)
@@ -512,6 +516,48 @@ def test_a_shelf_that_cannot_be_read_is_not_replaced(viewer, tree):
     assert SHELF.read_text() == saved
 
 
+@pytest.mark.skipif(WAYLAND, reason="needs a window at a known place")
+def test_a_drag_without_files_is_refused(viewer, tree):
+    source = """
+import gi
+gi.require_version("Gdk", "3.0")
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gdk, Gtk
+window = Gtk.Window(title="Source")
+button = Gtk.Button(label="Drag")
+button.drag_source_set(Gdk.ModifierType.BUTTON1_MASK, [], Gdk.DragAction.COPY)
+button.drag_source_add_uri_targets()
+window.add(button)
+window.show_all()
+Gtk.main()
+"""
+    viewer.start(tree)
+    favorites = viewer.shelf()
+    other = subprocess.Popen(["python3", "-c", source], env=viewer.environment)
+    try:
+        window = wait_for(
+            lambda: subprocess.run(
+                ["xdotool", "search", "--onlyvisible", "--name", "^Source$"],
+                capture_output=True,
+                text=True,
+                check=False,
+            ).stdout.split(),
+            "the source",
+        )[-1]
+        xdotool("windowmove", window, 1200, 100, "windowsize", window, 200, 100)
+        time.sleep(0.4)
+        for place in (
+            viewer.cell(2),
+            viewer.tile("Casa"),
+            viewer.file("Casa", "Projetos"),
+        ):
+            viewer.drag((1300, 150), place)
+    finally:
+        other.terminate()
+        other.wait()
+    assert viewer.shelf() == favorites
+
+
 # files
 
 
@@ -651,6 +697,20 @@ def test_folder_without_permission_says_so_in_its_column(viewer, tree):
     wait_for(lambda: viewer.path()[-1] == "Temas", "another folder")
 
 
+def test_keys_in_a_folder_that_became_unreachable(viewer, tree):
+    folder = tree / "Projetos" / "BigWM"
+    viewer.start(folder)
+    (tree / "Projetos").chmod(0)
+    viewer.key("F5")
+    time.sleep(0.5)
+    viewer.key("ctrl+shift+a", "space", "Left", "Right")
+    viewer.key("shift+F10")
+    viewer.key("Escape")
+    (tree / "Projetos").chmod(0o755)
+    viewer.key("alt+Home")
+    wait_for(lambda: viewer.path()[-1] != "BigWM", "the home folder")
+
+
 # views, tabs and panes
 
 
@@ -665,6 +725,23 @@ def test_views_keep_the_folder_and_the_selection(viewer, tree):
             f"the selection after {key}",
         )
     assert selected(viewer, "Ícones") == ["dock.ppm"]
+
+
+def test_a_folder_which_fails_goes_back_to_the_view_of_the_last(viewer, tree):
+    setting("misc-directory-specific-settings", "true")
+    folder = tree / "Projetos"
+    viewer.start(folder)
+    viewer.key("ctrl+2")
+    viewer.click(viewer.tile("Casa"))
+    wait_for(lambda: viewer.columns()[-1][0] == "Casa", "the columns of the parent")
+    folder.chmod(0)
+    viewer.key("ctrl+l")
+    viewer.type(str(folder))
+    viewer.key("Return")
+    viewer.press(viewer.find(Role.PUSH_BUTTON, "Close"))
+    wait_for(
+        lambda: viewer.columns()[-1][0] == "Casa", "the columns of the folder before"
+    )
 
 
 def test_tabs_and_panes_are_independent(viewer, tree):
@@ -704,6 +781,19 @@ def test_location_is_typed_and_escape_leaves(viewer, tree):
     wait_for(lambda: viewer.path()[-1] == "Documentos", "the typed folder")
 
 
+@pytest.mark.skipif(WAYLAND, reason="the compositor sets the size there")
+def test_location_is_typed_in_a_narrow_window(viewer, tree):
+    viewer.start(tree / "Projetos", size=(900, 500))
+    viewer.key("asciitilde")
+    viewer.find(Role.TEXT)
+    xdotool("windowsize", viewer.window(), 200, 400)
+    wait_for(lambda: viewer.box(viewer.frames()[0])[2] < 400, "the narrow window")
+    viewer.key("ctrl+a")
+    viewer.type(str(tree / "Documentos"))
+    viewer.key("Return")
+    wait_for(lambda: viewer.path()[-1] == "Documentos", "the typed folder")
+
+
 # file operations
 
 
@@ -734,6 +824,74 @@ def test_hard_names_are_copied_trashed_and_restored(viewer, tree):
     assert contents(HOME / ".local/share/Trash/files") == before
     viewer.key("ctrl+z")
     wait_for(lambda: contents(target) == before, "the files restored")
+
+
+@pytest.mark.parametrize("operation, answer", [("copy", "Skip"), ("cut", "Close")])
+def test_a_file_that_is_gone_is_named_when_pasted(viewer, tree, operation, answer):
+    folder = tree / "Projetos/BigWM/Vazia"
+    viewer.start(folder)
+    # The viewer forgets its own files when they go: this list is from elsewhere.
+    subprocess.run(
+        (["wl-copy"] if WAYLAND else ["xclip", "-selection", "clipboard"])
+        + ["-t", "x-special/gnome-copied-files"],
+        input=f"{operation}\n{(tree / 'Sumiu.txt').as_uri()}".encode(),
+        env=viewer.environment,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        check=True,
+        timeout=10,
+    )
+    viewer.key("ctrl+v")
+    button = viewer.find(Role.PUSH_BUTTON, answer)
+    assert any("Sumiu.txt" in label.get_name() for label in viewer.find_all(Role.LABEL))
+    viewer.press(button)
+    assert os.listdir(folder) == []
+
+
+def test_undo_waits_for_the_message_of_the_other_window(viewer, tree):
+    folder = tree / "Projetos/BigWM"
+    (folder / "Vazia/clip.ppm").write_bytes(b"mine")
+    viewer.start(folder)
+    viewer.click(viewer.file("BigWM", "LEIAME.txt"))
+    viewer.key("Delete")
+    wait_for(lambda: not (folder / "LEIAME.txt").exists(), "the file in the trash")
+    viewer.click(viewer.file("BigWM", "Ícones"))
+    viewer.click(viewer.file("Ícones", "clip.ppm"))
+    viewer.key("ctrl+c")
+    viewer.click(viewer.file("BigWM", "Vazia"))
+    wait_for(lambda: viewer.path()[-1] == "Vazia", "the other folder")
+    viewer.key("ctrl+v")
+    viewer.press(viewer.find(Role.PUSH_BUTTON, "Replace"))
+    wait_for(lambda: contents(folder / "Vazia") != {"clip.ppm": b"mine"}, "the copy")
+
+    viewer.key("ctrl+z")
+    close = viewer.find(Role.PUSH_BUTTON, "Close")
+    before = len(viewer.frames())
+    subprocess.run(
+        [PROGRAM, tree / "Imagens"], env=viewer.environment, check=True, timeout=10
+    )
+    wait_for(lambda: len(viewer.frames()) == before + 1, "the second window")
+    time.sleep(0.5)
+    viewer.key("ctrl+z")
+    time.sleep(1)
+    assert not (folder / "LEIAME.txt").exists()
+    viewer.press(close)
+    viewer.press(viewer.find(Role.PUSH_BUTTON, "Delete"))
+    wait_for(lambda: contents(folder / "Vazia") == {}, "the copy undone")
+    viewer.key("ctrl+z")
+    wait_for((folder / "LEIAME.txt").is_file, "the file restored")
+
+
+def test_a_window_opens_while_undo_shows_a_message(viewer, tree):
+    viewer.start(tree)
+    viewer.key("ctrl+z")
+    close = viewer.find(Role.PUSH_BUTTON, "Close")
+    before = len(viewer.frames())
+    subprocess.run(
+        [PROGRAM, tree / "Projetos"], env=viewer.environment, check=True, timeout=10
+    )
+    wait_for(lambda: len(viewer.frames()) == before + 1, "the second window")
+    viewer.press(close)
 
 
 def test_a_collision_asks_before_replacing(viewer, tree):

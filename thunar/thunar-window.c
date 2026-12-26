@@ -322,7 +322,8 @@ static void
 thunar_window_replace_view (ThunarWindow *window,
                             GtkWidget    *view_to_replace,
                             GType         view_type,
-                            gboolean      grab_focus);
+                            gboolean      grab_focus,
+                            gboolean      keep_selection);
 static void
 thunar_window_action_view_changed (ThunarWindow *window,
                                    GType         view_type);
@@ -495,6 +496,8 @@ static void
 thunar_window_update_image_preview (ThunarWindow *window);
 static void
 thunar_window_selection_changed (ThunarWindow *window);
+static void
+thunar_window_preview_file_destroyed (ThunarWindow *window);
 static void
 thunar_window_finished_thumbnailing (ThunarWindow       *window,
                                      ThunarThumbnailSize size,
@@ -1893,10 +1896,22 @@ thunar_window_dispose (GObject *object)
 
   g_clear_handle_id (&window->inspector_update_id, g_source_remove);
 
+  /* a pending mount can keep the window until long after it was closed */
+  g_signal_handlers_disconnect_by_data (window->device_monitor, window);
+  g_signal_handlers_disconnect_by_data (window->action_mgr, window);
+  g_signal_handlers_disconnect_by_data (window->uca_model, window);
+  g_signal_handlers_disconnect_by_data (window->preferences, window);
+  g_signal_handlers_disconnect_by_data (gtk_recent_manager_get_default (), window);
+
   /* disconnect from the current-directory */
   g_clear_object (&window->current_directory);
 
   (*G_OBJECT_CLASS (thunar_window_parent_class)->dispose) (object);
+
+  /* it was destroyed with its notebook */
+  window->view = NULL;
+
+  thunar_window_preview_file_destroyed (window);
 }
 
 
@@ -1910,21 +1925,10 @@ thunar_window_finalize (GObject *object)
   g_list_free_full (window->thunarx_preferences_providers, g_object_unref);
   g_free (window->search_query);
 
-  /* Disconnect from preview file */
-  if (window->preview_image_file != NULL)
-    {
-      g_signal_handlers_disconnect_by_data (window->preview_image_file, window);
-      g_clear_object (&window->preview_image_file);
-    }
-
   /* clear image preview pixbuf */
   g_clear_object (&window->preview_image_pixbuf);
 
-  /* disconnect from the volume monitor */
-  g_signal_handlers_disconnect_by_data (window->device_monitor, window);
   g_object_unref (window->device_monitor);
-
-  g_signal_handlers_disconnect_by_data (window->action_mgr, window);
   g_object_unref (window->action_mgr);
 
   if (window->bookmark_file != NULL)
@@ -1937,18 +1941,13 @@ thunar_window_finalize (GObject *object)
     }
 
   /* release the uca model */
-  g_signal_handlers_disconnect_by_data (window->uca_model, window);
   g_object_unref (window->uca_model);
 
   /* release our reference on the provider factory */
   g_object_unref (window->provider_factory);
 
   /* release the preferences reference */
-  g_signal_handlers_disconnect_by_data (window->preferences, window);
   g_object_unref (window->preferences);
-
-  /* disconnect signal from GtkRecentManager */
-  g_signal_handlers_disconnect_by_data (G_OBJECT (gtk_recent_manager_get_default ()), window);
 
   g_object_unref (window->job_operation_history);
 
@@ -4330,7 +4329,7 @@ thunar_window_action_reload (ThunarWindow *window,
       /* If required, swap the view-type (e.g. directory specific settings changed in other window) */
       GType view_type = thunar_window_view_type_for_directory (window, window->current_directory);
       if (window->view_type != view_type)
-        thunar_window_replace_view (window, window->view, view_type, TRUE);
+        thunar_window_replace_view (window, window->view, view_type, TRUE, TRUE);
     }
 
   /* force the view to reload */
@@ -4805,7 +4804,7 @@ thunar_window_action_clear_directory_specific_settings (ThunarWindow *window)
   g_signal_emit (G_OBJECT (window), window_signals[RELOAD], 0, TRUE, &result);
 
   /* replace the active view with a new one of the correct type */
-  thunar_window_replace_view (window, window->view, view_type, TRUE);
+  thunar_window_replace_view (window, window->view, view_type, TRUE, TRUE);
 
   /* required in case of shortcut activation, in order to signal that the accel key got handled */
   return TRUE;
@@ -4868,7 +4867,8 @@ static void
 thunar_window_replace_view (ThunarWindow *window,
                             GtkWidget    *view_to_replace,
                             GType         view_type,
-                            gboolean      grab_focus)
+                            gboolean      grab_focus,
+                            gboolean      keep_selection)
 {
   ThunarFile *file = NULL;
   ThunarFile *current_directory = NULL;
@@ -4939,7 +4939,7 @@ thunar_window_replace_view (ThunarWindow *window,
   gtk_widget_show (new_view);
 
   /* Transfer the file selection from the old view to the new one. */
-  if (new_view != NULL)
+  if (keep_selection)
     thunar_standard_view_transfer_selection (THUNAR_STANDARD_VIEW (new_view), THUNAR_STANDARD_VIEW (view_to_replace));
 
 #ifdef HAVE_VTE
@@ -4974,7 +4974,7 @@ static void
 thunar_window_action_view_changed (ThunarWindow *window,
                                    GType         view_type)
 {
-  thunar_window_replace_view (window, window->view, view_type, TRUE);
+  thunar_window_replace_view (window, window->view, view_type, TRUE, TRUE);
 
   thunar_window_view_switcher_update (window);
 
@@ -5603,7 +5603,7 @@ static gboolean
 thunar_window_action_about (ThunarWindow *window)
 {
   /* just popup the about dialog */
-  thunar_dialogs_show_about (GTK_WINDOW (window), PACKAGE_NAME,
+  thunar_dialogs_show_about (GTK_WINDOW (window), g_get_application_name (),
                              _("The File Viewer of NeXTSTEP and GWorkspace\n"
                                "for Big WindowMaker, built on Thunar."));
 
@@ -6106,7 +6106,7 @@ thunar_window_set_directory_specific_settings (ThunarWindow *window,
       view_type = thunar_window_view_type_for_directory (window, directory);
 
       /* replace the old view with a new one */
-      thunar_window_replace_view (window, lp->data, view_type, TRUE);
+      thunar_window_replace_view (window, lp->data, view_type, TRUE, TRUE);
     }
 
   g_list_free (tabs);
@@ -6141,6 +6141,10 @@ thunar_window_poke_and_set_current_directory_finish (ThunarBrowser *browser,
                                                      gpointer       grab_focus)
 {
   _thunar_return_if_fail (THUNAR_IS_WINDOW (browser));
+
+  /* the window was closed during the mount */
+  if (THUNAR_WINDOW (browser)->view == NULL)
+    return;
 
   if (error != NULL)
     {
@@ -6278,9 +6282,10 @@ thunar_window_set_current_directory (ThunarWindow *window,
    */
   g_object_notify (G_OBJECT (window), "current-directory");
 
-  /* change the view type if necessary */
+  /* change the view type if necessary. The old view selected the folder which
+   * was left, and the columns would open it again. */
   if (window->view != NULL && window->view_type != type)
-    thunar_window_replace_view (window, window->view, type, grab_focus);
+    thunar_window_replace_view (window, window->view, type, grab_focus, type != THUNAR_TYPE_COLUMNS_VIEW);
 
   /* grab the focus to the main view */
   if (grab_focus && window->view != NULL)
@@ -6921,6 +6926,7 @@ thunar_window_finished_thumbnailing (ThunarWindow       *window,
       if (path == NULL)
         return;
 
+      g_clear_object (&window->preview_image_pixbuf);
       window->preview_image_pixbuf = gdk_pixbuf_new_from_file (path, NULL);
       thunar_window_update_image_preview (window);
     }
@@ -7108,7 +7114,7 @@ thunar_window_check_activate_toolbar_uca (UCAActivation *data)
   /* load the menu items offered by the menu providers */
   for (lp_provider = providers; lp_provider != NULL && !found; lp_provider = lp_provider->next)
     {
-      thunarx_menu_items = thunarx_menu_provider_get_folder_menu_items (lp_provider->data, GTK_WIDGET (window), THUNARX_FILE_INFO (window->current_directory));
+      thunarx_menu_items = thunar_gtk_get_folder_menu_items (lp_provider->data, GTK_WIDGET (window), window->current_directory);
 
       /* only the first item with this name, the toolbar holds each id once */
       found = _thunar_window_check_activate_toolbar_uca_for_menu_items (thunarx_menu_items, action_name);
@@ -7711,8 +7717,7 @@ thunar_window_location_toolbar_add_custom_and_plugin_items (ThunarWindow *window
       /* load the menu items offered by the menu providers */
       for (lp_provider = providers; lp_provider != NULL; lp_provider = lp_provider->next)
         {
-          thunarx_menu_items = thunarx_menu_provider_get_folder_menu_items (lp_provider->data, GTK_WIDGET (window),
-                                                                            THUNARX_FILE_INFO (home_folder));
+          thunarx_menu_items = thunar_gtk_get_folder_menu_items (lp_provider->data, GTK_WIDGET (window), home_folder);
           _thunar_window_location_toolbar_add_thunarx_menu_items (window, thunarx_menu_items, &item_count);
           g_list_free_full (thunarx_menu_items, g_object_unref);
         }

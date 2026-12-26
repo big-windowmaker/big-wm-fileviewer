@@ -50,6 +50,8 @@ enum
 static void
 thunar_location_entry_navigator_init (ThunarNavigatorIface *iface);
 static void
+thunar_location_entry_dispose (GObject *object);
+static void
 thunar_location_entry_finalize (GObject *object);
 static void
 thunar_location_entry_get_property (GObject    *object,
@@ -100,6 +102,7 @@ struct _ThunarLocationEntry
   GtkWidget  *path_entry;
 
   gboolean right_click_occurred;
+  guint    focus_out_source_id;
 };
 
 
@@ -117,6 +120,7 @@ thunar_location_entry_class_init (ThunarLocationEntryClass *klass)
   GObjectClass  *gobject_class;
 
   gobject_class = G_OBJECT_CLASS (klass);
+  gobject_class->dispose = thunar_location_entry_dispose;
   gobject_class->finalize = thunar_location_entry_finalize;
   gobject_class->get_property = thunar_location_entry_get_property;
   gobject_class->set_property = thunar_location_entry_set_property;
@@ -182,6 +186,8 @@ thunar_location_entry_init (ThunarLocationEntry *location_entry)
   gtk_orientable_set_orientation (GTK_ORIENTABLE (location_entry), GTK_ORIENTATION_HORIZONTAL);
 
   location_entry->path_entry = thunar_path_entry_new ();
+  /* an entry which does not fit drops out of the toolbar of a narrow window */
+  gtk_entry_set_width_chars (GTK_ENTRY (location_entry->path_entry), 1);
   g_object_bind_property (G_OBJECT (location_entry), "current-directory",
                           G_OBJECT (location_entry->path_entry), "current-file",
                           G_BINDING_SYNC_CREATE);
@@ -193,6 +199,18 @@ thunar_location_entry_init (ThunarLocationEntry *location_entry)
   location_entry->right_click_occurred = FALSE;
   g_signal_connect (G_OBJECT (location_entry->path_entry), "button-press-event",
                     G_CALLBACK (thunar_location_entry_button_press_event), location_entry);
+}
+
+
+
+static void
+thunar_location_entry_dispose (GObject *object)
+{
+  ThunarLocationEntry *location_entry = THUNAR_LOCATION_ENTRY (object);
+
+  g_clear_handle_id (&location_entry->focus_out_source_id, g_source_remove);
+
+  (*G_OBJECT_CLASS (thunar_location_entry_parent_class)->dispose) (object);
 }
 
 
@@ -311,6 +329,7 @@ thunar_location_entry_accept_focus (ThunarLocationEntry *location_entry,
 
 static void
 thunar_location_entry_open_or_select (ThunarLocationEntry *location_entry,
+                                      ThunarWindow        *window,
                                       ThunarFile          *file)
 {
   GError *error = NULL;
@@ -324,13 +343,11 @@ thunar_location_entry_open_or_select (ThunarLocationEntry *location_entry,
       /* check if we have a new directory or a file to select */
       if (thunar_file_is_directory (file))
         {
-          GtkWidget *window = gtk_widget_get_toplevel (GTK_WIDGET (location_entry));
-
           /* open the directory */
           thunar_navigator_change_directory (THUNAR_NAVIGATOR (location_entry), file, TRUE);
 
           /* Make sure the view gets focus (even if the directory is already open) */
-          thunar_window_show_and_select_files (THUNAR_WINDOW (window), NULL);
+          thunar_window_show_and_select_files (window, NULL);
         }
       else
         {
@@ -338,15 +355,13 @@ thunar_location_entry_open_or_select (ThunarLocationEntry *location_entry,
           ThunarFile *parent = thunar_file_get_parent (file, &error);
           if (parent != NULL)
             {
-              /* get the parent window first */
-              GtkWidget *window = gtk_widget_get_toplevel (GTK_WIDGET (location_entry));
-              GList     *selected = NULL;
+              GList *selected = NULL;
 
               /* change to the parent directory */
               thunar_navigator_change_directory (THUNAR_NAVIGATOR (location_entry), parent, TRUE);
 
               selected = g_list_append (selected, thunar_file_get_file (file));
-              thunar_window_show_and_select_files (THUNAR_WINDOW (window), selected);
+              thunar_window_show_and_select_files (window, selected);
 
               g_list_free (selected);
               g_object_unref (parent);
@@ -367,7 +382,7 @@ thunar_location_entry_open_or_select (ThunarLocationEntry *location_entry,
   /* check if we need to display an error dialog */
   if (error != NULL)
     {
-      thunar_dialogs_show_error (location_entry->path_entry, error,
+      thunar_dialogs_show_error (window, error,
                                  _("Failed to open \"%s\""),
                                  thunar_file_get_display_name (file));
       g_error_free (error);
@@ -386,22 +401,27 @@ thunar_location_entry_poke_file_finish (ThunarBrowser *browser,
                                         ThunarFile    *file,
                                         ThunarFile    *target_file,
                                         GError        *error,
-                                        gpointer       ignored)
+                                        gpointer       user_data)
 {
+  /* the entry may have left the window, which may have been closed, during the mount */
+  g_autoptr (ThunarWindow) window = user_data;
+
   _thunar_return_if_fail (THUNAR_IS_LOCATION_ENTRY (browser));
   _thunar_return_if_fail (THUNAR_IS_FILE (file));
+
+  if (thunar_window_get_view (window) == NULL)
+    return;
 
   if (error == NULL)
     {
       /* try to open or select the target file */
-      thunar_location_entry_open_or_select (THUNAR_LOCATION_ENTRY (browser),
+      thunar_location_entry_open_or_select (THUNAR_LOCATION_ENTRY (browser), window,
                                             target_file);
     }
   else
     {
       /* display an error explaining why we couldn't open/mount the file */
-      thunar_dialogs_show_error (THUNAR_LOCATION_ENTRY (browser)->path_entry,
-                                 error, _("Failed to open \"%s\""),
+      thunar_dialogs_show_error (window, error, _("Failed to open \"%s\""),
                                  thunar_file_get_display_name (file));
     }
 }
@@ -422,7 +442,8 @@ thunar_location_entry_activate (GtkWidget           *path_entry,
   if (G_LIKELY (file != NULL))
     {
       thunar_browser_poke_file (THUNAR_BROWSER (location_entry), file, path_entry,
-                                thunar_location_entry_poke_file_finish, NULL);
+                                thunar_location_entry_poke_file_finish,
+                                g_object_ref (gtk_widget_get_toplevel (path_entry)));
 
       thunar_location_entry_emit_edit_done (location_entry);
     }
@@ -464,6 +485,35 @@ thunar_location_entry_reset (ThunarLocationEntry *location_entry)
 
 
 
+static gboolean
+thunar_location_entry_focus_lost (gpointer user_data)
+{
+  ThunarLocationEntry *location_entry = THUNAR_LOCATION_ENTRY (user_data);
+
+  location_entry->focus_out_source_id = 0;
+
+  if (!gtk_widget_has_focus (location_entry->path_entry))
+    thunar_location_entry_emit_edit_done (location_entry);
+
+  return G_SOURCE_REMOVE;
+}
+
+
+
+static gboolean
+thunar_location_entry_focus_out_event (GtkWidget           *path_entry,
+                                       GdkEventFocus       *event,
+                                       ThunarLocationEntry *location_entry)
+{
+  /* the toolbar takes the focus away while it is allocated: it cannot be hidden from here */
+  if (location_entry->focus_out_source_id == 0 && !gtk_widget_in_destruction (GTK_WIDGET (location_entry)))
+    location_entry->focus_out_source_id = g_idle_add_full (G_PRIORITY_HIGH_IDLE, thunar_location_entry_focus_lost, location_entry, NULL);
+
+  return GDK_EVENT_PROPAGATE;
+}
+
+
+
 /**
  * thunar_location_entry_enable_edit_done_once:
  * @entry: The #ThunarLocationEntry
@@ -473,7 +523,7 @@ thunar_location_entry_reset (ThunarLocationEntry *location_entry)
 void
 thunar_location_entry_enable_edit_done_once (ThunarLocationEntry *location_entry)
 {
-  g_signal_connect_swapped (location_entry->path_entry, "focus-out-event", G_CALLBACK (thunar_location_entry_emit_edit_done), location_entry);
+  g_signal_connect (location_entry->path_entry, "focus-out-event", G_CALLBACK (thunar_location_entry_focus_out_event), location_entry);
 }
 
 
@@ -491,7 +541,7 @@ thunar_location_entry_emit_edit_done (ThunarLocationEntry *entry)
   if (entry->right_click_occurred == FALSE
       && GTK_IS_WINDOW (window) && gtk_window_has_toplevel_focus (GTK_WINDOW (window)) == TRUE)
     {
-      g_signal_handlers_disconnect_by_func (entry->path_entry, G_CALLBACK (thunar_location_entry_emit_edit_done), entry);
+      g_signal_handlers_disconnect_by_func (entry->path_entry, G_CALLBACK (thunar_location_entry_focus_out_event), entry);
 
       if (!thunar_path_entry_get_search_mode (THUNAR_PATH_ENTRY (entry->path_entry)))
         g_signal_emit_by_name (entry, "edit-done");

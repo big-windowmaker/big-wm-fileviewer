@@ -5,7 +5,7 @@
 | Comando | O que roda |
 |---|---|
 | `meson test -C build` | os testes herdados do Thunar e a validação dos arquivos `.desktop` |
-| `lab/lab test` | 51 testes gráficos no Window Maker (X11) |
+| `lab/lab test` | 63 testes gráficos no Window Maker (X11) |
 | `SESSION=wayland lab/lab test` | os mesmos no wlmaker, com o programa em Wayland nativo |
 | `lab/bin/package-tests PACOTE` | instalar, atualizar, escolher como padrão e remover, em um contêiner descartável |
 
@@ -17,15 +17,17 @@ teste.
 
 | Suíte | Sessão aninhada, X11 | Sessão aninhada, Wayland | Sessão real, em VM |
 |---|---|---|---|
-| 51 testes gráficos | 51 passaram | 50 passaram, 1 pulado | não se aplica |
-| 51 testes gráficos com AddressSanitizer e UBSan | 51 passaram, nenhum achado | não rodou | não se aplica |
+| 63 testes gráficos | 63 passaram | 60 passaram, 3 pulados | não se aplica |
+| 63 testes gráficos com AddressSanitizer e UBSan | 63 passaram, nenhum achado | 60 passaram, 3 pulados, nenhum achado | não se aplica |
 | Roteiro manual de [05-integracao](05-integracao.md) | | | passou no Window Maker e no wlmaker |
 
-O pulado é o dos botões laterais do mouse, que o wlmaker aninhado em X11 não repassa. Foram conferidos na sessão real:
-"voltar" nas duas, "avançar" no Wayland.
+Um dos pulados é o dos botões laterais do mouse, que o wlmaker aninhado em X11 não repassa. Foram conferidos na sessão
+real: "voltar" nas duas, "avançar" no Wayland. Os outros dois precisam pôr a janela em um lugar ou tamanho exato, o que no
+Wayland é do compositor.
 
-As suítes também rodaram com 12 sessões ao mesmo tempo, para expor corridas: três rodadas completas da versão final em
-cada sessão, sem falha.
+Quatro testes usam um servidor SFTP de verdade, iniciado por eles na própria máquina de testes: abrir um favorito remoto,
+um servidor que para de responder e uma janela fechada enquanto a pasta é montada, com e sem pré-visualização. O roteiro com o Samba (abrir, renomear,
+copiar, favoritar, apagar, perder o servidor e voltar) foi feito nas duas sessões.
 
 A sessão aninhada é o Window Maker ou o wlmaker de verdade dentro de um servidor X virtual, sem GPU. A sessão real é a
 ISO RC 2 do Big em QEMU. Nada foi testado em um computador físico.
@@ -68,31 +70,6 @@ mover, e as propriedades de uma pasta não contam os arquivos. No Thunar é igua
 ## Não testado
 
 - Computador físico, GPU real e mais de um monitor.
-- Compartilhamentos de rede de verdade (SMB, SFTP) e rede lenta.
+- Compartilhamentos em outro computador e rede lenta. SFTP e SMB foram testados com servidores locais.
 - Leitor de tela com uma pessoa usando. Os nomes e papéis são lidos pelos testes.
 - Escala fracionária.
-
-## Defeitos achados e corrigidos pelos testes
-
-- F2 depois de digitar letras não renomeava: a caixa de busca do GTK ficava com a tecla.
-- Um favorito de volume desmontado parecia disponível e falhava com uma mensagem confusa. Só apareceu na sessão real.
-- Um arrasto rápido era recusado, também no Thunar.
-- A memória crescia a cada tecla, também no Thunar, pelo recarregamento dos plugins.
-- Ordem e zoom guardados por pasta nunca eram lidos de volta, e entrar em uma pasta gravava a ordem dela na anterior.
-- Um link para uma pasta já listada deixava o caminho e as colunas em desacordo.
-- Uma coluna fechada durante um arrasto levava o arrasto junto.
-- Uma pasta não abria sob o ponteiro parado durante um arrasto no wlmaker. O código é herdado do Thunar.
-- Soltar um arquivo na pasta aberta ao lado fechava a coluna dela.
-- Uma prateleira ilegível era substituída por uma vazia. Ela fica como está, e uma mensagem avisa.
-- Uma pasta renomeada podia sumir da coluna, embora estivesse no disco: o aviso atrasado do nome antigo era tomado como
-  remoção. O código é herdado do Thunar; aparecia em até 1 de 15 vezes com a máquina carregada.
-- Quando uma pasta abria durante um arrasto, as colunas e o caminho deslizavam, e o arquivo caía na pasta que passava a
-  ficar sob o ponteiro. Só apareceu na sessão real.
-- Uma pasta aberta por um arrasto podia ficar fora da janela, sem como chegar a ela. Encostar o ponteiro na borda rola as
-  colunas.
-- Soltar um arquivo em uma pasta aberta em outra coluna podia fechar as colunas à direita dela.
-- Limpar as configurações salvas de uma pasta deixava o menu com a ordem antiga, e escolhê-la de novo não fazia nada.
-- O terminal embutido espremia as colunas e cortava o caminho de ícones quando a janela tinha mudado de tamanho antes.
-- Os botões "voltar" e "avançar" do mouse não funcionavam sobre um item não selecionado.
-- A ação "Abrir terminal aqui" aparecia em inglês, também no Thunar.
-- O arrasto do teste errava o alvo no wlmaker quando a tela cheia demorava: era do teste, que agora espera.

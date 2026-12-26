@@ -26,14 +26,15 @@ step "install"
 pacman -U --noconfirm "$package" >/dev/null
 [[ $(thunar_files) == "$thunar_before" ]] || fail "a file of Thunar changed"
 [[ $(folder_handler) == "$handler_before" ]] || fail "installing changed the program that opens folders"
-version=$("$name" --version 2>/dev/null)
+version=$(G_DEBUG=fatal-criticals "$name" --version 2>/dev/null) || fail "--version complains without a session"
 echo "${version%%$'\n'*}"
-ldd "/usr/bin/$name" | grep -q "not found" && fail "a library is missing"
-[[ $(ldd "/usr/bin/$name" | awk '/libthunarx/ { print $3 }') == /usr/lib/libthunarx-3.so.0 ]] || fail "not the library of Thunar"
+libraries=$(ldd "/usr/bin/$name")
+[[ $libraries != *"not found"* ]] || fail "a library is missing"
+[[ $(awk '/libthunarx/ { print $3 }' <<<"$libraries") == /usr/lib/libthunarx-3.so.0 ]] || fail "not the library of Thunar"
 
 step "names taken on the session bus"
-grep -rlE 'Name=(org\.xfce\.(Thunar|FileManager)|org\.freedesktop\.FileManager1)$' /usr/share/dbus-1/services |
-  xargs pacman -Qoq | grep -qx "$name" && fail "a D-Bus name of Thunar is taken"
+owners=$(grep -rlE 'Name=(org\.xfce\.(Thunar|FileManager)|org\.freedesktop\.FileManager1)$' /usr/share/dbus-1/services | xargs pacman -Qoq)
+! grep -qx "$name" <<<"$owners" || fail "a D-Bus name of Thunar is taken"
 
 step "update keeps the custom actions of the administrator"
 echo '<!-- mine -->' >>"/etc/xdg/$name/uca.xml"

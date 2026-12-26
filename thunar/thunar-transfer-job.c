@@ -482,7 +482,7 @@ thunar_transfer_job_collect_subfiles_recursively (ThunarTransferJob  *job,
   job->total_size += node->recursive_size;
 
   /* check if we have a directory here */
-  if (g_file_info_get_file_type (node->source_file_info) == G_FILE_TYPE_DIRECTORY)
+  if (thunar_g_file_info_get_file_type (node->source_file_info) == G_FILE_TYPE_DIRECTORY)
     {
       gboolean should_use_copy_name;
 
@@ -1816,10 +1816,20 @@ thunar_transfer_job_new (GList                *source_node_list,
       /* only process non-equal pairs unless we're copying */
       if (G_LIKELY (type != THUNAR_TRANSFER_JOB_MOVE || !g_file_equal (sp->data, tp->data)))
         {
-          g_autoptr (GFileInfo) source_file_info;
+          g_autoptr (GFileInfo) source_file_info = NULL;
 
           /* append transfer node for this pair of files */
           source_file_info = thunar_transfer_job_query_default_info (job, sp->data, NULL);
+          if (source_file_info == NULL)
+            {
+              /* the file is gone: the transfer reports it by its name */
+              g_autofree gchar *name = thunar_g_file_get_display_name (sp->data);
+
+              source_file_info = g_file_info_new ();
+              g_file_info_set_file_type (source_file_info, G_FILE_TYPE_UNKNOWN);
+              g_file_info_set_display_name (source_file_info, name);
+              g_file_info_set_size (source_file_info, 0);
+            }
           node = thunar_transfer_job_create_new_node (job, sp->data, source_file_info, tp->data);
           job->transfer_node_list = g_list_append (job->transfer_node_list, node);
         }

@@ -18,7 +18,7 @@ padrão: falta o uso em computadores de verdade.
 ## O que falta
 
 - Usar em um computador físico, com GPU, dois monitores e escala fracionária.
-- Testar com compartilhamentos de rede de verdade.
+- Testar com compartilhamentos de rede em outro computador.
 - Pôr o pacote no repositório `[big-wm]` e, depois, na ISO.
 - As duas lacunas da matriz de paridade.
 

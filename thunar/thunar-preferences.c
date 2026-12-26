@@ -1727,8 +1727,8 @@ thunar_preferences_finalize (GObject *object)
 {
   ThunarPreferences *preferences = THUNAR_PREFERENCES (object);
 
-  /* disconnect from the updates */
-  g_signal_handler_disconnect (preferences->channel, preferences->property_changed_id);
+  /* disconnect from the updates: there is no channel without Xfconf */
+  g_clear_signal_handler (&preferences->property_changed_id, preferences->channel);
 
   (*G_OBJECT_CLASS (thunar_preferences_parent_class)->finalize) (object);
 }

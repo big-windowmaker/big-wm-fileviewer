@@ -550,7 +550,8 @@ _thunar_folder_add_file (ThunarFolder *folder,
 static void
 _thunar_folder_files_update_timeout (gpointer data)
 {
-  ThunarFolder  *folder = THUNAR_FOLDER (data);
+  /* a view which leaves the folder on one of the signals may have the last reference */
+  g_autoptr (ThunarFolder) folder = g_object_ref (THUNAR_FOLDER (data));
   ThunarFile    *file;
   GHashTable    *files = g_hash_table_new_full (g_direct_hash, NULL, g_object_unref, NULL);
   GHashTableIter iter;
@@ -775,8 +776,11 @@ static void
 thunar_folder_finished (ThunarJob    *job,
                         ThunarFolder *folder)
 {
+  /* a view which leaves the folder when its files are gone may have the last reference */
+  g_autoptr (ThunarFolder) reference = g_object_ref (folder);
   GHashTableIter iter;
   gpointer       key;
+  GList         *files;
   gboolean       file_list_changed = FALSE;
 
   _thunar_return_if_fail (THUNAR_IS_FOLDER (folder));
@@ -814,13 +818,13 @@ thunar_folder_finished (ThunarJob    *job,
   if (folder->reload_info)
     {
       folder->reload_info = FALSE;
-      g_hash_table_iter_init (&iter, folder->files_map);
-      while (g_hash_table_iter_next (&iter, &key, NULL))
-        {
-          if (key == NULL)
-            continue;
-          thunar_file_reload (THUNAR_FILE (key));
-        }
+
+      /* a file which cannot be reloaded leaves the map */
+      files = g_hash_table_get_keys (folder->files_map);
+      g_list_foreach (files, (GFunc) (void (*) (void)) g_object_ref, NULL);
+      for (GList *lp = files; lp != NULL; lp = lp->next)
+        thunar_file_reload (lp->data);
+      g_list_free_full (files, g_object_unref);
 
       /* block 'file-changed' signals of the folder itself until reload is done, in order to prevent recursion */
       g_signal_handlers_block_by_func (G_OBJECT (folder->corresponding_file), G_CALLBACK (thunar_folder_changed), folder);

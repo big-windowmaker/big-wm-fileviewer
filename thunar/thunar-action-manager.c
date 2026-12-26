@@ -2489,7 +2489,7 @@ thunar_action_manager_append_custom_actions (ThunarActionManager *action_mgr,
   for (lp_provider = providers; lp_provider != NULL; lp_provider = lp_provider->next)
     {
       if (action_mgr->files_are_selected == FALSE)
-        thunarx_menu_items = thunarx_menu_provider_get_folder_menu_items (lp_provider->data, window, THUNARX_FILE_INFO (action_mgr->current_directory));
+        thunarx_menu_items = thunar_gtk_get_folder_menu_items (lp_provider->data, window, action_mgr->current_directory);
       else
         thunarx_menu_items = thunarx_menu_provider_get_file_menu_items (lp_provider->data, window, action_mgr->files_to_process);
 
@@ -2590,7 +2590,7 @@ thunar_action_manager_check_uca_key_activation (ThunarActionManager *action_mgr,
   for (lp_provider = providers; lp_provider != NULL; lp_provider = lp_provider->next)
     {
       thunarx_file_menu_items = thunarx_menu_provider_get_file_menu_items (lp_provider->data, window, action_mgr->files_to_process);
-      thunarx_folder_menu_items = thunarx_menu_provider_get_folder_menu_items (lp_provider->data, window, THUNARX_FILE_INFO (action_mgr->current_directory));
+      thunarx_folder_menu_items = thunar_gtk_get_folder_menu_items (lp_provider->data, window, action_mgr->current_directory);
 
       /* check if we processed the shortcut successfully */
       matching_uca_shortcut_found |= _thunar_action_manager_check_uca_key_activation_for_menu_items (thunarx_file_menu_items, key_event, FALSE);

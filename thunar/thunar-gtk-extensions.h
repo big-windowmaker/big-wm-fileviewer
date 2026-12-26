@@ -20,6 +20,9 @@
 #ifndef __THUNAR_GTK_EXTENSIONS_H__
 #define __THUNAR_GTK_EXTENSIONS_H__
 
+#include "thunar/thunar-file.h"
+#include "thunarx/thunarx.h"
+
 #include <gtk/gtk.h>
 
 G_BEGIN_DECLS;
@@ -48,6 +51,10 @@ thunar_gtk_widget_set_tooltip (GtkWidget   *widget,
 GtkWidget *
 thunar_gtk_menu_thunarx_menu_item_new (GObject      *thunarx_menu_item,
                                        GtkMenuShell *menu_to_append_item);
+GList *
+thunar_gtk_get_folder_menu_items (ThunarxMenuProvider *provider,
+                                  GtkWidget           *window,
+                                  ThunarFile          *folder);
 
 GMountOperation *
 thunar_gtk_mount_operation_new (gpointer parent);

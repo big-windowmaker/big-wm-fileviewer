@@ -28,7 +28,6 @@
 #include "thunar/thunar-preferences.h"
 #include "thunar/thunar-private.h"
 #include "thunar/thunar-util.h"
-#include "thunarx/thunarx.h"
 
 #include <libxfce4ui/libxfce4ui.h>
 
@@ -201,6 +200,29 @@ thunar_gtk_menu_thunarx_menu_item_new (GObject      *thunarx_menu_item,
     g_object_unref (thunarx_menu);
 
   return gtk_menu_item;
+}
+
+
+
+/**
+ * thunar_gtk_get_folder_menu_items:
+ * @provider : a #ThunarxMenuProvider
+ * @window   : the window of the menu
+ * @folder   : a #ThunarFile, or %NULL
+ *
+ * The plugins take nothing but folders, and a window can be in one which was
+ * removed or cannot be read, whose kind is not known.
+ *
+ * Return value: (transfer full): the #ThunarxMenuItem<!---->s for @folder.
+ **/
+GList *
+thunar_gtk_get_folder_menu_items (ThunarxMenuProvider *provider,
+                                  GtkWidget           *window,
+                                  ThunarFile          *folder)
+{
+  if (folder == NULL || !thunar_file_is_directory (folder))
+    return NULL;
+  return thunarx_menu_provider_get_folder_menu_items (provider, window, THUNARX_FILE_INFO (folder));
 }
 
 

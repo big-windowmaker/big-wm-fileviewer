@@ -15,14 +15,30 @@
       File Viewer, built on the file operations, tabs and extensions of Thunar.
     </p>
   </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/big-windowmaker/big-wm-fileviewer/v0.2.1/docs/capturas/janela-claro.png</image>
+      <caption>The shelf, the icon path and the columns</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/big-windowmaker/big-wm-fileviewer/v0.2.1/docs/capturas/janela-escuro.png</image>
+      <caption>The dark style</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/big-windowmaker/big-wm-fileviewer/v0.2.1/docs/capturas/terminal.png</image>
+      <caption>The embedded terminal follows the folder</caption>
+    </screenshot>
+  </screenshots>
   <url type="homepage">https://github.com/big-windowmaker/big-wm-fileviewer</url>
   <url type="bugtracker">https://github.com/big-windowmaker/big-wm-fileviewer/issues</url>
+  <url type="vcs-browser">https://github.com/big-windowmaker/big-wm-fileviewer</url>
   <provides>
     <binary>big-wm-fileviewer</binary>
   </provides>
   <translation type="gettext">big-wm-fileviewer</translation>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.2.1" date="2026-12-26"/>
     <release version="0.2.0" date="2026-12-26"/>
   </releases>
 </component>
