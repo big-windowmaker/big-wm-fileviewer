@@ -979,11 +979,9 @@ thunar_folder_monitor (GFileMonitor     *monitor,
 
   if (g_file_equal (event_file, thunar_file_get_file (folder->corresponding_file)))
     {
-      /* update the corresponding file or signal destruction */
-      if (event_type == G_FILE_MONITOR_EVENT_DELETED)
-        thunar_file_signal_destroy (folder->corresponding_file);
-      else
-        thunar_file_reload (folder->corresponding_file);
+      /* update the corresponding file, or signal destruction if it is gone: after
+       * a rename, inotify also tells the monitor of the new name that the old one left */
+      thunar_file_reload (folder->corresponding_file);
       return;
     }
 

@@ -838,8 +838,10 @@ thunar_file_monitor (GFileMonitor     *monitor,
         case G_FILE_MONITOR_EVENT_CHANGES_DONE_HINT:
           break;
         case G_FILE_MONITOR_EVENT_DELETED:
-          thunar_file_signal_destroy (file);
-          return;
+          /* it may be the old name of a file that was renamed, see "thunar_folder_monitor" */
+          if (!thunar_file_reload (file))
+            return;
+          break;
         case G_FILE_MONITOR_EVENT_CREATED:
         case G_FILE_MONITOR_EVENT_ATTRIBUTE_CHANGED:
         case G_FILE_MONITOR_EVENT_PRE_UNMOUNT:
