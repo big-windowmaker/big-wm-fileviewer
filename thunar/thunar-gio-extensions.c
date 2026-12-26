@@ -313,6 +313,18 @@ thunar_g_file_is_root (GFile *file)
 
 
 
+/* Below a folder that cannot be searched GIO only knows the names, and warns
+ * when it is asked for the type */
+GFileType
+thunar_g_file_info_get_file_type (GFileInfo *info)
+{
+  if (!g_file_info_has_attribute (info, G_FILE_ATTRIBUTE_STANDARD_TYPE))
+    return G_FILE_TYPE_UNKNOWN;
+  return g_file_info_get_file_type (info);
+}
+
+
+
 gboolean
 thunar_g_file_is_trashed (GFile *file)
 {
@@ -741,7 +753,7 @@ thunar_g_file_get_fs_max_name_length (GFile *file)
     return 255;
 
   fs_type = thunar_g_file_get_fs_type (file);
-  if (g_strstr_len (fs_type, -1, "bcachefs") != NULL)
+  if (fs_type != NULL && strstr (fs_type, "bcachefs") != NULL)
     return 512;
 
   return 255;
@@ -930,7 +942,7 @@ thunar_g_file_copy (GFile                *source,
     }
   else
     {
-      use_partial = g_file_info_get_file_type (info) == G_FILE_TYPE_REGULAR;
+      use_partial = thunar_g_file_info_get_file_type (info) == G_FILE_TYPE_REGULAR;
       g_clear_object (&info);
     }
 
@@ -1775,7 +1787,7 @@ thunar_g_file_is_desktop_file (GFile *file)
   if (g_str_has_suffix (basename, ".desktop"))
     {
       info = g_file_query_info (file, G_FILE_ATTRIBUTE_STANDARD_TYPE, G_FILE_QUERY_INFO_NOFOLLOW_SYMLINKS, NULL, NULL);
-      if (G_LIKELY (info != NULL && g_file_info_get_file_type (info) == G_FILE_TYPE_REGULAR))
+      if (G_LIKELY (info != NULL && thunar_g_file_info_get_file_type (info) == G_FILE_TYPE_REGULAR))
         is_desktop_file = TRUE;
       g_object_unref (info);
     }
@@ -1894,7 +1906,7 @@ thunar_g_file_get_content_type (GFile        *gfile,
 
   if (G_LIKELY (info != NULL))
     {
-      if (g_file_info_get_file_type (info) == G_FILE_TYPE_DIRECTORY)
+      if (thunar_g_file_info_get_file_type (info) == G_FILE_TYPE_DIRECTORY)
         {
           /* this we known for sure */
           content_type = g_strdup ("inode/directory");

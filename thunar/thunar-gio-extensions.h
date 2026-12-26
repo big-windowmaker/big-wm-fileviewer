@@ -70,6 +70,9 @@ thunar_g_file_new_for_bookmarks (void);
 GFile *
 thunar_g_file_resolve_symlink (GFile *file);
 
+GFileType
+thunar_g_file_info_get_file_type (GFileInfo *info);
+
 gboolean
 thunar_g_file_is_root (GFile *file);
 gboolean

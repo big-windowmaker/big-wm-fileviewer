@@ -7108,7 +7108,7 @@ thunar_window_check_activate_toolbar_uca (UCAActivation *data)
   /* load the menu items offered by the menu providers */
   for (lp_provider = providers; lp_provider != NULL && !found; lp_provider = lp_provider->next)
     {
-      thunarx_menu_items = thunarx_menu_provider_get_folder_menu_items (lp_provider->data, GTK_WIDGET (window), THUNARX_FILE_INFO (window->current_directory));
+      thunarx_menu_items = thunar_gtk_get_folder_menu_items (lp_provider->data, GTK_WIDGET (window), window->current_directory);
 
       /* only the first item with this name, the toolbar holds each id once */
       found = _thunar_window_check_activate_toolbar_uca_for_menu_items (thunarx_menu_items, action_name);
@@ -7711,8 +7711,7 @@ thunar_window_location_toolbar_add_custom_and_plugin_items (ThunarWindow *window
       /* load the menu items offered by the menu providers */
       for (lp_provider = providers; lp_provider != NULL; lp_provider = lp_provider->next)
         {
-          thunarx_menu_items = thunarx_menu_provider_get_folder_menu_items (lp_provider->data, GTK_WIDGET (window),
-                                                                            THUNARX_FILE_INFO (home_folder));
+          thunarx_menu_items = thunar_gtk_get_folder_menu_items (lp_provider->data, GTK_WIDGET (window), home_folder);
           _thunar_window_location_toolbar_add_thunarx_menu_items (window, thunarx_menu_items, &item_count);
           g_list_free_full (thunarx_menu_items, g_object_unref);
         }
