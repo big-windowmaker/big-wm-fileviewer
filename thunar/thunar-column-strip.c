@@ -264,6 +264,8 @@ thunar_column_strip_size_allocate (GtkWidget     *widget,
   for (guint n = 0; n < strip->children->len; ++n)
     {
       child.x = thunar_column_strip_get_x (strip, n);
+      if (gtk_widget_get_direction (widget) == GTK_TEXT_DIR_RTL)
+        child.x += strip->cell_width - child.width;
       gtk_widget_size_allocate (g_ptr_array_index (strip->children, n), &child);
     }
 
@@ -325,7 +327,23 @@ thunar_column_strip_draw (GtkWidget *widget,
 
 
 
-/* The cell whose divider is at @x of the strip */
+/* The distance of the pointer from the start of the first cell */
+static gdouble
+thunar_column_strip_get_distance (ThunarColumnStrip *strip,
+                                  gdouble            x)
+{
+  guint width;
+
+  if (gtk_widget_get_direction (GTK_WIDGET (strip)) != GTK_TEXT_DIR_RTL)
+    return x;
+
+  gtk_layout_get_size (GTK_LAYOUT (strip), &width, NULL);
+  return width - x;
+}
+
+
+
+/* The cell whose divider, at its end, is that far from the start */
 static gint
 thunar_column_strip_get_divider (ThunarColumnStrip *strip,
                                  gdouble            x)
@@ -345,15 +363,16 @@ thunar_column_strip_button_press_event (GtkWidget      *widget,
                                         GdkEventButton *event)
 {
   ThunarColumnStrip *strip = THUNAR_COLUMN_STRIP (widget);
+  gdouble            distance = thunar_column_strip_get_distance (strip, event->x);
 
   if (event->window != gtk_layout_get_bin_window (GTK_LAYOUT (widget)) || event->button != 1 || event->type != GDK_BUTTON_PRESS)
     return FALSE;
 
-  strip->drag_cell = thunar_column_strip_get_divider (strip, event->x);
+  strip->drag_cell = thunar_column_strip_get_divider (strip, distance);
   if (strip->drag_cell < 0)
     return FALSE;
 
-  strip->drag_offset = event->x - (strip->drag_cell + 1) * strip->cell_width;
+  strip->drag_offset = distance - (strip->drag_cell + 1) * strip->cell_width;
   return TRUE;
 }
 
@@ -385,7 +404,7 @@ thunar_column_strip_motion_notify_event (GtkWidget      *widget,
   /* all the columns have one width, so the divider follows the pointer by
    * steps: the widths which fill the window with whole columns */
   visible = gtk_widget_get_allocated_width (widget);
-  width = (event->x - strip->drag_offset) / (strip->drag_cell + 1);
+  width = (thunar_column_strip_get_distance (strip, event->x) - strip->drag_offset) / (strip->drag_cell + 1);
   thunar_column_strip_set_desired_width (strip, CLAMP (width, MINIMUM_CELL_WIDTH, MAX (visible, MINIMUM_CELL_WIDTH)));
 
   return TRUE;
