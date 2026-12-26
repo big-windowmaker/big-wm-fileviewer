@@ -9,7 +9,7 @@ import time
 from pathlib import Path
 
 import pytest
-from conftest import wait_for
+from conftest import CHANNEL, Role, wait_for
 
 ACCOUNT = Path(pwd.getpwuid(os.getuid()).pw_dir)
 
@@ -125,3 +125,35 @@ def test_a_window_closed_while_it_mounts(viewer, server):
     wait_for(lambda: b"-> sftp://" in mount(viewer, "-l").stdout, "the mount")
     viewer.key("F5")
     assert len(viewer.frames()) == 1
+
+
+def test_a_closed_window_forgets_its_image_preview(viewer, server, tree):
+    process, address = server
+    image = tree / "Imagens/foto.ppm"
+    for name, kind, value in (
+        ("/last-image-preview-visible", "bool", "true"),
+        ("/misc-image-preview-mode", "string", "THUNAR_IMAGE_PREVIEW_MODE_STANDALONE"),
+    ):
+        subprocess.run(
+            ["xfconf-query", "-c", CHANNEL, "-p", name, "-n", "-t", kind, "-s", value],
+            env=viewer.environment,
+            check=True,
+        )
+    viewer.start(image.parent)
+    viewer.key("ctrl+n")
+    wait_for(lambda: len(viewer.frames()) == 2, "the second window")
+    viewer.key("Down")
+    viewer.find(Role.TOGGLE_BUTTON, image.name)
+    send(process, signal.SIGSTOP)
+    go_to(viewer, address)
+    time.sleep(0.5)
+    viewer.key("ctrl+w")
+    wait_for(lambda: len(viewer.frames()) == 1, "one window")
+    # the other window asks for the thumbnail of the same file
+    image.write_bytes(image.read_bytes() + b"\n")
+    time.sleep(1.5)
+    viewer.key("Down")
+    viewer.find(Role.TOGGLE_BUTTON, image.name)
+    time.sleep(2)
+    assert viewer.process.poll() is None
+    send(process, signal.SIGCONT)

@@ -497,6 +497,8 @@ thunar_window_update_image_preview (ThunarWindow *window);
 static void
 thunar_window_selection_changed (ThunarWindow *window);
 static void
+thunar_window_preview_file_destroyed (ThunarWindow *window);
+static void
 thunar_window_finished_thumbnailing (ThunarWindow       *window,
                                      ThunarThumbnailSize size,
                                      ThunarFile         *file);
@@ -1908,6 +1910,8 @@ thunar_window_dispose (GObject *object)
 
   /* it was destroyed with its notebook */
   window->view = NULL;
+
+  thunar_window_preview_file_destroyed (window);
 }
 
 
@@ -1920,13 +1924,6 @@ thunar_window_finalize (GObject *object)
   thunar_window_free_bookmarks (window);
   g_list_free_full (window->thunarx_preferences_providers, g_object_unref);
   g_free (window->search_query);
-
-  /* Disconnect from preview file */
-  if (window->preview_image_file != NULL)
-    {
-      g_signal_handlers_disconnect_by_data (window->preview_image_file, window);
-      g_clear_object (&window->preview_image_file);
-    }
 
   /* clear image preview pixbuf */
   g_clear_object (&window->preview_image_pixbuf);
@@ -6929,6 +6926,7 @@ thunar_window_finished_thumbnailing (ThunarWindow       *window,
       if (path == NULL)
         return;
 
+      g_clear_object (&window->preview_image_pixbuf);
       window->preview_image_pixbuf = gdk_pixbuf_new_from_file (path, NULL);
       thunar_window_update_image_preview (window);
     }
