@@ -5,7 +5,7 @@
 | Comando | O que roda |
 |---|---|
 | `meson test -C build` | os testes herdados do Thunar e a validação dos arquivos `.desktop` |
-| `lab/lab test` | 51 testes gráficos no Window Maker (X11) |
+| `lab/lab test` | 61 testes gráficos no Window Maker (X11) |
 | `SESSION=wayland lab/lab test` | os mesmos no wlmaker, com o programa em Wayland nativo |
 | `lab/bin/package-tests PACOTE` | instalar, atualizar, escolher como padrão e remover, em um contêiner descartável |
 
@@ -17,15 +17,21 @@ teste.
 
 | Suíte | Sessão aninhada, X11 | Sessão aninhada, Wayland | Sessão real, em VM |
 |---|---|---|---|
-| 51 testes gráficos | 51 passaram | 50 passaram, 1 pulado | não se aplica |
-| 51 testes gráficos com AddressSanitizer e UBSan | 51 passaram, nenhum achado | não rodou | não se aplica |
+| 61 testes gráficos | 61 passaram | 58 passaram, 3 pulados | não se aplica |
+| 61 testes gráficos com AddressSanitizer e UBSan | 61 passaram, nenhum achado | 58 passaram, 3 pulados, nenhum achado | não se aplica |
+| 54 sessões de gestos sorteados, de 50 s cada, com os mesmos verificadores | 27 limpas | 26 limpas; em 1 o gesto escolheu "Exit" no menu do wlmaker | não se aplica |
 | Roteiro manual de [05-integracao](05-integracao.md) | | | passou no Window Maker e no wlmaker |
 
-O pulado é o dos botões laterais do mouse, que o wlmaker aninhado em X11 não repassa. Foram conferidos na sessão real:
-"voltar" nas duas, "avançar" no Wayland.
+Um dos pulados é o dos botões laterais do mouse, que o wlmaker aninhado em X11 não repassa. Foram conferidos na sessão
+real: "voltar" nas duas, "avançar" no Wayland. Os outros dois precisam pôr a janela em um lugar ou tamanho exato, o que no
+Wayland é do compositor.
 
-As suítes também rodaram com 12 sessões ao mesmo tempo, para expor corridas: três rodadas completas da versão final em
-cada sessão, sem falha.
+Três testes usam um servidor SFTP de verdade, iniciado por eles na própria máquina de testes: abrir um favorito remoto,
+um servidor que para de responder e uma janela fechada enquanto a pasta é montada. O roteiro com o Samba (abrir, renomear,
+copiar, favoritar, apagar, perder o servidor e voltar) foi feito nas duas sessões.
+
+A versão 0.2.0 também rodou com 12 sessões ao mesmo tempo, para expor corridas: três rodadas completas em cada sessão, sem
+falha.
 
 A sessão aninhada é o Window Maker ou o wlmaker de verdade dentro de um servidor X virtual, sem GPU. A sessão real é a
 ISO RC 2 do Big em QEMU. Nada foi testado em um computador físico.
@@ -68,7 +74,7 @@ mover, e as propriedades de uma pasta não contam os arquivos. No Thunar é igua
 ## Não testado
 
 - Computador físico, GPU real e mais de um monitor.
-- Compartilhamentos de rede de verdade (SMB, SFTP) e rede lenta.
+- Compartilhamentos em outro computador e rede lenta. SFTP e SMB foram testados com servidores locais.
 - Leitor de tela com uma pessoa usando. Os nomes e papéis são lidos pelos testes.
 - Escala fracionária.
 
@@ -96,3 +102,16 @@ mover, e as propriedades de uma pasta não contam os arquivos. No Thunar é igua
 - Os botões "voltar" e "avançar" do mouse não funcionavam sobre um item não selecionado.
 - A ação "Abrir terminal aqui" aparecia em inglês, também no Thunar.
 - O arrasto do teste errava o alvo no wlmaker quando a tela cheia demorava: era do teste, que agora espera.
+- Um favorito em uma pasta de rede ainda não montada abria a pasta pessoal. Ele é montado primeiro.
+- F5 em uma pasta de rede cujo servidor não responde travava a janela por mais de 40 segundos. O código
+  é herdado do Thunar.
+- Fechar a janela durante uma montagem encerrava o programa. O código é herdado do Thunar.
+- Desfazer ou refazer com uma mensagem na tela travava a próxima janela aberta. O código é
+  herdado do Thunar.
+- Em uma janela com menos de 350 pontos de largura, o campo de endereço sumia e não aceitava o caminho digitado.
+- Colar um arquivo que já não existe seguia com informação vazia. A mensagem diz o nome do arquivo. O
+  código é herdado do Thunar.
+- Um arrasto sem arquivos sobre a prateleira encerrava o programa.
+- Recarregar uma pasta cujos arquivos sumiam no mesmo instante usava memória já liberada. O código é
+  herdado do Thunar.
+- As setas das colunas apontavam para o lado errado em idiomas escritos da direita para a esquerda.

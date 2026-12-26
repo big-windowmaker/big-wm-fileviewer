@@ -4,7 +4,7 @@
 # example: FILEVIEWER_SOURCE="git+file://$PWD#branch=dev" makepkg
 
 pkgname=big-wm-fileviewer
-pkgver=0.2.0
+pkgver=0.2.1
 pkgrel=1
 pkgdesc='File manager with the columns, icon path and shelf of the NeXTSTEP File Viewer, built on Thunar'
 arch=('x86_64')
