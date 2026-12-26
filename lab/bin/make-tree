@@ -1,0 +1,26 @@
+#!/bin/bash
+# Creates the synthetic folder used by the captures and tests of both file
+# managers: make-tree DIRECTORY (must not exist yet).
+set -euo pipefail
+root=$1
+[[ ! -e $root ]] || { echo "$root already exists" >&2; exit 1; }
+mkdir -p "$root"
+cd -- "$root"
+mkdir -p Projetos/BigWM/{Ícones,Temas,Vazia,"Nomes difíceis"} Documentos/Relatórios Imagens Lixeira-teste
+for name in dock clip menu janela gaveta; do
+	printf 'P3\n16 16\n255\n%s' "$(for ((i = 0; i < 256; i++)); do printf '%d %d %d ' $((i % 16 * 17)) $((i / 16 * 17)) 128; done)" >"Projetos/BigWM/Ícones/$name.ppm"
+done
+printf '[Tema]\nnome=OPENSTEP\n' >Projetos/BigWM/Temas/OPENSTEP.style
+printf '[Tema]\nnome=Escuro\n' >Projetos/BigWM/Temas/Escuro.style
+printf 'Notas do projeto\n' >Projetos/BigWM/LEIAME.txt
+printf 'Relatório anual\n' >Documentos/Relatórios/anual.txt
+printf 'oculto\n' >Projetos/BigWM/.oculto
+mkdir Projetos/BigWM/.pasta-oculta
+cd "Projetos/BigWM/Nomes difíceis"
+touch -- "com espaço.txt" "aspas \"duplas\" e 'simples'.txt" "-hífen inicial.txt" "\$variável; ls.txt" \
+	"um nome de arquivo bastante longo que não cabe na largura de nenhuma coluna do visualizador.txt"
+cd ../../..
+ln -s Projetos/BigWM Atalho
+ln -s não-existe Quebrado
+ln -s ../Projetos Projetos/Ciclo
+cp Projetos/BigWM/Ícones/dock.ppm Imagens/foto.ppm

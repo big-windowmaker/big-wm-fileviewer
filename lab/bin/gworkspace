@@ -1,0 +1,20 @@
+#!/bin/bash
+# Starts the original GWorkspace built into GWORKSPACE_ROOT (default /gw), with
+# its desktop, Dock, Recycler and indexer switched off so that only the File
+# Viewer is left. Its preferences live in the HOME of the caller; arguments go
+# to GWorkspace. Meant for the inside of x11-session.
+set -euo pipefail
+root=${GWORKSPACE_ROOT:-/gw}
+config=$(mktemp)
+trap 'rm -f "$config"' EXIT
+sed -E "s#^(GNUSTEP_LOCAL_[A-Z_]*)=/usr/#\1=$root/usr/#" /etc/GNUstep/GNUstep.conf >"$config"
+chmod 600 "$config"
+export GNUSTEP_CONFIG_FILE=$config
+export LD_LIBRARY_PATH=$root/usr/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
+export PATH=$root/usr/bin:$PATH
+defaults write GWorkspace no_desktop YES
+defaults write GWorkspace uses_recycler NO
+defaults write GWorkspace tshelf NO
+defaults write GWorkspace NoWarnOnQuit YES
+defaults write NSGlobalDomain GSMetadataIndexingEnabled NO
+"$root/usr/lib/GNUstep/Applications/GWorkspace.app/GWorkspace" "$@"
