@@ -267,6 +267,26 @@ thunar_shelf_model_lookup_ready (GFile      *location,
 
 
 static void
+thunar_shelf_model_lookup_found (GObject      *object,
+                                 GAsyncResult *result,
+                                 gpointer      user_data)
+{
+  g_autoptr (GError)    error = NULL;
+  g_autoptr (GFileInfo) info = g_file_query_info_finish (G_FILE (object), result, &error);
+  ShelfLookup          *lookup = user_data;
+
+  /* a remote folder is mounted when it is opened */
+  if (info != NULL || g_error_matches (error, G_IO_ERROR, G_IO_ERROR_NOT_MOUNTED))
+    thunar_file_get_async (G_FILE (object), lookup->cancellable, thunar_shelf_model_lookup_ready, lookup);
+  else
+    thunar_shelf_model_lookup_ready (G_FILE (object), NULL, error, lookup);
+}
+
+
+
+/* Asks the file system first: a window which was in a folder of a removed volume
+ * keeps its ThunarFile in the cache that thunar_file_get_async() answers from */
+static void
 thunar_shelf_model_look_up (ThunarShelfModel *model,
                             ThunarShelfItem  *item)
 {
@@ -279,7 +299,8 @@ thunar_shelf_model_look_up (ThunarShelfModel *model,
   lookup = g_new (ShelfLookup, 1);
   lookup->model = g_object_ref (model);
   lookup->cancellable = g_object_ref (item->lookup);
-  thunar_file_get_async (item->location, item->lookup, thunar_shelf_model_lookup_ready, lookup);
+  g_file_query_info_async (item->location, G_FILE_ATTRIBUTE_STANDARD_TYPE, G_FILE_QUERY_INFO_NOFOLLOW_SYMLINKS,
+                           G_PRIORITY_DEFAULT, item->lookup, thunar_shelf_model_lookup_found, lookup);
 }
 
 
