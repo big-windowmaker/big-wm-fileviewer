@@ -263,6 +263,8 @@ thunar_standard_view_queue_redraw (ThunarStandardView *standard_view);
 void
 thunar_standard_view_set_statusbar_text (ThunarStandardView *standard_view,
                                          const gchar        *text);
+ThunarFile *
+thunar_standard_view_get_root (ThunarStandardView *standard_view);
 void
 thunar_standard_view_transfer_selection (ThunarStandardView *standard_view,
                                          ThunarStandardView *old_view);

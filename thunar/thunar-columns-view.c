@@ -92,6 +92,8 @@ thunar_columns_view_scroll_to_file (ThunarView *view,
                                     gfloat      row_align,
                                     gfloat      col_align);
 static void
+thunar_columns_view_root_changed (ThunarColumnsView *columns_view);
+static void
 thunar_columns_view_sort_changed (ThunarColumnsView *columns_view,
                                   GtkTreeSortable   *source);
 
@@ -118,7 +120,6 @@ struct _ThunarColumnsView
   guint active;
 
   /* folder of the first column, or NULL to start at the top of the file system */
-  ThunarFile *root;
 
   /* set while the columns are made to match the current directory */
   gboolean updating;
@@ -298,6 +299,8 @@ thunar_columns_view_init (ThunarColumnsView *columns_view)
   gtk_container_add (GTK_CONTAINER (columns_view), strip);
   gtk_widget_show (strip);
 
+  g_signal_connect (columns_view, "notify::root", G_CALLBACK (thunar_columns_view_root_changed), NULL);
+
   /* this model stays empty: it holds the sort and hidden files settings */
   g_object_set (columns_view, "model-type", THUNAR_TYPE_TREE_VIEW_MODEL, NULL);
 }
@@ -342,7 +345,6 @@ thunar_columns_view_dispose (GObject *object)
   columns_view->updating = TRUE;
   g_clear_object (&columns_view->contents_loading);
   thunar_columns_view_truncate (columns_view, 0);
-  g_clear_object (&columns_view->root);
 
   (*G_OBJECT_CLASS (thunar_columns_view_parent_class)->dispose) (object);
 }
@@ -637,6 +639,17 @@ thunar_columns_view_copy_sort (GtkTreeSortable *source,
 
 
 
+static void
+thunar_columns_view_root_changed (ThunarColumnsView *columns_view)
+{
+  ThunarFile *current_directory = thunar_navigator_get_current_directory (THUNAR_NAVIGATOR (columns_view));
+
+  if (current_directory != NULL)
+    thunar_columns_view_show_directory (THUNAR_STANDARD_VIEW (columns_view), current_directory);
+}
+
+
+
 /* Keeps all the columns sorted alike, or just the listed folder if every
  * folder has its own settings */
 static void
@@ -716,7 +729,7 @@ thunar_columns_view_show_directory (ThunarStandardView *standard_view,
       return;
     }
 
-  chain = thunar_util_get_folder_chain (directory, columns_view->root);
+  chain = thunar_util_get_folder_chain (directory, thunar_standard_view_get_root (standard_view));
   last = chain->len - 1;
 
   for (keep = 0; keep < MIN (chain->len, columns_view->columns->len); ++keep)
@@ -936,25 +949,4 @@ thunar_columns_view_scroll_to_file (ThunarView *view,
   if (columns_view->columns->len > 0)
     thunar_view_scroll_to_file (THUNAR_VIEW (thunar_columns_view_get_pane_for_file (columns_view, file)),
                                 file, select_file, use_align, row_align, col_align);
-}
-
-
-
-/* Makes @root the folder of the first column, NULL for the top of the file system */
-void
-thunar_columns_view_set_root (ThunarColumnsView *columns_view,
-                              ThunarFile        *root)
-{
-  ThunarFile *current_directory = thunar_navigator_get_current_directory (THUNAR_NAVIGATOR (columns_view));
-
-  if (g_set_object (&columns_view->root, root) && current_directory != NULL)
-    thunar_columns_view_show_directory (THUNAR_STANDARD_VIEW (columns_view), current_directory);
-}
-
-
-
-ThunarFile *
-thunar_columns_view_get_root (ThunarColumnsView *columns_view)
-{
-  return columns_view->root;
 }

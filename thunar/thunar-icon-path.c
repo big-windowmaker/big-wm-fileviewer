@@ -305,15 +305,12 @@ thunar_icon_path_update (ThunarIconPath *icon_path)
   g_autoptr (GPtrArray) chain = NULL;
   ThunarFile           *current_directory = thunar_navigator_get_current_directory (THUNAR_NAVIGATOR (icon_path->view));
   GList                *selection = thunar_view_get_selected_files (THUNAR_VIEW (icon_path->view));
-  ThunarFile           *root = NULL;
   guint                 n_tiles;
 
   if (current_directory == NULL)
     return;
 
-  if (THUNAR_IS_COLUMNS_VIEW (icon_path->view))
-    root = thunar_columns_view_get_root (THUNAR_COLUMNS_VIEW (icon_path->view));
-  chain = thunar_util_get_folder_chain (current_directory, root);
+  chain = thunar_util_get_folder_chain (current_directory, thunar_standard_view_get_root (icon_path->view));
 
   /* in the columns the current directory is selected in its parent */
   if (selection != NULL && selection->data == current_directory)
@@ -392,6 +389,7 @@ thunar_icon_path_set_view (ThunarIconPath     *icon_path,
 
   g_signal_connect_object (view, "notify::selected-files", G_CALLBACK (thunar_icon_path_update), icon_path, G_CONNECT_SWAPPED);
   g_signal_connect_object (view, "notify::current-directory", G_CALLBACK (thunar_icon_path_update), icon_path, G_CONNECT_SWAPPED);
+  g_signal_connect_object (view, "notify::root", G_CALLBACK (thunar_icon_path_update), icon_path, G_CONNECT_SWAPPED);
 
   if (THUNAR_IS_COLUMNS_VIEW (view))
     {

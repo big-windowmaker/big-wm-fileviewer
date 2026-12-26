@@ -4794,6 +4794,8 @@ thunar_window_replace_view (ThunarWindow *window,
   /* Create the new view. */
   new_view = thunar_window_create_view (window, current_directory, view_type);
 
+  g_object_set (new_view, "root", thunar_standard_view_get_root (THUNAR_STANDARD_VIEW (view_to_replace)), NULL);
+
   /* Swap the views below the icon path. */
   g_object_ref (view_to_replace); /* Keep old view alive for selection transfer. */
   gtk_container_remove (GTK_CONTAINER (view_box), view_to_replace);
@@ -6029,6 +6031,20 @@ thunar_window_poke_and_set_current_directory (ThunarWindow *window,
                               thunar_window_poke_and_set_current_directory_finish, GINT_TO_POINTER (grab_focus));
   else
     thunar_window_set_current_directory (window, directory, grab_focus);
+}
+
+
+
+/**
+ * thunar_window_set_root:
+ * @window : a #ThunarWindow instance.
+ * @root   : (nullable): the folder where the path of the current view starts.
+ **/
+void
+thunar_window_set_root (ThunarWindow *window,
+                        ThunarFile   *root)
+{
+  g_object_set (window->view, "root", root, NULL);
 }
 
 

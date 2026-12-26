@@ -128,6 +128,9 @@ void
 thunar_window_set_current_directory (ThunarWindow *window,
                                      ThunarFile   *current_directory,
                                      gboolean      grab_focus);
+void
+thunar_window_set_root (ThunarWindow *window,
+                        ThunarFile   *root);
 GList *
 thunar_window_get_directories (ThunarWindow *window,
                                gint         *active_page);

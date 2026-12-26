@@ -287,3 +287,20 @@ def test_location_is_typed_and_escape_leaves(viewer, tree):
     viewer.type(str(tree / "Documentos"))
     viewer.key("Return")
     wait_for(lambda: viewer.path()[-1] == "Documentos", "the typed folder")
+
+
+# commands of the viewer
+
+
+def test_folder_opens_as_the_root_of_a_window(viewer, tree):
+    viewer.start(tree / "Projetos/BigWM")
+    viewer.key("ctrl+alt+o")
+    wait_for(lambda: len(viewer.frames()) == 2, "the new window")
+    wait_for(lambda: ["BigWM"] in (viewer.path(0), viewer.path(1)), "the path from the root")
+    rooted = 0 if viewer.path(0) == ["BigWM"] else 1
+    assert [column[0] for column in viewer.columns(rooted)] == ["BigWM"]
+    assert viewer.path(1 - rooted)[-3:] == ["Casa", "Projetos", "BigWM"]
+    # the root is a state of the view, kept by the other ways to list files
+    viewer.key("ctrl+1")
+    wait_for(lambda: len(viewer.find_all(Role.DIRECTORY_PANE, "Columns view")) == 1, "the icons")
+    assert ["BigWM"] in (viewer.path(0), viewer.path(1))

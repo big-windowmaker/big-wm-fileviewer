@@ -30,12 +30,6 @@ G_BEGIN_DECLS;
 #define THUNAR_TYPE_COLUMNS_VIEW (thunar_columns_view_get_type ())
 G_DECLARE_FINAL_TYPE (ThunarColumnsView, thunar_columns_view, THUNAR, COLUMNS_VIEW, ThunarStandardView)
 
-void
-thunar_columns_view_set_root (ThunarColumnsView *columns_view,
-                              ThunarFile        *root);
-ThunarFile *
-thunar_columns_view_get_root (ThunarColumnsView *columns_view);
-
 G_END_DECLS;
 
 #endif /* !__THUNAR_COLUMNS_VIEW_H__ */

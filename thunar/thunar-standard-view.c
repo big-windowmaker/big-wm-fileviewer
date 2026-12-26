@@ -88,6 +88,7 @@ enum
   PROP_MODEL_TYPE,
   PROP_PRELOAD_PREVIEW_IMAGES,
   PROP_SELECTION_CHECKBOX_MODE,
+  PROP_ROOT,
   N_PROPERTIES
 };
 
@@ -387,6 +388,9 @@ struct _ThunarStandardViewPrivate
 {
   /* current directory of the view */
   ThunarFile *current_directory;
+
+  /* folder where the path starts */
+  ThunarFile *root;
 
   /* history of the current view */
   ThunarHistory *history;
@@ -981,6 +985,18 @@ thunar_standard_view_class_init (ThunarStandardViewClass *klass)
                      THUNAR_ITEM_SELECTION_CHECKBOX_MODE_ON_HOVER,
                      G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
+  /**
+   * ThunarStandardView:root:
+   *
+   * The folder where the path starts, %NULL for the top of the file system.
+   **/
+  standard_view_props[PROP_ROOT] =
+  g_param_spec_object ("root",
+                       "root",
+                       NULL,
+                       THUNAR_TYPE_FILE,
+                       G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
+
   /* install all properties */
   g_object_class_install_properties (gobject_class, N_PROPERTIES, standard_view_props);
 
@@ -1322,6 +1338,8 @@ thunar_standard_view_dispose (GObject *object)
       g_clear_object (&standard_view->priv->statusbar_job);
     }
 
+  g_clear_object (&standard_view->priv->root);
+
   /* disconnect from file */
   if (standard_view->priv->current_directory != NULL)
     {
@@ -1426,6 +1444,10 @@ thunar_standard_view_get_property (GObject    *object,
       g_value_set_object (value, thunar_navigator_get_current_directory (THUNAR_NAVIGATOR (object)));
       break;
 
+    case PROP_ROOT:
+      g_value_set_object (value, thunar_standard_view_get_root (THUNAR_STANDARD_VIEW (object)));
+      break;
+
     case PROP_LOADING:
       g_value_set_boolean (value, thunar_view_get_loading (THUNAR_VIEW (object)));
       break;
@@ -1524,6 +1546,10 @@ thunar_standard_view_set_property (GObject      *object,
 
   switch (prop_id)
     {
+    case PROP_ROOT:
+      g_set_object (&standard_view->priv->root, g_value_get_object (value));
+      break;
+
     case PROP_CURRENT_DIRECTORY:
       thunar_navigator_set_current_directory (THUNAR_NAVIGATOR (object), g_value_get_object (value), TRUE);
       break;
@@ -5419,6 +5445,21 @@ thunar_standard_view_set_model (ThunarStandardView *standard_view)
     }
 
   standard_view->model = g_object_new (standard_view->priv->model_type, NULL);
+}
+
+
+
+/**
+ * thunar_standard_view_get_root:
+ * @standard_view : a #ThunarStandardView.
+ *
+ * Returns: (nullable): the folder where the path starts, %NULL for the top of
+ *          the file system.
+ **/
+ThunarFile *
+thunar_standard_view_get_root (ThunarStandardView *standard_view)
+{
+  return standard_view->priv->root;
 }
 
 

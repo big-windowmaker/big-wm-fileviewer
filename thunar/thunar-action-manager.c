@@ -195,6 +195,8 @@ thunar_action_manager_action_open_in_new_tabs (ThunarActionManager *action_mgr);
 static gboolean
 thunar_action_manager_action_open_in_new_windows (ThunarActionManager *action_mgr);
 static gboolean
+thunar_action_manager_action_open_as_root (ThunarActionManager *action_mgr);
+static gboolean
 thunar_action_manager_action_open_location (ThunarActionManager *action_mgr);
 static gboolean
 thunar_action_manager_action_open_with_other (ThunarActionManager *action_mgr);
@@ -327,6 +329,7 @@ static XfceGtkActionEntry thunar_action_manager_action_entries[] =
     { THUNAR_ACTION_MANAGER_ACTION_EDIT_LAUNCHER,      "<Actions>/ThunarActionManager/edit-launcher",      "",                  XFCE_GTK_IMAGE_MENU_ITEM, N_ ("Edit _Launcher"),                  N_ ("Edit the selected launcher"),                                                                           "gtk-edit",            G_CALLBACK (thunar_action_manager_action_edit_launcher),       },
     { THUNAR_ACTION_MANAGER_ACTION_OPEN_IN_TAB,        "<Actions>/ThunarActionManager/open-in-new-tab",    "<Primary><shift>P", XFCE_GTK_MENU_ITEM,       N_ ("Open in new _Tab"),                NULL,                                                                                                        NULL,                  G_CALLBACK (thunar_action_manager_action_open_in_new_tabs),    },
     { THUNAR_ACTION_MANAGER_ACTION_OPEN_IN_WINDOW,     "<Actions>/ThunarActionManager/open-in-new-window", "<Primary><shift>O", XFCE_GTK_MENU_ITEM,       N_ ("Open in new _Window"),             NULL,                                                                                                        NULL,                  G_CALLBACK (thunar_action_manager_action_open_in_new_windows), },
+    { THUNAR_ACTION_MANAGER_ACTION_OPEN_AS_ROOT,       "<Actions>/ThunarActionManager/open-as-root",       "<Primary><Alt>O",   XFCE_GTK_MENU_ITEM,       N_ ("Open as _Root of a new Window"),   N_ ("Open the selected folder in a new window whose path starts at it"),                                      NULL,                  G_CALLBACK (thunar_action_manager_action_open_as_root),       },
     { THUNAR_ACTION_MANAGER_ACTION_OPEN_LOCATION,      "<Actions>/ThunarActionManager/open-location",      "",                  XFCE_GTK_IMAGE_MENU_ITEM, N_ ("Open Item _Location"),             N_ ("Navigate to the folder in which the selected file is located"),                                         "go-jump",             G_CALLBACK (thunar_action_manager_action_open_location),       },
     { THUNAR_ACTION_MANAGER_ACTION_OPEN_WITH_OTHER,    "<Actions>/ThunarActionManager/open-with-other",    "",                  XFCE_GTK_MENU_ITEM,       N_ ("Ope_n With Other Application..."), N_ ("Choose another application with which to open the selected file"),                                      NULL,                  G_CALLBACK (thunar_action_manager_action_open_with_other),     },
     { THUNAR_ACTION_MANAGER_ACTION_SET_DEFAULT_APP,    "<Actions>/ThunarStandardView/set-default-app",     "",                  XFCE_GTK_MENU_ITEM,       N_ ("Set Defa_ult Application..."),     N_ ("Choose an application which should be used by default to open the selected file"),                      NULL,                  G_CALLBACK (thunar_action_manager_action_set_default_app),     },
@@ -1522,6 +1525,28 @@ thunar_action_manager_action_open_in_new_windows (ThunarActionManager *action_mg
     return TRUE;
 
   thunar_action_manager_open_selected_folders (action_mgr, FALSE);
+
+  /* required in case of shortcut activation, in order to signal that the accel key got handled */
+  return TRUE;
+}
+
+
+
+static gboolean
+thunar_action_manager_action_open_as_root (ThunarActionManager *action_mgr)
+{
+  ThunarApplication *application;
+  GtkWidget         *window;
+  ThunarFile        *folder;
+
+  if (action_mgr->n_files_to_process == 1 && action_mgr->n_directories_to_process == 1)
+    {
+      folder = action_mgr->files_to_process->data;
+      application = thunar_application_get ();
+      window = thunar_application_open_window (application, folder, gtk_widget_get_screen (action_mgr->widget), NULL, TRUE);
+      thunar_window_set_root (THUNAR_WINDOW (window), folder);
+      g_object_unref (application);
+    }
 
   /* required in case of shortcut activation, in order to signal that the accel key got handled */
   return TRUE;
@@ -3494,6 +3519,8 @@ thunar_action_manager_append_open_section (ThunarActionManager *action_mgr,
       if (support_tabs)
         thunar_action_manager_append_menu_item (action_mgr, GTK_MENU_SHELL (menu), THUNAR_ACTION_MANAGER_ACTION_OPEN_IN_TAB, FALSE);
       thunar_action_manager_append_menu_item (action_mgr, GTK_MENU_SHELL (menu), THUNAR_ACTION_MANAGER_ACTION_OPEN_IN_WINDOW, FALSE);
+      if (action_mgr->n_directories_to_process == 1)
+        thunar_action_manager_append_menu_item (action_mgr, GTK_MENU_SHELL (menu), THUNAR_ACTION_MANAGER_ACTION_OPEN_AS_ROOT, FALSE);
     }
 
   if (G_LIKELY (applications != NULL))
@@ -3615,6 +3642,7 @@ thunar_action_manager_get_right_click_context_menu_items (void)
     THUNAR_ACTION_MANAGER_ACTION_EDIT_LAUNCHER,
     THUNAR_ACTION_MANAGER_ACTION_OPEN_IN_TAB,
     THUNAR_ACTION_MANAGER_ACTION_OPEN_IN_WINDOW,
+    THUNAR_ACTION_MANAGER_ACTION_OPEN_AS_ROOT,
     THUNAR_ACTION_MANAGER_ACTION_OPEN_LOCATION,
     THUNAR_ACTION_MANAGER_ACTION_OPEN_WITH_OTHER,
     THUNAR_ACTION_MANAGER_ACTION_SET_DEFAULT_APP,
