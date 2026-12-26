@@ -56,7 +56,7 @@ wlmaker (Wayland nativo). "Captura" e "manual" indicam o que não tem teste auto
 | L13 | Abrir mais de 8 arquivos | pergunta antes | igual | `test_many_files_open_only_after_a_question` |
 | L14 | Links quebrados e em ciclo | listados uma vez | igual | `test_a_link_cycle_and_a_broken_link_are_listed_once` |
 | L15 | Pasta sem permissão | coluna vazia, sem aviso (pelo código) | diferente: a coluna diz por que está vazia | `test_folder_without_permission_says_so_in_its_column` |
-| L16 | Parar sobre uma pasta durante um arrasto | não abre (pelo código) | extra: abre em 1 s, sem mover o que está sob o ponteiro | `test_columns_stay_below_a_drag_that_opens_a_folder` |
+| L16 | Parar sobre uma pasta durante um arrasto | não abre (pelo código) | extra: abre em 1 s, sem mover o que está sob o ponteiro; na borda, as colunas rolam | `test_columns_stay_below_a_drag_that_opens_a_folder`, `test_a_drag_at_the_edge_scrolls_to_the_folder_it_opened` |
 
 ## Ícones e lista
 

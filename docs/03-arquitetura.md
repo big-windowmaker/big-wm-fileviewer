@@ -33,8 +33,8 @@ própria X, na coluna do pai. Assim "Duplicar" cria uma irmã de X, e "Nova past
   desencontrava da coluna seguinte.
 - Uma coluna que fecha larga a pasta na hora e é destruída depois. Se ela é a origem de um arrasto, espera o arrasto
   acabar.
-- Quando uma pasta abre durante um arrasto, as colunas e o caminho não rolam até o arrasto acabar: o que está sob o
-  ponteiro continua sendo o destino.
+- Quando uma pasta abre durante um arrasto, as colunas e o caminho não rolam sozinhos: o que está sob o ponteiro
+  continua sendo o destino. Encostar o ponteiro na borda da janela rola as colunas.
 - Soltar arquivos em uma pasta já aberta na coluna seguinte mantém essa coluna aberta.
 - Ordem e zoom valem para todas as colunas. Com "configurações por pasta", a ordem vale só para a pasta em foco.
 - A seta para a direita digitada antes de a coluna seguinte carregar fica guardada até a carga terminar.

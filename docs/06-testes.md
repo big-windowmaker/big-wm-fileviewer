@@ -5,7 +5,7 @@
 | Comando | O que roda |
 |---|---|
 | `meson test -C build` | os testes herdados do Thunar e a validação dos arquivos `.desktop` |
-| `lab/lab test` | 47 testes gráficos no Window Maker (X11) |
+| `lab/lab test` | 50 testes gráficos no Window Maker (X11) |
 | `SESSION=wayland lab/lab test` | os mesmos no wlmaker, com o programa em Wayland nativo |
 | `lab/bin/package-tests PACOTE` | instalar, atualizar, escolher como padrão e remover, em um contêiner descartável |
 
@@ -17,8 +17,8 @@ teste.
 
 | Suíte | Sessão aninhada, X11 | Sessão aninhada, Wayland | Sessão real, em VM |
 |---|---|---|---|
-| 47 testes gráficos | 47 passaram | 46 passaram, 1 pulado | não se aplica |
-| 47 testes gráficos com AddressSanitizer e UBSan | 47 passaram, nenhum achado | não rodou | não se aplica |
+| 50 testes gráficos | 50 passaram | 49 passaram, 1 pulado | não se aplica |
+| 50 testes gráficos com AddressSanitizer e UBSan | 50 passaram, nenhum achado | não rodou | não se aplica |
 | Roteiro manual de [05-integracao](05-integracao.md) | | | passou no Window Maker e no wlmaker |
 
 O pulado é o dos botões laterais do mouse, que o wlmaker aninhado em X11 não repassa. Foram conferidos na sessão real:
@@ -83,11 +83,15 @@ mover, e as propriedades de uma pasta não contam os arquivos. No Thunar é igua
 - Uma coluna fechada durante um arrasto levava o arrasto junto.
 - Uma pasta não abria sob o ponteiro parado durante um arrasto no wlmaker. O código é herdado do Thunar.
 - Soltar um arquivo na pasta aberta ao lado fechava a coluna dela.
-- Uma prateleira ilegível era substituída por uma vazia.
+- Uma prateleira ilegível era substituída por uma vazia. Ela fica como está, e uma mensagem avisa.
 - Uma pasta renomeada podia sumir da coluna, embora estivesse no disco: o aviso atrasado do nome antigo era tomado como
   remoção. O código é herdado do Thunar; aparecia em até 1 de 15 vezes com a máquina carregada.
 - Quando uma pasta abria durante um arrasto, as colunas e o caminho deslizavam, e o arquivo caía na pasta que passava a
   ficar sob o ponteiro. Só apareceu na sessão real.
+- Uma pasta aberta por um arrasto podia ficar fora da janela, sem como chegar a ela. Encostar o ponteiro na borda rola as
+  colunas.
+- Soltar um arquivo em uma pasta aberta em outra coluna podia fechar as colunas à direita dela.
+- Limpar as configurações salvas de uma pasta deixava o menu com a ordem antiga, e escolhê-la de novo não fazia nada.
 - Os botões "voltar" e "avançar" do mouse não funcionavam sobre um item não selecionado.
 - A ação "Abrir terminal aqui" aparecia em inglês, também no Thunar.
 - O arrasto do teste errava o alvo no wlmaker quando a tela cheia demorava: era do teste, que agora espera.
