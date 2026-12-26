@@ -21,6 +21,7 @@
 #include "thunar/thunar-gio-extensions.h"
 #include "thunar/thunar-shelf-model.h"
 
+#include <glib/gstdio.h>
 #include <libxfce4util/libxfce4util.h>
 
 
@@ -151,6 +152,7 @@ thunar_shelf_model_save (ThunarShelfModel *model)
   g_autoptr (GString) text = g_string_new (NULL);
   g_autoptr (GError)  error = NULL;
   g_autofree gchar   *path = thunar_shelf_model_get_path (TRUE);
+  g_autofree gchar   *new_path = NULL;
 
   g_ptr_array_sort (model->items, thunar_shelf_model_compare_cells);
   for (guint n = 0; n < model->items->len; ++n)
@@ -162,9 +164,17 @@ thunar_shelf_model_save (ThunarShelfModel *model)
     }
 
   if (path == NULL)
-    g_warning ("There is no directory to save the shelf in");
-  else if (!g_file_set_contents_full (path, text->str, text->len, G_FILE_SET_CONTENTS_CONSISTENT, 0600, &error))
+    {
+      g_warning ("There is no directory to save the shelf in");
+      return;
+    }
+
+  /* replaced at once, without the wait for the disk that G_FILE_SET_CONTENTS_CONSISTENT adds */
+  new_path = g_strconcat (path, ".new", NULL);
+  if (!g_file_set_contents_full (new_path, text->str, text->len, G_FILE_SET_CONTENTS_NONE, 0600, &error))
     g_warning ("Failed to save the shelf: %s", error->message);
+  else if (g_rename (new_path, path) != 0)
+    g_warning ("Failed to save the shelf: %s", g_strerror (errno));
 }
 
 
