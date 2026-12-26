@@ -312,8 +312,9 @@ def test_inspector_follows_the_selection(viewer, tree):
 
 
 def test_folder_opens_as_the_root_of_a_window(viewer, tree):
-    viewer.start(tree / "Projetos/BigWM")
-    viewer.key("ctrl+alt+o")
+    viewer.start(tree / "Projetos")
+    viewer.click(viewer.file("Projetos", "BigWM"), button=3)
+    viewer.click(viewer.find(Role.MENU_ITEM, "Open as Root of a new Window"))
     wait_for(lambda: len(viewer.frames()) == 2, "the new window")
     wait_for(lambda: ["BigWM"] in (viewer.path(0), viewer.path(1)), "the path from the root")
     rooted = 0 if viewer.path(0) == ["BigWM"] else 1

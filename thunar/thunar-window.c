@@ -4551,6 +4551,17 @@ thunar_window_place_inspector (ThunarWindow *window)
 
 
 
+/* The keyboard keeps moving through the files that the inspector follows, and
+ * the inspector stays above them where the monitor has no room for both */
+static void
+thunar_window_inspector_mapped (ThunarWindow *window)
+{
+  gtk_window_present (GTK_WINDOW (window));
+  gdk_window_raise (gtk_widget_get_window (window->inspector));
+}
+
+
+
 static gboolean
 thunar_window_action_inspector (ThunarWindow *window)
 {
@@ -4562,8 +4573,7 @@ thunar_window_action_inspector (ThunarWindow *window)
 
   window->inspector = thunar_properties_dialog_new (GTK_WINDOW (window), THUNAR_PROPERTIES_DIALOG_SHOW_HIGHLIGHT | THUNAR_PROPERTIES_DIALOG_INSPECTOR);
   g_signal_connect_object (window->inspector, "destroy", G_CALLBACK (thunar_window_inspector_destroyed), window, G_CONNECT_SWAPPED);
-  /* the keyboard keeps moving through the files that the inspector follows */
-  g_signal_connect_object (window->inspector, "map-event", G_CALLBACK (gtk_window_present), window, G_CONNECT_SWAPPED | G_CONNECT_AFTER);
+  g_signal_connect_object (window->inspector, "map-event", G_CALLBACK (thunar_window_inspector_mapped), window, G_CONNECT_SWAPPED | G_CONNECT_AFTER);
   thunar_window_update_inspector (window);
   thunar_window_place_inspector (window);
   gtk_widget_show (window->inspector);

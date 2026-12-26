@@ -349,6 +349,7 @@ thunar_context_menu_order_model_get_items_default_order (ThunarContextMenuOrderM
   ITEM ("open");
   ITEM ("open-in-new-tab");
   ITEM ("open-in-new-window");
+  ITEM ("open-as-root");
 
   SEPARATOR;
 
