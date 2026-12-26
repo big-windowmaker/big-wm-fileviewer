@@ -39,7 +39,7 @@
 
 
 #define ICON_SIZE (48)
-#define CELL_WIDTH (90)
+#define MINIMUM_CELL_WIDTH (90)
 #define MINIMUM_CELL_HEIGHT (80)
 #define MAXIMUM_ROWS (4)
 
@@ -71,6 +71,7 @@ struct _ThunarShelfCells
   GtkLayout __parent__;
 
   gint n_columns;
+  gint cell_width;
   gint cell_height;
 
   /* cell which would get what is dragged, or -1, and the icon to show there */
@@ -137,6 +138,7 @@ static void
 thunar_shelf_cells_init (ThunarShelfCells *cells)
 {
   cells->n_columns = 1;
+  cells->cell_width = MINIMUM_CELL_WIDTH;
   cells->cell_height = MINIMUM_CELL_HEIGHT;
   cells->drop_cell = -1;
 }
@@ -157,13 +159,13 @@ thunar_shelf_cells_get_cell_area (ThunarShelfCells *cells,
                                   guint             cell,
                                   GdkRectangle     *area)
 {
-  area->x = (cell % cells->n_columns) * CELL_WIDTH;
+  area->x = (cell % cells->n_columns) * cells->cell_width;
   area->y = (cell / cells->n_columns) * cells->cell_height;
-  area->width = CELL_WIDTH;
+  area->width = cells->cell_width;
   area->height = cells->cell_height;
 
   if (gtk_widget_get_direction (GTK_WIDGET (cells)) == GTK_TEXT_DIR_RTL)
-    area->x = gtk_widget_get_allocated_width (GTK_WIDGET (cells)) - area->x - CELL_WIDTH;
+    area->x = gtk_widget_get_allocated_width (GTK_WIDGET (cells)) - area->x - cells->cell_width;
 }
 
 
@@ -182,7 +184,7 @@ thunar_shelf_cells_size_allocate (GtkWidget     *widget,
   if (gtk_widget_get_realized (widget))
     gdk_window_move_resize (gtk_widget_get_window (widget), allocation->x, allocation->y, allocation->width, allocation->height);
 
-  cells->n_columns = MAX (allocation->width / CELL_WIDTH, 1);
+  cells->n_columns = MAX (allocation->width / cells->cell_width, 1);
   for (GList *lp = children; lp != NULL; lp = lp->next)
     n_rows = MAX (n_rows, (gint) thunar_shelf_get_item (lp->data)->cell / cells->n_columns + 1);
 
@@ -245,7 +247,7 @@ thunar_shelf_cells_get_cell_at (ThunarShelfCells *cells,
     x = gtk_widget_get_allocated_width (GTK_WIDGET (cells)) - x;
   y += gtk_adjustment_get_value (gtk_scrollable_get_vadjustment (GTK_SCROLLABLE (cells)));
 
-  column = x / CELL_WIDTH;
+  column = x / cells->cell_width;
   return column < cells->n_columns ? y / cells->cell_height * cells->n_columns + column : -1;
 }
 
@@ -578,12 +580,15 @@ thunar_shelf_update_tile (GtkWidget *tile)
 
 
 
-/* The height of the tallest icon with its name */
+/* Room for eleven letters of the font and for the tallest icon with its name */
 static void
-thunar_shelf_update_height (ThunarShelf *shelf)
+thunar_shelf_update_cell_size (ThunarShelf *shelf)
 {
   g_autoptr (GList) children = gtk_container_get_children (GTK_CONTAINER (shelf->cells));
+  PangoFontMetrics *metrics = pango_context_get_metrics (gtk_widget_get_pango_context (GTK_WIDGET (shelf)), NULL, NULL);
 
+  shelf->cells->cell_width = MAX (MINIMUM_CELL_WIDTH, PANGO_PIXELS (11 * pango_font_metrics_get_approximate_char_width (metrics)));
+  pango_font_metrics_unref (metrics);
   shelf->cells->cell_height = MINIMUM_CELL_HEIGHT;
   for (GList *lp = children; lp != NULL; lp = lp->next)
     {
@@ -606,7 +611,7 @@ thunar_shelf_style_updated (GtkWidget *widget)
   (*GTK_WIDGET_CLASS (thunar_shelf_parent_class)->style_updated) (widget);
 
   if (THUNAR_SHELF (widget)->cells != NULL)
-    thunar_shelf_update_height (THUNAR_SHELF (widget));
+    thunar_shelf_update_cell_size (THUNAR_SHELF (widget));
 }
 
 
@@ -634,7 +639,7 @@ thunar_shelf_update (ThunarShelf *shelf)
       thunar_shelf_update_tile (tile != NULL ? tile : thunar_shelf_create_tile (shelf, item));
     }
 
-  thunar_shelf_update_height (shelf);
+  thunar_shelf_update_cell_size (shelf);
 
   if (sought_item != NULL && !g_ptr_array_find (items, sought_item, NULL))
     {
@@ -826,7 +831,7 @@ thunar_shelf_set_rows (ThunarShelf *shelf,
   if (n_rows != shelf->n_rows)
     {
       shelf->n_rows = n_rows;
-      thunar_shelf_update_height (shelf);
+      thunar_shelf_update_cell_size (shelf);
       g_object_set (preferences, "last-shelf-rows", n_rows, NULL);
     }
 }
@@ -907,7 +912,7 @@ thunar_shelf_init (ThunarShelf *shelf)
   /* the divider tells about the folder below, as the free space of the
    * File Viewer */
   shelf->status_label = gtk_label_new (NULL);
-  gtk_label_set_xalign (GTK_LABEL (shelf->status_label), 0.0f);
+  gtk_widget_set_halign (shelf->status_label, GTK_ALIGN_START);
   gtk_label_set_ellipsize (GTK_LABEL (shelf->status_label), PANGO_ELLIPSIZE_END);
   gtk_style_context_add_class (gtk_widget_get_style_context (divider), "shelf-divider");
   gtk_widget_add_events (divider, GDK_BUTTON_PRESS_MASK | GDK_BUTTON1_MOTION_MASK);

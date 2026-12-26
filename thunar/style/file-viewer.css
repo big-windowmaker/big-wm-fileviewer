@@ -173,6 +173,12 @@
   background-image: radial-gradient(circle 3px at center, @fv_line 0, @fv_line 1px, @fv_shine 2px, alpha(@fv_shine, 0) 3px);
 }
 
+/* a long text covers the dimple instead of crossing it */
+.thunar .shelf-divider label {
+  padding-right: 6px;
+  background-color: @fv_body;
+}
+
 .thunar .unavailable {
   opacity: 0.5;
 }
