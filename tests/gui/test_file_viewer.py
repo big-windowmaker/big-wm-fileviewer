@@ -1,0 +1,289 @@
+"""The gestures of the File Viewer over real files."""
+
+import os
+import shutil
+import time
+from pathlib import Path
+
+from conftest import Role, wait_for
+
+HOME = Path(os.environ["HOME"])
+SHELF = HOME / ".config/big-wm-fileviewer/shelf"
+
+
+def selected(viewer, folder):
+    return next((chosen for name, _, chosen in viewer.columns() if name == folder), None)
+
+
+def names(viewer, folder):
+    return next((listed for name, listed, _ in viewer.columns() if name == folder), None)
+
+
+# columns and icon path
+
+
+def test_opens_the_folder_of_the_command_line(viewer, tree):
+    viewer.start(tree / "Projetos/BigWM/Ícones")
+    wait_for(lambda: viewer.path()[-4:] == ["Casa", "Projetos", "BigWM", "Ícones"], "the path")
+    wait_for(lambda: selected(viewer, "BigWM") == ["Ícones"], "the ancestors selected")
+    assert selected(viewer, "Projetos") == ["BigWM"]
+    assert names(viewer, "Ícones") == ["clip.ppm", "dock.ppm", "gaveta.ppm", "janela.ppm", "menu.ppm"]
+    assert selected(viewer, "Ícones") == []
+
+
+def test_quick_change_of_folder_shows_only_the_last(viewer, tree):
+    viewer.start(tree / "Projetos/BigWM/Ícones", size=(1700, 600))
+    viewer.click(viewer.tile("Projetos"))
+    viewer.click(viewer.file("Projetos", "BigWM"))
+    icons = viewer.file("BigWM", "Ícones")
+    themes = viewer.center(viewer.file("BigWM", "Temas"))
+    viewer.click(icons)
+    viewer.click(themes)
+    wait_for(lambda: viewer.path()[-2:] == ["BigWM", "Temas"], "the last folder in the path")
+    time.sleep(0.5)
+    assert [column[0] for column in viewer.columns()][-2:] == ["BigWM", "Temas"]
+    assert selected(viewer, "BigWM") == ["Temas"]
+    assert names(viewer, "Temas") == ["Escuro.style", "OPENSTEP.style"]
+    assert viewer.title().startswith("Temas")
+
+
+def test_a_file_ends_the_path_and_several_are_counted(viewer, tree):
+    viewer.start(tree / "Projetos/BigWM/Ícones")
+    viewer.click(viewer.file("Ícones", "dock.ppm"))
+    wait_for(lambda: viewer.path()[-2:] == ["Ícones", "dock.ppm"], "the file in the path")
+    viewer.click(viewer.file("Ícones", "menu.ppm"), modifier="ctrl")
+    wait_for(lambda: viewer.path()[-2:] == ["Ícones", "2 items"], "the count in the path")
+    viewer.click(viewer.tile("Ícones"))
+    wait_for(lambda: viewer.path()[-1] == "Ícones", "the folder without a selection")
+    assert selected(viewer, "Ícones") == []
+
+
+def test_path_goes_back_to_an_ancestor(viewer, tree):
+    viewer.start(tree / "Projetos/BigWM/Ícones")
+    viewer.click(viewer.tile("Projetos"))
+    wait_for(lambda: viewer.path()[-1] == "Projetos", "the ancestor")
+    assert [column[0] for column in viewer.columns()][-1] == "Projetos"
+    viewer.key("alt+Left")
+    wait_for(lambda: viewer.path()[-1] == "Ícones", "the folder before")
+
+
+def test_arrows_walk_the_columns(viewer, tree):
+    viewer.start(tree / "Projetos")
+    viewer.click(viewer.file("Projetos", "BigWM"))
+    viewer.key("Right")
+    wait_for(lambda: selected(viewer, "BigWM") == ["Ícones"], "the first folder")
+    viewer.key("Down", "Down")
+    wait_for(lambda: viewer.path()[-1] == "Temas", "the folder two rows below")
+    viewer.key("Right")
+    wait_for(lambda: viewer.path()[-1] == "Escuro.style", "a file of it")
+    viewer.key("Left", "Left")
+    wait_for(lambda: viewer.path()[-1] == "BigWM", "the way back")
+    assert selected(viewer, "BigWM") == []
+
+
+def test_a_link_cycle_and_a_broken_link_are_listed_once(viewer, tree):
+    viewer.start(tree)
+    assert "Quebrado" in names(viewer, "Casa")
+    viewer.click(viewer.file("Casa", "Quebrado"))
+    wait_for(lambda: viewer.path()[-1] == "Quebrado", "the broken link")
+    viewer.click(viewer.file("Casa", "Projetos"))
+    for _ in range(3):
+        viewer.click(viewer.file(viewer.path()[-1], "Ciclo"))
+        wait_for(lambda: viewer.path()[-1] == "Ciclo", "the link")
+    assert viewer.process.poll() is None
+
+
+def test_hidden_files_follow_the_setting(viewer, tree):
+    viewer.start(tree / "Projetos/BigWM")
+    assert ".oculto" not in names(viewer, "BigWM")
+    viewer.key("ctrl+h")
+    wait_for(lambda: {".oculto", ".pasta-oculta"} <= set(names(viewer, "BigWM")), "the hidden files")
+    viewer.key("ctrl+h")
+    wait_for(lambda: ".oculto" not in names(viewer, "BigWM"), "them hidden again")
+
+
+# shelf
+
+
+def test_favorite_survives_a_restart_and_opens(viewer, tree):
+    viewer.start(tree / "Projetos/BigWM/Ícones")
+    assert viewer.shelf() == [HOME.name]
+    viewer.key("ctrl+shift+d")
+    wait_for(lambda: viewer.shelf() == [HOME.name, "Ícones"], "the favorite")
+    viewer.restart(tree)
+    assert viewer.shelf() == [HOME.name, "Ícones"]
+    viewer.click(viewer.tile("Ícones", "Shelf"))
+    wait_for(lambda: viewer.path()[-1] == "Ícones", "the favorite open")
+    assert selected(viewer, "BigWM") == ["Ícones"]
+
+
+def test_favorites_are_placed_moved_and_removed_by_dragging(viewer, tree):
+    viewer.start(tree / "Projetos/BigWM")
+    viewer.drag(viewer.file("BigWM", "Temas"), viewer.cell(2))
+    wait_for(lambda: viewer.shelf() == [HOME.name, "Temas"], "the dropped folder")
+    viewer.drag(viewer.tile("BigWM"), viewer.cell(1))
+    wait_for(lambda: viewer.shelf() == [HOME.name, "BigWM", "Temas"], "the folder of the path")
+    viewer.drag(viewer.tile("Temas", "Shelf"), viewer.cell(5))
+    wait_for(lambda: abs(viewer.center(viewer.tile("Temas", "Shelf"))[0] - viewer.cell(5)[0]) < 3, "the new place")
+    viewer.restart(tree)
+    assert viewer.shelf() == [HOME.name, "BigWM", "Temas"]
+    assert abs(viewer.center(viewer.tile("Temas", "Shelf"))[0] - viewer.cell(5)[0]) < 3
+
+    viewer.drag(viewer.tile("Temas", "Shelf"), (1800, 1000))
+    wait_for(lambda: viewer.shelf() == [HOME.name, "BigWM"], "the favorite removed")
+    assert (tree / "Projetos/BigWM/Temas/OPENSTEP.style").is_file()
+
+
+def test_files_dropped_on_a_favorite_folder_move_there(viewer, tree):
+    viewer.start(tree / "Projetos/BigWM/Temas")
+    viewer.key("ctrl+shift+d")
+    viewer.click(viewer.file("BigWM", "Ícones"))
+    source, target = tree / "Projetos/BigWM/Ícones/dock.ppm", tree / "Projetos/BigWM/Temas/dock.ppm"
+    content = source.read_bytes()
+    viewer.click(viewer.file("Ícones", "dock.ppm"))
+    viewer.drag(viewer.file("Ícones", "dock.ppm"), viewer.tile("Temas", "Shelf"), cancel=True)
+    assert source.is_file() and not target.exists()
+    viewer.drag(viewer.file("Ícones", "dock.ppm"), viewer.tile("Temas", "Shelf"))
+    wait_for(lambda: target.is_file() and not source.exists(), "the file moved")
+    assert target.read_bytes() == content
+    assert viewer.shelf() == [HOME.name, "Temas"]
+
+
+def test_favorite_removed_by_keyboard_keeps_the_folder(viewer, tree):
+    viewer.start(tree / "Projetos/BigWM/Temas")
+    viewer.key("ctrl+shift+d")
+    viewer.tile("Temas", "Shelf").get_component_iface().grab_focus()
+    viewer.key("Delete")
+    wait_for(lambda: viewer.shelf() == [HOME.name], "the favorite removed")
+    assert (tree / "Projetos/BigWM/Temas").is_dir()
+
+
+def test_missing_favorite_is_kept(viewer, tree):
+    folder = tree / "Projetos/BigWM/Temas"
+    viewer.start(folder)
+    viewer.key("ctrl+shift+d")
+    wait_for(SHELF.exists, "the saved shelf")
+    viewer.stop()
+    folder.rename(tree / "Movida")
+    viewer.start(tree)
+    wait_for(lambda: viewer.shelf() == [HOME.name, "Temas"], "the unavailable favorite")
+    (tree / "Movida").rename(folder)
+    viewer.click(viewer.tile("Temas", "Shelf"))
+    wait_for(lambda: viewer.path()[-1] == "Temas", "the favorite found again")
+
+
+def test_delete_on_an_ancestor_or_a_favorite_spares_the_selected_file(viewer, tree):
+    viewer.start(tree / "Projetos/BigWM/Temas")
+    viewer.key("ctrl+shift+d")
+    viewer.click(viewer.file("Temas", "Escuro.style"))
+    for tile in (viewer.tile("Projetos"), viewer.tile("Temas", "Shelf")):
+        tile.get_component_iface().grab_focus()
+        viewer.key("shift+Delete")
+    viewer.key("Delete")
+    wait_for(lambda: viewer.shelf() == [], "only the favorites removed")
+    time.sleep(0.5)
+    assert (tree / "Projetos/BigWM/Temas/Escuro.style").is_file()
+
+
+# files
+
+
+def test_copy_drop_on_another_column(viewer, tree):
+    viewer.start(tree / "Projetos/BigWM/Ícones")
+    # selecting the file moves the columns, so it comes before the drag
+    viewer.click(viewer.file("Ícones", "clip.ppm"))
+    viewer.drag(viewer.file("Ícones", "clip.ppm"), viewer.file("BigWM", "Vazia"), modifier="ctrl", hover=0.1)
+    copy = tree / "Projetos/BigWM/Vazia/clip.ppm"
+    wait_for(copy.is_file, "the copy")
+    assert (tree / "Projetos/BigWM/Ícones/clip.ppm").read_bytes() == copy.read_bytes()
+
+
+def test_trash_of_the_selected_folder_and_undo(viewer, tree):
+    folder = tree / "Projetos/BigWM/Temas"
+    viewer.start(tree / "Projetos/BigWM")
+    viewer.click(viewer.file("BigWM", "Temas"))
+    viewer.key("Delete")
+    wait_for(lambda: not folder.exists(), "the folder in the trash")
+    assert (HOME / ".local/share/Trash/files/Temas/OPENSTEP.style").is_file()
+    wait_for(lambda: viewer.path()[-1] == "BigWM", "the parent folder")
+    viewer.key("ctrl+z")
+    wait_for((folder / "OPENSTEP.style").is_file, "the folder back")
+
+
+def test_duplicate_of_the_selected_folder_is_its_sibling(viewer, tree):
+    viewer.start(tree / "Projetos/BigWM")
+    viewer.click(viewer.file("BigWM", "Temas"))
+    before = set(os.listdir(tree / "Projetos/BigWM"))
+    viewer.click(viewer.find(Role.MENU, "Edit"))
+    time.sleep(0.4)
+    viewer.click(viewer.find(Role.MENU_ITEM, "Duplicate"))
+    created = wait_for(lambda: set(os.listdir(tree / "Projetos/BigWM")) - before, "the duplicate")
+    assert len(created) == 1
+    assert not any(path.is_dir() for path in (tree / "Projetos/BigWM/Temas").iterdir())
+
+
+def test_external_rename_and_removal_leave_a_usable_window(viewer, tree):
+    viewer.start(tree / "Projetos/BigWM/Temas")
+    (tree / "Projetos/BigWM/Temas").rename(tree / "Projetos/BigWM/Estilos")
+    wait_for(lambda: "Estilos" in names(viewer, "BigWM") and "Temas" not in names(viewer, "BigWM"), "the new name")
+    viewer.click(viewer.file("BigWM", "Ícones"))
+    wait_for(lambda: names(viewer, "Ícones") is not None, "another folder")
+    shutil.rmtree(tree / "Projetos/BigWM/Ícones")
+    wait_for(lambda: "Ícones" not in viewer.path(), "the removed folder left")
+    assert viewer.process.poll() is None
+
+
+def test_folder_without_permission_says_so_in_its_column(viewer, tree):
+    folder = tree / "Projetos/BigWM/Vazia"
+    folder.chmod(0)
+    viewer.start(tree / "Projetos/BigWM")
+    viewer.click(viewer.file("BigWM", "Vazia"))
+    table = viewer.find(Role.TREE_TABLE, "Vazia")
+    wait_for(lambda: table.get_description(), "the reason in the column")
+    viewer.click(viewer.file("BigWM", "Temas"))
+    wait_for(lambda: viewer.path()[-1] == "Temas", "another folder")
+
+
+# views, tabs and panes
+
+
+def test_views_keep_the_folder_and_the_selection(viewer, tree):
+    viewer.start(tree / "Projetos/BigWM/Ícones")
+    viewer.click(viewer.file("Ícones", "dock.ppm"))
+    for key in ("ctrl+1", "ctrl+2", "ctrl+3", "ctrl+4"):
+        viewer.key(key)
+        time.sleep(0.4)
+        wait_for(lambda: viewer.path()[-2:] == ["Ícones", "dock.ppm"], f"the selection after {key}")
+    assert selected(viewer, "Ícones") == ["dock.ppm"]
+
+
+def test_tabs_and_panes_are_independent(viewer, tree):
+    viewer.start(tree / "Projetos/BigWM/Ícones", size=(1200, 600))
+    viewer.key("F3")
+    wait_for(lambda: len(viewer.find_all(Role.SCROLL_PANE, "Path")) == 2, "two paths")
+    assert len(viewer.find_all(name="Shelf")) == 1
+    viewer.click(viewer.tile("BigWM"))
+    wait_for(lambda: sorted((viewer.path(0)[-1], viewer.path(1)[-1])) == ["BigWM", "Ícones"], "one pane moved")
+    viewer.key("F3")
+    wait_for(lambda: len(viewer.find_all(Role.SCROLL_PANE, "Path")) == 1, "one path")
+    folder = viewer.path()[-1]
+    viewer.key("ctrl+t")
+    wait_for(lambda: len(viewer.find_all(Role.PAGE_TAB, visible=False)) == 2, "two tabs")
+    viewer.click(viewer.tile("Projetos"))
+    wait_for(lambda: viewer.path()[-1] == "Projetos", "the new tab moved")
+    viewer.key("ctrl+w")
+    wait_for(lambda: viewer.path()[-1] == folder, "the first tab as it was")
+
+
+def test_location_is_typed_and_escape_leaves(viewer, tree):
+    viewer.start(tree / "Projetos")
+    viewer.key("ctrl+l")
+    viewer.find(Role.TEXT)
+    viewer.key("Escape")
+    wait_for(lambda: not viewer.find_all(Role.TEXT), "the entry closed")
+    viewer.key("ctrl+l")
+    viewer.find(Role.TEXT)
+    viewer.key("ctrl+a")
+    viewer.type(str(tree / "Documentos"))
+    viewer.key("Return")
+    wait_for(lambda: viewer.path()[-1] == "Documentos", "the typed folder")
