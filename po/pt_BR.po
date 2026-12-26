@@ -5384,6 +5384,9 @@ msgstr "P_rateleira"
 msgid "Change the visibility of this window's shelf"
 msgstr "Muda a visibilidade da prateleira desta janela"
 
+msgid "Failed to read the shelf. It stays as it was saved, and favorites added now are not kept"
+msgstr "Falha ao ler a prateleira. Ela fica como foi salva, e os favoritos adicionados agora não são guardados"
+
 msgid "Add to S_helf"
 msgstr "Adicionar à p_rateleira"
 

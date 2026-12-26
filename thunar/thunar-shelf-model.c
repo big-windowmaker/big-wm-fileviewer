@@ -18,6 +18,7 @@
  */
 
 
+#include "thunar/thunar-dialogs.h"
 #include "thunar/thunar-gio-extensions.h"
 #include "thunar/thunar-shelf-model.h"
 
@@ -159,10 +160,7 @@ thunar_shelf_model_save (ThunarShelfModel *model)
   g_autofree gchar   *new_path = NULL;
 
   if (model->unreadable)
-    {
-      g_warning ("The shelf is not saved, because the saved one could not be read");
-      return;
-    }
+    return;
 
   g_ptr_array_sort (model->items, thunar_shelf_model_compare_cells);
   for (guint n = 0; n < model->items->len; ++n)
@@ -367,6 +365,16 @@ thunar_shelf_model_mount_removed (ThunarShelfModel *model,
 
 
 static void
+thunar_shelf_model_show_load_error (gpointer user_data)
+{
+  g_autoptr (GError) error = user_data;
+
+  thunar_dialogs_show_error (NULL, error, _("Failed to read the shelf. It stays as it was saved, and favorites added now are not kept"));
+}
+
+
+
+static void
 thunar_shelf_model_load (ThunarShelfModel *model)
 {
   g_autoptr (GError) error = NULL;
@@ -384,8 +392,8 @@ thunar_shelf_model_load (ThunarShelfModel *model)
         }
       else
         {
-          g_warning ("Failed to load the shelf: %s", error->message);
           model->unreadable = TRUE;
+          g_idle_add_once (thunar_shelf_model_show_load_error, g_steal_pointer (&error));
         }
       return;
     }
