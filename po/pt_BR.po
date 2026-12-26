@@ -284,6 +284,18 @@ msgstr[0] "Falha ao abrir %d arquivo"
 msgstr[1] "Falha ao abrir %d arquivos"
 msgstr[2] "Falha ao abrir %d arquivos"
 
+#: thunar/thunar-action-manager.c:931
+msgid "Each one may open a window of its own."
+msgstr "Cada um pode abrir a sua própria janela."
+
+#: thunar/thunar-action-manager.c:932
+#, c-format
+msgid "Open %u file?"
+msgid_plural "Open %u files?"
+msgstr[0] "Abrir %u arquivo?"
+msgstr[1] "Abrir %u arquivos?"
+msgstr[2] "Abrir %u arquivos?"
+
 #: thunar/thunar-action-manager.c:1063
 msgid "Are you sure you want to open all folders?"
 msgstr "Tem certeza que deseja abrir todas as pastas?"

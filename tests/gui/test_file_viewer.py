@@ -375,6 +375,31 @@ def test_permanent_removal_is_always_confirmed(viewer, tree):
     trash.unlink()
 
 
+def test_many_files_open_only_after_a_question(viewer, tree):
+    folder = tree / "Vários"
+    folder.mkdir()
+    for number in range(9):
+        (folder / f"{number}.txt").write_text("text\n")
+    applications = HOME / ".local/share/applications"
+    applications.mkdir(parents=True, exist_ok=True)
+    opened = tree.parent / "opened"
+    (applications / "reader.desktop").write_text(
+        f"[Desktop Entry]\nType=Application\nName=Reader\nExec=sh -c 'echo $# >{opened}' reader %F\nMimeType=text/plain;\n")
+    (applications / "mimeapps.list").write_text("[Default Applications]\ntext/plain=reader.desktop\n")
+
+    viewer.start(folder)
+    viewer.click(viewer.file("Vários", "0.txt"))
+    viewer.key("ctrl+a")
+    viewer.key("Return")
+    viewer.press(viewer.find(Role.PUSH_BUTTON, "Cancel"))
+    wait_for(lambda: len(viewer.frames()) == 1, "the question answered")
+    time.sleep(0.5)
+    assert not opened.exists()
+    viewer.key("Return")
+    viewer.press(viewer.find(Role.PUSH_BUTTON, "Open"))
+    wait_for(lambda: opened.exists() and opened.read_text() == "9\n", "the files opened")
+
+
 def test_files_dragged_to_the_other_pane(viewer, tree):
     viewer.start(tree / "Projetos/BigWM/Ícones", size=(1700, 600))
     viewer.key("F3")

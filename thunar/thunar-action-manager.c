@@ -82,6 +82,9 @@
 
 
 
+/* opening more files than this asks first, as in the original File Viewer */
+#define FILES_TO_CONFIRM 8
+
 typedef struct _ThunarActionManagerPokeData ThunarActionManagerPokeData;
 
 
@@ -907,6 +910,13 @@ thunar_action_manager_open_files (ThunarActionManager *action_mgr,
   GHashTable *applications;
   GAppInfo   *app_info;
   GList      *lp;
+  guint       n = g_list_length (files);
+
+  if (n > FILES_TO_CONFIRM
+      && !xfce_dialog_confirm (GTK_WINDOW (gtk_widget_get_toplevel (action_mgr->widget)), "document-open", _("_Open"),
+                               _("Each one may open a window of its own."),
+                               ngettext ("Open %u file?", "Open %u files?", n), n))
+    return;
 
   /* allocate a hash table to associate applications to URIs. since GIO allocates
    * new GAppInfo objects every time, g_direct_hash does not work. we therefore use
