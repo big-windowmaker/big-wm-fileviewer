@@ -1,0 +1,54 @@
+#!/bin/bash
+# package-tests PACKAGE: installs, updates and removes the package beside Thunar.
+# Changes the system it runs on: only for a throwaway container, as root.
+set -euo pipefail
+
+package=${1:?package file}
+name=big-wm-fileviewer
+person=lab
+home=$(getent passwd "$person" | cut -d: -f6)
+
+[[ -f /.dockerenv || -f /run/.containerenv ]] || { echo "not a container" >&2; exit 2; }
+
+step() { printf '== %s\n' "$*"; }
+fail() { printf 'FAILED: %s\n' "$*" >&2; exit 1; }
+thunar_files() { pacman -Qlq thunar-git | grep -v '/$' | xargs -d '\n' sha256sum; }
+folder_handler() {
+  runuser -u "$person" -- env HOME="$home" XDG_CURRENT_DESKTOP="${1:-WindowMaker}" xdg-mime query default inode/directory
+}
+
+pacman -Q "$name" &>/dev/null && fail "already installed"
+thunar_before=$(thunar_files)
+files_before=$(find /etc /usr -xdev \( -type f -o -type l \) | sort)
+handler_before=$(folder_handler)
+
+step "install"
+pacman -U --noconfirm "$package" >/dev/null
+[[ $(thunar_files) == "$thunar_before" ]] || fail "a file of Thunar changed"
+[[ $(folder_handler) == "$handler_before" ]] || fail "installing changed the program that opens folders"
+"$name" --version
+ldd "/usr/bin/$name" | grep -q "not found" && fail "a library is missing"
+[[ $(ldd "/usr/bin/$name" | awk '/libthunarx/ { print $3 }') == /usr/lib/libthunarx-3.so.0 ]] || fail "not the library of Thunar"
+
+step "names taken on the session bus"
+grep -rlE 'Name=(org\.xfce\.(Thunar|FileManager)|org\.freedesktop\.FileManager1)$' /usr/share/dbus-1/services |
+  xargs pacman -Qoq | grep -qx "$name" && fail "a D-Bus name of Thunar is taken"
+
+step "update keeps the custom actions of the administrator"
+echo '<!-- mine -->' >>"/etc/xdg/$name/uca.xml"
+pacman -U --noconfirm "$package" >/dev/null 2>&1
+grep -q mine "/etc/xdg/$name/uca.xml" || fail "the update replaced an edited file"
+
+step "remove while chosen for folders"
+install -d -o "$person" "$home/.config"
+printf '[Default Applications]\ninode/directory=%s.desktop;\n' "$name" >"$home/.config/windowmaker-mimeapps.list"
+[[ $(folder_handler) == "$name.desktop" ]] || fail "the choice has no effect"
+[[ $(folder_handler KDE) != "$name.desktop" ]] || fail "the choice reached another desktop"
+pacman -Rn --noconfirm "$name" >/dev/null 2>&1
+rm -f "/etc/xdg/$name/uca.xml.pacsave"
+[[ $(folder_handler) == "$handler_before" ]] || fail "folders lost their program"
+[[ $(thunar_files) == "$thunar_before" ]] || fail "a file of Thunar changed"
+left=$(comm -13 <(echo "$files_before") <(find /etc /usr -xdev \( -type f -o -type l \) | sort))
+[[ -z $left ]] || fail "files left behind: $left"
+thunar --version | head -1
+echo "all passed"

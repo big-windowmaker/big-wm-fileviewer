@@ -20,6 +20,7 @@ optdepends=('gvfs: trash, mounting volumes and remote folders'
             'tumbler: thumbnails'
             'thunar-archive-plugin: create and extract archives'
             'catfish: search inside files')
+backup=('etc/xdg/big-wm-fileviewer/uca.xml')
 source=("$pkgname::${FILEVIEWER_SOURCE:-git+$url.git#tag=v$pkgver}")
 sha256sums=('SKIP')
 
