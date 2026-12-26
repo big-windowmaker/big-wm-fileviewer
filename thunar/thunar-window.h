@@ -216,6 +216,11 @@ void
 thunar_window_focus_view (ThunarWindow *window,
                           GtkWidget    *view);
 void
+thunar_window_set_opening_for_drag (ThunarWindow *window,
+                                    gboolean      opening_for_drag);
+gboolean
+thunar_window_is_opening_for_drag (GtkWidget *toplevel);
+void
 thunar_window_queue_redraw (ThunarWindow *window);
 
 GList *

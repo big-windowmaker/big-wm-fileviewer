@@ -30,6 +30,7 @@
 #include "thunar/thunar-gio-extensions.h"
 #include "thunar/thunar-gtk-extensions.h"
 #include "thunar/thunar-icon-factory.h"
+#include "thunar/thunar-icon-path.h"
 #include "thunar/thunar-location-button.h"
 #include "thunar/thunar-menu.h"
 #include "thunar/thunar-pango-extensions.h"
@@ -935,6 +936,8 @@ static gboolean
 thunar_location_button_enter_timeout (gpointer user_data)
 {
   ThunarLocationButton *location_button = THUNAR_LOCATION_BUTTON (user_data);
+  GtkWidget            *window = gtk_widget_get_toplevel (GTK_WIDGET (location_button));
+  gboolean              in_path = gtk_widget_get_ancestor (GTK_WIDGET (location_button), THUNAR_TYPE_ICON_PATH) != NULL;
 
   /* We emulate a "clicked" event here, because else the buttons
    * would be destroyed and replaced by new buttons, which causes
@@ -944,7 +947,9 @@ thunar_location_button_enter_timeout (gpointer user_data)
    * Besides that, handling this as "clicked" event allows the user
    * to go back to the initial directory.
    */
+  thunar_window_set_opening_for_drag (THUNAR_WINDOW (window), in_path);
   gtk_button_clicked (GTK_BUTTON (location_button));
+  thunar_window_set_opening_for_drag (THUNAR_WINDOW (window), FALSE);
 
   return FALSE;
 }

@@ -466,7 +466,10 @@ thunar_columns_view_selection_updated (ThunarColumnsView *columns_view)
   /* a selected file leaves the next column empty, so that the columns do not
    * move while the selection goes from files to folders */
   thunar_column_strip_set_trailing (columns_view->strip, trailing);
-  thunar_column_strip_show_cell (columns_view->strip, last + trailing);
+  if (thunar_window_is_opening_for_drag (gtk_widget_get_toplevel (GTK_WIDGET (columns_view))))
+    thunar_column_strip_hold (columns_view->strip);
+  else
+    thunar_column_strip_show_cell (columns_view->strip, last + trailing);
 
   g_object_notify (G_OBJECT (columns_view), "selected-files");
   thunar_columns_view_update_statusbar (columns_view);

@@ -687,6 +687,9 @@ struct _ThunarWindow
 
   /* Reference to the global job operation history */
   ThunarJobOperationHistory *job_operation_history;
+
+  /* set while a folder opens because files were held over it */
+  gboolean opening_for_drag;
 };
 
 
@@ -3350,6 +3353,27 @@ thunar_window_focus_view (ThunarWindow *window,
     return;
 
   thunar_window_paned_notebooks_switch (window);
+}
+
+
+
+void
+thunar_window_set_opening_for_drag (ThunarWindow *window,
+                                    gboolean      opening_for_drag)
+{
+  _thunar_return_if_fail (THUNAR_IS_WINDOW (window));
+
+  window->opening_for_drag = opening_for_drag;
+}
+
+
+
+/* Whether what is below the pointer has to stay there, or the files which are
+ * dragged would drop on something else. A view has no window yet at first. */
+gboolean
+thunar_window_is_opening_for_drag (GtkWidget *toplevel)
+{
+  return THUNAR_IS_WINDOW (toplevel) && THUNAR_WINDOW (toplevel)->opening_for_drag;
 }
 
 

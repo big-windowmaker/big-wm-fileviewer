@@ -490,6 +490,24 @@ def test_a_drag_goes_on_when_its_column_closes(viewer, tree):
     assert selected(viewer, "Casa") == ["Imagens"]
 
 
+def test_columns_stay_below_a_drag_that_opens_a_folder(viewer, tree):
+    # narrow: a selected file scrolls the columns to show the empty one after it
+    viewer.start(tree / "Projetos/BigWM/Ícones", size=(700, 600))
+    viewer.click(viewer.file("Ícones", "dock.ppm"))
+    viewer.drag(
+        viewer.file("Ícones", "dock.ppm"), viewer.file("BigWM", "Vazia"), hover=2
+    )
+    wait_for((tree / "Projetos/BigWM/Vazia/dock.ppm").is_file, "the file moved")
+
+
+def test_path_stays_below_a_drag_that_opens_a_folder(viewer, tree):
+    viewer.start(tree / "Projetos/BigWM/Ícones", size=(700, 600))
+    viewer.click(viewer.file("Ícones", "dock.ppm"))
+    viewer.drag(viewer.file("Ícones", "dock.ppm"), viewer.tile("Projetos"), hover=2)
+    wait_for((tree / "Projetos/dock.ppm").is_file, "the file moved")
+    assert viewer.path()[-1] == "Projetos"
+
+
 def test_trash_of_the_selected_folder_and_undo(viewer, tree):
     folder = tree / "Projetos/BigWM/Temas"
     viewer.start(tree / "Projetos/BigWM")

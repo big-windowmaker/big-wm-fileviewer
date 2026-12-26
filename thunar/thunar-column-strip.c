@@ -74,6 +74,10 @@ struct _ThunarColumnStrip
   /* empty cells after the last child */
   guint n_trailing;
 
+  /* cells on the screen, and how many there have to be at least */
+  guint n_cells;
+  guint n_held;
+
   gint desired_width;
   gint cell_width;
 
@@ -245,18 +249,17 @@ thunar_column_strip_size_allocate (GtkWidget     *widget,
   ThunarColumnStrip *strip = THUNAR_COLUMN_STRIP (widget);
   GtkAllocation      child;
   gint               n_visible;
-  guint              n_cells;
 
   strip->show_pending |= allocation->width != gtk_widget_get_allocated_width (widget);
 
   n_visible = MAX (allocation->width / strip->desired_width, 1);
   strip->cell_width = MAX (allocation->width / n_visible, 1);
-  n_cells = strip->children->len + strip->n_trailing;
+  strip->n_cells = MAX (strip->children->len + strip->n_trailing, strip->n_held);
 
   gtk_widget_set_allocation (widget, allocation);
   if (gtk_widget_get_realized (widget))
     gdk_window_move_resize (gtk_widget_get_window (widget), allocation->x, allocation->y, allocation->width, allocation->height);
-  gtk_layout_set_size (GTK_LAYOUT (strip), MAX (n_cells * strip->cell_width, (guint) allocation->width), allocation->height);
+  gtk_layout_set_size (GTK_LAYOUT (strip), MAX (strip->n_cells * strip->cell_width, (guint) allocation->width), allocation->height);
 
   child.y = 0;
   child.width = strip->cell_width - (strip->resizable ? DIVIDER_WIDTH : 0);
@@ -486,5 +489,17 @@ thunar_column_strip_show_cell (ThunarColumnStrip *strip,
 {
   strip->shown_cell = nth;
   strip->show_pending = TRUE;
+  strip->n_held = 0;
   gtk_widget_queue_resize (GTK_WIDGET (strip));
+}
+
+
+
+/* Keeps every cell where it is, even if cells after it are gone, until one is
+ * to be shown */
+void
+thunar_column_strip_hold (ThunarColumnStrip *strip)
+{
+  strip->shown_cell = -1;
+  strip->n_held = strip->n_cells;
 }
