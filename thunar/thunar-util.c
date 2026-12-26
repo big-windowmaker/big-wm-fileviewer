@@ -1361,7 +1361,7 @@ thunar_util_get_statusbar_text_for_files (GHashTable     *file_infos,
           return NULL;
         }
 
-      /* Cached information was requested with THUNARX_FILE_INFO_NAMESPACE, which
+      /* Cached information was requested with THUNAR_FILE_INFO_NAMESPACE, which
        * includes the summary attributes. Missing optional attributes (including
        * false hidden/backup flags) need no additional I/O. */
       if (file_info != NULL)
