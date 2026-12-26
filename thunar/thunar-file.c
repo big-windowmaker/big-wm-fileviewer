@@ -1147,18 +1147,26 @@ thunar_file_get_async_finish (GObject      *object,
   /* finish querying the file information */
   file_info = g_file_query_info_finish (location, result, &error);
 
-  /* allocate a new file object */
-  file = g_object_new (THUNAR_TYPE_FILE, NULL);
-  file->gfile = g_object_ref (location);
-
-  /* reset the file */
-  thunar_file_info_clear (file);
-
-  /* set the file information */
-  file->info = file_info;
-
-  /* update the file from the information */
-  thunar_file_info_reload (file, data->cancellable);
+  /* a folder listed in the meantime has put the file into the cache, and a
+   * second object for one location would never match the first */
+  G_REC_LOCK (file_cache_mutex);
+  file = thunar_file_cache_lookup (location);
+  if (file != NULL)
+    {
+      g_clear_object (&file_info);
+    }
+  else
+    {
+      file = g_object_new (THUNAR_TYPE_FILE, NULL);
+      file->gfile = g_object_ref (location);
+      thunar_file_info_clear (file);
+      file->info = file_info;
+      thunar_file_info_reload (file, data->cancellable);
+      g_hash_table_insert (file_cache,
+                           g_object_ref (file->gfile),
+                           weak_ref_new (G_OBJECT (file)));
+    }
+  G_REC_UNLOCK (file_cache_mutex);
 
   /* update the mounted info */
   if (error != NULL
@@ -1168,13 +1176,6 @@ thunar_file_get_async_finish (GObject      *object,
       FLAG_UNSET (file, THUNAR_FILE_FLAG_IS_MOUNTED);
       g_clear_error (&error);
     }
-
-  /* insert the file into the cache */
-  G_REC_LOCK (file_cache_mutex);
-  g_hash_table_insert (file_cache,
-                       g_object_ref (file->gfile),
-                       weak_ref_new (G_OBJECT (file)));
-  G_REC_UNLOCK (file_cache_mutex);
 
   /* pass the loaded file and possible errors to the return function */
   (data->func) (location, file, error, data->user_data);
