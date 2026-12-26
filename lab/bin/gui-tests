@@ -31,7 +31,7 @@ for ((job = 0; job < jobs; job++)); do
 done
 status=0
 for job in "${!sessions[@]}"; do
-	wait "${sessions[job]}" || status=1
+	wait "${sessions[job]}" || { status=1; tail -n 20 "$logs/$job.err" >&2; }
 	grep -v '^\.*$' "$logs/$job" || true
 done
 exit "$status"

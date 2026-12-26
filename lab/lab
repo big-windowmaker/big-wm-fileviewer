@@ -11,21 +11,22 @@ source=$(cd -- "$(dirname -- "$0")/.." && pwd)
 cache=${LAB_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/big-wm-fileviewer-lab}
 image=big-wm-fileviewer-lab
 reference=${LAB_REFERENCE:-gworkspace-base-20261208}
-mkdir -p "$cache"/{gworkspace,build,root,home-x11,home-wayland}
+mkdir -p "$cache"/{build,root,home-x11,home-wayland}
 
 lab() { docker run --rm --init -v "$source:/src:ro" -v "$cache:/work" -w /work "$@"; }
 
 build() {
 	docker build -t "$image" --build-arg LAB_UID="$(id -u)" "$source/lab/image"
 	if [[ ! -e $cache/gworkspace/usr ]]; then
-		rm -rf "$cache/gworkspace-source"
+		rm -rf "$cache"/gworkspace{,-source,.new}
 		mkdir "$cache/gworkspace-source"
 		git -C "$source" archive "$reference" | tar x -C "$cache/gworkspace-source"
 		lab --user 0 -w /work/gworkspace-source "$image" bash -c '
 			. "$(gnustep-config --variable=GNUSTEP_MAKEFILES)/GNUstep.sh"
-			./configure && make -j"$(nproc)" && make install DESTDIR=/work/gworkspace
-			result=$?; chown -R lab: /work/gworkspace /work/gworkspace-source; exit $result' >"$cache/gworkspace.log" 2>&1 ||
+			./configure && make -j"$(nproc)" && make install DESTDIR=/work/gworkspace.new
+			result=$?; chown -R lab: /work/gworkspace.new /work/gworkspace-source; exit $result' >"$cache/gworkspace.log" 2>&1 ||
 			{ tail -20 "$cache/gworkspace.log" >&2; exit 1; }
+		mv -T "$cache/gworkspace.new" "$cache/gworkspace"
 	fi
 	lab --user lab "$image" bash -c '
 		[[ -e build/build.ninja ]] || meson setup build /src --prefix=/usr --buildtype=debugoptimized

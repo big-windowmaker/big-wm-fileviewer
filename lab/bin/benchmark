@@ -25,8 +25,18 @@ IDLE = 2.0
 
 PROGRAMS = {
     "thunar-list": (["thunar"], "thunar", "thunar", {"last-view": "ThunarDetailsView"}),
-    "viewer-list": (["big-wm-fileviewer"], "big-wm-fileviewer", "big-wm-fileviewer", {"last-view": "ThunarDetailsView"}),
-    "viewer-columns": (["big-wm-fileviewer"], "big-wm-fileviewer", "big-wm-fileviewer", {"last-view": "ThunarColumnsView"}),
+    "viewer-list": (
+        ["big-wm-fileviewer"],
+        "big-wm-fileviewer",
+        "big-wm-fileviewer",
+        {"last-view": "ThunarDetailsView"},
+    ),
+    "viewer-columns": (
+        ["big-wm-fileviewer"],
+        "big-wm-fileviewer",
+        "big-wm-fileviewer",
+        {"last-view": "ThunarColumnsView"},
+    ),
 }
 
 
@@ -39,7 +49,10 @@ def threads(pid):
             status = (task / "status").read_text()
         except (FileNotFoundError, ProcessLookupError):
             continue  # the thread ended
-        found[task.name] = spent, int(status.split("\nvoluntary_ctxt_switches:")[1].split()[0])
+        found[task.name] = (
+            spent,
+            int(status.split("\nvoluntary_ctxt_switches:")[1].split()[0]),
+        )
     return found
 
 
@@ -60,17 +73,33 @@ def wait_rest(pid, start):
 
 
 def memory(pid):
-    fields = dict(line.split(":") for line in Path(f"/proc/{pid}/smaps_rollup").read_text().splitlines()[1:])
-    return {name: int(fields[key].split()[0]) for name, key in (("pss_kib", "Pss"), ("rss_kib", "Rss"), ("anonymous_kib", "Anonymous"))}
+    fields = dict(
+        line.split(":")
+        for line in Path(f"/proc/{pid}/smaps_rollup").read_text().splitlines()[1:]
+    )
+    return {
+        name: int(fields[key].split()[0])
+        for name, key in (
+            ("pss_kib", "Pss"),
+            ("rss_kib", "Rss"),
+            ("anonymous_kib", "Anonymous"),
+        )
+    }
 
 
 def windows(window_class):
-    return subprocess.run(["xdotool", "search", "--onlyvisible", "--class", window_class],
-                          capture_output=True, text=True, check=False).stdout.split()
+    return subprocess.run(
+        ["xdotool", "search", "--onlyvisible", "--class", window_class],
+        capture_output=True,
+        text=True,
+        check=False,
+    ).stdout.split()
 
 
-def wait_window(window_class, count):
+def wait_window(process, window_class, count):
     while len(found := windows(window_class)) < count:
+        if process.poll() is not None:
+            sys.exit(f"{window_class} left with status {process.returncode}")
         time.sleep(0.004)
     return found
 
@@ -80,7 +109,9 @@ def key(name):
 
 
 def title(window):
-    return subprocess.run(["xdotool", "getwindowname", window], capture_output=True, text=True, check=True).stdout
+    return subprocess.run(
+        ["xdotool", "getwindowname", window], capture_output=True, text=True, check=True
+    ).stdout
 
 
 def go(name, pid, window):
@@ -94,13 +125,34 @@ def go(name, pid, window):
 
 
 def prepare(channel, settings):
-    for setting, value in {**settings, "misc-thumbnail-mode": "THUNAR_THUMBNAIL_MODE_NEVER"}.items():
-        subprocess.run(["xfconf-query", "-c", channel, "-p", f"/{setting}", "-n", "-t", "string", "-s", value], check=True)
+    for setting, value in {
+        **settings,
+        "misc-thumbnail-mode": "THUNAR_THUMBNAIL_MODE_NEVER",
+    }.items():
+        subprocess.run(
+            [
+                "xfconf-query",
+                "-c",
+                channel,
+                "-p",
+                f"/{setting}",
+                "-n",
+                "-t",
+                "string",
+                "-s",
+                value,
+            ],
+            check=True,
+        )
 
 
 def activate(window_class):
     window = windows(window_class)[-1]
-    subprocess.run(["xdotool", "windowactivate", "--sync", window], check=True, stderr=subprocess.DEVNULL)
+    subprocess.run(
+        ["xdotool", "windowactivate", "--sync", window],
+        check=True,
+        stderr=subprocess.DEVNULL,
+    )
     return window
 
 
@@ -113,7 +165,7 @@ def measure(command, window_class, channel, settings, folder):
     result = {}
     start = time.monotonic()
     process = subprocess.Popen([*command, folder], stderr=subprocess.DEVNULL)
-    wait_window(window_class, 1)
+    wait_window(process, window_class, 1)
     result["window_ms"] = (time.monotonic() - start) * 1000
     rest, cpu = wait_rest(process.pid, start)
     result["open_ms"], result["open_cpu_ms"] = rest * 1000, cpu * 1000
@@ -124,20 +176,29 @@ def measure(command, window_class, channel, settings, folder):
     time.sleep(IDLE)
     after = threads(process.pid)
     stayed = before.keys() & after.keys()
-    result["idle_cpu_ms_per_s"] = sum(after[thread][0] - before[thread][0] for thread in stayed) / 1e6 / IDLE
-    result["idle_wakeups_per_s"] = sum(after[thread][1] - before[thread][1] for thread in stayed) / IDLE
+    result["idle_cpu_ms_per_s"] = (
+        sum(after[thread][0] - before[thread][0] for thread in stayed) / 1e6 / IDLE
+    )
+    result["idle_wakeups_per_s"] = (
+        sum(after[thread][1] - before[thread][1] for thread in stayed) / IDLE
+    )
 
     # to the home folder and back; the window manager owns Alt+Up
     window = activate(window_class)
     go("alt+Home", process.pid, window)
-    result["reenter_ms"], result["reenter_cpu_ms"] = go("BackSpace", process.pid, window)
+    result["reenter_ms"], result["reenter_cpu_ms"] = go(
+        "BackSpace", process.pid, window
+    )
 
     before, start = run_time(process.pid), time.monotonic()
     subprocess.run([*command, folder.parent], check=True, stderr=subprocess.DEVNULL)
-    wait_window(window_class, 2)
+    wait_window(process, window_class, 2)
     result["resident_window_ms"] = (time.monotonic() - start) * 1000
     rest, cpu = wait_rest(process.pid, start)
-    result["resident_ms"], result["resident_cpu_ms"] = rest * 1000, (cpu - before) * 1000
+    result["resident_ms"], result["resident_cpu_ms"] = (
+        rest * 1000,
+        (cpu - before) * 1000,
+    )
 
     process.terminate()
     process.wait()
@@ -147,13 +208,17 @@ def measure(command, window_class, channel, settings, folder):
 def cycle(command, window_class, channel, settings, folder, cycles):
     prepare(channel, settings)
     process = subprocess.Popen([*command, folder], stderr=subprocess.DEVNULL)
-    wait_window(window_class, 1)
+    wait_window(process, window_class, 1)
     wait_rest(process.pid, time.monotonic())
     window = activate(window_class)
     for number in range(cycles + 1):
         if number % (cycles // 10) == 0:
             wait_rest(process.pid, time.monotonic())
-            yield {"cycle": number, **memory(process.pid), "descriptors": descriptors(process.pid)}
+            yield {
+                "cycle": number,
+                **memory(process.pid),
+                "descriptors": descriptors(process.pid),
+            }
         for name in ("ctrl+t", "ctrl+w", "alt+Home", "BackSpace"):
             key(name)
             time.sleep(0.12)
@@ -169,7 +234,12 @@ def write(rows):
         if output is None:
             output = csv.DictWriter(sys.stdout, row, lineterminator="\n")
             output.writeheader()
-        output.writerow({key: round(value, 2) if isinstance(value, float) else value for key, value in row.items()})
+        output.writerow(
+            {
+                key: round(value, 2) if isinstance(value, float) else value
+                for key, value in row.items()
+            }
+        )
         sys.stdout.flush()
 
 
@@ -178,7 +248,13 @@ def times(folder, entries, runs):
         for name, program in PROGRAMS.items():
             result = measure(*program, folder)
             if run > 0:  # the first fills the caches
-                yield {"program": name, "entries": entries, "run": run, "load": os.getloadavg()[0], **result}
+                yield {
+                    "program": name,
+                    "entries": entries,
+                    "run": run,
+                    "load": os.getloadavg()[0],
+                    **result,
+                }
 
 
 def main():
@@ -191,7 +267,11 @@ def main():
         for number in range(entries):
             (folder / f"file {number:06}.txt").touch()
         if cycles:
-            write({"program": name, **row} for name, program in PROGRAMS.items() for row in cycle(*program, folder, int(sys.argv[2])))
+            write(
+                {"program": name, **row}
+                for name, program in PROGRAMS.items()
+                for row in cycle(*program, folder, int(sys.argv[2]))
+            )
         else:
             write(times(folder, entries, int(sys.argv[2])))
 
