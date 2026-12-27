@@ -1160,9 +1160,12 @@ def test_settings_of_thunar_come_along_once(viewer, tree):
 <command>true %f</command><description/><patterns>*</patterns><other-files/><image-files/></action></actions>
 """
     (thunar / "uca.xml").write_text(actions)
+    keys = '(gtk_accel_path "<Actions>/ThunarStandardView/create-folder" "F8")\n'
+    (thunar / "accels.scm").write_text(keys)
     try:
         viewer.start(tree / "Projetos/BigWM/Ícones")
         assert "Sign it" in (own / "uca.xml").read_text()
+        assert "F8" in (own / "accels.scm").read_text()
         viewer.stop()
         (own / "uca.xml").write_text(actions.replace("Sign it", "Mine"))
         viewer.start(tree)

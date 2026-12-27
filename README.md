@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/big-windowmaker/big-wm-fileviewer/actions/workflows/ci.yml"><img src="https://github.com/big-windowmaker/big-wm-fileviewer/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
-  <a href="https://github.com/big-windowmaker/big-wm-fileviewer/releases/latest"><img src="https://img.shields.io/badge/vers%C3%A3o-0.4.0-informational" alt="Versão 0.3.0"></a>
+  <a href="https://github.com/big-windowmaker/big-wm-fileviewer/releases/latest"><img src="https://img.shields.io/badge/vers%C3%A3o-0.4.0-informational" alt="Versão 0.4.0"></a>
   <img src="https://img.shields.io/badge/licen%C3%A7a-GPL--2.0--or--later-blue" alt="Licença GPL-2.0-or-later">
   <img src="https://img.shields.io/badge/sess%C3%B5es-X11%20%7C%20Wayland-555" alt="X11 e Wayland">
   <img src="https://img.shields.io/badge/GTK-3-4a86cf" alt="GTK 3">
@@ -49,7 +49,7 @@ terminal embutido, ações personalizadas e plugins são os dele.
 | 🖼️ | **Ícones, lista e compacta** | As visões do Thunar com a mesma aparência. |
 | 🔍 | **Inspetor** | Ctrl+I: a janela de propriedades acompanha a seleção. |
 | 🗂️ | **Abas e painel dividido** | Ctrl+T e F3, cada um com a sua pasta e o seu histórico. |
-| 🔌 | **Pendrives e discos** | Montam assim que você conecta, com o `thunar-volman`. |
+| 🔌 | **Pendrives e discos** | Um clique monta e outro ejeta. Com o `thunar-volman`, podem montar sozinhos ao conectar. |
 | 💻 | **Terminal embutido** | F4: o terminal do Thunar, dentro da janela. Ele acompanha a pasta, e um `cd` nele muda a janela. |
 | 🌐 | **Pastas de rede** | SFTP, SMB e NFS pelo GVfs. Um favorito remoto conecta antes de abrir. |
 | 🌗 | **Claro e escuro** | Os cinzas do NeXTSTEP, ou a mesma janela em tons escuros, conforme o tema do sistema. |
@@ -205,7 +205,7 @@ O `pacman` instala as obrigatórias sozinho. A lista que vale é a do [packaging
 |---|---|
 | `gvfs` | lixeira, volumes e pastas remotas |
 | `gvfs-smb`, `gvfs-nfs`, `gvfs-mtp` | pastas do Windows e do Samba, NFS, e arquivos do celular |
-| `thunar-volman` | montar pendrives e discos assim que são conectados |
+| `thunar-volman` | montar pendrives e discos assim que são conectados, depois de ligar isso nas preferências |
 | `openssh` | pastas SFTP e o terminal nelas |
 | `tumbler`, `poppler-glib`, `ffmpegthumbnailer` | miniaturas e pré-visualização de imagens, de PDF e de vídeos |
 | `thunar-archive-plugin`, `file-roller` | criar e extrair arquivos compactados |
@@ -357,8 +357,7 @@ and plugins are Thunar's. It is the file manager of Big WindowMaker and replaces
 Thunar.
 
 - **Install:** enable the signed [`[big-wm]` repository](https://github.com/big-windowmaker/repo#ativar) (already there on
-  Big WindowMaker), download the package from
-  [Releases](https://github.com/big-windowmaker/big-wm-fileviewer/releases/latest) and run `sudo pacman -U` on it.
+  Big WindowMaker) and run `sudo pacman -Syu big-wm-fileviewer`.
 - **Build:** `meson setup build --prefix=/usr && meson compile -C build && meson test -C build`; package with
   `packaging/PKGBUILD`.
 - **Use:** click through the columns or use the arrows; the selected file is shown on the right with its properties and

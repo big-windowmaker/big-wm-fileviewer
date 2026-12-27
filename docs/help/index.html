@@ -592,7 +592,7 @@ footer { padding: 0 2rem 1rem; font-size: .875rem; }
 <tbody>
 <tr><td><code>gvfs</code></td><td>lixeira, pendrives e pastas de rede</td></tr>
 <tr><td><code>gvfs-smb</code>, <code>gvfs-nfs</code>, <code>gvfs-mtp</code></td><td>pastas do Windows e do Samba, NFS, e o celular pelo cabo</td></tr>
-<tr><td><code>thunar-volman</code></td><td>montar pendrives e discos <a href="#pref-midias">assim que são conectados</a></td></tr>
+<tr><td><code>thunar-volman</code></td><td>montar pendrives e discos assim que são conectados, depois de <a href="#pref-midias">ligar nas preferências</a></td></tr>
 <tr><td><code>openssh</code></td><td>pastas por SFTP e o terminal nelas</td></tr>
 <tr><td><code>tumbler</code>, <code>poppler-glib</code>, <code>ffmpegthumbnailer</code></td><td>miniaturas e prévias de imagens, de PDF e de vídeos</td></tr>
 <tr><td><code>thunar-archive-plugin</code>, <code>file-roller</code></td><td>criar e extrair arquivos compactados</td></tr>
@@ -1449,7 +1449,7 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
 
 <h3 id="pastas-do-ambiente">Quem abre as pastas</h3>
 <p>No Big WindowMaker é este programa: o ícone do arquivo de gavetas no Clip, <span class="keys"><kbd>Super</kbd>+<kbd>E</kbd></span>, os links de pastas e o comando "Mostrar na pasta" do navegador e de outros programas trazem a ele.</p>
-<p>Para usar outro, clique com o botão direito em uma pasta, escolha <b class="menu">Abrir com › Definir aplicativo padrão...</b> e o programa.</p>
+<p>Para usar outro, clique com o botão direito em uma pasta, escolha <b class="menu">Abrir com › Definir aplicativo padrão...</b> e o programa. "Mostrar na pasta" continua com este.</p>
 
 <h3 id="pref-avancado">Avançado</h3>
 <figure>
@@ -1470,7 +1470,7 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
 <p class="note tip"><span class="mark" aria-hidden="true">💡</span><span><span class="reader">Dica: </span>Vai copiar fotos importantes para um pendrive? Ligue a verificação com <b>Sempre</b> antes de copiar.</span></p>
 
 <h3 id="pref-midias">Mídias removíveis</h3>
-<p>Com <b>Habilitar gerenciamento de volume</b>, que já vem marcado, e o pacote <code>thunar-volman</code> instalado, um pendrive, um disco ou uma câmera são tratados assim que você os conecta, enquanto uma janela do programa estiver aberta. Clique em <b>Configurar</b> para escolher o que acontece: montar, abrir a pasta, importar as fotos ou tocar a música.</p>
+<p>Um pendrive conectado aparece no painel lateral e monta com um clique. Para ele montar sozinho, deixe marcado <b>Habilitar gerenciamento de volume</b>, que já vem assim, clique em <b>Configurar</b> e escolha o que fazer com cada tipo de mídia: montar, abrir a pasta, importar as fotos ou tocar a música. Vale enquanto uma janela do programa estiver aberta, com o pacote <code>thunar-volman</code> instalado.</p>
 
 <h3 id="pref-atalhos">Atalhos</h3>
 <figure>

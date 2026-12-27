@@ -93,7 +93,7 @@ wlmaker (Wayland nativo). "Captura" e "manual" indicam o que não tem teste auto
 | J6 | Abas e painel dividido | não há | extra: Ctrl+T, F3 | `test_tabs_and_panes_are_independent`, `test_files_dragged_to_the_other_pane` |
 | J7 | Finder, Terminal, Run, Fiend, serviços GNUstep | menu Tools | diferente: o Big já oferece terminal, executar e lançadores; busca com Ctrl+F | |
 | J8 | Abrir pastas do ambiente com este programa | o GWorkspace é o ambiente | igual: é o padrão das duas sessões, e responde ao "Mostrar na pasta" | `test_other_programs_show_files_here`; `lab/bin/package-tests`; VM |
-| J9 | Vir do Thunar | não há | extra: ações personalizadas e atalhos copiados uma vez | `test_settings_of_thunar_come_along_once` |
+| J9 | Vir do Thunar | não há | extra: ações personalizadas e atalhos copiados, sem trocar os que já existem aqui | `test_settings_of_thunar_come_along_once` |
 | J10 | Área de trabalho, Dock e Recycler do GWorkspace | mesmo processo | diferente: são do Window Maker e do wlmaker | |
 | J11 | Terminal dentro da janela | não tem | extra: F4, acompanha a pasta nos dois sentidos | `test_terminal_follows_the_folder_and_leads_it` |
 

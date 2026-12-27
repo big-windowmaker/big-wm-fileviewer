@@ -64,7 +64,7 @@ papéis dele no sistema.
 | Nome no D-Bus | `org.xfce.Thunar`, `org.xfce.FileManager`, `org.freedesktop.FileManager1` | `io.github.big_windowmaker.FileViewer`, `org.freedesktop.FileManager1` |
 | `WM_CLASS` e `app_id` | `Thunar` | `big-wm-fileviewer` |
 | Canal do xfconf | `thunar` | `big-wm-fileviewer` |
-| Configuração | `~/.config/Thunar` | `~/.config/big-wm-fileviewer`; `uca.xml` e `accels.scm` são copiados do Thunar na primeira vez |
+| Configuração | `~/.config/Thunar` | `~/.config/big-wm-fileviewer`; `uca.xml` e `accels.scm` são copiados do Thunar enquanto não existirem aqui |
 | Ordem, visão e zoom guardados por pasta | chaves `metadata::thunar-*` | chaves `metadata::big-wm-fileviewer-*` |
 | Ícone e destaque escolhidos para um arquivo | `metadata::thunar-custom-icon-name`, `metadata::thunar-highlight-*` | os mesmos, para o que a pessoa já tinha escolhido continuar valendo |
 | Traduções | `thunar.mo` | `big-wm-fileviewer.mo` |

@@ -391,6 +391,8 @@ thunar_columns_view_destroy_pane (gpointer pane)
 static void
 thunar_columns_view_destroy_pane_later (GtkWidget *pane)
 {
+  /* a drag can release its column more than once */
+  g_signal_handlers_disconnect_by_func (pane, thunar_columns_view_destroy_pane_later, NULL);
   g_idle_add_once (thunar_columns_view_destroy_pane, pane);
 }
 

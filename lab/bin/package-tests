@@ -14,8 +14,39 @@ step() { printf '== %s\n' "$*"; }
 fail() { printf 'FAILED: %s\n' "$*" >&2; exit 1; }
 as_person() { runuser -u "$person" -- env HOME="$home" LC_ALL=C XDG_CURRENT_DESKTOP=WindowMaker "$@"; }
 
+# stand_in NAME VERSION [LINE...]: an empty package with these lines of metadata
+stand_in() {
+  local package=$1 version=$2
+  shift 2
+  printf '%s\n' "pkgname = $package" "pkgver = $version" 'arch = any' "$@" >"$scratch/.PKGINFO"
+  bsdtar -C "$scratch" -caf "$scratch/repository/$package.pkg.tar.zst" .PKGINFO
+}
+
 pacman -Q "$name" &>/dev/null && fail "already installed"
 files_before=$(find /etc /usr -xdev \( -type f -o -type l \) | sort)
+
+step "the system update puts it in the place of Thunar, and the plugins stay"
+scratch=$(mktemp -d)
+trap 'rm -rf "$scratch"' EXIT
+mkdir "$scratch/repository"
+stand_in libthunarx 4.21.9-1 'provides = thunar=4.21.9' 'conflict = thunar'
+cp "$package" "$scratch/repository/"
+repo-add -q "$scratch/repository/test.db.tar.gz" "$scratch"/repository/*.pkg.tar.zst
+stand_in thunar 4.20.8-1
+stand_in thunar-git 4.21.9-1 'provides = thunar=4.21.9' 'conflict = thunar'
+stand_in thunar-archive-plugin 0.6.0-1 'depend = thunar>=4.18'
+printf '%s\n' '[options]' 'Architecture = auto' 'SigLevel = Never' '[test]' "Server = file://$scratch/repository" \
+  >"$scratch/pacman.conf"
+mapfile -t dependencies < <(bsdtar -xOf "$package" .PKGINFO | sed -n '/libthunarx/d; s/^depend = \([^<>=]*\).*/--assume-installed=\1=999/p')
+for old in thunar thunar-git; do
+  system=$scratch/$old
+  mkdir -p "$system/var/lib/pacman"
+  in_system=(pacman --noconfirm --root "$system" --config "$scratch/pacman.conf" --hookdir "$scratch")
+  "${in_system[@]}" -U "$scratch/repository/$old.pkg.tar.zst" "$scratch/repository/thunar-archive-plugin.pkg.tar.zst" >/dev/null 2>&1
+  "${in_system[@]}" "${dependencies[@]}" -Syu >"$scratch/log" 2>&1 || fail "the update stops: $(<"$scratch/log")"
+  after=$("${in_system[@]}" -Qq | xargs)
+  [[ $after == "$name libthunarx thunar-archive-plugin" ]] || fail "from $old the update leaves: $after"
+done
 
 step "install"
 pacman -U --noconfirm "$package" >/dev/null
