@@ -309,6 +309,16 @@ thunar_column_pane_drag_drop (ThunarColumnPane *pane)
 
 
 
+/* Only reached if the drop was refused, so that no files come */
+static gboolean
+thunar_column_pane_drag_drop_refused (ThunarColumnPane *pane)
+{
+  pane->dropped = FALSE;
+  return FALSE;
+}
+
+
+
 static void
 thunar_column_pane_drag_data_received (ThunarColumnPane *pane)
 {
@@ -330,6 +340,7 @@ thunar_column_pane_connect_view (ThunarColumnPane *pane,
   g_signal_connect_swapped (view, "grab-notify", G_CALLBACK (thunar_column_pane_grab_notify), pane);
   g_signal_connect_data (view, "drag-end", G_CALLBACK (thunar_column_pane_released), pane, NULL, G_CONNECT_AFTER | G_CONNECT_SWAPPED);
   g_signal_connect_swapped (view, "drag-drop", G_CALLBACK (thunar_column_pane_drag_drop), pane);
+  g_signal_connect_data (view, "drag-drop", G_CALLBACK (thunar_column_pane_drag_drop_refused), pane, NULL, G_CONNECT_AFTER | G_CONNECT_SWAPPED);
   g_signal_connect_data (view, "drag-data-received", G_CALLBACK (thunar_column_pane_drag_data_received), pane, NULL, G_CONNECT_AFTER | G_CONNECT_SWAPPED);
   g_signal_connect (view, "key-press-event", G_CALLBACK (thunar_column_pane_key_press_event), pane);
 }
@@ -1130,9 +1141,9 @@ thunar_column_pane_set_compact (ThunarColumnPane *pane,
   ThunarStandardView     *standard_view = THUNAR_STANDARD_VIEW (pane);
   GtkWidget              *old_view = gtk_bin_get_child (GTK_BIN (pane));
   GtkWidget              *view;
-  AtkObject              *old_accessible = gtk_widget_get_accessible (old_view);
-  g_autofree gchar       *name = g_strdup (atk_object_get_name (old_accessible));
-  g_autofree gchar       *description = g_strdup (atk_object_get_description (old_accessible));
+  AtkObject              *old_accessible;
+  g_autofree gchar       *name = NULL;
+  g_autofree gchar       *description = NULL;
   g_autoptr (GtkTreePath) cursor = NULL;
   gboolean                had_focus = gtk_widget_has_focus (old_view);
   GList                  *selected;
@@ -1140,6 +1151,9 @@ thunar_column_pane_set_compact (ThunarColumnPane *pane,
   if (compact == (pane->icon_view != NULL))
     return FALSE;
 
+  old_accessible = gtk_widget_get_accessible (old_view);
+  name = g_strdup (atk_object_get_name (old_accessible));
+  description = g_strdup (atk_object_get_description (old_accessible));
   selected = thunar_column_pane_get_selected_items (standard_view);
   if (pane->icon_view != NULL)
     xfce_icon_view_get_cursor (pane->icon_view, &cursor, NULL);

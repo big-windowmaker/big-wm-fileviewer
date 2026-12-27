@@ -93,9 +93,17 @@ static gboolean
 thunar_icon_list_event (GtkWidget *widget,
                         GdkEvent  *event)
 {
-  GtkAllocation allocation;
+  GtkAllocation           allocation;
+  gint                    left, top;
+  g_autoptr (GtkTreePath) path = NULL;
 
-  if (event->type == GDK_BUTTON_PRESS)
+  if (event->type != GDK_BUTTON_PRESS)
+    return GDK_EVENT_PROPAGATE;
+
+  left = gtk_adjustment_get_value (gtk_scrollable_get_hadjustment (GTK_SCROLLABLE (widget)));
+  top = gtk_adjustment_get_value (gtk_scrollable_get_vadjustment (GTK_SCROLLABLE (widget)));
+  path = xfce_icon_view_get_path_at_pos (XFCE_ICON_VIEW (widget), (gint) event->button.x - left, (gint) event->button.y - top);
+  if (path == NULL)
     {
       gtk_widget_get_allocation (widget, &allocation);
       (*GTK_WIDGET_CLASS (thunar_icon_list_parent_class)->size_allocate) (widget, &allocation);
@@ -616,8 +624,7 @@ thunar_icon_list_accessible_ref_accessible_at_point (AtkComponent *component,
     return NULL;
 
   atk_component_get_extents (component, &list_x, &list_y, NULL, NULL, coord_type);
-  xfce_icon_view_widget_to_icon_coords (XFCE_ICON_VIEW (view), x - list_x, y - list_y, &x, &y);
-  path = xfce_icon_view_get_path_at_pos (XFCE_ICON_VIEW (view), x, y);
+  path = xfce_icon_view_get_path_at_pos (XFCE_ICON_VIEW (view), x - list_x, y - list_y);
   if (path != NULL)
     {
       item = atk_object_ref_accessible_child (ATK_OBJECT (component), gtk_tree_path_get_indices (path)[0]);

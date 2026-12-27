@@ -593,7 +593,7 @@ struct _ThunarWindow
   GtkWidget *shelf;
   GtkWidget *statusbar;
 
-  /* image preview pane */
+  /* the preview beside the list */
   GtkWidget *right_pane;
   gboolean   preview_visible;
 
@@ -666,8 +666,6 @@ struct _ThunarWindow
 
   /* type of the sidepane */
   ThunarSidepaneType sidepane_type;
-
-  /* Image Preview thumbnail generation */
 
   /* Reference to the global job operation history */
   ThunarJobOperationHistory *job_operation_history;

@@ -9,7 +9,17 @@ from contextlib import contextmanager
 from pathlib import Path
 
 import pytest
-from conftest import CHANNEL, PROGRAM, ROOT, WAYLAND, Role, State, wait_for, xdotool
+from conftest import (
+    CHANNEL,
+    PROGRAM,
+    ROOT,
+    WAYLAND,
+    Atspi,
+    Role,
+    State,
+    wait_for,
+    xdotool,
+)
 
 HOME = Path(os.environ["HOME"])
 SHELF = HOME / ".config/big-wm-fileviewer/shelf"
@@ -175,6 +185,27 @@ def test_only_the_last_column_goes_on_to_the_side(viewer, tree):
     viewer.key("End")
     wait_for(lambda: selected(viewer, "Muitos") == ["nota-59.txt"], "the last file")
     viewer.file("Muitos", "nota-59.txt")  # in view
+
+
+def test_a_scrolled_list_tells_what_is_under_the_pointer(viewer, tree):
+    folder = tree / "Muitos"
+    folder.mkdir()
+    for n in range(400):
+        (folder / f"nota-{n:03}.txt").touch()
+    viewer.start(folder, size=(900, 500))
+    viewer.click(viewer.file("Muitos", "nota-000.txt"))
+    viewer.key("End")
+    last = viewer.file("Muitos", "nota-399.txt")
+    # what a screen reader asks for the file under the pointer
+    pointed = (
+        viewer.column("Muitos")
+        .get_component_iface()
+        .get_accessible_at_point(*viewer.center(last), Atspi.CoordType.SCREEN)
+    )
+    assert pointed is not None and pointed.get_name() == "nota-399.txt"
+    # a click after a scroll takes the file that is there
+    viewer.click(viewer.file("Muitos", "nota-390.txt"))
+    wait_for(lambda: selected(viewer, "Muitos") == ["nota-390.txt"], "the file clicked")
 
 
 def test_a_double_click_in_the_last_column_opens_the_file_once(viewer, tree):

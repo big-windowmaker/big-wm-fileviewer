@@ -93,10 +93,21 @@ def test_each_kind_of_file_has_its_picture(viewer, kinds, name, near, texts):
     )
 
 
+def test_an_image_without_a_thumbnail_is_shown(viewer, kinds):
+    setting("misc-thumbnail-max-file-size", 1, "uint64")
+    viewer.start(kinds, size=WIDE)
+    viewer.click(viewer.file("Tipos", "foto.jpg"))
+    shown(viewer, "foto.jpg")
+    wait_for(
+        lambda: any(r > 248 and g < 6 > b for r, g, b in colors(viewer, "foto.jpg")),
+        "the red of the image",
+    )
+
+
 def test_properties_follow_the_selection(viewer, kinds):
     (kinds / "atalho").symlink_to("script.sh")
     viewer.start(kinds, size=WIDE)
-    assert {"Tipos", "7 items"} <= shown(viewer, "Tipos")
+    wait_for(lambda: {"Tipos", "7 items"} <= shown(viewer, "Tipos"), "the count")
     viewer.click(viewer.file("Tipos", "dados.bin"))
     assert {"dados.bin", str(kinds / "dados.bin"), "1.0 KiB (1,024 bytes)"} <= shown(
         viewer, "dados.bin"

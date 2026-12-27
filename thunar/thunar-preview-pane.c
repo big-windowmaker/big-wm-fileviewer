@@ -139,6 +139,9 @@ struct _ThunarPreviewPane
   /* set while the widgets take the permissions of the file */
   gboolean updating;
 
+  /* counts the files of the folder shown, or NULL */
+  ThunarJob *count_job;
+
   ThunarJob  *job;
   ThunarFile *job_file;
 
@@ -165,6 +168,18 @@ thunar_preview_pane_stop (ThunarPreviewPane *pane)
   g_cancellable_cancel (pane->cancellable);
   g_clear_object (&pane->cancellable);
   g_clear_handle_id (&pane->thumbnail_id, g_source_remove);
+}
+
+
+
+static void
+thunar_preview_pane_stop_count (ThunarPreviewPane *pane)
+{
+  if (pane->count_job == NULL)
+    return;
+
+  g_signal_handlers_disconnect_by_data (pane->count_job, pane);
+  g_clear_object (&pane->count_job);
 }
 
 
@@ -336,6 +351,29 @@ thunar_preview_pane_load_picture (ThunarPreviewPane *pane,
 
 
 static void
+thunar_preview_pane_request_thumbnail (gpointer user_data)
+{
+  ThunarPreviewPane *pane = THUNAR_PREVIEW_PANE (user_data);
+
+  pane->thumbnail_id = 0;
+  thunar_file_request_thumbnail (pane->file, THUNAR_PREVIEW_THUMBNAIL_SIZE);
+}
+
+
+
+/* Shows the icon, which stays if no program makes thumbnails of this file */
+static void
+thunar_preview_pane_wait_for_thumbnail (ThunarPreviewPane *pane)
+{
+  thunar_preview_pane_show_icon (pane);
+  g_clear_handle_id (&pane->thumbnail_id, g_source_remove);
+  if (thunar_file_get_thumb_state (pane->file, THUNAR_PREVIEW_THUMBNAIL_SIZE) != THUNAR_FILE_THUMB_STATE_NONE)
+    pane->thumbnail_id = g_timeout_add_once (THUMBNAIL_DELAY, thunar_preview_pane_request_thumbnail, pane);
+}
+
+
+
+static void
 thunar_preview_pane_image_info_ready (GObject      *source,
                                       GAsyncResult *result,
                                       gpointer      user_data)
@@ -358,6 +396,8 @@ thunar_preview_pane_image_info_ready (GObject      *source,
   thunar_preview_pane_update_dimensions (pane);
   if (pane->image_needed && pane->image_width > 0)
     thunar_preview_pane_load_picture (pane, thunar_file_get_file (pane->file));
+  else if (pane->image_needed)
+    thunar_preview_pane_wait_for_thumbnail (pane);
 }
 
 
@@ -372,13 +412,13 @@ thunar_preview_pane_is_image (ThunarPreviewPane *pane)
 
 
 
-/* What is left when no program makes thumbnails of this file */
+/* An image is its own picture, once its size is known */
 static void
 thunar_preview_pane_show_without_thumbnail (ThunarPreviewPane *pane)
 {
   pane->image_needed = TRUE;
   if (!thunar_preview_pane_is_image (pane) || pane->image_width < 0)
-    thunar_preview_pane_show_icon (pane);
+    thunar_preview_pane_wait_for_thumbnail (pane);
   else if (pane->image_width > 0)
     thunar_preview_pane_load_picture (pane, thunar_file_get_file (pane->file));
 }
@@ -404,21 +444,14 @@ thunar_preview_pane_load_thumbnail (ThunarPreviewPane *pane)
 
 
 static void
-thunar_preview_pane_request_thumbnail (gpointer user_data)
-{
-  ThunarPreviewPane *pane = THUNAR_PREVIEW_PANE (user_data);
-
-  pane->thumbnail_id = 0;
-  thunar_file_request_thumbnail (pane->file, THUNAR_PREVIEW_THUMBNAIL_SIZE);
-}
-
-
-
-static void
 thunar_preview_pane_thumbnail_updated (ThunarPreviewPane  *pane,
                                        ThunarThumbnailSize size)
 {
-  if (size == THUNAR_PREVIEW_THUMBNAIL_SIZE)
+  /* the image itself is better than its thumbnail */
+  if (pane->image_needed && pane->image_width > 0)
+    return;
+
+  if (size == THUNAR_PREVIEW_THUMBNAIL_SIZE && thunar_file_get_thumb_state (pane->file, size) == THUNAR_FILE_THUMB_STATE_READY)
     thunar_preview_pane_load_thumbnail (pane);
 }
 
@@ -541,21 +574,10 @@ thunar_preview_pane_load (ThunarPreviewPane *pane)
     }
   else
     {
-      switch (thunar_file_get_thumb_state (pane->file, THUNAR_PREVIEW_THUMBNAIL_SIZE))
-        {
-        case THUNAR_FILE_THUMB_STATE_READY:
-          thunar_preview_pane_load_thumbnail (pane);
-          break;
-
-        case THUNAR_FILE_THUMB_STATE_NONE:
-          thunar_preview_pane_show_without_thumbnail (pane);
-          break;
-
-        default:
-          thunar_preview_pane_show_icon (pane);
-          pane->thumbnail_id = g_timeout_add_once (THUMBNAIL_DELAY, thunar_preview_pane_request_thumbnail, pane);
-          break;
-        }
+      if (thunar_file_get_thumb_state (pane->file, THUNAR_PREVIEW_THUMBNAIL_SIZE) == THUNAR_FILE_THUMB_STATE_READY)
+        thunar_preview_pane_load_thumbnail (pane);
+      else
+        thunar_preview_pane_show_without_thumbnail (pane);
     }
 }
 
@@ -583,16 +605,12 @@ thunar_preview_pane_file_destroyed (ThunarPreviewPane *pane)
 
 
 static void
-thunar_preview_pane_file_counted (ThunarJob         *job,
-                                  ThunarPreviewPane *pane)
+thunar_preview_pane_file_counted (ThunarPreviewPane *pane)
 {
+  gint              n_files = thunar_file_get_file_count (pane->file, NULL, NULL);
   g_autofree gchar *text = NULL;
-  gint              n_files;
 
-  if (pane->general == NULL || pane->file == NULL || !thunar_file_is_directory (pane->file))
-    return;
-
-  n_files = thunar_file_get_file_count (pane->file, NULL, NULL);
+  thunar_preview_pane_stop_count (pane);
   text = g_strdup_printf (ngettext ("%u item", "%u items", n_files), n_files);
   thunar_preview_pane_set_row (pane, ROW_CONTENTS, text);
 }
@@ -657,10 +675,17 @@ thunar_preview_pane_update_general (ThunarPreviewPane *pane,
     }
 
   /* a remote folder would be asked over the network at every selection */
+  thunar_preview_pane_stop_count (pane);
   if (thunar_file_is_directory (pane->file) && thunar_file_is_local (pane->file) && thunar_file_is_readable (pane->file))
-    thunar_file_get_file_count (pane->file, G_CALLBACK (thunar_preview_pane_file_counted), pane);
+    {
+      pane->count_job = thunar_io_jobs_count_files (pane->file);
+      g_signal_connect_swapped (pane->count_job, "finished", G_CALLBACK (thunar_preview_pane_file_counted), pane);
+      thunar_job_launch (pane->count_job);
+    }
   else
-    thunar_preview_pane_set_row (pane, ROW_CONTENTS, NULL);
+    {
+      thunar_preview_pane_set_row (pane, ROW_CONTENTS, NULL);
+    }
 
   thunar_preview_pane_update_dimensions (pane);
 }
@@ -830,6 +855,7 @@ thunar_preview_pane_set_files (ThunarPreviewPane *pane,
     return;
 
   thunar_preview_pane_stop (pane);
+  thunar_preview_pane_stop_count (pane);
   if (pane->file != NULL)
     {
       g_signal_handlers_disconnect_by_data (pane->file, pane);
@@ -847,6 +873,9 @@ thunar_preview_pane_set_files (ThunarPreviewPane *pane,
   g_signal_connect_swapped (file, "destroy", G_CALLBACK (thunar_preview_pane_file_destroyed), pane);
   g_signal_connect_swapped (file, "thumbnail-updated", G_CALLBACK (thunar_preview_pane_thumbnail_updated), pane);
 
+  /* the number of files of another folder is no answer, not even for a moment */
+  if (pane->general != NULL)
+    thunar_preview_pane_set_row (pane, ROW_CONTENTS, "…");
   thunar_preview_pane_load (pane);
   thunar_preview_pane_update_details (pane);
 }
@@ -1011,6 +1040,7 @@ thunar_preview_pane_dispose (GObject *object)
   ThunarPreviewPane *pane = THUNAR_PREVIEW_PANE (object);
 
   thunar_preview_pane_stop (pane);
+  thunar_preview_pane_stop_count (pane);
   thunar_preview_pane_forget_job (pane);
   if (pane->file != NULL)
     {
