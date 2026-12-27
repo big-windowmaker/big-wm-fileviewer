@@ -23,6 +23,7 @@ WAYLAND = os.environ.get("SESSION") == "wayland"
 
 Role = Atspi.Role
 State = Atspi.StateType
+LISTS = (Role.TREE_TABLE, Role.LAYERED_PANE)
 
 
 def wait_for(condition, what="condition", timeout=TIMEOUT):
@@ -67,7 +68,7 @@ class Viewer:
 
     # process
 
-    def start(self, *arguments, size=(900, 560), message=False):
+    def start(self, *arguments, size=(1170, 560), message=False):
         """Opens a window, and first closes the message that comes with it, if any."""
         with self.log.open("a") as log:
             self.process = subprocess.Popen(
@@ -211,7 +212,8 @@ class Viewer:
             view = self.find_all(Role.DIRECTORY_PANE, "Columns view")[nth]
             return [
                 (table.get_name(), *self.rows(table))
-                for table in self.find_all(Role.TREE_TABLE, within=view, visible=False)
+                for table in self.find_all(within=view, visible=False)
+                if table.get_role() in LISTS
             ]
 
         return wait_for(read, "the columns")
@@ -258,9 +260,23 @@ class Viewer:
     def tile(self, name, within="Path"):
         return self.find(Role.TOGGLE_BUTTON, name, self.find(name=within))
 
+    def column(self, folder):
+        """The files of a folder: one per line, or the compact list of the last column."""
+        return wait_for(
+            lambda: next(
+                (
+                    node
+                    for node in self.find_all(name=folder)
+                    if node.get_role() in LISTS
+                ),
+                None,
+            ),
+            f"the column of {folder!r}",
+        )
+
     def file(self, folder, name):
         """The row of a file in the column of a folder."""
-        table = self.find(Role.TREE_TABLE, folder)
+        table = self.column(folder)
         return wait_for(
             lambda: next(
                 (

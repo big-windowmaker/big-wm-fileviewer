@@ -72,22 +72,26 @@ struct _ThunarColumnStrip
 {
   GtkLayout __parent__;
 
-  /* the cells, in order; the references belong to the container */
+  /* the children, in order, and how many cells each of them takes: 0 for what
+   * is left of the visible area. The references belong to the container. */
   GPtrArray *children;
-
-  /* empty cells after the last child */
-  guint n_trailing;
+  GArray    *spans;
 
   /* cells laid out, and how many there have to be at least */
   guint n_cells;
   guint n_held;
 
+  gint minimum_width;
+
+  /* children cannot be placed before the strip has a size */
+  gboolean allocated;
+
   gint desired_width;
   gint cell_width;
 
-  /* cell to keep in view when the width changes, or -1, and whether it is
+  /* child to keep in view when the width changes, or -1, and whether it is
    * to be scrolled to once its size is known */
-  gint     shown_cell;
+  gint     shown_child;
   gboolean show_pending;
 
   /* pointer offset in the divider being dragged and the cell to its left */
@@ -177,9 +181,10 @@ static void
 thunar_column_strip_init (ThunarColumnStrip *strip)
 {
   strip->children = g_ptr_array_new ();
+  strip->spans = g_array_new (FALSE, FALSE, sizeof (guint));
   strip->desired_width = 170;
   strip->cell_width = 170;
-  strip->shown_cell = -1;
+  strip->shown_child = -1;
   strip->drag_cell = -1;
 
   gtk_widget_add_events (GTK_WIDGET (strip), GDK_BUTTON_PRESS_MASK | GDK_BUTTON_RELEASE_MASK | GDK_BUTTON1_MOTION_MASK);
@@ -194,6 +199,7 @@ thunar_column_strip_dispose (GObject *object)
 
   /* the children are removed by then */
   g_clear_pointer (&THUNAR_COLUMN_STRIP (object)->children, g_ptr_array_unref);
+  g_clear_pointer (&THUNAR_COLUMN_STRIP (object)->spans, g_array_unref);
 }
 
 
@@ -228,20 +234,88 @@ thunar_column_strip_get_preferred_height (GtkWidget *widget,
 
 
 
+/* The cells of the child at @nth, which begins at @cell */
+static guint
+thunar_column_strip_get_n_cells (ThunarColumnStrip *strip,
+                                 guint              nth,
+                                 guint              cell)
+{
+  guint span = g_array_index (strip->spans, guint, nth);
+  gint  n_visible = MAX (gtk_widget_get_allocated_width (GTK_WIDGET (strip)) / strip->cell_width, 1);
+
+  if (span > 0)
+    return span;
+
+  /* half of the visible area at least, so that it shows some folders before it too */
+  return MAX (MAX (n_visible, (gint) strip->n_held) - (gint) cell, (n_visible + 1) / 2);
+}
+
+
+
+/* The first cell of the child at @nth, or the number of cells after the last one */
+static guint
+thunar_column_strip_get_cell (ThunarColumnStrip *strip,
+                              guint              nth)
+{
+  guint cell = 0;
+
+  for (guint n = 0; n < nth; ++n)
+    cell += thunar_column_strip_get_n_cells (strip, n, cell);
+
+  return cell;
+}
+
+
+
+/* The left edge of @span cells that begin at @cell */
 static gint
 thunar_column_strip_get_x (ThunarColumnStrip *strip,
-                           guint              nth)
+                           guint              cell,
+                           guint              span)
 {
-  gint x = nth * strip->cell_width;
+  gint x = cell * strip->cell_width;
 
   if (gtk_widget_get_direction (GTK_WIDGET (strip)) == GTK_TEXT_DIR_RTL)
     {
       guint width;
       gtk_layout_get_size (GTK_LAYOUT (strip), &width, NULL);
-      return width - x - strip->cell_width;
+      return width - x - span * strip->cell_width;
     }
 
   return x;
+}
+
+
+
+/* Gives the children their cells inside the area of the strip */
+static void
+thunar_column_strip_place_children (ThunarColumnStrip *strip)
+{
+  gboolean rtl = gtk_widget_get_direction (GTK_WIDGET (strip)) == GTK_TEXT_DIR_RTL;
+  gint     width = gtk_widget_get_allocated_width (GTK_WIDGET (strip));
+  gint     height = gtk_widget_get_allocated_height (GTK_WIDGET (strip));
+  guint    cell = 0;
+
+  strip->n_cells = MAX (thunar_column_strip_get_cell (strip, strip->children->len), strip->n_held);
+  gtk_layout_set_size (GTK_LAYOUT (strip), MAX (MAX ((gint) strip->n_cells * strip->cell_width, strip->minimum_width), width), height);
+
+  for (guint n = 0; n < strip->children->len; ++n)
+    {
+      guint         span = thunar_column_strip_get_n_cells (strip, n, cell);
+      gint          x = thunar_column_strip_get_x (strip, cell, span);
+      GtkAllocation child = { x, 0, span * strip->cell_width - (strip->resizable ? DIVIDER_WIDTH : 0), height };
+
+      if (rtl)
+        child.x += span * strip->cell_width - child.width;
+      gtk_widget_size_allocate (g_ptr_array_index (strip->children, n), &child);
+
+      if (strip->show_pending && strip->shown_child == (gint) n)
+        {
+          strip->show_pending = FALSE;
+          gtk_adjustment_clamp_page (gtk_scrollable_get_hadjustment (GTK_SCROLLABLE (strip)), x, x + span * strip->cell_width);
+        }
+      cell += span;
+    }
 }
 
 
@@ -251,38 +325,16 @@ thunar_column_strip_size_allocate (GtkWidget     *widget,
                                    GtkAllocation *allocation)
 {
   ThunarColumnStrip *strip = THUNAR_COLUMN_STRIP (widget);
-  GtkAllocation      child;
-  gint               n_visible;
 
   strip->show_pending |= allocation->width != gtk_widget_get_allocated_width (widget);
-
-  n_visible = MAX (allocation->width / strip->desired_width, 1);
-  strip->cell_width = MAX (allocation->width / n_visible, 1);
-  strip->n_cells = MAX (strip->children->len + strip->n_trailing, strip->n_held);
+  strip->cell_width = MAX (allocation->width / MAX (allocation->width / strip->desired_width, 1), 1);
 
   gtk_widget_set_allocation (widget, allocation);
+  strip->allocated = TRUE;
   if (gtk_widget_get_realized (widget))
     gdk_window_move_resize (gtk_widget_get_window (widget), allocation->x, allocation->y, allocation->width, allocation->height);
-  gtk_layout_set_size (GTK_LAYOUT (strip), MAX (strip->n_cells * strip->cell_width, (guint) allocation->width), allocation->height);
 
-  child.y = 0;
-  child.width = strip->cell_width - (strip->resizable ? DIVIDER_WIDTH : 0);
-  child.height = allocation->height;
-  for (guint n = 0; n < strip->children->len; ++n)
-    {
-      child.x = thunar_column_strip_get_x (strip, n);
-      if (gtk_widget_get_direction (widget) == GTK_TEXT_DIR_RTL)
-        child.x += strip->cell_width - child.width;
-      gtk_widget_size_allocate (g_ptr_array_index (strip->children, n), &child);
-    }
-
-  if (strip->show_pending && strip->shown_cell >= 0)
-    {
-      strip->show_pending = FALSE;
-      gtk_adjustment_clamp_page (gtk_scrollable_get_hadjustment (GTK_SCROLLABLE (strip)),
-                                 thunar_column_strip_get_x (strip, strip->shown_cell),
-                                 thunar_column_strip_get_x (strip, strip->shown_cell) + strip->cell_width);
-    }
+  thunar_column_strip_place_children (strip);
 }
 
 
@@ -305,29 +357,8 @@ static gboolean
 thunar_column_strip_draw (GtkWidget *widget,
                           cairo_t   *cr)
 {
-  ThunarColumnStrip *strip = THUNAR_COLUMN_STRIP (widget);
-  GtkStyleContext   *context = gtk_widget_get_style_context (widget);
-  gdouble            offset = gtk_adjustment_get_value (gtk_scrollable_get_hadjustment (GTK_SCROLLABLE (strip)));
-  gint               width = gtk_widget_get_allocated_width (widget);
-  gint               height = gtk_widget_get_allocated_height (widget);
-  guint              n = strip->children->len;
-
-  gtk_render_background (context, cr, 0, 0, width, height);
-
-  /* the empty columns, up to the edge of the window */
-  if (strip->resizable)
-    {
-      gtk_style_context_save (context);
-      gtk_style_context_add_class (context, "empty-column");
-      for (gint x = thunar_column_strip_get_x (strip, n) - offset;
-           x < width && x + strip->cell_width > 0;
-           x = thunar_column_strip_get_x (strip, ++n) - offset)
-        {
-          gtk_render_background (context, cr, x, 0, strip->cell_width - DIVIDER_WIDTH, height);
-          gtk_render_frame (context, cr, x, 0, strip->cell_width - DIVIDER_WIDTH, height);
-        }
-      gtk_style_context_restore (context);
-    }
+  gtk_render_background (gtk_widget_get_style_context (widget), cr, 0, 0,
+                         gtk_widget_get_allocated_width (widget), gtk_widget_get_allocated_height (widget));
 
   return (*GTK_WIDGET_CLASS (thunar_column_strip_parent_class)->draw) (widget, cr);
 }
@@ -423,7 +454,14 @@ static void
 thunar_column_strip_remove (GtkContainer *container,
                             GtkWidget    *child)
 {
-  g_ptr_array_remove (THUNAR_COLUMN_STRIP (container)->children, child);
+  ThunarColumnStrip *strip = THUNAR_COLUMN_STRIP (container);
+  guint              nth;
+
+  if (g_ptr_array_find (strip->children, child, &nth))
+    {
+      g_ptr_array_remove_index (strip->children, nth);
+      g_array_remove_index (strip->spans, nth);
+    }
   (*GTK_CONTAINER_CLASS (thunar_column_strip_parent_class)->remove) (container, child);
   gtk_widget_queue_resize (GTK_WIDGET (container));
 }
@@ -442,7 +480,10 @@ void
 thunar_column_strip_append (ThunarColumnStrip *strip,
                             GtkWidget         *child)
 {
+  guint span = 1;
+
   g_ptr_array_add (strip->children, child);
+  g_array_append_val (strip->spans, span);
   gtk_layout_put (GTK_LAYOUT (strip), child, 0, 0);
 }
 
@@ -472,26 +513,79 @@ thunar_column_strip_set_resizable (ThunarColumnStrip *strip,
 
 
 
+/* How many cells @child takes: 0 for what is left of the visible area */
 void
-thunar_column_strip_set_trailing (ThunarColumnStrip *strip,
-                                  guint              n_cells)
+thunar_column_strip_set_span (ThunarColumnStrip *strip,
+                              GtkWidget         *child,
+                              guint              n_cells)
 {
-  if (strip->n_trailing != n_cells)
+  guint nth;
+
+  if (g_ptr_array_find (strip->children, child, &nth) && g_array_index (strip->spans, guint, nth) != n_cells)
     {
-      strip->n_trailing = n_cells;
+      g_array_index (strip->spans, guint, nth) = n_cells;
       gtk_widget_queue_resize (GTK_WIDGET (strip));
     }
 }
 
 
 
-/* Scrolls as little as needed to show the cell at @nth, a child or an empty
- * one, and keeps it in view; -1 leaves the position alone */
-void
-thunar_column_strip_show_cell (ThunarColumnStrip *strip,
-                               gint               nth)
+guint
+thunar_column_strip_get_span (ThunarColumnStrip *strip,
+                              GtkWidget         *child)
 {
-  strip->shown_cell = nth;
+  guint nth;
+
+  g_return_val_if_fail (g_ptr_array_find (strip->children, child, &nth), 1);
+  return g_array_index (strip->spans, guint, nth);
+}
+
+
+
+/* How many cells @child has from its first one to the one below @pointer */
+guint
+thunar_column_strip_get_span_at_pointer (ThunarColumnStrip *strip,
+                                         GtkWidget         *child,
+                                         GdkDevice         *pointer)
+{
+  GtkAllocation allocation;
+  gint          x;
+
+  gtk_widget_get_allocation (child, &allocation);
+  gdk_window_get_device_position (gtk_layout_get_bin_window (GTK_LAYOUT (strip)), pointer, &x, NULL, NULL);
+  x -= allocation.x;
+  if (gtk_widget_get_direction (GTK_WIDGET (strip)) == GTK_TEXT_DIR_RTL)
+    x = allocation.width - x;
+
+  return CLAMP (x, 0, allocation.width) / strip->cell_width + 1;
+}
+
+
+
+/* The width that can be scrolled at least, whatever the cells need */
+void
+thunar_column_strip_set_minimum_width (ThunarColumnStrip *strip,
+                                       gint               width)
+{
+  if (strip->minimum_width == width)
+    return;
+
+  /* at once: a resize that is asked for while the window gives its widgets
+   * their sizes, as the columns do, is lost */
+  strip->minimum_width = width;
+  if (strip->allocated)
+    thunar_column_strip_place_children (strip);
+}
+
+
+
+/* Scrolls as little as needed to show the child at @nth, and keeps it in view;
+ * -1 leaves the position alone */
+void
+thunar_column_strip_show_child (ThunarColumnStrip *strip,
+                                gint               nth)
+{
+  strip->shown_child = nth;
   strip->show_pending = TRUE;
   strip->n_held = 0;
   gtk_widget_queue_resize (GTK_WIDGET (strip));
@@ -504,7 +598,7 @@ thunar_column_strip_show_cell (ThunarColumnStrip *strip,
 void
 thunar_column_strip_hold (ThunarColumnStrip *strip)
 {
-  strip->shown_cell = -1;
+  strip->shown_child = -1;
   strip->n_held = strip->n_cells;
 }
 

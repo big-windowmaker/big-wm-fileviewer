@@ -284,6 +284,9 @@ thunar_standard_view_set_terminal_widget (ThunarStandardView   *standard_view,
 
 void
 thunar_standard_view_select_first_file (ThunarStandardView *standard_view);
+void
+thunar_standard_view_replace_list_widget (ThunarStandardView *standard_view,
+                                          GtkWidget          *view);
 
 void
 thunar_standard_view_preload_neighboring_preview_images (ThunarStandardView *standard_view,

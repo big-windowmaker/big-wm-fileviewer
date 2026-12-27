@@ -28,8 +28,11 @@ G_BEGIN_DECLS;
 #define THUNAR_TYPE_COLUMN_PANE (thunar_column_pane_get_type ())
 G_DECLARE_FINAL_TYPE (ThunarColumnPane, thunar_column_pane, THUNAR, COLUMN_PANE, ThunarStandardView)
 
-GtkTreeView *
-thunar_column_pane_get_tree_view (ThunarColumnPane *pane);
+gboolean
+thunar_column_pane_is_pressed (ThunarColumnPane *pane);
+gboolean
+thunar_column_pane_set_compact (ThunarColumnPane *pane,
+                                gboolean          compact);
 
 G_END_DECLS;
 

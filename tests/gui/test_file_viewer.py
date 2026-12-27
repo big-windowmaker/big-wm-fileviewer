@@ -4,6 +4,7 @@ import os
 import shutil
 import subprocess
 import time
+from contextlib import contextmanager
 from pathlib import Path
 
 import pytest
@@ -23,6 +24,11 @@ def names(viewer, folder):
     return next(
         (listed for name, listed, _ in viewer.columns() if name == folder), None
     )
+
+
+def compact(viewer, folder):
+    """Whether the files of a folder go on to the side, and not one per line."""
+    return viewer.column(folder).get_role() == Role.LAYERED_PANE
 
 
 def arrange(viewer, choice):
@@ -88,11 +94,9 @@ def test_opens_the_folder_of_the_command_line(viewer, tree):
 
 def test_quick_change_of_folder_shows_only_the_last(viewer, tree):
     viewer.start(tree / "Projetos/BigWM/Ícones", size=(1700, 600))
-    viewer.click(viewer.tile("Projetos"))
-    viewer.click(viewer.file("Projetos", "BigWM"))
-    icons = viewer.file("BigWM", "Ícones")
+    names_folder = viewer.file("BigWM", "Nomes difíceis")
     themes = viewer.center(viewer.file("BigWM", "Temas"))
-    viewer.click(icons)
+    viewer.click(names_folder)
     viewer.click(themes)
     wait_for(
         lambda: viewer.path()[-2:] == ["BigWM", "Temas"], "the last folder in the path"
@@ -142,6 +146,47 @@ def test_arrows_walk_the_columns(viewer, tree):
     assert selected(viewer, "BigWM") == []
 
 
+def test_only_the_last_column_goes_on_to_the_side(viewer, tree):
+    for folder in (tree / "Projetos", tree / "Projetos/Muitos"):
+        folder.mkdir(exist_ok=True)
+        for n in range(60):
+            (folder / f"nota-{n:02}.txt").touch()
+    viewer.start(tree / "Projetos/Muitos", size=(1400, 600))
+
+    def places(folder, count):
+        return [
+            viewer.box(viewer.file(folder, f"nota-{n:02}.txt"))[:2]
+            for n in range(count)
+        ]
+
+    last = places("Muitos", 18)
+    assert compact(viewer, "Muitos")
+    assert len({x for x, _ in last}) > 1
+    assert last == sorted(last)
+    assert len({x for x, _ in places("Projetos", 6)}) == 1
+
+    viewer.click(viewer.file("Muitos", "nota-00.txt"))
+    viewer.key("Right")
+    beside = next(n for n, place in enumerate(last) if place[0] > last[0][0])
+    assert selected(viewer, "Muitos") == [f"nota-{beside:02}.txt"]
+    viewer.key("Left", "Down")
+    assert selected(viewer, "Muitos") == ["nota-01.txt"]
+    viewer.key("End")
+    wait_for(lambda: selected(viewer, "Muitos") == ["nota-59.txt"], "the last file")
+    viewer.file("Muitos", "nota-59.txt")  # in view
+
+
+def test_a_double_click_in_the_last_column_opens_the_file_once(viewer, tree):
+    opened = opener(tree)
+    viewer.start(tree / "Projetos", size=(1400, 600))
+    viewer.click(viewer.file("Projetos", "BigWM"), count=2)
+    wait_for(lambda: viewer.path()[-1] == "BigWM", "the folder in a column")
+    assert len(viewer.frames()) == 1
+    viewer.click(viewer.file("BigWM", "LEIAME.txt"), count=2)
+    wait_for(lambda: opened.exists() and opened.read_text(), "the file opened")
+    assert opened.read_text() == "1\n"
+
+
 def test_typed_letters_find_a_name_and_f2_changes_it(viewer, tree):
     viewer.start(tree / "Projetos")
     viewer.key("Right", "Right")
@@ -166,7 +211,7 @@ def test_typed_letters_find_a_name_and_f2_changes_it(viewer, tree):
 
 
 def test_history_returns_to_the_folders_seen(viewer, tree):
-    viewer.start(tree / "Projetos/BigWM/Ícones")
+    viewer.start(tree / "Projetos/BigWM/Ícones", size=(1400, 600))
     viewer.click(viewer.file("BigWM", "Temas"))
     wait_for(lambda: viewer.path()[-1] == "Temas", "the second folder")
     viewer.click(viewer.tile("Casa"))
@@ -315,7 +360,7 @@ def test_terminal_follows_the_folder_and_leads_it(viewer, tree):
     run(". $HOME/prompt")
     run("touch um")
     wait_for((folder / "um").is_file, "the shell in the folder")
-    _, y, _, height = viewer.box(viewer.find(Role.TREE_TABLE, "BigWM"))
+    _, y, _, height = viewer.box(viewer.column("BigWM"))
     assert height > 100 and y + height <= viewer.box(terminal)[1]
 
     viewer.click(viewer.file("BigWM", "Temas"))
@@ -334,10 +379,10 @@ def test_terminal_follows_the_folder_and_leads_it(viewer, tree):
     reason="the X11 backend of the nested wlmaker drops the side buttons of the mouse",
 )
 def test_side_buttons_of_the_mouse_go_back_and_forward(viewer, tree):
-    viewer.start(tree / "Projetos/BigWM/Ícones")
+    viewer.start(tree / "Projetos/BigWM/Ícones", size=(1400, 600))
     viewer.click(viewer.file("BigWM", "Temas"))
     wait_for(lambda: viewer.path()[-1] == "Temas", "the second folder")
-    x, y, width, height = viewer.box(viewer.find(Role.TREE_TABLE, "BigWM"))
+    x, y, width, height = viewer.box(viewer.column("BigWM"))
     viewer.click((x + width // 2, y + height - 20), button=8)
     wait_for(lambda: viewer.path()[-1] == "Ícones", "the folder before")
     viewer.click(viewer.file("Casa", "Documentos"), button=9)
@@ -516,9 +561,8 @@ def test_a_shelf_that_cannot_be_read_is_not_replaced(viewer, tree):
     assert SHELF.read_text() == saved
 
 
-@pytest.mark.skipif(WAYLAND, reason="needs a window at a known place")
-def test_a_drag_without_files_is_refused(viewer, tree):
-    source = """
+SOURCE = """
+import sys
 import gi
 gi.require_version("Gdk", "3.0")
 gi.require_version("Gtk", "3.0")
@@ -527,13 +571,18 @@ window = Gtk.Window(title="Source")
 button = Gtk.Button(label="Drag")
 button.drag_source_set(Gdk.ModifierType.BUTTON1_MASK, [], Gdk.DragAction.COPY)
 button.drag_source_add_uri_targets()
+if len(sys.argv) > 1:
+    button.connect("drag-data-get", lambda _, context, data, *time: data.set_uris(sys.argv[1:]))
 window.add(button)
 window.show_all()
 Gtk.main()
 """
-    viewer.start(tree)
-    favorites = viewer.shelf()
-    other = subprocess.Popen(["python3", "-c", source], env=viewer.environment)
+
+
+@contextmanager
+def source(viewer, *uris):
+    """Another program, which files can be dragged from: gives the place to press."""
+    other = subprocess.Popen(["python3", "-c", SOURCE, *uris], env=viewer.environment)
     try:
         window = wait_for(
             lambda: subprocess.run(
@@ -546,16 +595,39 @@ Gtk.main()
         )[-1]
         xdotool("windowmove", window, 1200, 100, "windowsize", window, 200, 100)
         time.sleep(0.4)
+        yield 1300, 150
+    finally:
+        other.terminate()
+        other.wait()
+
+
+@pytest.mark.skipif(WAYLAND, reason="needs a window at a known place")
+def test_a_drag_without_files_is_refused(viewer, tree):
+    viewer.start(tree)
+    favorites = viewer.shelf()
+    with source(viewer) as start:
         for place in (
             viewer.cell(2),
             viewer.tile("Casa"),
             viewer.file("Casa", "Projetos"),
         ):
-            viewer.drag((1300, 150), place)
-    finally:
-        other.terminate()
-        other.wait()
+            viewer.drag(start, place)
     assert viewer.shelf() == favorites
+
+
+@pytest.mark.skipif(WAYLAND, reason="needs a window at a known place")
+def test_a_drop_from_another_program_ends_the_wait_of_the_columns(viewer, tree):
+    viewer.start(tree, size=(1100, 600))
+    with source(viewer, (tree / "Documentos/Relatórios/anual.txt").as_uri()) as start:
+        viewer.drag(
+            start,
+            lambda: viewer.file("Imagens", "foto.ppm"),
+            hover=2,
+            through=[viewer.file("Casa", "Imagens")],
+        )
+        wait_for((tree / "Imagens/anual.txt").is_file, "the copy")
+        wait_for(lambda: compact(viewer, "Imagens"), "the last column in a list")
+    assert not compact(viewer, "Casa")
 
 
 # files
@@ -595,7 +667,7 @@ def test_a_drag_goes_on_when_its_column_closes(viewer, tree):
 
 def test_columns_stay_below_a_drag_that_opens_a_folder(viewer, tree):
     # narrow: a selected file scrolls the columns to show the empty one after it
-    viewer.start(tree / "Projetos/BigWM/Ícones", size=(700, 600))
+    viewer.start(tree / "Projetos/BigWM/Ícones", size=(970, 600))
     viewer.click(viewer.file("Ícones", "dock.ppm"))
     viewer.drag(
         viewer.file("Ícones", "dock.ppm"), viewer.file("BigWM", "Vazia"), hover=2
@@ -609,10 +681,8 @@ def test_a_drag_at_the_edge_scrolls_to_the_folder_it_opened(viewer, tree):
     setting("last-columns-view-column-width", 400, "int")  # few columns fit
     viewer.start(tree / "Projetos/BigWM", size=(1200, 600))
 
-    def edge():
-        x, y, width, height = viewer.box(
-            viewer.find(name="Vazia", role=Role.TREE_TABLE)
-        )
+    def edge(folder):
+        x, y, width, height = viewer.box(viewer.column(folder))
         return x + width - 4, y + height // 2
 
     viewer.drag(
@@ -621,8 +691,9 @@ def test_a_drag_at_the_edge_scrolls_to_the_folder_it_opened(viewer, tree):
         hover=2,
         through=[
             viewer.file("BigWM", "Vazia"),
+            lambda: edge("BigWM"),
             lambda: viewer.file("Vazia", "Dentro"),
-            edge,
+            lambda: edge("Vazia"),
         ],
     )
     wait_for((inner / "Fundo/LEIAME.txt").is_file, "the file moved")
@@ -637,7 +708,7 @@ def test_a_drop_on_an_open_folder_leaves_the_columns(viewer, tree):
 
 
 def test_path_stays_below_a_drag_that_opens_a_folder(viewer, tree):
-    viewer.start(tree / "Projetos/BigWM/Ícones", size=(700, 600))
+    viewer.start(tree / "Projetos/BigWM/Ícones", size=(970, 600))
     viewer.click(viewer.file("Ícones", "dock.ppm"))
     viewer.drag(viewer.file("Ícones", "dock.ppm"), viewer.tile("Projetos"), hover=2)
     wait_for((tree / "Projetos/dock.ppm").is_file, "the file moved")
@@ -691,7 +762,7 @@ def test_folder_without_permission_says_so_in_its_column(viewer, tree):
     folder.chmod(0)
     viewer.start(tree / "Projetos/BigWM")
     viewer.click(viewer.file("BigWM", "Vazia"))
-    table = viewer.find(Role.TREE_TABLE, "Vazia")
+    table = viewer.column("Vazia")
     wait_for(lambda: table.get_description(), "the reason in the column")
     viewer.click(viewer.file("BigWM", "Temas"))
     wait_for(lambda: viewer.path()[-1] == "Temas", "another folder")

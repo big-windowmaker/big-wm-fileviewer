@@ -27,8 +27,6 @@
 #include "thunar/thunar-util.h"
 #include "thunar/thunar-window.h"
 
-#include <gdk/gdkkeysyms.h>
-
 
 
 static void
@@ -134,6 +132,15 @@ struct _ThunarColumnsView
 
   /* a column entered by keyboard before its files were known */
   ThunarStandardView *entered;
+
+  /* gives the columns their widths and lists */
+  guint arrange_id;
+
+  /* the last click, whose second half can fall on what took its place */
+  guint32  click_time;
+  gdouble  click_x;
+  gdouble  click_y;
+  gboolean moved_since_click;
 };
 
 static ThunarViewIface *parent_view_iface;
@@ -230,6 +237,47 @@ thunar_columns_view_get_folder (ThunarColumnsView *columns_view,
                                 guint              nth)
 {
   return thunar_navigator_get_current_directory (THUNAR_NAVIGATOR (thunar_columns_view_get_pane (columns_view, nth)));
+}
+
+
+
+/* The last column shows a compact list in all the width that is left. No drag
+ * or button press loses the view which it began on. */
+static gboolean
+thunar_columns_view_arrange (gpointer user_data)
+{
+  ThunarColumnsView *columns_view = THUNAR_COLUMNS_VIEW (user_data);
+  guint              last = columns_view->columns->len - 1;
+
+  columns_view->arrange_id = 0;
+
+  for (guint n = 0; n <= last; ++n)
+    if (thunar_column_pane_is_pressed (THUNAR_COLUMN_PANE (thunar_columns_view_get_pane (columns_view, n)))
+        || thunar_standard_view_is_drag_source (thunar_columns_view_get_pane (columns_view, n)))
+      return G_SOURCE_REMOVE;
+
+  columns_view->updating = TRUE;
+  for (guint n = 0; n <= last; ++n)
+    {
+      ThunarStandardView *pane = thunar_columns_view_get_pane (columns_view, n);
+
+      columns_view->moved_since_click |= thunar_column_pane_set_compact (THUNAR_COLUMN_PANE (pane), n == last);
+      thunar_column_strip_set_span (columns_view->strip, GTK_WIDGET (pane), n == last ? 0 : 1);
+    }
+  columns_view->updating = FALSE;
+
+  thunar_column_strip_show_child (columns_view->strip, last);
+  return G_SOURCE_REMOVE;
+}
+
+
+
+/* Waits for the handlers of the views to return, and comes before the next frame */
+static void
+thunar_columns_view_queue_arrange (ThunarColumnsView *columns_view)
+{
+  if (columns_view->arrange_id == 0 && columns_view->columns->len > 0)
+    columns_view->arrange_id = g_idle_add_full (G_PRIORITY_HIGH_IDLE, thunar_columns_view_arrange, columns_view, NULL);
 }
 
 
@@ -358,11 +406,9 @@ thunar_columns_view_truncate (ThunarColumnsView *columns_view,
   while (columns_view->columns->len > first)
     {
       ThunarStandardView *pane = thunar_columns_view_get_pane (columns_view, columns_view->columns->len - 1);
-      GtkWidget          *tree_view = gtk_bin_get_child (GTK_BIN (pane));
 
       g_signal_handlers_disconnect_by_data (pane, columns_view);
       g_signal_handlers_disconnect_by_data (pane->model, columns_view);
-      g_signal_handlers_disconnect_by_data (tree_view, columns_view);
       g_ptr_array_remove_index (columns_view->columns, columns_view->columns->len - 1);
       if (columns_view->entered == pane)
         columns_view->entered = NULL;
@@ -373,7 +419,7 @@ thunar_columns_view_truncate (ThunarColumnsView *columns_view,
       g_object_ref (pane);
       gtk_container_remove (GTK_CONTAINER (columns_view->strip), GTK_WIDGET (pane));
       if (thunar_standard_view_is_drag_source (pane))
-        g_signal_connect_swapped (tree_view, "drag-end", G_CALLBACK (thunar_columns_view_destroy_pane_later), pane);
+        g_signal_connect (pane, "released", G_CALLBACK (thunar_columns_view_destroy_pane_later), NULL);
       else
         thunar_columns_view_destroy_pane_later (GTK_WIDGET (pane));
     }
@@ -387,6 +433,7 @@ thunar_columns_view_dispose (GObject *object)
   ThunarColumnsView *columns_view = THUNAR_COLUMNS_VIEW (object);
 
   columns_view->updating = TRUE;
+  g_clear_handle_id (&columns_view->arrange_id, g_source_remove);
   g_clear_pointer (&columns_view->contents_loading, g_binding_unbind);
   thunar_columns_view_truncate (columns_view, 0);
 
@@ -456,20 +503,35 @@ thunar_columns_view_pane_statusbar_changed (ThunarColumnsView *columns_view,
 
 
 
+/* A folder opened below a drag shows its files after the ones the pointer is
+ * at, which stay where they are */
+static void
+thunar_columns_view_hold (ThunarColumnsView *columns_view)
+{
+  GdkDevice *pointer = gdk_seat_get_pointer (gdk_display_get_default_seat (gtk_widget_get_display (GTK_WIDGET (columns_view))));
+  guint      last = columns_view->columns->len - 1;
+
+  thunar_column_strip_hold (columns_view->strip);
+  for (guint n = 0; n < last; ++n)
+    {
+      GtkWidget *pane = GTK_WIDGET (thunar_columns_view_get_pane (columns_view, n));
+
+      if (thunar_column_strip_get_span (columns_view->strip, pane) == 0)
+        thunar_column_strip_set_span (columns_view->strip, pane, thunar_column_strip_get_span_at_pointer (columns_view->strip, pane, pointer));
+    }
+  thunar_column_strip_set_span (columns_view->strip, GTK_WIDGET (thunar_columns_view_get_pane (columns_view, last)), 0);
+}
+
+
+
 /* Tells the window about the selection after the columns or the active one changed */
 static void
 thunar_columns_view_selection_updated (ThunarColumnsView *columns_view)
 {
-  guint last = columns_view->columns->len - 1;
-  guint trailing = columns_view->active == last && thunar_columns_view_get_column (columns_view, last)->selection != NULL;
-
-  /* a selected file leaves the next column empty, so that the columns do not
-   * move while the selection goes from files to folders */
-  thunar_column_strip_set_trailing (columns_view->strip, trailing);
   if (thunar_window_is_opening_for_drag (gtk_widget_get_toplevel (GTK_WIDGET (columns_view))))
-    thunar_column_strip_hold (columns_view->strip);
+    thunar_columns_view_hold (columns_view);
   else
-    thunar_column_strip_show_cell (columns_view->strip, last + trailing);
+    thunar_columns_view_queue_arrange (columns_view);
 
   g_object_notify (G_OBJECT (columns_view), "selected-files");
   thunar_columns_view_update_statusbar (columns_view);
@@ -595,47 +657,32 @@ thunar_columns_view_select_entered (ThunarColumnsView  *columns_view,
 
 
 
-static gboolean
-thunar_columns_view_key_press_event (ThunarColumnsView *columns_view,
-                                     GdkEventKey       *event,
-                                     GtkTreeView       *tree_view)
+/* Goes to the folder of @pane, or into the one selected there */
+static void
+thunar_columns_view_step (ThunarColumnsView *columns_view,
+                          GtkDirectionType   direction,
+                          GtkWidget         *pane)
 {
-  ThunarStandardView *pane;
-  gboolean            rtl = gtk_widget_get_direction (GTK_WIDGET (columns_view)) == GTK_TEXT_DIR_RTL;
-  guint               nth;
+  gboolean rtl = gtk_widget_get_direction (GTK_WIDGET (columns_view)) == GTK_TEXT_DIR_RTL;
+  guint    nth;
 
-  if ((event->state & gtk_accelerator_get_default_mod_mask ()) != 0
-      || !thunar_columns_view_find_pane (columns_view, gtk_widget_get_parent (GTK_WIDGET (tree_view)), &nth))
-    return FALSE;
+  if (!thunar_columns_view_find_pane (columns_view, pane, &nth))
+    return;
 
-  switch (event->keyval)
-    {
-    case GDK_KEY_Left:
-    case GDK_KEY_KP_Left:
-    case GDK_KEY_Right:
-    case GDK_KEY_KP_Right:
-      break;
-    default:
-      return FALSE;
-    }
-
-  if ((event->keyval == GDK_KEY_Left || event->keyval == GDK_KEY_KP_Left) != rtl)
+  if ((direction == GTK_DIR_LEFT) != rtl)
     {
       if (nth > 0)
         gtk_widget_grab_focus (GTK_WIDGET (thunar_columns_view_get_pane (columns_view, nth - 1)));
     }
   else if (thunar_columns_view_enter_folder (columns_view, nth))
     {
-      pane = thunar_columns_view_get_pane (columns_view, nth + 1);
-      columns_view->entered = pane;
-      thunar_columns_view_select_entered (columns_view, NULL, pane);
+      columns_view->entered = thunar_columns_view_get_pane (columns_view, nth + 1);
+      thunar_columns_view_select_entered (columns_view, NULL, columns_view->entered);
     }
   else if (thunar_columns_view_get_column (columns_view, nth)->selection == NULL)
     {
-      thunar_standard_view_select_first_file (thunar_columns_view_get_pane (columns_view, nth));
+      thunar_standard_view_select_first_file (THUNAR_STANDARD_VIEW (pane));
     }
-
-  return TRUE;
 }
 
 
@@ -654,32 +701,34 @@ thunar_columns_view_activate_selection (ThunarColumnsView *columns_view,
 
 
 
-static void
-thunar_columns_view_row_activated (ThunarColumnsView *columns_view,
-                                   GtkTreePath       *path,
-                                   GtkTreeViewColumn *column,
-                                   GtkWidget         *tree_view)
-{
-  GtkWidget *pane = gtk_widget_get_parent (tree_view);
-
-  /* a folder with a view of its own replaces this one when it is selected */
-  g_object_ref (columns_view);
-  (*THUNAR_STANDARD_VIEW_GET_CLASS (pane)->select_path) (THUNAR_STANDARD_VIEW (pane), path);
-  thunar_columns_view_activate_selection (columns_view, pane);
-  g_object_unref (columns_view);
-}
-
-
-
+/* The first click of a double click can move the columns: the second one is
+ * for the same file, whatever is at its place by then */
 static gboolean
-thunar_columns_view_select_cursor_row (ThunarColumnsView *columns_view,
-                                       gboolean           editing,
-                                       GtkWidget         *tree_view)
+thunar_columns_view_pane_pressed (ThunarColumnsView *columns_view,
+                                  GdkEventButton    *event,
+                                  GtkWidget         *pane)
 {
-  /* the default handler reduces the selection to the row of the cursor */
-  g_signal_stop_emission_by_name (tree_view, "select-cursor-row");
-  thunar_columns_view_activate_selection (columns_view, gtk_widget_get_parent (tree_view));
-  return TRUE;
+  GtkSettings *settings = gtk_widget_get_settings (pane);
+  gint         time, distance;
+  gboolean     second;
+
+  if (event->type != GDK_BUTTON_PRESS || event->button != 1)
+    return FALSE;
+
+  g_object_get (settings, "gtk-double-click-time", &time, "gtk-double-click-distance", &distance, NULL);
+  second = columns_view->moved_since_click
+           && event->time - columns_view->click_time <= (guint32) time
+           && ABS (event->x_root - columns_view->click_x) <= distance
+           && ABS (event->y_root - columns_view->click_y) <= distance;
+
+  columns_view->click_time = event->time;
+  columns_view->click_x = event->x_root;
+  columns_view->click_y = event->y_root;
+  columns_view->moved_since_click = FALSE;
+
+  if (second)
+    thunar_columns_view_activate_selection (columns_view, GTK_WIDGET (thunar_columns_view_get_pane (columns_view, columns_view->active)));
+  return second;
 }
 
 
@@ -800,12 +849,11 @@ thunar_columns_view_append (ThunarColumnsView *columns_view,
 {
   ThunarColumnEntry *column = g_new0 (ThunarColumnEntry, 1);
   GtkWidget         *pane = g_object_new (THUNAR_TYPE_COLUMN_PANE, NULL);
-  GtkTreeView       *tree_view = thunar_column_pane_get_tree_view (THUNAR_COLUMN_PANE (pane));
 
   column->view = THUNAR_STANDARD_VIEW (pane);
   g_ptr_array_add (columns_view->columns, column);
 
-  atk_object_set_name (gtk_widget_get_accessible (GTK_WIDGET (tree_view)), thunar_file_get_display_name (folder));
+  atk_object_set_name (gtk_widget_get_accessible (gtk_bin_get_child (GTK_BIN (pane))), thunar_file_get_display_name (folder));
 
   thunar_view_set_show_hidden (THUNAR_VIEW (pane), thunar_view_get_show_hidden (THUNAR_VIEW (columns_view)));
   if (!thunar_columns_view_get_directory_specific_settings (columns_view))
@@ -819,9 +867,10 @@ thunar_columns_view_append (ThunarColumnsView *columns_view,
   g_signal_connect_swapped (pane, "open-new-tab", G_CALLBACK (thunar_navigator_open_new_tab), columns_view);
   g_signal_connect_swapped (pane, "start-open-location", G_CALLBACK (thunar_columns_view_open_location), columns_view);
   g_signal_connect_swapped (column->view->model, "sort-column-changed", G_CALLBACK (thunar_columns_view_sort_changed), columns_view);
-  g_signal_connect_swapped (tree_view, "key-press-event", G_CALLBACK (thunar_columns_view_key_press_event), columns_view);
-  g_signal_connect_swapped (tree_view, "row-activated", G_CALLBACK (thunar_columns_view_row_activated), columns_view);
-  g_signal_connect_swapped (tree_view, "select-cursor-row", G_CALLBACK (thunar_columns_view_select_cursor_row), columns_view);
+  g_signal_connect_swapped (pane, "pressed", G_CALLBACK (thunar_columns_view_pane_pressed), columns_view);
+  g_signal_connect_swapped (pane, "released", G_CALLBACK (thunar_columns_view_queue_arrange), columns_view);
+  g_signal_connect_swapped (pane, "step", G_CALLBACK (thunar_columns_view_step), columns_view);
+  g_signal_connect_swapped (pane, "activate-selection", G_CALLBACK (thunar_columns_view_activate_selection), columns_view);
 
   gtk_widget_show (pane);
   thunar_column_strip_append (columns_view->strip, pane);

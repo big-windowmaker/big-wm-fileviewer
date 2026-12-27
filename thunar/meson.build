@@ -73,6 +73,8 @@ thunar_sources = [
   'thunar-history.h',
   'thunar-icon-factory.c',
   'thunar-icon-factory.h',
+  'thunar-icon-list.c',
+  'thunar-icon-list.h',
   'thunar-icon-path.c',
   'thunar-icon-path.h',
   'thunar-icon-renderer.c',
