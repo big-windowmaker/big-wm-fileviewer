@@ -2762,10 +2762,10 @@ msgstr "Kopējot pārbaudīt datņu saturu:"
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
-"destination media, Thunar may be unable to bypass filesystem caches, so this"
+"destination media, Big WM FileViewer may be unable to bypass filesystem caches, so this"
 " comparison may not detect all instances of corruption. Enabling this option"
 " will increase copy time."
-msgstr "Salīdzināt oriģinālās datnes un kopijas saturu, lai atklātu bojājumus. Lai gan tiek mēģināts salīdzināt galamērķa datu nesējā faktiski esošo saturu, Thunar var neizdoties apiet datņu sistēmas kešatmiņas, tāpēc ne visi bojājumi var tikt atklāti. Šī opcija palielina kopēšanas laiku."
+msgstr "Salīdzināt oriģinālās datnes un kopijas saturu, lai atklātu bojājumus. Lai gan tiek mēģināts salīdzināt galamērķa datu nesējā faktiski esošo saturu, Big WM FileViewer var neizdoties apiet datņu sistēmas kešatmiņas, tāpēc ne visi bojājumi var tikt atklāti. Šī opcija palielina kopēšanas laiku."
 
 #: thunar/thunar-preferences-dialog.c:1374
 msgid "Search"
@@ -2832,8 +2832,8 @@ msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
 "Important features including trash support,\n"
 "removable media and remote location browsing\n"
-"will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "Šķiet, ka <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> nav pieejams.\nSvarīgas iespējas, tostarp atkritne,\nnoņemami datu nesēji un attālu vietu pārlūkošana,\nnedarbosies. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Lasīt vairāk]</a>"
+"will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "Šķiet, ka <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> nav pieejams.\nSvarīgas iespējas, tostarp atkritne,\nnoņemami datu nesēji un attālu vietu pārlūkošana,\nnedarbosies. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Lasīt vairāk]</a>"
 
 #. Shortcuts
 #: thunar/thunar-preferences-dialog.c:1585
@@ -3001,8 +3001,8 @@ msgstr "Izcelšana"
 #: thunar/thunar-properties-dialog.c:863
 msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
-"This feature will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "Šķiet, ka <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> nav pieejams.\nŠī iespēja nedarbosies. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Lasīt vairāk]</a>"
+"This feature will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "Šķiet, ka <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> nav pieejams.\nŠī iespēja nedarbosies. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Lasīt vairāk]</a>"
 
 #: thunar/thunar-properties-dialog.c:891
 msgid "Example.txt"
@@ -4572,10 +4572,10 @@ msgstr "Visas šīs mapes datnes tiks rādītas izvēlnē „Izveidot dokumentu�
 
 #: thunar/thunar-window.c:5046
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Thunar will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
-msgstr "Ja bieži veidojat noteikta veida dokumentus, izveidojiet viena tāda dokumenta kopiju un ievietojiet to šajā mapē. Thunar izvēlnē „Izveidot dokumentu” pievienos šim dokumentam vienumu.\n\nPēc tam šo vienumu var izvēlēties izvēlnē „Izveidot dokumentu”, un pašlaik skatītajā mapē tiks izveidota dokumenta kopija."
+msgstr "Ja bieži veidojat noteikta veida dokumentus, izveidojiet viena tāda dokumenta kopiju un ievietojiet to šajā mapē. Big WM FileViewer izvēlnē „Izveidot dokumentu” pievienos šim dokumentam vienumu.\n\nPēc tam šo vienumu var izvēlēties izvēlnē „Izveidot dokumentu”, un pašlaik skatītajā mapē tiks izveidota dokumenta kopija."
 
 #: thunar/thunar-window.c:5058
 msgid "Do _not display this message again"

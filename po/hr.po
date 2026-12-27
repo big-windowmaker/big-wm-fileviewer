@@ -1917,8 +1917,8 @@ msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
 "Important features including trash support,\n"
 "removable media and remote location browsing\n"
-"will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "Čini se kako <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> nije dostupan.\nAkcije poput micanja u koš za smeće,\npregledavanje medija i udaljenih lokacija\nneće raditi. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Pročitaj više]</a>"
+"will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "Čini se kako <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> nije dostupan.\nAkcije poput micanja u koš za smeće,\npregledavanje medija i udaljenih lokacija\nneće raditi. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Pročitaj više]</a>"
 
 #. tell the user that we failed to come up with the thunar-volman
 #. configuration dialog
@@ -2975,10 +2975,10 @@ msgstr "Sve datoteke u ovoj mapi pojaviti će se u \"Napravi dokument\" izbornik
 
 #: ../thunar/thunar-window.c:3192
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Thunar will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
-msgstr "Ako često pravite određenu vrstu dokumenata, napravite kopiju jednoga i stavite je u ovu mapu. Thunar će dodati unos za ovaj dokument u \"Napravi dokument\"izborniku.\n\nTada možete odabrati unos iz \"Napravi dokument\" izbornika i kopija dokumenta će biti napravljena u direktoriju koji gledate."
+msgstr "Ako često pravite određenu vrstu dokumenata, napravite kopiju jednoga i stavite je u ovu mapu. Big WM FileViewer će dodati unos za ovaj dokument u \"Napravi dokument\"izborniku.\n\nTada možete odabrati unos iz \"Napravi dokument\" izbornika i kopija dokumenta će biti napravljena u direktoriju koji gledate."
 
 #: ../thunar/thunar-window.c:3204
 msgid "Do _not display this message again"

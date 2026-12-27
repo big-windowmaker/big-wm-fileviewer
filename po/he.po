@@ -2725,10 +2725,10 @@ msgstr "אמת תכולת קובץ בהעתקה:"
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
-"destination media, Thunar may be unable to bypass filesystem caches, so this"
+"destination media, Big WM FileViewer may be unable to bypass filesystem caches, so this"
 " comparison may not detect all instances of corruption. Enabling this option"
 " will increase copy time."
-msgstr "השווה תכולה של קובץ מקורי והעתק כדי לגלות נזק. בזמן שיבוצע ניסיון להשוות את התכולה הממשית שנמצאת במדית היעד, יתכן ו-Thunar לא יוכל לעקוף מטמונים של מערכת הקבצים, כך שההשוואה לא תגלה בהכרח את כל הנזקים. הפעלת אפשרות זו תגדיל את משך ההעתקה."
+msgstr "השווה תכולה של קובץ מקורי והעתק כדי לגלות נזק. בזמן שיבוצע ניסיון להשוות את התכולה הממשית שנמצאת במדית היעד, יתכן ו-Big WM FileViewer לא יוכל לעקוף מטמונים של מערכת הקבצים, כך שההשוואה לא תגלה בהכרח את כל הנזקים. הפעלת אפשרות זו תגדיל את משך ההעתקה."
 
 #: thunar/thunar-preferences-dialog.c:1296
 msgid "Search"
@@ -2795,8 +2795,8 @@ msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
 "Important features including trash support,\n"
 "removable media and remote location browsing\n"
-"will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "נראה ש <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> לא זמין.\nתכונות חשובות כמו תמיכה בסל המחזור,\nמדיה ניתנת להסרה וסיור במיקומים מרוחקים\nלא יעבדו. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[קרא עוד]</a>"
+"will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "נראה ש <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> לא זמין.\nתכונות חשובות כמו תמיכה בסל המחזור,\nמדיה ניתנת להסרה וסיור במיקומים מרוחקים\nלא יעבדו. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[קרא עוד]</a>"
 
 #. Shortcuts
 #: thunar/thunar-preferences-dialog.c:1507
@@ -2964,8 +2964,8 @@ msgstr "גולת כותרת"
 #: thunar/thunar-properties-dialog.c:863
 msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
-"This feature will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "נראה ש<a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> לא זמין.\nמאפיין זה לא יופעל. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[קרא עוד]</a>"
+"This feature will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "נראה ש<a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> לא זמין.\nמאפיין זה לא יופעל. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[קרא עוד]</a>"
 
 #: thunar/thunar-properties-dialog.c:891
 msgid "Example.txt"
@@ -4534,10 +4534,10 @@ msgstr "כל הקבצים בתיקייה זו יופיעו בתפריט \"צור
 
 #: thunar/thunar-window.c:5027
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Thunar will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
-msgstr "אם ישנו סוג מסוים של מסמכים שנוצר על ידיך לעתים קרובות, באפשרותך ליצור עותק של קובץ כזה ולשים אותו בתיקייה זו. Thunar יוסיף רשומה למסמך זה בתפריט \"יצירת מסמך\".\n\nכעת באפשרותך לבחור ברשומה מהתפריט \"יצירת מסמך\" ולהעתיק את המסמך שייווצר לספריה הנצפית."
+msgstr "אם ישנו סוג מסוים של מסמכים שנוצר על ידיך לעתים קרובות, באפשרותך ליצור עותק של קובץ כזה ולשים אותו בתיקייה זו. Big WM FileViewer יוסיף רשומה למסמך זה בתפריט \"יצירת מסמך\".\n\nכעת באפשרותך לבחור ברשומה מהתפריט \"יצירת מסמך\" ולהעתיק את המסמך שייווצר לספריה הנצפית."
 
 #: thunar/thunar-window.c:5039
 msgid "Do _not display this message again"

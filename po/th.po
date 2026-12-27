@@ -2708,10 +2708,10 @@ msgstr "ตรวจสอบเนื้อหาของแฟ้มในก
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
-"destination media, Thunar may be unable to bypass filesystem caches, so this"
+"destination media, Big WM FileViewer may be unable to bypass filesystem caches, so this"
 " comparison may not detect all instances of corruption. Enabling this option"
 " will increase copy time."
-msgstr "เปรียบเทียบเนื้อหาของแฟ้มต้นฉบับและคัดลอกเพื่อตรวจจับความเสียหาย แม้ว่าการดำเนินการนี้จะพยายามเปรียบเทียบเนื้อหาจริงที่อยู่ในสื่อปลายทาง แต่ Thunar อาจไม่สามารถข้ามแคชของระบบแฟ้มได้ ดังนั้นการเปรียบเทียบนี้อาจตรวจไม่พบความเสียหายในทุกกรณี และการเปิดใช้งานตัวเลือกนี้จะทำให้เวลาในการคัดลอกเพิ่มขึ้น"
+msgstr "เปรียบเทียบเนื้อหาของแฟ้มต้นฉบับและคัดลอกเพื่อตรวจจับความเสียหาย แม้ว่าการดำเนินการนี้จะพยายามเปรียบเทียบเนื้อหาจริงที่อยู่ในสื่อปลายทาง แต่ Big WM FileViewer อาจไม่สามารถข้ามแคชของระบบแฟ้มได้ ดังนั้นการเปรียบเทียบนี้อาจตรวจไม่พบความเสียหายในทุกกรณี และการเปิดใช้งานตัวเลือกนี้จะทำให้เวลาในการคัดลอกเพิ่มขึ้น"
 
 #: thunar/thunar-preferences-dialog.c:1374
 msgid "Search"
@@ -2778,8 +2778,8 @@ msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
 "Important features including trash support,\n"
 "removable media and remote location browsing\n"
-"will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "ดูเหมือน <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> จะไม่ได้ติดตั้งไว้\nการทำงานที่สำคัญบางอย่าง ซึ่งรวมถึงการรองรับการใช้ถังขยะ,\nการใช้สื่อถอดเสียบ และการท่องดูแหล่งเก็บข้อมูลในเครือข่าย\nจะไม่สามารถใช้งานได้ <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[อ่านเพิ่มเติม]</a>"
+"will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "ดูเหมือน <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> จะไม่ได้ติดตั้งไว้\nการทำงานที่สำคัญบางอย่าง ซึ่งรวมถึงการรองรับการใช้ถังขยะ,\nการใช้สื่อถอดเสียบ และการท่องดูแหล่งเก็บข้อมูลในเครือข่าย\nจะไม่สามารถใช้งานได้ <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[อ่านเพิ่มเติม]</a>"
 
 #. Shortcuts
 #: thunar/thunar-preferences-dialog.c:1585
@@ -2947,8 +2947,8 @@ msgstr "ไฮไลต์"
 #: thunar/thunar-properties-dialog.c:863
 msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
-"This feature will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "ดูเหมือน <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> จะไม่ได้ติดตั้งไว้\nฟีเจอร์นี้จะไม่สามารถใช้งานได้ <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[อ่านเพิ่มเติม]</a>"
+"This feature will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "ดูเหมือน <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> จะไม่ได้ติดตั้งไว้\nฟีเจอร์นี้จะไม่สามารถใช้งานได้ <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[อ่านเพิ่มเติม]</a>"
 
 #: thunar/thunar-properties-dialog.c:891
 msgid "Example.txt"
@@ -4496,10 +4496,10 @@ msgstr "แฟ้มทั้งหมดในโฟลเดอร์นี้
 
 #: thunar/thunar-window.c:5046
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Thunar will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
-msgstr "ถ้าคุณสร้างเอกสารบางชนิดบ่อยๆ คุณสามารถเก็บเอกสารตัวอย่างไว้ในโฟลเดอร์นี้ได้ Thunar จะเพิ่มรายการสำหรับเอกสารดังกล่าวเข้าในเมนู \"สร้างเอกสาร\"\n\nจากนั้น คุณจะสามารถเลือกรายการดังกล่าวจากเมนู \"สร้างเอกสาร\" และ Thunar จะสร้างสำเนาของเอกสารดังกล่าวลงในไดเรกทอรีที่คุณกำลังดูอยู่"
+msgstr "ถ้าคุณสร้างเอกสารบางชนิดบ่อยๆ คุณสามารถเก็บเอกสารตัวอย่างไว้ในโฟลเดอร์นี้ได้ Big WM FileViewer จะเพิ่มรายการสำหรับเอกสารดังกล่าวเข้าในเมนู \"สร้างเอกสาร\"\n\nจากนั้น คุณจะสามารถเลือกรายการดังกล่าวจากเมนู \"สร้างเอกสาร\" และ Big WM FileViewer จะสร้างสำเนาของเอกสารดังกล่าวลงในไดเรกทอรีที่คุณกำลังดูอยู่"
 
 #: thunar/thunar-window.c:5058
 msgid "Do _not display this message again"

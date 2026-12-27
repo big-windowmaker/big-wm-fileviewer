@@ -2785,10 +2785,10 @@ msgstr "Vérifier le contenu du fichier sur la copie :"
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
-"destination media, Thunar may be unable to bypass filesystem caches, so this"
+"destination media, Big WM FileViewer may be unable to bypass filesystem caches, so this"
 " comparison may not detect all instances of corruption. Enabling this option"
 " will increase copy time."
-msgstr "Comparer le contenu du fichier d’origine et de la copie afin de détecter toute corruption. Bien que cette option tente de comparer le contenu réel du support de destination, Thunar peut ne pas être en mesure de contourner les caches du système de fichiers, de sorte que cette comparaison peut ne pas détecter toutes les occurrences de corruption. L’activation de cette option augmentera le temps de copie."
+msgstr "Comparer le contenu du fichier d’origine et de la copie afin de détecter toute corruption. Bien que cette option tente de comparer le contenu réel du support de destination, Big WM FileViewer peut ne pas être en mesure de contourner les caches du système de fichiers, de sorte que cette comparaison peut ne pas détecter toutes les occurrences de corruption. L’activation de cette option augmentera le temps de copie."
 
 #: thunar/thunar-preferences-dialog.c:1374
 msgid "Search"
@@ -2855,8 +2855,8 @@ msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
 "Important features including trash support,\n"
 "removable media and remote location browsing\n"
-"will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "Il semble que <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> n’est pas disponible.\nDes fonctionnalités importantes, telles que la prise en charge de la corbeille,\nla lecture de médias amovibles et d’emplacements distants\nne fonctionneront pas. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[En savoir plus]</a>"
+"will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "Il semble que <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> n’est pas disponible.\nDes fonctionnalités importantes, telles que la prise en charge de la corbeille,\nla lecture de médias amovibles et d’emplacements distants\nne fonctionneront pas. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[En savoir plus]</a>"
 
 #. Shortcuts
 #: thunar/thunar-preferences-dialog.c:1585
@@ -3024,8 +3024,8 @@ msgstr "Mise en évidence"
 #: thunar/thunar-properties-dialog.c:863
 msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
-"This feature will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "Il semble que <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> ne soit pas disponible.\nCette option ne fonctionnera pas. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Lire la suite]</a>"
+"This feature will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "Il semble que <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> ne soit pas disponible.\nCette option ne fonctionnera pas. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Lire la suite]</a>"
 
 #: thunar/thunar-properties-dialog.c:891
 msgid "Example.txt"
@@ -4595,10 +4595,10 @@ msgstr "Tous les fichiers dans ce dossier apparaîtront dans le menu « Créer 
 
 #: thunar/thunar-window.c:5046
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Thunar will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
-msgstr "Si vous créez fréquemment un certain type\nde document, faites-en une copie dans ce dossier. Thunar ajoutera une entrée pour ce document dans le menu « Créer un document ».\n\nVous pouvez sélectionner cette entrée dans le menu « Créer un document » et une copie de ce document sera créée dans le dossier en cours."
+msgstr "Si vous créez fréquemment un certain type\nde document, faites-en une copie dans ce dossier. Big WM FileViewer ajoutera une entrée pour ce document dans le menu « Créer un document ».\n\nVous pouvez sélectionner cette entrée dans le menu « Créer un document » et une copie de ce document sera créée dans le dossier en cours."
 
 #: thunar/thunar-window.c:5058
 msgid "Do _not display this message again"

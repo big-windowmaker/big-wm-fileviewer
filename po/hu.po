@@ -2708,10 +2708,10 @@ msgstr "Fájltartalom ellenőrzése másoláskor:"
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
-"destination media, Thunar may be unable to bypass filesystem caches, so this"
+"destination media, Big WM FileViewer may be unable to bypass filesystem caches, so this"
 " comparison may not detect all instances of corruption. Enabling this option"
 " will increase copy time."
-msgstr "Összehasonlítja az eredeti fájl és a másolat tartalmát, hogy észlelje az esetleges hibákat. Bár igyekszik a célmédián lévő tényleges tartalmat összehasonlítani, a Thunar lehet, hogy nem tudja megkerülni a fájlrendszer-gyorsítótárakat, így ez az összehasonlítás nem biztos, hogy minden sérülést észre tud venni. A beállítás bekapcsolása megnöveli a másolási időt."
+msgstr "Összehasonlítja az eredeti fájl és a másolat tartalmát, hogy észlelje az esetleges hibákat. Bár igyekszik a célmédián lévő tényleges tartalmat összehasonlítani, a Big WM FileViewer lehet, hogy nem tudja megkerülni a fájlrendszer-gyorsítótárakat, így ez az összehasonlítás nem biztos, hogy minden sérülést észre tud venni. A beállítás bekapcsolása megnöveli a másolási időt."
 
 #: thunar/thunar-preferences-dialog.c:1296
 msgid "Search"
@@ -2778,8 +2778,8 @@ msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
 "Important features including trash support,\n"
 "removable media and remote location browsing\n"
-"will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "Úgy néz ki, hogy a <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> nem érhető el.\nFontos funkciók, köztük a Kuka támogatása,\na cserélhető adathordozók és a távoli helyek böngészése\nnem fog működni. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[További részletek]</a>"
+"will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "Úgy néz ki, hogy a <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> nem érhető el.\nFontos funkciók, köztük a Kuka támogatása,\na cserélhető adathordozók és a távoli helyek böngészése\nnem fog működni. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[További részletek]</a>"
 
 #. Shortcuts
 #: thunar/thunar-preferences-dialog.c:1507
@@ -2947,8 +2947,8 @@ msgstr "Kiemelés"
 #: thunar/thunar-properties-dialog.c:863
 msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
-"This feature will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "Úgy néz ki, hogy a <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> nem érhető el.\nEz a funkció nem fog működni. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[További részletek]</a>"
+"This feature will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "Úgy néz ki, hogy a <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> nem érhető el.\nEz a funkció nem fog működni. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[További részletek]</a>"
 
 #: thunar/thunar-properties-dialog.c:891
 msgid "Example.txt"
@@ -4506,10 +4506,10 @@ msgstr "Ezen mappa összes fájlja megjelenik a „Dokumentum létrehozása” m
 
 #: thunar/thunar-window.c:5027
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Thunar will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
-msgstr "Ha gyakran hoz létre bizonyos típusú dokumentumokat, akkor készítsen másolatot az egyikről és helyezze ebbe a mappába. A Thunar felvesz egy erre a dokumentumra mutató bejegyzést a „Dokumentum létrehozása” menübe.\n\nEzután kiválaszthatja a „Dokumentum létrehozása” menü elemét, és az éppen megjelenített könyvtárban létrejön a dokumentum egy másolata."
+msgstr "Ha gyakran hoz létre bizonyos típusú dokumentumokat, akkor készítsen másolatot az egyikről és helyezze ebbe a mappába. A Big WM FileViewer felvesz egy erre a dokumentumra mutató bejegyzést a „Dokumentum létrehozása” menübe.\n\nEzután kiválaszthatja a „Dokumentum létrehozása” menü elemét, és az éppen megjelenített könyvtárban létrejön a dokumentum egy másolata."
 
 #: thunar/thunar-window.c:5039
 msgid "Do _not display this message again"

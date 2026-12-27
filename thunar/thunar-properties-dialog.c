@@ -863,7 +863,7 @@ thunar_properties_dialog_constructed (GObject *object)
           label = gtk_label_new (NULL);
           gtk_label_set_markup (GTK_LABEL (label), _("It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
                                                     "This feature will not work. "
-                                                    "<a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"));
+                                                    "<a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"));
           box = gtk_info_bar_get_content_area (GTK_INFO_BAR (infobar));
           gtk_container_add (GTK_CONTAINER (box), label);
           gtk_info_bar_set_message_type (GTK_INFO_BAR (infobar), GTK_MESSAGE_WARNING);
@@ -1089,9 +1089,7 @@ thunar_properties_dialog_response (GtkDialog *dialog,
     }
   else if (response == GTK_RESPONSE_HELP)
     {
-      xfce_dialog_show_help (GTK_WINDOW (dialog), "thunar",
-                             "working-with-files-and-folders",
-                             "file_properties");
+      thunar_dialogs_show_help (GTK_WINDOW (dialog), "propriedades");
     }
   else if (GTK_DIALOG_CLASS (thunar_properties_dialog_parent_class)->response != NULL)
     {

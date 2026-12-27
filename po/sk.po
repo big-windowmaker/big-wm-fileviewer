@@ -2791,10 +2791,10 @@ msgstr "Pri kopírovaní overiť obsah:"
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
-"destination media, Thunar may be unable to bypass filesystem caches, so this"
+"destination media, Big WM FileViewer may be unable to bypass filesystem caches, so this"
 " comparison may not detect all instances of corruption. Enabling this option"
 " will increase copy time."
-msgstr "Porovná obsah pôvodného súboru a kópie, kvôli detekcii poškodenia. Hoci sa pokúsi porovnať aktuálny obsah na cieľovom médiu, Thunar nemusí dokázať obísť vyrovnávacie pamäte súborového systému, takže toto porovnanie nemusí detegovať všetky možné poškodenia. Zapnutie tejto voľby zvýši dobu kopírovania."
+msgstr "Porovná obsah pôvodného súboru a kópie, kvôli detekcii poškodenia. Hoci sa pokúsi porovnať aktuálny obsah na cieľovom médiu, Big WM FileViewer nemusí dokázať obísť vyrovnávacie pamäte súborového systému, takže toto porovnanie nemusí detegovať všetky možné poškodenia. Zapnutie tejto voľby zvýši dobu kopírovania."
 
 #: thunar/thunar-preferences-dialog.c:1374
 msgid "Search"
@@ -2861,8 +2861,8 @@ msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
 "Important features including trash support,\n"
 "removable media and remote location browsing\n"
-"will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "Vyzerá to, že <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> nie je dostupné.\nDôležité funkcie, vrátane podpory koša,\nprehľadanie výmenných médií a vzdialených miest\nnebudú fungovať. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Čítať viac]</a>"
+"will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "Vyzerá to, že <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> nie je dostupné.\nDôležité funkcie, vrátane podpory koša,\nprehľadanie výmenných médií a vzdialených miest\nnebudú fungovať. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Čítať viac]</a>"
 
 #. Shortcuts
 #: thunar/thunar-preferences-dialog.c:1585
@@ -3030,8 +3030,8 @@ msgstr "Zvýrazniť"
 #: thunar/thunar-properties-dialog.c:863
 msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
-"This feature will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "Vyzerá to, že <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> nie je dostupné.\nTáto fičúra nebude fungovať. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Čítať viac]</a>"
+"This feature will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "Vyzerá to, že <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> nie je dostupné.\nTáto fičúra nebude fungovať. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Čítať viac]</a>"
 
 #: thunar/thunar-properties-dialog.c:891
 msgid "Example.txt"
@@ -4612,10 +4612,10 @@ msgstr "Všetky súbory z tohoto priečinka budú v ponuke \"Vytvoriť dokument\
 
 #: thunar/thunar-window.c:5046
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Thunar will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
-msgstr "Ak často vytvárate určitý druh dokumentov, vytvorte si jednu kópiu a tú umiestnite do tohoto priečinka. Aplikácia Thunar pridá položku pre tento dokument do ponuky \"Vytvoriť dokument\".\n\nPotom môžete výberom položky z menu \"Vytvoriť dokument\" v aktuálnom priečinku vytvorí kópiu tohoto dokumentu."
+msgstr "Ak často vytvárate určitý druh dokumentov, vytvorte si jednu kópiu a tú umiestnite do tohoto priečinka. Aplikácia Big WM FileViewer pridá položku pre tento dokument do ponuky \"Vytvoriť dokument\".\n\nPotom môžete výberom položky z menu \"Vytvoriť dokument\" v aktuálnom priečinku vytvorí kópiu tohoto dokumentu."
 
 #: thunar/thunar-window.c:5058
 msgid "Do _not display this message again"

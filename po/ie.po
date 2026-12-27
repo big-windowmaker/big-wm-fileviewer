@@ -2689,7 +2689,7 @@ msgstr ""
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
-"destination media, Thunar may be unable to bypass filesystem caches, so this"
+"destination media, Big WM FileViewer may be unable to bypass filesystem caches, so this"
 " comparison may not detect all instances of corruption. Enabling this option"
 " will increase copy time."
 msgstr ""
@@ -2759,8 +2759,8 @@ msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
 "Important features including trash support,\n"
 "removable media and remote location browsing\n"
-"will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "It apare quam <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> es índisponibil.\nSu important functiones, includente li supporte del Paper-corb,\nremovibil medies e navigation de lontan localisationes,\nne va functionar. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Leer plu]</a>"
+"will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "It apare quam <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> es índisponibil.\nSu important functiones, includente li supporte del Paper-corb,\nremovibil medies e navigation de lontan localisationes,\nne va functionar. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Leer plu]</a>"
 
 #. Shortcuts
 #: thunar/thunar-preferences-dialog.c:1507
@@ -2928,8 +2928,8 @@ msgstr "Marcar"
 #: thunar/thunar-properties-dialog.c:863
 msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
-"This feature will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "It sembla que <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is índisponibil.\nTi comande ne va functionar. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Leer plu]</a>"
+"This feature will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "It sembla que <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is índisponibil.\nTi comande ne va functionar. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Leer plu]</a>"
 
 #: thunar/thunar-properties-dialog.c:891
 msgid "Example.txt"
@@ -4487,10 +4487,10 @@ msgstr "Omni files in ti-ci fólder va aparir in li menú Nov document"
 
 #: thunar/thunar-window.c:5027
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Thunar will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
-msgstr "Si on crea frequentmen particulari tipes de documentes, on posse copiar un de les a ti-ci fólder. Thunar va adjunter un element por ti-ci document al menú «Crear un document».\n\nSi on selecte it, un copie del document va esser creat in li actual fólder."
+msgstr "Si on crea frequentmen particulari tipes de documentes, on posse copiar un de les a ti-ci fólder. Big WM FileViewer va adjunter un element por ti-ci document al menú «Crear un document».\n\nSi on selecte it, un copie del document va esser creat in li actual fólder."
 
 #: thunar/thunar-window.c:5039
 msgid "Do _not display this message again"

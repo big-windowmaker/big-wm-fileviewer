@@ -986,8 +986,7 @@ thunar_renamer_dialog_help (ThunarRenamerDialog *renamer_dialog)
   if (G_LIKELY (help_url == NULL))
     {
       /* open the general documentation if no specific URL */
-      xfce_dialog_show_help (GTK_WINDOW (renamer_dialog), "thunar",
-                             "bulk-renamer/start", NULL);
+      thunar_dialogs_show_help (GTK_WINDOW (renamer_dialog), "renomear-varios");
     }
   else
     {

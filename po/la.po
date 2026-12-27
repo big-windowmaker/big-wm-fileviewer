@@ -2729,10 +2729,10 @@ msgstr "Probā contenta plicae dum duplicās:"
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
-"destination media, Thunar may be unable to bypass filesystem caches, so this"
+"destination media, Big WM FileViewer may be unable to bypass filesystem caches, so this"
 " comparison may not detect all instances of corruption. Enabling this option"
 " will increase copy time."
-msgstr "Comparā contenta plicae orīginalis et exemplī ut corruptiōnem dētegās. Thunar contenta vēra in mediīs scopī comparāre cōnābitur. Sed fortasse memoriam temporāriam systēmatis plicārum praeterīre nōn poterit. Ideō haec comparātiō fortasse nōn omnem corruptiōnem dēteget. Sī hanc optiōnem āctīvās, tempus duplicātiōnis augēbitur."
+msgstr "Comparā contenta plicae orīginalis et exemplī ut corruptiōnem dētegās. Big WM FileViewer contenta vēra in mediīs scopī comparāre cōnābitur. Sed fortasse memoriam temporāriam systēmatis plicārum praeterīre nōn poterit. Ideō haec comparātiō fortasse nōn omnem corruptiōnem dēteget. Sī hanc optiōnem āctīvās, tempus duplicātiōnis augēbitur."
 
 #: thunar/thunar-preferences-dialog.c:1374
 msgid "Search"
@@ -2799,8 +2799,8 @@ msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
 "Important features including trash support,\n"
 "removable media and remote location browsing\n"
-"will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "Vidētur <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> nōn adesse.\nSine gvfs purgāmentīs et mediīs mōbilibus ūtī\nneque locōs remōtōs explōrāre poterīs.\n<a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Plūra lege]</a>"
+"will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "Vidētur <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> nōn adesse.\nSine gvfs purgāmentīs et mediīs mōbilibus ūtī\nneque locōs remōtōs explōrāre poterīs.\n<a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Plūra lege]</a>"
 
 #. Shortcuts
 #: thunar/thunar-preferences-dialog.c:1585
@@ -2968,8 +2968,8 @@ msgstr "Illūstrā"
 #: thunar/thunar-properties-dialog.c:863
 msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
-"This feature will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "Vidētur <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> nōn adesse.\nHaec fūnctiō nōn operābitur. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Lege plūs]</a>"
+"This feature will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "Vidētur <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> nōn adesse.\nHaec fūnctiō nōn operābitur. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Lege plūs]</a>"
 
 #: thunar/thunar-properties-dialog.c:891
 msgid "Example.txt"
@@ -4528,10 +4528,10 @@ msgstr "Omnēs plicae in hōc directōriō in indice “Creā Documentum” app�
 
 #: thunar/thunar-window.c:5046
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Thunar will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
-msgstr "Sī saepe certa genera documentōrum creās, fac exemplar ūnīus ex hīs documentīs et pōne id in hōc directōriō. Thunar rem prō hōc documentō in indice “Creā Documentum” addet.\n\nDeinde rem ex indice “Creā Documentum” sēligere potes, et exemplar documentī in directōriō quod spectās creābitur."
+msgstr "Sī saepe certa genera documentōrum creās, fac exemplar ūnīus ex hīs documentīs et pōne id in hōc directōriō. Big WM FileViewer rem prō hōc documentō in indice “Creā Documentum” addet.\n\nDeinde rem ex indice “Creā Documentum” sēligere potes, et exemplar documentī in directōriō quod spectās creābitur."
 
 #: thunar/thunar-window.c:5058
 msgid "Do _not display this message again"

@@ -2025,8 +2025,8 @@ msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
 "Important features including trash support,\n"
 "removable media and remote location browsing\n"
-"will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "Atrodo, kad <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> nėra prieinamas.\nNeveiks tokios svarbios ypatybės kaip šiukšlinės\npalaikymas, keičiamosios laikmenos ir naršymas\nnuotolinėse vietose. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Skaitykite plačiau]</a>"
+"will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "Atrodo, kad <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> nėra prieinamas.\nNeveiks tokios svarbios ypatybės kaip šiukšlinės\npalaikymas, keičiamosios laikmenos ir naršymas\nnuotolinėse vietose. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Skaitykite plačiau]</a>"
 
 #. tell the user that we failed to come up with the thunar-volman
 #. configuration dialog
@@ -2994,10 +2994,10 @@ msgstr "Visi failai šiame aplanke pasirodys meniu „Sukurti dokumentą“."
 
 #: ../thunar/thunar-window.c:3041
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Thunar will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
-msgstr "Jei dažnai kuriate tam tikrus dokumentus, sukelkite jų kopijas į šį aplanką. Pagal čia esančius failus, Thunar automatiškai sukels nuorodas į dokumento kūrimo meniu.\n\nTuomet, pasirinkus atitinkamą nuorodą iš meniu „Sukurti dokumentą“, dokumento kopija atvertame kataloge bus sukurta automatiškai."
+msgstr "Jei dažnai kuriate tam tikrus dokumentus, sukelkite jų kopijas į šį aplanką. Pagal čia esančius failus, Big WM FileViewer automatiškai sukels nuorodas į dokumento kūrimo meniu.\n\nTuomet, pasirinkus atitinkamą nuorodą iš meniu „Sukurti dokumentą“, dokumento kopija atvertame kataloge bus sukurta automatiškai."
 
 #: ../thunar/thunar-window.c:3053
 msgid "Do _not display this message again"

@@ -2741,10 +2741,10 @@ msgstr "Verifiera filens innehåll vid kopiering"
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
-"destination media, Thunar may be unable to bypass filesystem caches, so this"
+"destination media, Big WM FileViewer may be unable to bypass filesystem caches, so this"
 " comparison may not detect all instances of corruption. Enabling this option"
 " will increase copy time."
-msgstr "Jämför innehållet i originalfilen och kopiera för att upptäcka korruption. Även om detta kommer att försöka jämföra det faktiska innehållet som finns på destinationsmediet, kan det hända att Thunar inte kan kringgå filsystemscacher, så den här jämförelsen kanske inte upptäcker alla fall av korruption. Om du aktiverar det här alternativet ökar kopieringstiden."
+msgstr "Jämför innehållet i originalfilen och kopiera för att upptäcka korruption. Även om detta kommer att försöka jämföra det faktiska innehållet som finns på destinationsmediet, kan det hända att Big WM FileViewer inte kan kringgå filsystemscacher, så den här jämförelsen kanske inte upptäcker alla fall av korruption. Om du aktiverar det här alternativet ökar kopieringstiden."
 
 #: thunar/thunar-preferences-dialog.c:1374
 msgid "Search"
@@ -2811,8 +2811,8 @@ msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
 "Important features including trash support,\n"
 "removable media and remote location browsing\n"
-"will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "Det verkar som om <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> inte är tillgånglig.\nViktiga funktioner som stöd för papperskorg,\nflyttbar media och fjärrbläddring\nkommer inte att fungera. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Läs mer]</a>"
+"will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "Det verkar som om <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> inte är tillgånglig.\nViktiga funktioner som stöd för papperskorg,\nflyttbar media och fjärrbläddring\nkommer inte att fungera. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Läs mer]</a>"
 
 #. Shortcuts
 #: thunar/thunar-preferences-dialog.c:1585
@@ -2980,8 +2980,8 @@ msgstr "Markera"
 #: thunar/thunar-properties-dialog.c:863
 msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
-"This feature will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "Det verkar som om <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> inte är tillgänglig.\nDenna funktionen kommer inte att fungera. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Läs mer]</a>"
+"This feature will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "Det verkar som om <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> inte är tillgänglig.\nDenna funktionen kommer inte att fungera. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Läs mer]</a>"
 
 #: thunar/thunar-properties-dialog.c:891
 msgid "Example.txt"
@@ -4540,10 +4540,10 @@ msgstr "Alla filer i den här mappen kommer att visas i \"Skapa dokument\"-menyn
 
 #: thunar/thunar-window.c:5046
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Thunar will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
-msgstr "Om du ofta skapar vissa sorters dokument så kan du skapa en kopia av ett dokument och lägga in det i den här mappen. Thunar kommer att lägga till ett objekt för det här dokumentet i menyn \"Skapa dokument\".\n\nDu kan sedan välja objektet från \"Skapa dokument\"-menyn och en kopia av dokumentet kommer att skapas i katalogen som du står i."
+msgstr "Om du ofta skapar vissa sorters dokument så kan du skapa en kopia av ett dokument och lägga in det i den här mappen. Big WM FileViewer kommer att lägga till ett objekt för det här dokumentet i menyn \"Skapa dokument\".\n\nDu kan sedan välja objektet från \"Skapa dokument\"-menyn och en kopia av dokumentet kommer att skapas i katalogen som du står i."
 
 #: thunar/thunar-window.c:5058
 msgid "Do _not display this message again"

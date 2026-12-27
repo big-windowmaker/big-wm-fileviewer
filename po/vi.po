@@ -2668,10 +2668,10 @@ msgstr "Xác minh nội dung tệp khi sao chép:"
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
-"destination media, Thunar may be unable to bypass filesystem caches, so this"
+"destination media, Big WM FileViewer may be unable to bypass filesystem caches, so this"
 " comparison may not detect all instances of corruption. Enabling this option"
 " will increase copy time."
-msgstr "So sánh nội dung bản sao và bản gốc để phát hiện lỗi. Mặc dù tính năng này sẽ cố gắng so sánh nội dung trên tệp thật sự ở vị trí mới, Thunar sẽ không phát hiện được tệp này là cache hay không, nên sẽ không đảm bảo phát hiện tất cả lỗi. Bật tính năng này sẽ kéo dài thời gian sao chép."
+msgstr "So sánh nội dung bản sao và bản gốc để phát hiện lỗi. Mặc dù tính năng này sẽ cố gắng so sánh nội dung trên tệp thật sự ở vị trí mới, Big WM FileViewer sẽ không phát hiện được tệp này là cache hay không, nên sẽ không đảm bảo phát hiện tất cả lỗi. Bật tính năng này sẽ kéo dài thời gian sao chép."
 
 #: thunar/thunar-preferences-dialog.c:1296
 msgid "Search"
@@ -2738,8 +2738,8 @@ msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
 "Important features including trash support,\n"
 "removable media and remote location browsing\n"
-"will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "Có vẻ như <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a>không khả dụng.\nNhững tính năng quan trọng bao gồm hỗ trợ thùng rác,\nphương tiện di động và duyệt từ xa sẽ không hoạt động. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Đọc thêm]</a>"
+"will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "Có vẻ như <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a>không khả dụng.\nNhững tính năng quan trọng bao gồm hỗ trợ thùng rác,\nphương tiện di động và duyệt từ xa sẽ không hoạt động. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Đọc thêm]</a>"
 
 #. Shortcuts
 #: thunar/thunar-preferences-dialog.c:1507
@@ -2907,8 +2907,8 @@ msgstr "Làm nổi"
 #: thunar/thunar-properties-dialog.c:863
 msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
-"This feature will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "Có vẻ như <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> không có sẵn.\nTính năng này sẽ không hoạt động được. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Xem thêm]</a>"
+"This feature will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "Có vẻ như <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> không có sẵn.\nTính năng này sẽ không hoạt động được. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Xem thêm]</a>"
 
 #: thunar/thunar-properties-dialog.c:891
 msgid "Example.txt"
@@ -4455,10 +4455,10 @@ msgstr "Tất cả tệp trong thư mục này sẽ hiện ở menu \"Tạo tài
 
 #: thunar/thunar-window.c:5027
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Thunar will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
-msgstr "Nếu bạn thường tạo một kiểu tài liệu nào đó, chép một bản sao vào thư mục này. Thunar sẽ thêm kiểu đó vào trong menu \"Tạo tài liệu\".\n\nSau đó bạn có thể chọn mở menu \"Tạo tài liệu\" và một bản sao của tài liệu bạn chọn lúc nãy sẽ được tạo ra trong thư mục bạn đang đứng."
+msgstr "Nếu bạn thường tạo một kiểu tài liệu nào đó, chép một bản sao vào thư mục này. Big WM FileViewer sẽ thêm kiểu đó vào trong menu \"Tạo tài liệu\".\n\nSau đó bạn có thể chọn mở menu \"Tạo tài liệu\" và một bản sao của tài liệu bạn chọn lúc nãy sẽ được tạo ra trong thư mục bạn đang đứng."
 
 #: thunar/thunar-window.c:5039
 msgid "Do _not display this message again"

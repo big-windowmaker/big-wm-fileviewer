@@ -749,7 +749,7 @@ static XfceGtkActionEntry thunar_window_action_entries[] =
     { THUNAR_WINDOW_ACTION_BOOKMARKS_MENU,                 "<Actions>/ThunarWindow/bookmarks-menu",                  "",                     XFCE_GTK_MENU_ITEM,       N_ ("_Bookmarks"),             NULL,                                                                                NULL,                      NULL                                                  },
 
     { THUNAR_WINDOW_ACTION_HELP_MENU,                      "<Actions>/ThunarWindow/contents/help-menu",              "",                     XFCE_GTK_MENU_ITEM      , N_ ("_Help"),                  NULL, NULL, NULL},
-    { THUNAR_WINDOW_ACTION_CONTENTS,                       "<Actions>/ThunarWindow/contents",                        "F1",                   XFCE_GTK_IMAGE_MENU_ITEM, N_ ("_Contents"),              N_ ("Display Thunar user manual"),                                                   "help-browser",            G_CALLBACK (thunar_window_action_contents),            },
+    { THUNAR_WINDOW_ACTION_CONTENTS,                       "<Actions>/ThunarWindow/contents",                        "F1",                   XFCE_GTK_IMAGE_MENU_ITEM, N_ ("_Contents"),              N_ ("Open the manual of Big WM FileViewer"),                                                   "help-browser",            G_CALLBACK (thunar_window_action_contents),            },
     { THUNAR_WINDOW_ACTION_ABOUT,                          "<Actions>/ThunarWindow/about",                           "",                     XFCE_GTK_IMAGE_MENU_ITEM, N_ ("_About"),                 N_ ("Display information about Big WM FileViewer"),                                             "help-about",              G_CALLBACK (thunar_window_action_about),               },
 
     { THUNAR_WINDOW_ACTION_BACK,                           "<Actions>/ThunarStandardView/back",                      "<Alt>Left",            XFCE_GTK_IMAGE_MENU_ITEM, N_ ("_Back"),                  N_ ("Go to the previous visited folder"),                                            "go-previous",             G_CALLBACK (thunar_window_action_back),                },
@@ -5148,7 +5148,7 @@ thunar_window_action_open_templates (ThunarWindow *window)
 
       label = gtk_label_new (_("If you frequently create certain kinds "
                              " of documents, make a copy of one and put it in this "
-                             "folder. Thunar will add an entry for this document in the"
+                             "folder. Big WM FileViewer will add an entry for this document in the"
                              " \"Create Document\" menu.\n\n"
                              "You can then select the entry from the \"Create Document\" "
                              "menu and a copy of the document will be created in the "
@@ -5453,7 +5453,7 @@ static gboolean
 thunar_window_action_contents (ThunarWindow *window)
 {
   /* display the documentation index */
-  xfce_dialog_show_help (GTK_WINDOW (window), "thunar", NULL, NULL);
+  thunar_dialogs_show_help (GTK_WINDOW (window), NULL);
 
   /* required in case of shortcut activation, in order to signal that the accel key got handled */
   return TRUE;

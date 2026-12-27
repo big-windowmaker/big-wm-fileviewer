@@ -21,6 +21,7 @@
 #include "thunar/thunar-uca-chooser.h"
 
 #include "thunar-uca/thunar-uca-model.h"
+#include "thunar/thunar-dialogs.h"
 #include "thunar/thunar-order-editor.h"
 #include "thunar/thunar-private.h"
 #include "thunar/thunar-uca-editor.h"
@@ -147,10 +148,7 @@ thunar_uca_chooser_edit (ThunarUcaChooser *chooser,
 static void
 thunar_uca_chooser_help (ThunarUcaChooser *chooser)
 {
-  xfce_dialog_show_help (GTK_WINDOW (chooser),
-                         "thunar",
-                         "custom-actions",
-                         NULL);
+  thunar_dialogs_show_help (GTK_WINDOW (chooser), "acoes-personalizadas");
 }
 
 

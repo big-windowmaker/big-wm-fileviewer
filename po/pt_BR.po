@@ -70,7 +70,7 @@ msgstr "Editar _iniciador"
 
 #: thunar/thunar-action-manager.c:327
 msgid "Edit the selected launcher"
-msgstr "Editar o inicidor selecionado"
+msgstr "Editar o iniciador selecionado"
 
 #: thunar/thunar-action-manager.c:328
 msgid "Open in new _Tab"
@@ -90,7 +90,7 @@ msgstr "Navegar para a pasta onde o arquivo selecionado está localizado"
 
 #: thunar/thunar-action-manager.c:331
 msgid "Ope_n With Other Application..."
-msgstr "A_brir com outro aplicativo.."
+msgstr "A_brir com outro aplicativo..."
 
 #: thunar/thunar-action-manager.c:331 thunar/thunar-action-manager.c:3489
 msgid "Choose another application with which to open the selected file"
@@ -653,7 +653,7 @@ msgstr "Relate bugs para <%s>."
 #. display an error message to the user
 #: thunar/thunar-application.c:1023
 msgid "Failed to launch operation"
-msgstr "Falha ao inciar a operação"
+msgstr "Falha ao iniciar a operação"
 
 #: thunar/thunar-application.c:1910
 #, c-format
@@ -950,7 +950,7 @@ msgstr "Tem certeza que deseja remover \"%s\"?"
 
 #: thunar/thunar-chooser-dialog.c:775
 msgid "Remove application launcher"
-msgstr "Remover inicaidor de aplicativo"
+msgstr "Remover iniciador de aplicativo"
 
 #: thunar/thunar-chooser-dialog.c:778
 msgid "_Remove"
@@ -961,7 +961,7 @@ msgid ""
 "This will remove the application launcher that appears in the file context menu, but will not uninstall the application itself.\n"
 "\n"
 "You can only remove application launchers that were created using the custom command box in the \"Open With\" dialog of the file manager."
-msgstr "Isto removerá o iniciador do aplicativo que aparece no menu de contexto de arquivos, mas não desinstalará o próprio aplicativo.\n\nVocê só pode remover lançadores de aplicativos que foram criados usando a caixa de comando personalizado no diálogo \"Abrir com\" do gerenciador de arquivos."
+msgstr "Isto removerá o iniciador do aplicativo que aparece no menu de contexto de arquivos, mas não desinstalará o próprio aplicativo.\n\nVocê só pode remover iniciadores de aplicativos que foram criados usando a caixa de comando personalizado no diálogo \"Abrir com\" do gerenciador de arquivos."
 
 #. display an error to the user
 #: thunar/thunar-chooser-dialog.c:796
@@ -986,7 +986,7 @@ msgstr "_Esquecer"
 msgid ""
 "This will dissociate the application launcher for this file type, but will "
 "not uninstall or remove the application launcher itself."
-msgstr "Isso dissociará o iniciador de aplicativos para esse tipo de arquivo, mas não desinstalará ou removerá o próprio lançador de aplicativos."
+msgstr "Isso dissociará o iniciador de aplicativos para esse tipo de arquivo, mas não desinstalará ou removerá o próprio iniciador de aplicativos."
 
 #. display an error to the user
 #: thunar/thunar-chooser-dialog.c:872
@@ -1354,7 +1354,7 @@ msgstr "Substituir o link em \"%s\""
 #: thunar/thunar-dialogs.c:922
 #, c-format
 msgid "Merge the existing folder in \"%s\""
-msgstr "Mescar a pasta existente em \"%s\""
+msgstr "Mesclar a pasta existente em \"%s\""
 
 #. TRANSLATORS: First part of replace dialog sentence
 #: thunar/thunar-dialogs.c:925
@@ -1421,7 +1421,7 @@ msgstr "O arquivo da área de trabalho %s está numa localização insegura e n�
 #. EXEC Command or URL
 #: thunar/thunar-dialogs.c:1144
 msgid "launch command for the untrusted launcher"
-msgstr "comando de inicialização para o lançador não é confiável"
+msgstr "comando de inicialização para o iniciador não é confiável"
 
 #: thunar/thunar-dialogs.c:1165
 msgid "If you do not trust this program, click Cancel"
@@ -1677,7 +1677,7 @@ msgstr "Terminal → Gerenciador de arquivos"
 
 #: thunar/thunar-enum-types.c:1059
 msgid "Both Ways"
-msgstr "Ambas maneiras"
+msgstr "Nos dois sentidos"
 
 #: thunar/thunar-enum-types.c:1083
 msgid "On Hover"
@@ -2172,7 +2172,7 @@ msgstr "Permitir que este arquivo execute como um p_rograma"
 #: thunar/thunar-preferences-dialog.c:1502
 msgid ""
 "Allowing untrusted programs to run presents a security risk to your system."
-msgstr "Permitir a execução de programas não-confiáveis é um risco de segurança ao seu sistema."
+msgstr "Permitir a execução de programas não confiáveis é um risco de segurança ao seu sistema."
 
 #: thunar/thunar-permissions-chooser.c:415
 msgid ""
@@ -2281,7 +2281,7 @@ msgstr "Preferências do Thunar"
 #. Display
 #: thunar/thunar-preferences-dialog.c:294
 msgid "Display"
-msgstr "Monitor"
+msgstr "Exibição"
 
 #: thunar/thunar-preferences-dialog.c:304
 msgid "Window Settings"
@@ -2366,7 +2366,7 @@ msgstr "Selecione essa opção para aumentar o tamanho da fonte do nomes dos arq
 
 #: thunar/thunar-preferences-dialog.c:436
 msgid "Item selection via Checkbox:"
-msgstr "Item selecionado pela a caixa de seleção"
+msgstr "Selecionar itens com caixa de seleção"
 
 #: thunar/thunar-preferences-dialog.c:438
 msgid ""
@@ -2763,7 +2763,7 @@ msgstr "Somente arquivos locais (mesmos dispositivos)"
 
 #: thunar/thunar-preferences-dialog.c:1290
 msgid "Local Files Only (Idle Devices)"
-msgstr "Somente arquivos locais ( dispositivos ociosos)"
+msgstr "Somente arquivos locais (dispositivos ociosos)"
 
 #: thunar/thunar-preferences-dialog.c:1309
 msgid "Use intermediate file on copy:"
@@ -2784,10 +2784,10 @@ msgstr "Verificar conteúdo do arquivo na cópia:"
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
-"destination media, Thunar may be unable to bypass filesystem caches, so this"
+"destination media, Big WM FileViewer may be unable to bypass filesystem caches, so this"
 " comparison may not detect all instances of corruption. Enabling this option"
 " will increase copy time."
-msgstr "Comparar conteúdo do arquivo original e da cópia para detectar corrupção. Embora essa opção tente comparar o conteúdo real presente na mídia de destino, o Thunar pode não ser capaz de ignorar os caches do sistema de arquivos, o que pode impedir a detecção de todas as instâncias de corrupção. Ativar esta opção aumentará o tempo de cópia."
+msgstr "Comparar conteúdo do arquivo original e da cópia para detectar corrupção. Embora essa opção tente comparar o conteúdo real presente na mídia de destino, o Big WM FileViewer pode não ser capaz de ignorar os caches do sistema de arquivos, o que pode impedir a detecção de todas as instâncias de corrupção. Ativar esta opção aumentará o tempo de cópia."
 
 #: thunar/thunar-preferences-dialog.c:1374
 msgid "Search"
@@ -2854,8 +2854,8 @@ msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
 "Important features including trash support,\n"
 "removable media and remote location browsing\n"
-"will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "Parece que o <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> não está disponível.\nRecursos importantes incluindo suporte a lixeira,\nmídia removível e navegação de localização remota\nnão funcionarão. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Leia mais]</a>"
+"will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "Parece que o <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> não está disponível.\nRecursos importantes incluindo suporte a lixeira,\nmídia removível e navegação de localização remota\nnão funcionarão. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Leia mais]</a>"
 
 #. Shortcuts
 #: thunar/thunar-preferences-dialog.c:1585
@@ -2903,7 +2903,7 @@ msgstr "Iniciando... (solicitação do usuário)"
 
 #: thunar/thunar-progress-view.c:425
 msgid "Resuming..."
-msgstr "Resumindo..."
+msgstr "Retomando..."
 
 #. update the status text
 #: thunar/thunar-progress-view.c:460
@@ -3023,8 +3023,8 @@ msgstr "Destacar"
 #: thunar/thunar-properties-dialog.c:863
 msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
-"This feature will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "Parece que o <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> não está disponível.\nEste recurso não funcionará. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Saiba mais]</a>"
+"This feature will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "Parece que o <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> não está disponível.\nEste recurso não funcionará. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Saiba mais]</a>"
 
 #: thunar/thunar-properties-dialog.c:891
 msgid "Example.txt"
@@ -3127,7 +3127,7 @@ msgstr "Exibe informações sobre o renomeador em massa do Big WM FileViewer"
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1838
 #: thunar-bulk-rename.desktop.in:4
 msgid "Rename Multiple Files"
-msgstr "Renomeia múltiplos arquivos"
+msgstr "Renomear vários arquivos"
 
 #: thunar/thunar-renamer-dialog.c:412
 msgid "Close this window, cancel further changes."
@@ -3170,6 +3170,26 @@ msgid_plural "Remove the selected files from the list of files to be renamed"
 msgstr[0] "Remover o arquivo selecionado da lista de arquivos a serem renomeados"
 msgstr[1] "Remover os arquivos selecionados da lista de arquivos a serem renomeados"
 msgstr[2] "Remover os arquivos selecionados da lista de arquivos a serem renomeados"
+
+#: thunar/thunar-dialogs.c
+msgid "Manual"
+msgstr "Manual"
+
+#: thunar/thunar-dialogs.c
+msgid "Do you want to read the manual online?"
+msgstr "Quer ler o manual online?"
+
+#: thunar/thunar-dialogs.c
+msgid "Your web browser will open the manual of Big WM FileViewer."
+msgstr "O navegador vai abrir o manual do Big WM FileViewer."
+
+#: thunar/thunar-dialogs.c
+msgid "_Read Online"
+msgstr "_Ler online"
+
+#: thunar/thunar-dialogs.c
+msgid "_Always open the manual without asking"
+msgstr "_Sempre abrir o manual sem perguntar"
 
 #. tell the user that we failed
 #: thunar/thunar-renamer-dialog.c:1003
@@ -3572,7 +3592,7 @@ msgstr "Se ativado, a capitalização da letra deve corresponder ao padrão.\nEx
 #: thunar/thunar-standard-view.c:3068
 msgctxt "Select by Pattern dialog: labels: match diacritics checkbox"
 msgid "_Match diacritics"
-msgstr "_Diacríticos correspondentes"
+msgstr "_Diferenciar letras acentuadas"
 
 #: thunar/thunar-standard-view.c:3069
 msgctxt "Select by Pattern dialog: tooltips: match diacritics checkbox"
@@ -3812,7 +3832,7 @@ msgstr "Não é possível editar"
 
 #: thunar/thunar-uca-editor.c:870
 msgid "Unable to apply changes, close other settings dialogs before editing."
-msgstr "Não foi possível aplicar as alterações, feche as outras caixas de dialogo de configuração antes de editar."
+msgstr "Não foi possível aplicar as alterações, feche as outras caixas de diálogo de configuração antes de editar."
 
 #: thunar/thunar-uca-editor.c:900
 msgid "Are you sure you want to delete the selected items?"
@@ -4089,9 +4109,9 @@ msgstr "Pesquisar:"
 #, c-format
 msgid "%s (%d hidden)"
 msgid_plural "%s (%d hidden)"
-msgstr[0] "%s ( %d oculto)"
-msgstr[1] "%s ( %d ocultos)"
-msgstr[2] "%s ( %d oculto)"
+msgstr[0] "%s (%d oculto)"
+msgstr[1] "%s (%d ocultos)"
+msgstr[2] "%s (%d oculto)"
 
 #: thunar/thunar-util.c:1438
 #, c-format
@@ -4471,8 +4491,8 @@ msgid "_Contents"
 msgstr "_Conteúdo"
 
 #: thunar/thunar-window.c:735
-msgid "Display Thunar user manual"
-msgstr "Mostra o manual do usuário do Thunar"
+msgid "Open the manual of Big WM FileViewer"
+msgstr "Abre o manual do Big WM FileViewer"
 
 #: thunar/thunar-window.c:736
 msgid "Display information about Big WM FileViewer"
@@ -4582,10 +4602,10 @@ msgstr "Todos os arquivos nesta pasta aparecerão no menu \"Criar documento\"."
 
 #: thunar/thunar-window.c:5046
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Thunar will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
-msgstr "Se você cria certos tipos de documento com frequência, faça uma cópia e coloque-a nesta pasta. O Thunar criará uma entrada para este documento no menu \"Criar documento\".\n\nAssim, você pode selecionar a entrada do menu \"Driar documento\" e uma cópia será criada no diretório que você está vendo."
+msgstr "Se você cria certos tipos de documento com frequência, faça uma cópia e coloque-a nesta pasta. O Big WM FileViewer criará uma entrada para este documento no menu \"Criar documento\".\n\nAssim, você pode selecionar a entrada do menu \"Criar documento\" e uma cópia será criada no diretório que você está vendo."
 
 #: thunar/thunar-window.c:5058
 msgid "Do _not display this message again"
