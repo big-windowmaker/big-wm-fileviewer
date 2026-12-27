@@ -171,12 +171,12 @@ def test_the_file_of_another_user_is_only_shown(viewer):
 def test_the_preview_is_hidden_and_stays_hidden(viewer, kinds):
     viewer.start(kinds, size=WIDE)
     shown(viewer, "Tipos")
-    viewer.key("ctrl+shift+p")
+    viewer.key("F7")
     wait_for(lambda: not viewer.find_all(name="Preview"), "no preview")
     viewer.stop()
     viewer.start(kinds, size=WIDE)
     assert not viewer.find_all(name="Preview")
-    viewer.key("ctrl+shift+p")
+    viewer.key("F7")
     shown(viewer, "Tipos")
 
 

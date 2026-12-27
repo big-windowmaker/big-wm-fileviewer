@@ -7,7 +7,7 @@ mesmos menus e operações.
 
 De cima para baixo: menu, prateleira, divisória com a contagem e o espaço livre, caminho de ícones, barra horizontal,
 colunas. A barra horizontal rola o caminho e as colunas juntos: cada ícone fica sobre a sua coluna. À direita, a
-pré-visualização do arquivo selecionado (Ctrl+Shift+P a esconde).
+pré-visualização do arquivo selecionado (F7 a esconde).
 
 ![Janela no tema claro](capturas/janela-claro.png)
 
@@ -58,7 +58,7 @@ Lidas nas capturas do GWorkspace compilado, com DejaVu Sans 9 e escala 1.
 | F2 | renomeia |
 | Ctrl+Shift+D | põe a seleção na prateleira; Delete em um favorito o retira |
 | Ctrl+I | inspetor |
-| Ctrl+Shift+P | mostra e esconde a pré-visualização; Tab chega às permissões, Enter aplica o número |
+| F7 | mostra e esconde a pré-visualização; Tab chega às permissões, Enter aplica o número |
 | Ctrl+Alt+O | abre a pasta como raiz de outra janela |
 | Ctrl+1 a Ctrl+4 | ícones, lista, compacta, colunas |
 | Ctrl+L | digita o caminho |

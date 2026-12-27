@@ -216,7 +216,7 @@ big-wm-fileviewer ~/Documentos
 
 - 🧭 **Navegar**: clique nas colunas ou use as setas. ← vai para o pai, → entra na pasta. Digite as primeiras letras para
   achar um nome.
-- 👁️ **Ver um arquivo**: clique nele. A pré-visualização aparece à direita, sem abrir o arquivo. Ctrl+Shift+P a esconde e
+- 👁️ **Ver um arquivo**: clique nele. A pré-visualização aparece à direita, sem abrir o arquivo. F7 a esconde e
   mostra, e a divisória muda a largura.
 - 🔐 **Mudar as permissões**: na pré-visualização, marque R (ler), W (escrever) ou X (executar), ou digite o número, por
   exemplo `755`, e Enter.
@@ -246,7 +246,7 @@ os links de pastas passam a usá-lo só no ambiente em que você marcou. Desmarc
 | Alt+←, Alt+→ | histórico | Ctrl+L | digita o caminho |
 | Alt+↑ | pasta acima (no Window Maker, ←) | Ctrl+H | mostra os ocultos |
 | Alt+Home | pasta pessoal | Ctrl+Shift+D | põe na prateleira |
-| Ctrl+Shift+P | pré-visualização | Ctrl+1 a Ctrl+4 | ícones, lista, compacta, colunas |
+| F7 | pré-visualização | Ctrl+1 a Ctrl+4 | ícones, lista, compacta, colunas |
 | F5 | recarrega | | |
 
 Os atalhos mudam em **Editar → Preferências → Atalhos**.
@@ -350,7 +350,7 @@ and plugins are Thunar's. It installs beside Thunar and changes no default.
 - **Build:** `meson setup build --prefix=/usr && meson compile -C build && meson test -C build`; package with
   `packaging/PKGBUILD`.
 - **Use:** click through the columns or use the arrows; the selected file is shown on the right with its properties and
-  permissions (Ctrl+Shift+P hides it); drag to the shelf to keep a favorite; F4 opens the terminal and F3
+  permissions (F7 hides it); drag to the shelf to keep a favorite; F4 opens the terminal and F3
   splits the window.
 - **Compare:** `lab/lab build && lab/lab x11` opens the original GNUstep GWorkspace and this program side by side.
 
