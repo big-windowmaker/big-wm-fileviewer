@@ -44,6 +44,7 @@
 #include "thunar/thunar-marshal.h"
 #include "thunar/thunar-menu.h"
 #include "thunar/thunar-pango-extensions.h"
+#include "thunar/thunar-preview-pane.h"
 #include "thunar/thunar-private.h"
 #include "thunar/thunar-properties-dialog.h"
 #include "thunar/thunar-renamer-dialog.h"
@@ -3472,7 +3473,7 @@ thunar_standard_view_scroll_event (GtkWidget          *view,
  * @model : the used #GtkTreeModel (simplification)
  * @path : the #GtkTreePath which currently is selected
  *
- * If image preview is enabled, this method will preload XXL thumbnails for the previous and next files,
+ * If image preview is enabled, this method will preload its thumbnails for the previous and next files,
  * in order to allow responsive thumbnail previews.
  **/
 void
@@ -3502,7 +3503,7 @@ thunar_standard_view_preload_neighboring_preview_images (ThunarStandardView *sta
           g_autoptr (ThunarFile) file = NULL;
           gtk_tree_model_get (model, &iter, THUNAR_COLUMN_FILE, &file, -1);
           if (file != NULL)
-            thunar_file_request_thumbnail (file, THUNAR_THUMBNAIL_SIZE_XX_LARGE);
+            thunar_file_request_thumbnail (file, THUNAR_PREVIEW_THUMBNAIL_SIZE);
         }
     }
 
@@ -3511,7 +3512,7 @@ thunar_standard_view_preload_neighboring_preview_images (ThunarStandardView *sta
       g_autoptr (ThunarFile) file = NULL;
       gtk_tree_model_get (model, &iter, THUNAR_COLUMN_FILE, &file, -1);
       if (file != NULL)
-        thunar_file_request_thumbnail (file, THUNAR_THUMBNAIL_SIZE_XX_LARGE);
+        thunar_file_request_thumbnail (file, THUNAR_PREVIEW_THUMBNAIL_SIZE);
     }
 }
 

@@ -957,7 +957,7 @@ thunar_preferences_dialog_init (ThunarPreferencesDialog *dialog)
   gtk_box_pack_start (GTK_BOX (vbox), frame, FALSE, TRUE, 0);
   gtk_widget_show (frame);
 
-  label = gtk_label_new (_("Image Preview"));
+  label = gtk_label_new (_("Preview"));
   gtk_label_set_attributes (GTK_LABEL (label), thunar_pango_attr_list_bold ());
   gtk_frame_set_label_widget (GTK_FRAME (frame), label);
   gtk_widget_show (label);
@@ -973,10 +973,10 @@ thunar_preferences_dialog_init (ThunarPreferencesDialog *dialog)
   gtk_container_add (GTK_CONTAINER (frame), grid);
   gtk_widget_show (grid);
 
-  label = gtk_label_new_with_mnemonic (_("Image Preview Mode:"));
+  label = gtk_label_new_with_mnemonic (_("Show the pre_view:"));
   gtk_widget_set_tooltip_text (label, _(
-                                        "- Standalone: Image Preview uses a separate pane\n"
-                                        "- Embedded: Image Preview is embedded in the left sidepane\n"
+                                        "- Standalone: the preview has a pane of its own, with the properties of the file\n"
+                                        "- Embedded: the preview is at the bottom of the side pane, without the properties\n"
                                       ));
   gtk_label_set_xalign (GTK_LABEL (label), 0.0f);
   gtk_grid_attach (GTK_GRID (grid), label, 0, row, 1, 1);

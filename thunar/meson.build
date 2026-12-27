@@ -121,6 +121,8 @@ thunar_sources = [
   'thunar-preferences-dialog.h',
   'thunar-preferences.c',
   'thunar-preferences.h',
+  'thunar-preview-pane.c',
+  'thunar-preview-pane.h',
   'thunar-private.h',
   'thunar-progress-dialog.c',
   'thunar-progress-dialog.h',

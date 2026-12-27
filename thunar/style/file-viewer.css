@@ -305,3 +305,62 @@
 .thunar .split-view-inactive-pane .file-tile:checked label {
   background-color: mix(@fv_selection, @fv_body, 0.6);
 }
+
+/* preview pane */
+
+.thunar .preview-pane .page {
+  background-color: @fv_selection;
+  color: @fv_selection_text;
+  border: 1px solid;
+  border-color: @fv_line @fv_shade @fv_shade @fv_line;
+}
+
+.thunar .preview-pane .dim-label {
+  color: @fv_dim_text;
+  opacity: 1;
+}
+
+.thunar .preview-pane expander {
+  border-top: 1px solid @fv_shade;
+  box-shadow: inset 0 1px @fv_shine;
+}
+
+.thunar .preview-pane entry,
+.thunar .preview-pane combobox button,
+.thunar .preview-pane check {
+  background-image: none;
+  border: 1px solid;
+  border-radius: 0;
+  color: @fv_text;
+}
+
+.thunar .preview-pane entry {
+  background-color: @fv_body;
+  border-color: @fv_shade @fv_shine @fv_shine @fv_shade;
+  box-shadow: inset 1px 1px @fv_line;
+  min-height: 24px;
+}
+
+.thunar .preview-pane combobox button,
+.thunar .preview-pane check {
+  background-color: @fv_body;
+  border-color: @fv_shine @fv_line @fv_line @fv_shine;
+  box-shadow: inset -1px -1px @fv_shade;
+}
+
+.thunar .preview-pane combobox button {
+  min-height: 24px;
+}
+
+.thunar .preview-pane entry:focus,
+.thunar .preview-pane combobox button:focus,
+.thunar .preview-pane check:focus {
+  outline: 1px dotted @fv_text;
+  outline-offset: -4px;
+}
+
+.thunar .preview-pane entry:disabled,
+.thunar .preview-pane combobox button:disabled,
+.thunar .preview-pane check:disabled {
+  color: @fv_dim_text;
+}

@@ -2606,20 +2606,6 @@ msgid ""
 "Select this option to use symbolic folder icons instead of regular ones."
 msgstr "Selecione esta opção para usar ícones de pasta simbólicos em vez dos ícones normais."
 
-#: thunar/thunar-preferences-dialog.c:935
-msgid "Image Preview"
-msgstr "Visualização de imagem"
-
-#: thunar/thunar-preferences-dialog.c:951
-msgid "Image Preview Mode:"
-msgstr "Modo de visualização de imagem:"
-
-#: thunar/thunar-preferences-dialog.c:953
-msgid ""
-"- Standalone: Image Preview uses a separate pane\n"
-"- Embedded: Image Preview is embedded in the left sidepane\n"
-msgstr "- Independente: a visualização de imagem usa um painel separado\n- Integrado: a visualização de imagem é integrada ao painel esquerdo\n"
-
 #. Behavior
 #: thunar/thunar-preferences-dialog.c:982
 msgid "Behavior"
@@ -4289,14 +4275,6 @@ msgstr "Árvo_re"
 msgid "Toggles the visibility of the tree pane"
 msgstr "Alternar a visibilidade do painel de árvore"
 
-#: thunar/thunar-window.c:697
-msgid "_Image Preview"
-msgstr "Visualização de _imagem"
-
-#: thunar/thunar-window.c:697
-msgid "Change the visibility of this window's image preview"
-msgstr "Alterar a visibilidade da visualização de imagem desta janela"
-
 #: thunar/thunar-window.c:698
 msgid "St_atusbar"
 msgstr "Barra de st_atus"
@@ -4557,10 +4535,6 @@ msgstr "Mostrar o menu"
 msgid "Warning: you are using the root account. You may harm your system."
 msgstr "Atenção: você está usando a conta root. Você pode danificar seu sistema."
 
-#: thunar/thunar-window.c:1173
-msgid "Size: "
-msgstr "Tamanho: "
-
 #. TRANSLATORS: `Catfish' is a software package, please don't translate it.
 #: thunar/thunar-window.c:1278
 msgid "Search with Catfish..."
@@ -4642,10 +4616,6 @@ msgid ""
 "Thunar is a fast and easy to use file manager\n"
 "for the Xfce Desktop Environment."
 msgstr "Thunar é um gerenciador de arquivos fácil de usar e rápido\npara o ambiente de desktop Xfce."
-
-#: thunar/thunar-window.c:6562
-msgid "Select an image to preview"
-msgstr "Selecione uma imagem para visualizar"
 
 #: thunar/thunar-window.c:6700
 msgid "Failed to launch search with Catfish"
@@ -5427,8 +5397,8 @@ msgstr "configurações;preferências;configurar;miniaturas;tamanho de arquivo;f
 msgid "The classic File Viewer for Big WindowMaker"
 msgstr "O File Viewer clássico para o Big WindowMaker"
 
-msgid "The shelf, the icon path and the columns"
-msgstr "A prateleira, o caminho em ícones e as colunas"
+msgid "The shelf, the icon path, the columns and the preview"
+msgstr "A prateleira, o caminho em ícones, as colunas e a pré-visualização"
 
 msgid "The dark style"
 msgstr "O estilo escuro"
@@ -5436,5 +5406,74 @@ msgstr "O estilo escuro"
 msgid "The embedded terminal follows the folder"
 msgstr "O terminal embutido acompanha a pasta"
 
-msgid "A file manager with the shelf, the icon path and the browser columns of the NeXTSTEP File Viewer, built on the file operations, tabs and extensions of Thunar."
-msgstr "Um gerenciador de arquivos com a prateleira, o caminho em ícones e as colunas do File Viewer do NeXTSTEP, feito sobre as operações de arquivos, abas e extensões do Thunar."
+msgid "A file manager with the shelf, the icon path and the browser columns of the NeXTSTEP File Viewer, built on the file operations, tabs and extensions of Thunar. The file that is selected is shown beside them, with its properties and permissions."
+msgstr "Um gerenciador de arquivos com a prateleira, o caminho em ícones e as colunas do File Viewer do NeXTSTEP, feito sobre as operações de arquivos, abas e extensões do Thunar. O arquivo selecionado aparece ao lado, com as propriedades e permissões."
+
+msgid "Preview"
+msgstr "Pré-visualização"
+
+msgid "Show the pre_view:"
+msgstr "Mostrar a pré-_visualização:"
+
+msgid ""
+"- Standalone: the preview has a pane of its own, with the properties of the file\n"
+"- Embedded: the preview is at the bottom of the side pane, without the properties\n"
+msgstr ""
+"- Independente: a pré-visualização tem um painel próprio, com as propriedades do arquivo\n"
+"- Integrado: a pré-visualização fica embaixo no painel lateral, sem as propriedades\n"
+
+msgid "Dimensions"
+msgstr "Dimensões"
+
+msgid "Contents"
+msgstr "Conteúdo"
+
+msgid "Link to"
+msgstr "Link para"
+
+msgid "Original path"
+msgstr "Local original"
+
+msgid "Deleted"
+msgstr "Excluído em"
+
+msgid "Modified"
+msgstr "Modificado"
+
+msgid "Created"
+msgstr "Criado"
+
+msgid "Accessed"
+msgstr "Acessado"
+
+msgid "Extension"
+msgstr "Extensão"
+
+msgid "Read"
+msgstr "Leitura"
+
+msgid "Write"
+msgstr "Escrita"
+
+msgid "Execute"
+msgstr "Execução"
+
+#, c-format
+msgid "%d × %d pixels"
+msgstr "%d × %d pixels"
+
+#, c-format
+msgid "Preview of %s"
+msgstr "Pré-visualização de %s"
+
+msgid "Type the permissions as a number and press Enter"
+msgstr "Digite as permissões como um número e pressione Enter"
+
+msgid "Octal"
+msgstr "Octal"
+
+msgid "Pre_view"
+msgstr "Pré-_visualização"
+
+msgid "Show the selected file and its properties beside the list"
+msgstr "Mostrar o arquivo selecionado e suas propriedades ao lado da lista"

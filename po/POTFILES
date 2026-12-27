@@ -55,6 +55,7 @@ thunar/thunar-path-entry.c
 thunar/thunar-permissions-chooser.c
 thunar/thunar-preferences.c
 thunar/thunar-preferences-dialog.c
+thunar/thunar-preview-pane.c
 thunar/thunar-progress-dialog.c
 thunar/thunar-progress-view.c
 thunar/thunar-properties-dialog.c

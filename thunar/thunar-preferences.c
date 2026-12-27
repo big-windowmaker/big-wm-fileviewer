@@ -642,13 +642,13 @@ thunar_preferences_class_init (ThunarPreferencesClass *klass)
   /**
    * ThunarPreferences:last-image-preview-visible:
    *
-   * Whether to display an image preview in new windows by default.
+   * Whether to display the preview of the selected file in new windows by default.
    **/
   preferences_props[PROP_LAST_IMAGE_PREVIEW_VISIBLE] =
   g_param_spec_boolean ("last-image-preview-visible",
                         "LastImagePreviewVisible",
                         NULL,
-                        FALSE,
+                        TRUE,
                         G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
   /**
@@ -674,7 +674,7 @@ thunar_preferences_class_init (ThunarPreferencesClass *klass)
   g_param_spec_int ("last-window-height",
                     "LastWindowHeight",
                     NULL,
-                    1, G_MAXINT, 480,
+                    1, G_MAXINT, 600,
                     G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
   /**
@@ -687,7 +687,7 @@ thunar_preferences_class_init (ThunarPreferencesClass *klass)
   g_param_spec_int ("last-window-width",
                     "LastWindowWidth",
                     NULL,
-                    1, G_MAXINT, 640,
+                    1, G_MAXINT, 1000,
                     G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
   /**
@@ -1194,7 +1194,7 @@ thunar_preferences_class_init (ThunarPreferencesClass *klass)
   /**
    * ThunarPreferences:misc-image-preview-mode:
    *
-   * Whether the image preview functionality uses its own sidepane or is embedded
+   * Whether the preview uses its own sidepane, with the properties of the file, or is embedded
    * in the left sidepane.
    **/
   preferences_props[PROP_MISC_IMAGE_PREVIEW_FULL] =
@@ -1202,7 +1202,7 @@ thunar_preferences_class_init (ThunarPreferencesClass *klass)
                      "MiscImagePreviewMode",
                      NULL,
                      THUNAR_TYPE_IMAGE_PREVIEW_MODE,
-                     THUNAR_IMAGE_PREVIEW_MODE_EMBEDDED,
+                     THUNAR_IMAGE_PREVIEW_MODE_STANDALONE,
                      G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
   /**
