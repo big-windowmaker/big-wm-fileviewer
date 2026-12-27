@@ -978,6 +978,7 @@ def test_undo_waits_for_the_message_of_the_other_window(viewer, tree):
     viewer.key("ctrl+v")
     viewer.press(viewer.find(Role.PUSH_BUTTON, "Replace"))
     wait_for(lambda: contents(folder / "Vazia") != {"clip.ppm": b"mine"}, "the copy")
+    wait_for(lambda: len(viewer.frames()) == 1, "the question closed")
 
     viewer.key("ctrl+z")
     close = viewer.find(Role.PUSH_BUTTON, "Close")
