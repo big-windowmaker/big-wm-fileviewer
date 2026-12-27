@@ -1,7 +1,7 @@
 project(
   'big-wm-fileviewer',
   'c',
-  version : '0.2.1',
+  version : '0.3.0',
   license : 'GPL-2.0-or-later',
   meson_version : '>= 0.61.0',
   default_options : ['c_std=gnu11', 'buildtype=debugoptimized', 'warning_level=2']
