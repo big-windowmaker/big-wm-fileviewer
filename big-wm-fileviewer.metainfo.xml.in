@@ -32,6 +32,7 @@
   </screenshots>
   <url type="homepage">https://github.com/big-windowmaker/big-wm-fileviewer</url>
   <url type="bugtracker">https://github.com/big-windowmaker/big-wm-fileviewer/issues</url>
+  <url type="help">https://big-windowmaker.github.io/big-wm-fileviewer/help/</url>
   <url type="vcs-browser">https://github.com/big-windowmaker/big-wm-fileviewer</url>
   <provides>
     <binary>big-wm-fileviewer</binary>

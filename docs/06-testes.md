@@ -5,7 +5,7 @@
 | Comando | O que roda |
 |---|---|
 | `meson test -C build` | os testes herdados do Thunar e a validação dos arquivos `.desktop` |
-| `lab/lab test` | 77 testes gráficos no Window Maker (X11) |
+| `lab/lab test` | 82 testes gráficos no Window Maker (X11) |
 | `SESSION=wayland lab/lab test` | os mesmos no wlmaker, com o programa em Wayland nativo |
 | `lab/bin/package-tests PACOTE` | instalar, atualizar, escolher como padrão e remover, em um contêiner descartável |
 
@@ -17,13 +17,13 @@ teste.
 
 | Suíte | Sessão aninhada, X11 | Sessão aninhada, Wayland | Sessão real, em VM |
 |---|---|---|---|
-| 77 testes gráficos | 77 passaram | 73 passaram, 4 pulados | não se aplica |
-| 77 testes gráficos com AddressSanitizer e UBSan | 77 passaram, nenhum achado | 73 passaram, 4 pulados, nenhum achado | não se aplica |
+| 82 testes gráficos | 82 passaram | 77 passaram, 5 pulados | não se aplica |
+| 82 testes gráficos com AddressSanitizer e UBSan | 82 passaram, nenhum achado | 77 passaram, 5 pulados, nenhum achado | não se aplica |
 | Roteiro manual de [05-integracao](05-integracao.md) | | | passou no Window Maker e no wlmaker |
 
 Um dos pulados é o dos botões laterais do mouse, que o wlmaker aninhado em X11 não repassa. Foram conferidos na sessão
-real: "voltar" nas duas, "avançar" no Wayland. Os outros três precisam pôr a janela em um lugar ou tamanho exato, o que no
-Wayland é do compositor.
+real: "voltar" nas duas, "avançar" no Wayland. Três precisam pôr a janela em um lugar ou tamanho exato, o que no
+Wayland é do compositor, e um pergunta qual janela está ativa, o que só o X11 informa.
 
 Quatro testes usam um servidor SFTP de verdade, iniciado por eles na própria máquina de testes: abrir um favorito remoto,
 um servidor que para de responder e uma janela fechada enquanto a pasta é montada, com e sem pré-visualização. O roteiro com o Samba (abrir, renomear,

@@ -18,6 +18,10 @@
 </p>
 
 <p align="center">
+  <a href="https://big-windowmaker.github.io/big-wm-fileviewer/help/"><b>📖 Manual e tutorial</b></a>
+</p>
+
+<p align="center">
   <img src="docs/capturas/navegacao.gif" width="860" alt="Animação: uma pasta é escolhida em cada coluna, o caminho de ícones e a pré-visualização acompanham, a pasta Temas é arrastada para a prateleira e as fotos da pasta Viagem aparecem lado a lado">
 </p>
 <p align="center"><sub>Escolher uma pasta abre a próxima coluna. Arrastar guarda na prateleira. O arquivo escolhido aparece ao lado, com os dados dele.</sub></p>
@@ -62,7 +66,7 @@ terminal embutido, ações personalizadas e plugins são os dele.
 | **Feito em** | C e GTK 3, sobre o Thunar 4.21.9 |
 | **Idioma** | português do Brasil completo; os outros idiomas usam as traduções do Thunar |
 | **Paridade com o original** | 60 interações comparadas: 38 iguais, 13 diferentes de propósito, 8 extras, 1 lacuna ([matriz](docs/02-paridade.md)) |
-| **Testes** | 77 testes gráficos no Window Maker, 73 deles também no wlmaker, repetidos a cada mudança ([como](docs/06-testes.md)) |
+| **Testes** | 82 testes gráficos no Window Maker, 77 deles também no wlmaker, repetidos a cada mudança ([como](docs/06-testes.md)) |
 | **Memória** | cerca de 36 MiB em uma pasta pequena, 3 MiB a mais que o Thunar |
 | **Pasta de 100 mil arquivos** | 5,9 s nas colunas, contra 13,7 s na lista do Thunar ([medições](docs/07-desempenho.md)) |
 
@@ -253,6 +257,9 @@ Os atalhos mudam em **Editar → Preferências → Atalhos**.
 
 ## 🆘 Ajuda e problemas
 
+📖 O [**manual completo**](https://big-windowmaker.github.io/big-wm-fileviewer/help/) explica cada parte do programa, com
+imagens e busca. No programa, ele abre com F1 ou em **Ajuda → Conteúdo**.
+
 | O que acontece | O que fazer |
 |---|---|
 | O `pacman` não encontra `thunar>=4.21.8` ou `libxfce4ui>=4.21.8` | ative o [`[big-wm]`](#1-ative-o-repositório-big-wm) antes do `[core]` e rode `sudo pacman -Syu` |
@@ -299,6 +306,7 @@ O que instalar antes está em [Dependências](#-dependências).
 
 | Documento | Assunto |
 |---|---|
+| [Manual e tutorial](https://big-windowmaker.github.io/big-wm-fileviewer/help/) | Cada parte do programa, para quem usa; a página está em [docs/help](docs/help) |
 | [00-progresso](docs/00-progresso.md) | O que está pronto e o que falta |
 | [01-origens](docs/01-origens.md) | Revisões, licenças e como atualizar as bases |
 | [02-paridade](docs/02-paridade.md) | Cada interação comparada com o original |
@@ -353,5 +361,6 @@ and plugins are Thunar's. It installs beside Thunar and changes no default.
   permissions (F7 hides it); drag to the shelf to keep a favorite; F4 opens the terminal and F3
   splits the window.
 - **Compare:** `lab/lab build && lab/lab x11` opens the original GNUstep GWorkspace and this program side by side.
+- **Manual:** <https://big-windowmaker.github.io/big-wm-fileviewer/help/> (Brazilian Portuguese), also under F1.
 
 2026 improvements and maintenance: Rafael Ruscher <<rruscher@gmail.com>>. License: GPL-2.0-or-later.

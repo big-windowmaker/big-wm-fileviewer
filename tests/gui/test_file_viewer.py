@@ -1,6 +1,7 @@
 """The gestures of the File Viewer over real files."""
 
 import os
+import re
 import shutil
 import subprocess
 import time
@@ -1160,6 +1161,37 @@ def test_inspector_follows_the_selection(viewer, tree):
     wait_for(lambda: frame(viewer, "Ícones - Inspector"), "the folder inspected")
     viewer.key("ctrl+i")
     wait_for(lambda: len(viewer.frames()) == 1, "the inspector closed")
+
+
+def test_help_asks_before_the_browser_opens(viewer, tree):
+    answer = HOME / ".config/xfce4/help.rc"
+    answer.unlink(missing_ok=True)
+    viewer.start(tree)
+    viewer.key("F1")
+    viewer.click(viewer.find(Role.CHECK_BOX, "Always open the manual without asking"))
+    viewer.press(viewer.find(Role.PUSH_BUTTON, "Cancel"))
+    wait_for(
+        lambda: not viewer.find_all(Role.PUSH_BUTTON, "Read Online"), "no question"
+    )
+    assert not answer.exists()
+    viewer.key("F1")
+    viewer.click(viewer.find(Role.CHECK_BOX, "Always open the manual without asking"))
+    viewer.press(viewer.find(Role.PUSH_BUTTON, "Read Online"))
+    wait_for(
+        lambda: answer.exists() and "auto-online=true" in answer.read_text(),
+        "the answer kept",
+    )
+    answer.unlink()
+
+
+def test_help_buttons_lead_to_sections_of_the_manual():
+    source = Path(__file__).parents[2]
+    manual = (source / "docs/help/index.html").read_text(encoding="utf-8")
+    code = "".join(path.read_text() for path in (source / "thunar").glob("*.c"))
+    sections = set(re.findall(r'thunar_dialogs_show_help \(.*, "(.+)"\)', code))
+    sections |= set(re.findall(r"big-wm-fileviewer/help/#([\w-]+)", code))
+    assert "preferencias" in sections and "gvfs" in sections
+    assert sections <= set(re.findall(r' id="([^"]+)"', manual))
 
 
 def test_inspector_shows_the_file_system_of_a_folder_alone(viewer, tree):
