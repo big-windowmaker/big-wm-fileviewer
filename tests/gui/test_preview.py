@@ -187,3 +187,16 @@ def test_the_preview_in_the_side_pane_has_no_properties(viewer, kinds):
     viewer.click(viewer.file("Tipos", "foto.jpg"))
     assert "foto.jpg" in shown(viewer, "foto.jpg")
     assert not viewer.find_all(name="General")
+
+
+def test_a_file_in_the_trash_shows_when_it_was_deleted(viewer, kinds):
+    viewer.start(kinds, size=WIDE)
+    viewer.click(viewer.file("Tipos", "dados.bin"))
+    viewer.key("Delete")
+    record = viewer.home / ".local/share/Trash/info/dados.bin.trashinfo"
+    wait_for(record.exists, "the file in the trash")
+    time_of_day = record.read_text().split("DeletionDate=")[1].split("T")[1].strip()
+    viewer.stop()
+    viewer.start("trash:///", size=WIDE)
+    viewer.click(viewer.find(name="dados.bin"))
+    assert any(time_of_day in text for text in shown(viewer, "dados.bin"))

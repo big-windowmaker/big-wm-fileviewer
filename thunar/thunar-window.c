@@ -5550,6 +5550,10 @@ thunar_window_action_stop_search (ThunarWindow *window)
 {
   _thunar_return_val_if_fail (THUNAR_IS_WINDOW (window), FALSE);
 
+  /* the view unselects its files with the same key */
+  if (!window->search_mode)
+    return FALSE;
+
   if (window->searching)
     thunar_standard_view_stop_search (THUNAR_STANDARD_VIEW (window->view));
   else

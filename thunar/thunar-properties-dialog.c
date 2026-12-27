@@ -1588,6 +1588,10 @@ thunar_properties_dialog_update_single (ThunarPropertiesDialog *dialog)
 
       gtk_label_set_text (GTK_LABEL (dialog->capacity_label), capacity_str);
 
+      gtk_widget_show (dialog->fs_data_separator);
+      gtk_widget_show (dialog->filesystem_vbox);
+      gtk_widget_show (dialog->capacity_vbox);
+
       /* free/used space */
       fs_string = thunar_g_file_get_free_space_string (&fs_size_info, dialog->file_size_binary);
       if (fs_size_info.fs_size_usable_read_ok && fs_size_info.fs_usable_space > 0)
@@ -1665,6 +1669,8 @@ thunar_properties_dialog_update_multiple (ThunarPropertiesDialog *dialog)
   gtk_widget_hide (dialog->deleted_label);
   gtk_widget_hide (dialog->modified_label);
   gtk_widget_hide (dialog->accessed_label);
+  gtk_widget_hide (dialog->fs_data_separator);
+  gtk_widget_hide (dialog->filesystem_vbox);
   gtk_widget_hide (dialog->capacity_vbox);
   gtk_widget_hide (dialog->freespace_vbox);
   gtk_widget_hide (dialog->origin_entry);

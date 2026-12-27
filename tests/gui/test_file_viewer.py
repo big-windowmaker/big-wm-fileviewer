@@ -1162,6 +1162,27 @@ def test_inspector_follows_the_selection(viewer, tree):
     wait_for(lambda: len(viewer.frames()) == 1, "the inspector closed")
 
 
+def test_inspector_shows_the_file_system_of_a_folder_alone(viewer, tree):
+    viewer.start(tree / "Projetos/BigWM/Ícones", size=(700, 500))
+    viewer.click(viewer.file("Ícones", "dock.ppm"))
+    viewer.key("ctrl+i")
+    wait_for(lambda: frame(viewer, "dock.ppm - Inspector"), "the inspector")
+
+    # an inspector behind the window is not drawn on Wayland
+    def shown():
+        label = viewer.find_all(Role.LABEL, "Filesystem:", visible=False)[0]
+        return label.get_state_set().contains(State.VISIBLE)
+
+    assert not shown()
+    viewer.click(viewer.cell(3))
+    viewer.key("ctrl+a")
+    wait_for(lambda: frame(viewer, "Inspector"), "several files inspected")
+    assert not shown()
+    viewer.key("Escape")
+    wait_for(lambda: frame(viewer, "Ícones - Inspector"), "the folder inspected")
+    wait_for(shown, "the file system of the folder")
+
+
 def test_folder_opens_as_the_root_of_a_window(viewer, tree):
     viewer.start(tree / "Projetos")
     viewer.click(viewer.file("Projetos", "BigWM"), button=3)
@@ -1233,3 +1254,30 @@ def test_folders_of_the_desktop_open_here_until_unchecked(viewer, tree):
         "the list as it was",
     )
     choice.unlink()
+
+
+@pytest.mark.skipif(WAYLAND, reason="only X11 tells which window is active")
+def test_the_progress_does_not_cover_the_question(viewer, tree):
+    question = "Confirm to replace files"
+
+    def active():
+        return subprocess.run(
+            ["xdotool", "getactivewindow", "getwindowname"],
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
+
+    folder = tree / "Projetos"
+    (folder / "nota.txt").write_text("a")
+    (tree / "nota.txt").write_text("b")
+    viewer.start(tree)
+    viewer.click(viewer.file(tree.name, "nota.txt"))
+    viewer.key("ctrl+c")
+    viewer.click(viewer.file(tree.name, "Projetos"))
+    viewer.key("ctrl+v")
+    viewer.find(name=question)
+    time.sleep(1)  # the progress shows up after half a second
+    assert active() == question
+    viewer.press(viewer.find(Role.PUSH_BUTTON, "Skip"))
+    assert (folder / "nota.txt").read_text() == "a"

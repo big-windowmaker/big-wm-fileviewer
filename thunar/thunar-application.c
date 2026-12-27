@@ -1096,7 +1096,8 @@ thunar_application_show_progress_dialog_timeout (gpointer user_data)
   show_progress_dialog_n_jobs_now = thunar_progress_dialog_n_jobs (THUNAR_PROGRESS_DIALOG (application->progress_dialog));
 
   /* Only raise the dialog if the new job is still present after the timeout */
-  if (show_progress_dialog_n_jobs_now != application->show_progress_dialog_n_jobs_before)
+  if (show_progress_dialog_n_jobs_now != application->show_progress_dialog_n_jobs_before
+      && !thunar_progress_dialog_has_question (THUNAR_PROGRESS_DIALOG (application->progress_dialog)))
     gtk_window_present (GTK_WINDOW (application->progress_dialog));
 
   return FALSE;
