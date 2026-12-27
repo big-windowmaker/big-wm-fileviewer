@@ -109,7 +109,7 @@ na pasta" dos outros programas. Os plugins do Thunar continuam valendo, e as sua
 
 | ⚙️ Preferências | ℹ️ Sobre |
 |---|---|
-| <img src="docs/capturas/preferencias.png" width="430" alt="A aba Comportamento das preferências, com a opção de abrir as pastas do ambiente com o Big WM FileViewer"> | <img src="docs/capturas/sobre.png" width="320" alt="A janela Sobre o Big WM FileViewer, com os créditos"> |
+| <img src="docs/capturas/preferencias.png" width="430" alt="A aba Comportamento das preferências, com o clique único ou duplo, as abas e os links"> | <img src="docs/capturas/sobre.png" width="320" alt="A janela Sobre o Big WM FileViewer, com os créditos"> |
 
 <p align="center">
   <img src="docs/capturas/sessao-x11.png" width="100%" alt="Área de trabalho do Window Maker com o Big WM FileViewer na pasta Viagem, com a foto pôr do sol 4.jpg selecionada e a pré-visualização dela à direita">
