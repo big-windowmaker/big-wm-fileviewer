@@ -559,7 +559,7 @@ footer { padding: 0 2rem 1rem; font-size: .875rem; }
   <li><kbd>Esc</kbd> volta para a pasta.</li>
   <li><kbd>F1</kbd> abre este manual.</li>
 </ol>
-<p class="note tip"><span class="mark" aria-hidden="true">🎉</span><span>Pronto. Os capítulos seguintes explicam cada parte a fundo; a <a href="#atalhos">tabela de atalhos</a> cabe em uma folha impressa.</span></p>
+<p class="note tip"><span class="mark" aria-hidden="true">🎉</span><span>Pronto. Os capítulos seguintes explicam cada parte a fundo; os atalhos estão todos em <a href="#atalhos">uma lista</a>.</span></p>
 </section>
 
 <section aria-labelledby="instalar">
@@ -774,6 +774,7 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
 <tr><td>Tamanho</td><td>em KiB, MiB ou GiB, e em bytes</td></tr>
 <tr><td>Tipo</td><td>o tipo técnico (MIME), por exemplo <code>image/jpeg</code></td></tr>
 <tr><td>Conteúdo</td><td>em uma pasta, quantos itens ela tem</td></tr>
+<tr><td>Link para</td><td>em um link simbólico, o arquivo ou a pasta para onde ele aponta</td></tr>
 <tr><td>Dimensões</td><td>em uma imagem, largura e altura em pixels</td></tr>
 <tr><td>Modificado, Criado, Acessado</td><td>as datas</td></tr>
 <tr><td>Extensão</td><td>o fim do nome, como <code>jpg</code></td></tr>
@@ -868,7 +869,7 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
 <tr><td>Data de exclusão</td><td>aparece sozinha na lixeira</td></tr>
 </tbody>
 </table></div>
-<p><b>Expandir colunas automaticamente</b> ajusta a largura ao texto. Desmarque para usar larguras fixas. <b>Mostrar número de itens contidos</b> troca o tamanho das pastas pela contagem.</p>
+<p><b>Expandir colunas automaticamente conforme necessário</b> ajusta a largura ao texto. Desmarque para usar larguras fixas. <b>Mostrar número de itens contidos</b> troca o tamanho das pastas pela contagem.</p>
 
 <h3 id="ordenar">Ordenar e agrupar</h3>
 <p><b class="menu">Ver › Organizar itens</b> vale em todas as visões: por nome, tamanho, tipo ou data de modificação, em ordem crescente ou decrescente. <b>Pastas primeiro</b> e <b>Arquivos ocultos por último</b> separam os grupos.</p>
@@ -1078,7 +1079,7 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
 <figure>
   <a href="img/ren-0.webp"><img src="img/ren-0.webp" width="622" height="525" loading="lazy" alt="A operação Inserir data e hora, com o formato %Y%m%d"></a>
 </figure>
-<p>A data pode ser a atual, a do último acesso, a da última modificação ou a <b>data em que a foto foi tirada</b>. O formato usa estes códigos:</p>
+<p>A data pode ser a atual, a do último acesso, a da última modificação ou a <b>Data da foto tirada</b>. O formato usa estes códigos:</p>
 <div class="table"><table>
 <thead><tr><th scope="col">Código</th><th scope="col">Vira</th><th scope="col">Código</th><th scope="col">Vira</th></tr></thead>
 <tbody>
@@ -1442,10 +1443,10 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
 <tr><td>Abrir as pastas deste ambiente com o Big WM FileViewer</td><td>veja <a href="#pastas-do-ambiente">abaixo</a></td></tr>
 <tr><td>Clique único para ativar itens</td><td>um clique abre; o controle abaixo diz em quanto tempo parar sobre o item o seleciona</td></tr>
 <tr><td>Clique duplo para ativar itens</td><td>o padrão</td></tr>
-<tr><td>Comportamento de arrastar e soltar</td><td>mostrar o menu Copiar/Mover nunca, só com o botão direito ou sempre</td></tr>
+<tr><td>Comportamento de arrastar e soltar do arquivo</td><td>mostrar o menu Copiar/Mover nunca, só com o botão direito ou sempre</td></tr>
 <tr><td>Abrir pastas em novas abas no clique do meio</td><td>em vez de outra janela</td></tr>
-<tr><td>Abrir novas instâncias como abas</td><td>abrir uma pasta de outro programa cria uma aba na janela que já existe</td></tr>
-<tr><td>Mostrar caminhos completos nos títulos das abas</td><td>ajuda quando duas pastas têm o mesmo nome</td></tr>
+<tr><td>Abrir novas instâncias do Big WM FileViewer como abas</td><td>abrir uma pasta de outro programa cria uma aba na janela que já existe</td></tr>
+<tr><td>Mostrar caminhos completos de diretórios nos títulos das abas</td><td>ajuda quando duas pastas têm o mesmo nome</td></tr>
 <tr><td>Restaurar abas na inicialização</td><td>volta com as abas da última vez</td></tr>
 <tr><td>Resolver links simbólicos</td><td>entrar em um link leva ao caminho verdadeiro</td></tr>
 </tbody>
@@ -2015,13 +2016,13 @@ const all = (selector, root = document) => [...root.querySelectorAll(selector)];
    character per character, so a match in the folded text marks the original. */
 const fold = text => [...text.normalize("NFC")].map(c => c.length > 1 ? c : c.normalize("NFD")[0].toLowerCase()[0]).join("");
 const SKIPPED = new Set("a as o os e em de da do das dos no na nos nas um uma para por com que se como onde meu minha eu faco fazer posso quero".split(" "));
-const SYNONYMS = {
+const SYNONYMS = new Map(Object.entries({
   deletar: ["excluir", "lixeira"], apagar: ["excluir", "lixeira"], usb: ["pendrive"], zip: ["compactar"], celular: ["mtp"], foto: ["imagem"],
   buscar: ["pesquisar"], procurar: ["pesquisar"], tecla: ["atalho"], desinstalar: ["remover"], configurar: ["preferencias"],
   configuracao: ["preferencias"], configuracoes: ["preferencias"], sumiu: ["esconde"], favorito: ["prateleira"], split: ["dividido"], wifi: ["rede"]
-};
+}));
 /* "permissão" and "permissões", "copiar" and "copia" share the stem */
-const stem = word => word.length > 4 ? word.replace(/(oes|ao|ar|er|ir|as|os|es|a|o|e|s)$/, "") : word;
+const stem = word => word.length > 4 && !word.includes("+") ? word.replace(/(oes|ao|ar|er|ir|as|os|es|a|o|e|s)$/, "") : word;
 const blocks = [];
 const index = () => {
   for (const section of all("main section")) {
@@ -2037,21 +2038,22 @@ const index = () => {
   }
 };
 const letter = /[\p{L}\p{N}]/u;
-/* [start, end] of the word that begins with the term, whole if it has up to two letters */
+/* [start, end] of the word that begins with the term; one or two letters, also after
+   the + of a shortcut, are a whole word */
 const find = (folded, term) => {
   for (let at = folded.indexOf(term); at >= 0; at = folded.indexOf(term, at + 1)) {
     let end = at + term.length;
     if (letter.test(term[0]) && letter.test(folded[at - 1] ?? " ")) continue;
     while (letter.test(folded[end] ?? " ")) end++;
-    if (term.length > 2 || end === at + term.length) return [at, end];
+    if (end === at + term.length || !/(^|\+)..?$/u.test(term)) return [at, end];
   }
   return null;
 };
 const search = query => {
-  const typed = fold(query).split(/[\s+]+/).filter(Boolean), useful = typed.filter(word => !SKIPPED.has(word));
+  const typed = fold(query).replace(/\s*\+\s*/g, "+").split(/\s+/).filter(Boolean), useful = typed.filter(word => !SKIPPED.has(word));
   const words = useful.length ? useful : typed;
   if (!words.length) return [];
-  const terms = words.map(word => [word, stem(word), ...(SYNONYMS[word] ?? []).map(stem)]);
+  const terms = words.map(word => [word, stem(word), ...(SYNONYMS.get(word) ?? []).map(stem)]);
   const best = new Map();
   for (const block of blocks) {
     let score = 0, own = 0;
@@ -2065,7 +2067,7 @@ const search = query => {
     if (score < 0 || !own) continue;
     if (block.isHeading) score += 3 * score;
     if (block.isHeading && block.title === block.chapter) score += 5;
-    if (block.folded.startsWith(words.join("+")) || block.folded.startsWith(words.join(" "))) score += 8;
+    if (block.folded.startsWith(words.join(" "))) score += 8;
     if (find(block.around, stem(words[0]))) score += 5;
     const known = best.get(block.heading);
     if (!known || known.score < score) best.set(block.heading, { block, score, marks });
@@ -2139,6 +2141,7 @@ list.addEventListener("click", event => {
   event.preventDefault();
   go([...list.children].indexOf(option));
 });
+$(".search").addEventListener("focusout", event => { if (event.relatedTarget && !event.relatedTarget.closest(".search")) open(false); });
 document.addEventListener("pointerdown", event => { if (!event.target.closest(".search")) open(false); });
 document.addEventListener("keydown", event => {
   if (event.key !== "/" || event.ctrlKey || event.altKey || event.target.closest("input") || $("dialog").open) return;

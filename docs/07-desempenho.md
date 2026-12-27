@@ -1,7 +1,8 @@
 # Desempenho
 
-Nenhuma medida de tempo piorou em relação ao Thunar. A memória é 3 MiB maior em uma pasta pequena (10%), e as colunas
-abrem uma pasta de 100 mil arquivos em 5,9 s, contra 13,7 s da lista do Thunar.
+Nenhuma medida de tempo piorou em relação ao Thunar. A memória é 3 MiB maior em uma pasta pequena (10%) e 20 MiB maior
+na de 100 mil arquivos em colunas (4%), e as colunas abrem uma pasta de 100 mil arquivos em 5,9 s, contra 13,7 s da
+lista do Thunar.
 
 ## Como foi medido
 
@@ -53,9 +54,9 @@ descansar. Os dados brutos estão em [dados/](dados/).
 As colunas ganham nas pastas grandes porque mostram só ícone e nome. A lista é a do Thunar, e nessas pastas o tempo dela é
 quase o mesmo.
 
-A última coluna em lista compacta custou parte dessa vantagem: ela mede a largura dos nomes, e na 0.2.0, com um arquivo por
-linha, a pasta de 10 mil abria em 456 ms e a de 100 mil em 3042 ms. A troca mostra três ou quatro vezes mais arquivos de uma
-vez.
+A última coluna em lista compacta mede a largura dos nomes, o que deve ter custado parte dessa vantagem. A comparação é
+aproximada, porque o computador estava menos ocupado na medida da 0.2.0: nela, com um arquivo por linha, a pasta de 10
+mil abria em 456 ms e a de 100 mil em 3042 ms. A troca mostra três ou quatro vezes mais arquivos de uma vez.
 
 Com a janela aberta, uma tecla de seta gasta de 8 a 14 ms de processador em pastas de até 10 mil arquivos, e cerca de 70 ms
 na de 100 mil.
