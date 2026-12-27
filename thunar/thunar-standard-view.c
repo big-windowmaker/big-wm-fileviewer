@@ -2710,8 +2710,9 @@ thunar_standard_view_get_dest_actions (ThunarStandardView *standard_view,
   if (standard_view->priv->drag_enter_timer_id != 0 && (action == 0 || file != standard_view->priv->drag_enter_target))
     g_source_remove (standard_view->priv->drag_enter_timer_id);
 
-  /* skip if the drag target is the current directory */
-  if (action != 0 && file != standard_view->priv->current_directory && standard_view->priv->drag_enter_timer_id == 0)
+  /* a program accepts a drop too, but only another folder can be opened */
+  if (action != 0 && thunar_file_is_directory (file) && file != standard_view->priv->current_directory
+      && standard_view->priv->drag_enter_timer_id == 0)
     {
       gint delay = 1000;
 

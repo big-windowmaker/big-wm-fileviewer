@@ -715,6 +715,18 @@ def test_path_stays_below_a_drag_that_opens_a_folder(viewer, tree):
     assert viewer.path()[-1] == "Projetos"
 
 
+def test_a_drop_on_a_program_runs_it_with_the_file(viewer, tree):
+    folder = tree / "Projetos/BigWM"
+    shutil.copy("/usr/bin/gzip", folder / "compacta")
+    viewer.start(folder)
+    # it rests there for longer than a folder takes to open
+    viewer.drag(
+        viewer.file("BigWM", "LEIAME.txt"), viewer.file("BigWM", "compacta"), hover=1.5
+    )
+    wait_for((folder / "LEIAME.txt.gz").is_file, "the compressed file")
+    assert viewer.path()[-1] == "BigWM"
+
+
 def test_trash_of_the_selected_folder_and_undo(viewer, tree):
     folder = tree / "Projetos/BigWM/Temas"
     viewer.start(tree / "Projetos/BigWM")
