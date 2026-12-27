@@ -68,7 +68,7 @@ na pasta" dos outros programas. Os plugins do Thunar continuam valendo, e as sua
 | **Feito em** | C e GTK 3, sobre o Thunar 4.21.9 |
 | **Idioma** | português do Brasil completo; os outros idiomas usam as traduções do Thunar |
 | **Paridade com o original** | 60 interações comparadas: 39 iguais, 13 diferentes de propósito, 7 extras, 1 lacuna ([matriz](docs/02-paridade.md)) |
-| **Testes** | 84 testes gráficos no Window Maker, 79 deles também no wlmaker, repetidos a cada mudança ([como](docs/06-testes.md)) |
+| **Testes** | 85 testes gráficos no Window Maker, 80 deles também no wlmaker, repetidos a cada mudança ([como](docs/06-testes.md)) |
 | **Memória** | cerca de 36 MiB em uma pasta pequena, 3 MiB a mais que o Thunar |
 | **Pasta de 100 mil arquivos** | 5,9 s nas colunas, contra 13,7 s na lista do Thunar ([medições](docs/07-desempenho.md)) |
 

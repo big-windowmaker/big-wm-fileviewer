@@ -79,6 +79,10 @@
 
 #define ACCEL_MAP_PATH CONFIG_DIR_NAME "/accels.scm"
 
+/* how long to wait for an instance that is closing: two seconds at most */
+#define REGISTER_ATTEMPTS 40
+#define REGISTER_INTERVAL (50 * G_TIME_SPAN_MILLISECOND)
+
 
 
 /* option values */
@@ -552,6 +556,8 @@ static int
 thunar_application_handle_local_options (GApplication *gapp,
                                          GVariantDict *options)
 {
+  GError *error = NULL;
+
   /* check if we should print version information */
   if (G_UNLIKELY (opt_version))
     {
@@ -563,6 +569,18 @@ thunar_application_handle_local_options (GApplication *gapp,
       g_print (_("Please report bugs to <%s>."), PACKAGE_BUGREPORT);
       g_print ("\n");
       return EXIT_SUCCESS;
+    }
+
+  /* an instance that is closing keeps the name for a moment without answering:
+   * wait for it to leave, or this one would end without opening anything */
+  for (guint n = 0; n < REGISTER_ATTEMPTS && !g_application_register (gapp, NULL, &error); n++)
+    {
+      gboolean closing = error->domain == G_DBUS_ERROR;
+
+      g_clear_error (&error);
+      if (!closing)
+        break;
+      g_usleep (REGISTER_INTERVAL);
     }
 
   /* continue processing on the primary instance */

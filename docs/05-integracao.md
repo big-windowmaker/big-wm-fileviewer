@@ -1,20 +1,23 @@
 # Integração com o Big WindowMaker
 
-Verificado em uma máquina virtual com a ISO RC 2 (r104), nas sessões reais, com o pacote instalado:
-`windowmaker 1:0.96.0.r130.g558e67f-29`, `wlmaker 1:0.8.r96.g5576886-29`, `libthunarx 4.21.9+r21`,
-`big-wm-tabbed-dock 0.4.2`.
+Verificado em máquina virtual, em um sistema instalado pelo Calamares com o pacote já na ISO, nas sessões reais:
+`windowmaker 1:0.96.0.r130.g558e67f-30`, `wlmaker 1:0.8.r96.g5576886-30`, `libthunarx 4.21.9+r21`,
+`big-wm-tabbed-dock 0.4.2`. As linhas marcadas com ¹ foram verificadas com a ISO RC 2 (r104) e a versão 0.3.0.
 
 | O quê | Window Maker (X11) | wlmaker (Wayland nativo) |
 |---|---|---|
-| Backend do GTK | X11 | Wayland, sem conexão com o XWayland |
-| Identificação | `WM_CLASS` `big-wm-fileviewer` | `app_id` `big-wm-fileviewer` |
+| Backend do GTK ¹ | X11 | Wayland, sem conexão com o XWayland |
+| Identificação ¹ | `WM_CLASS` `big-wm-fileviewer` | `app_id` `big-wm-fileviewer` |
 | Ícone próprio no appicon e no Dock com Abas | sim | sim |
 | Abrir pelo Dock com Abas | sim | sim |
-| Pasta do programa para a prateleira | sim | sim |
-| Pasta do programa para o Dock com Abas | sim, vira atalho | não (ver abaixo) |
+| Pasta do programa para a prateleira ¹ | sim | sim |
+| Pasta do programa para o Dock com Abas ¹ | sim, vira atalho | não (ver abaixo) |
 | Super+E, `big-wm-open files`, `xdg-open`, `gio open`, URI com espaço, acento e `#` | sim | idem |
 | "Mostrar na pasta" de outros programas | sim | idem |
-| Pasta aberta em um volume que é desmontado | desmonta; a janela volta à pasta pessoal | idem |
+| Lançador do Clip e Lixeira do Dock com Abas | sim | idem |
+| Pendrive com a montagem automática ligada nas preferências | monta e abre a pasta | mesmo código, não repetido |
+| "Meus arquivos" da sessão de recuperação | não se aplica | sim |
+| Pasta aberta em um volume que é desmontado ¹ | desmonta; a janela volta à pasta pessoal | idem |
 
 Com `GDK_BACKEND=x11` no wlmaker (XWayland) a janela abre e navega, mas não é um modo recomendado.
 

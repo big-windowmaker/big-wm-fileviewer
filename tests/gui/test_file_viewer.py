@@ -4,6 +4,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import time
 from contextlib import contextmanager
 from pathlib import Path
@@ -1148,6 +1149,25 @@ def test_other_programs_show_files_here(viewer, tree):
     assert viewer.process.poll() is None
     assert ask("ShowItemProperties", (icons / "menu.ppm").as_uri()).returncode == 0
     wait_for(lambda: frame(viewer, "menu.ppm"), "the properties")
+
+
+def test_opens_while_the_previous_one_is_closing(viewer, tree):
+    closing = """
+import sys
+from gi.repository import Gio, GLib
+name, flags = "io.github.big_windowmaker.FileViewer", Gio.BusNameOwnerFlags.NONE
+Gio.bus_own_name(Gio.BusType.SESSION, name, flags, None, lambda *_: print(flush=True), None)
+GLib.timeout_add(700, sys.exit)
+GLib.MainLoop().run()
+"""
+    with subprocess.Popen(
+        [sys.executable, "-c", closing],
+        env=viewer.environment,
+        stdout=subprocess.PIPE,
+    ) as owner:
+        owner.stdout.readline()
+        viewer.start(tree)
+    assert viewer.path()[-1] == tree.name
 
 
 def test_settings_of_thunar_come_along_once(viewer, tree):

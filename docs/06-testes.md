@@ -5,7 +5,7 @@
 | Comando | O que roda |
 |---|---|
 | `meson test -C build` | os testes herdados do Thunar e a validação dos arquivos `.desktop` |
-| `lab/lab test` | 84 testes gráficos no Window Maker (X11) |
+| `lab/lab test` | 85 testes gráficos no Window Maker (X11) |
 | `SESSION=wayland lab/lab test` | os mesmos no wlmaker, com o programa em Wayland nativo |
 | `lab/bin/package-tests PACOTE` | instalar, atualizar, escolher como padrão e remover, em um contêiner descartável |
 
@@ -17,8 +17,8 @@ teste.
 
 | Suíte | Sessão aninhada, X11 | Sessão aninhada, Wayland | Sessão real, em VM |
 |---|---|---|---|
-| 84 testes gráficos | 84 passaram | 79 passaram, 5 pulados | não se aplica |
-| 84 testes gráficos com AddressSanitizer e UBSan | 84 passaram, nenhum achado | 79 passaram, 5 pulados, nenhum achado | não se aplica |
+| 85 testes gráficos | 85 passaram | 80 passaram, 5 pulados | não se aplica |
+| 85 testes gráficos com AddressSanitizer e UBSan | 85 passaram, nenhum achado | 80 passaram, 5 pulados, nenhum achado | não se aplica |
 | Roteiro manual de [05-integracao](05-integracao.md) | | | passou no Window Maker e no wlmaker |
 
 Um dos pulados é o dos botões laterais do mouse, que o wlmaker aninhado em X11 não repassa. Foram conferidos na sessão
@@ -29,8 +29,8 @@ Quatro testes usam um servidor SFTP de verdade, iniciado por eles na própria m�
 um servidor que para de responder e uma janela fechada enquanto a pasta é montada, com e sem pré-visualização. O roteiro com o Samba (abrir, renomear,
 copiar, favoritar, apagar, perder o servidor e voltar) foi feito nas duas sessões.
 
-A sessão aninhada é o Window Maker ou o wlmaker de verdade dentro de um servidor X virtual, sem GPU. A sessão real é a
-ISO RC 2 do Big em QEMU. Nada foi testado em um computador físico.
+A sessão aninhada é o Window Maker ou o wlmaker de verdade dentro de um servidor X virtual, sem GPU. A sessão real é
+um sistema instalado pelo Calamares em QEMU. Nada foi testado em um computador físico.
 
 ## Cenários de aceite
 
