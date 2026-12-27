@@ -1,5 +1,5 @@
 #!/bin/bash
-# package-tests PACKAGE: installs, updates and removes the package beside Thunar.
+# package-tests PACKAGE: installs, updates and removes the package.
 # Changes the system it runs on: only for a throwaway container, as root.
 set -euo pipefail
 
@@ -12,47 +12,37 @@ home=$(getent passwd "$person" | cut -d: -f6)
 
 step() { printf '== %s\n' "$*"; }
 fail() { printf 'FAILED: %s\n' "$*" >&2; exit 1; }
-thunar_files() { pacman -Qlq thunar-git | grep -v '/$' | xargs -d '\n' sha256sum; }
-folder_handler() {
-  runuser -u "$person" -- env HOME="$home" XDG_CURRENT_DESKTOP="${1:-WindowMaker}" xdg-mime query default inode/directory
-}
+as_person() { runuser -u "$person" -- env HOME="$home" LC_ALL=C XDG_CURRENT_DESKTOP=WindowMaker "$@"; }
 
 pacman -Q "$name" &>/dev/null && fail "already installed"
-thunar_before=$(thunar_files)
 files_before=$(find /etc /usr -xdev \( -type f -o -type l \) | sort)
-handler_before=$(folder_handler)
 
 step "install"
 pacman -U --noconfirm "$package" >/dev/null
-[[ $(thunar_files) == "$thunar_before" ]] || fail "a file of Thunar changed"
-[[ $(folder_handler) == "$handler_before" ]] || fail "installing changed the program that opens folders"
 version=$(G_DEBUG=fatal-criticals "$name" --version 2>/dev/null) || fail "--version complains without a session"
 echo "${version%%$'\n'*}"
-libraries=$(ldd "/usr/bin/$name")
+libraries=$(ldd "/usr/bin/$name" /usr/lib/thunarx-3/*.so)
 [[ $libraries != *"not found"* ]] || fail "a library is missing"
-[[ $(awk '/libthunarx/ { print $3 }' <<<"$libraries") == /usr/lib/libthunarx-3.so.0 ]] || fail "not the library of Thunar"
+[[ $(pacman -Qqo /usr/lib/libthunarx-3.so.0) == libthunarx ]] || fail "the library of the extensions has another owner"
+[[ $(thunar --version 2>/dev/null) == "$version" ]] || fail "the thunar command opens another program"
 
-step "names taken on the session bus"
-owners=$(grep -rlE 'Name=(org\.xfce\.(Thunar|FileManager)|org\.freedesktop\.FileManager1)$' /usr/share/dbus-1/services | xargs pacman -Qoq)
-! grep -qx "$name" <<<"$owners" || fail "a D-Bus name of Thunar is taken"
+step "opens the folders of the system"
+[[ $(as_person xdg-mime query default inode/directory) == "$name.desktop" ]] || fail "xdg-mime opens folders elsewhere"
+for type in inode/directory x-scheme-handler/trash; do
+  answer=$(as_person gio mime "$type")
+  [[ ${answer%%$'\n'*} == *": $name.desktop" ]] || fail "GIO opens $type elsewhere"
+done
+service=$(grep -rl '^Name=org\.freedesktop\.FileManager1$' /usr/share/dbus-1/services)
+[[ $(pacman -Qqo $service) == "$name" ]] || fail "org.freedesktop.FileManager1 has no owner, or two: $service"
 
 step "update keeps the custom actions of the administrator"
 echo '<!-- mine -->' >>"/etc/xdg/$name/uca.xml"
 pacman -U --noconfirm "$package" >/dev/null 2>&1
 grep -q mine "/etc/xdg/$name/uca.xml" || fail "the update replaced an edited file"
 
-step "remove while chosen for folders"
-install -d -o "$person" "$home/.config"
-printf '[Default Applications]\ninode/directory=%s.desktop;\n' "$name" >"$home/.config/windowmaker-mimeapps.list"
-[[ $(folder_handler) == "$name.desktop" ]] || fail "the choice has no effect"
-gio_answer=$(runuser -u "$person" -- env HOME="$home" LC_ALL=C XDG_CURRENT_DESKTOP=WindowMaker gio mime inode/directory)
-[[ ${gio_answer%%$'\n'*} == *": $name.desktop" ]] || fail "GIO does not follow the choice"
-[[ $(folder_handler KDE) != "$name.desktop" ]] || fail "the choice reached another desktop"
+step "remove"
 pacman -Rn --noconfirm "$name" >/dev/null 2>&1
 rm -f "/etc/xdg/$name/uca.xml.pacsave"
-[[ $(folder_handler) == "$handler_before" ]] || fail "folders lost their program"
-[[ $(thunar_files) == "$thunar_before" ]] || fail "a file of Thunar changed"
 left=$(comm -13 <(echo "$files_before") <(find /etc /usr -xdev \( -type f -o -type l \) | sort))
 [[ -z $left ]] || fail "files left behind: $left"
-thunar --version >/dev/null 2>&1 || fail "Thunar does not start"
 echo "all passed"

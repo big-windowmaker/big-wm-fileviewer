@@ -342,7 +342,7 @@ footer { padding: 0 2rem 1rem; font-size: .875rem; }
     <a class="button" href="#atalhos"><span aria-hidden="true">⌨️</span> Ver os atalhos</a>
     <a class="button" href="#problemas"><span aria-hidden="true">🆘</span> Resolver um problema</a>
   </div>
-  <p>Este manual descreve a <b>versão 0.3.0</b>. A pré-visualização e a última coluna larga não existem nas anteriores; <code>big-wm-fileviewer --version</code> mostra a sua.</p>
+  <p>Este manual descreve a <b>versão 0.4.0</b>. A pré-visualização, a última coluna larga e as mídias removíveis não existem na 0.2; <code>big-wm-fileviewer --version</code> mostra a sua.</p>
   </div>
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="img/janela.webp">
@@ -575,22 +575,16 @@ footer { padding: 0 2rem 1rem; font-size: .875rem; }
 <h3 id="requisitos">O que é preciso</h3>
 <ul>
   <li>Big WindowMaker, BigLinux ou Manjaro, em computador de 64 bits (<code>x86_64</code>).</li>
-  <li>O repositório <code>[big-wm]</code>, de onde vêm o <code>thunar</code> e a <code>libxfce4ui</code> 4.21.8 ou mais novos.</li>
+  <li>O repositório <code>[big-wm]</code>, de onde vêm o programa, a <code>libthunarx</code> e a <code>libxfce4ui</code> 4.21.8 ou mais nova.</li>
 </ul>
 <p>No <b>Big WindowMaker</b> o repositório já vem ativado. Nos outros sistemas, siga o <a href="https://github.com/big-windowmaker/repo#ativar">passo a passo do repositório</a>.</p>
 
 <h3 id="instalar-pacote">Instalar o pacote</h3>
-<ol>
-  <li>Abra a página de <a href="https://github.com/big-windowmaker/big-wm-fileviewer/releases/latest">Releases</a> e baixe o arquivo que termina em <code>.pkg.tar.zst</code> e o <code>SHA256SUMS</code>, na mesma pasta.</li>
-  <li>Abra um terminal nessa pasta e confira o arquivo baixado. A resposta deve terminar em <code>SUCESSO</code> ou <code>OK</code>:</li>
-</ol>
-<pre><code>sha256sum --ignore-missing -c SHA256SUMS</code></pre>
-<ol start="3">
-  <li>Atualize o sistema e instale:</li>
-</ol>
-<pre><code>sudo pacman -Syu
-sudo pacman -U big-wm-fileviewer-*-x86_64.pkg.tar.zst</code></pre>
-<p>Instalar <b>não muda</b> o gerenciador de arquivos padrão. Para que as pastas abram com ele, veja <a href="#pastas-do-ambiente">Abrir as pastas com ele</a>.</p>
+<p>No <b>Big WindowMaker</b> não é preciso fazer nada: ele é o gerenciador de arquivos do sistema. Em uma instalação antiga, que ainda tem o Thunar, a atualização troca um pelo outro:</p>
+<pre><code>sudo pacman -Syu</code></pre>
+<p>Nos outros sistemas, com o repositório ativado:</p>
+<pre><code>sudo pacman -Syu big-wm-fileviewer</code></pre>
+<p class="note warning"><span class="mark" aria-hidden="true">⚠️</span><span><span class="reader">Atenção: </span>Ele <b>substitui o Thunar</b>. O <code>pacman</code> avisa e pede a sua confirmação antes de tirar o pacote antigo. Os plugins <code>thunar-*-plugin</code> continuam instalados e funcionam nele. Veja <a href="#com-o-thunar">Vindo do Thunar</a>.</span></p>
 
 <h3 id="opcionais">Pacotes que acrescentam recursos</h3>
 <div class="table"><table>
@@ -598,6 +592,7 @@ sudo pacman -U big-wm-fileviewer-*-x86_64.pkg.tar.zst</code></pre>
 <tbody>
 <tr><td><code>gvfs</code></td><td>lixeira, pendrives e pastas de rede</td></tr>
 <tr><td><code>gvfs-smb</code>, <code>gvfs-nfs</code>, <code>gvfs-mtp</code></td><td>pastas do Windows e do Samba, NFS, e o celular pelo cabo</td></tr>
+<tr><td><code>thunar-volman</code></td><td>montar pendrives e discos <a href="#pref-midias">assim que são conectados</a></td></tr>
 <tr><td><code>openssh</code></td><td>pastas por SFTP e o terminal nelas</td></tr>
 <tr><td><code>tumbler</code>, <code>poppler-glib</code>, <code>ffmpegthumbnailer</code></td><td>miniaturas e prévias de imagens, de PDF e de vídeos</td></tr>
 <tr><td><code>thunar-archive-plugin</code>, <code>file-roller</code></td><td>criar e extrair arquivos compactados</td></tr>
@@ -606,11 +601,11 @@ sudo pacman -U big-wm-fileviewer-*-x86_64.pkg.tar.zst</code></pre>
 </table></div>
 
 <h3 id="atualizar">Atualizar</h3>
-<p>Repita a instalação com o pacote novo. As preferências, a prateleira e as ações personalizadas ficam como estão.</p>
+<p>Ele se atualiza com o sistema, por <code>sudo pacman -Syu</code>. As preferências, a prateleira e as ações personalizadas ficam como estão.</p>
 
 <h3 id="remover">Remover</h3>
 <pre><code>sudo pacman -Rn big-wm-fileviewer</code></pre>
-<p>Os seus arquivos, a lixeira e o Thunar não são tocados. Para apagar também as preferências e a prateleira:</p>
+<p>Os seus arquivos e a lixeira não são tocados. Sem ele, as pastas abrem com outro gerenciador que estiver instalado. Para apagar também as preferências e a prateleira:</p>
 <pre><code>rm -r ~/.config/big-wm-fileviewer
 xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
 </section>
@@ -1385,8 +1380,9 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
   <li><a href="#pref-exibicao">Exibição</a></li>
   <li><a href="#pref-painel">Painel lateral</a></li>
   <li><a href="#pref-comportamento">Comportamento</a></li>
-  <li><a href="#pastas-do-ambiente">Abrir as pastas com ele</a></li>
+  <li><a href="#pastas-do-ambiente">Quem abre as pastas</a></li>
   <li><a href="#pref-avancado">Avançado</a></li>
+  <li><a href="#pref-midias">Mídias removíveis</a></li>
   <li><a href="#pref-atalhos">Atalhos</a></li>
 </ul>
 <p><b class="menu">Editar › Preferências...</b> abre a janela. As mudanças valem na hora, sem botão de aplicar. O botão <b>Ajuda</b> traz a este capítulo.</p>
@@ -1434,13 +1430,12 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
 
 <h3 id="pref-comportamento">Comportamento</h3>
 <figure>
-  <a href="img/pref-comportamento.webp"><img src="img/pref-comportamento.webp" width="774" height="747" loading="lazy" alt="A aba Comportamento, com abrir as pastas do ambiente, mouse, abas e caminho"></a>
+  <a href="img/pref-comportamento.webp"><img src="img/pref-comportamento.webp" width="774" height="747" loading="lazy" alt="A aba Comportamento, com mouse, abas e caminho"></a>
   <figcaption>A aba Comportamento.</figcaption>
 </figure>
 <div class="table"><table>
 <thead><tr><th scope="col">Opção</th><th scope="col">O que faz</th></tr></thead>
 <tbody>
-<tr><td>Abrir as pastas deste ambiente com o Big WM FileViewer</td><td>veja <a href="#pastas-do-ambiente">abaixo</a></td></tr>
 <tr><td>Clique único para ativar itens</td><td>um clique abre; o controle abaixo diz em quanto tempo parar sobre o item o seleciona</td></tr>
 <tr><td>Clique duplo para ativar itens</td><td>o padrão</td></tr>
 <tr><td>Comportamento de arrastar e soltar do arquivo</td><td>mostrar o menu Copiar/Mover nunca, só com o botão direito ou sempre</td></tr>
@@ -1452,13 +1447,13 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
 </tbody>
 </table></div>
 
-<h3 id="pastas-do-ambiente">Abrir as pastas com ele</h3>
-<p>Instalar não muda nada: as pastas continuam no Thunar. Marque <b>Abrir as pastas deste ambiente com o Big WM FileViewer</b> para que <span class="keys"><kbd>Super</kbd>+<kbd>E</kbd></span> e os links de pastas usem este programa, só no ambiente em que você marcou. Desmarcar devolve o que havia antes.</p>
-<p class="note tip"><span class="mark" aria-hidden="true">💡</span><span><span class="reader">Dica: </span>O comando "Mostrar na pasta" de outros programas, como o do navegador, continua abrindo o Thunar.</span></p>
+<h3 id="pastas-do-ambiente">Quem abre as pastas</h3>
+<p>No Big WindowMaker é este programa: o ícone do arquivo de gavetas no Clip, <span class="keys"><kbd>Super</kbd>+<kbd>E</kbd></span>, os links de pastas e o comando "Mostrar na pasta" do navegador e de outros programas trazem a ele.</p>
+<p>Para usar outro, clique com o botão direito em uma pasta, escolha <b class="menu">Abrir com › Definir aplicativo padrão...</b> e o programa.</p>
 
 <h3 id="pref-avancado">Avançado</h3>
 <figure>
-  <a href="img/pref-avancado.webp"><img src="img/pref-avancado.webp" width="774" height="747" loading="lazy" alt="A aba Avançado, com transferência, pesquisa, permissões e segurança"></a>
+  <a href="img/pref-avancado.webp"><img src="img/pref-avancado.webp" width="774" height="747" loading="lazy" alt="A aba Avançado, com transferência, pesquisa, permissões, segurança e mídias removíveis"></a>
   <figcaption>A aba Avançado.</figcaption>
 </figure>
 <div class="table"><table>
@@ -1473,6 +1468,9 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
 </tbody>
 </table></div>
 <p class="note tip"><span class="mark" aria-hidden="true">💡</span><span><span class="reader">Dica: </span>Vai copiar fotos importantes para um pendrive? Ligue a verificação com <b>Sempre</b> antes de copiar.</span></p>
+
+<h3 id="pref-midias">Mídias removíveis</h3>
+<p>Com <b>Habilitar gerenciamento de volume</b>, que já vem marcado, e o pacote <code>thunar-volman</code> instalado, um pendrive, um disco ou uma câmera são tratados assim que você os conecta, enquanto uma janela do programa estiver aberta. Clique em <b>Configurar</b> para escolher o que acontece: montar, abrir a pasta, importar as fotos ou tocar a música.</p>
 
 <h3 id="pref-atalhos">Atalhos</h3>
 <figure>
@@ -1882,12 +1880,17 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
 </tbody>
 </table></div>
 
-<h3 id="com-o-thunar">Junto com o Thunar</h3>
-<p>Os dois ficam instalados e podem abrir ao mesmo tempo. Cada um tem o seu ícone, as suas preferências, os seus atalhos e as suas ações.</p>
+<h3 id="com-o-thunar">Vindo do Thunar</h3>
+<p>Este programa toma o lugar do Thunar, e os dois não ficam instalados juntos. O que você tinha vem com você:</p>
 <div class="table"><table>
-<thead><tr><th scope="col">Separado</th><th scope="col">Compartilhado</th></tr></thead>
+<thead><tr><th scope="col">O quê</th><th scope="col">O que acontece</th></tr></thead>
 <tbody>
-<tr><td>preferências, prateleira, atalhos, ações personalizadas</td><td>arquivos, lixeira, favoritos, modelos, emblemas e destaque, plugins, senhas de rede</td></tr>
+<tr><td>arquivos, lixeira, favoritos, modelos, emblemas, destaques e senhas de rede</td><td>são os mesmos</td></tr>
+<tr><td>ações personalizadas e atalhos de teclado</td><td>copiados na primeira vez que o programa abre; as cópias do Thunar ficam em <code>~/.config/Thunar</code></td></tr>
+<tr><td>plugins de compactar, de compartilhar e de mídias</td><td>continuam instalados. O nome dos pacotes ainda começa com <code>thunar-</code></td></tr>
+<tr><td>o comando <code>thunar</code> nos seus scripts e atalhos</td><td>abre este programa</td></tr>
+<tr><td>ícone do Clip e item do Dock com Abas</td><td>trocados no próximo login do Big WindowMaker</td></tr>
+<tr><td>visão, colunas e as outras preferências</td><td>começam do padrão deste programa</td></tr>
 </tbody>
 </table></div>
 </section>
@@ -1901,10 +1904,10 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
   <li><a href="#nao-aparecem-miniaturas">Não aparecem miniaturas</a></li>
   <li><a href="#a-lixeira-ou-os-pendrives-nao-aparecem">A lixeira ou os pendrives não aparecem</a></li>
   <li><a href="#a-pasta-de-rede-nao-abre">A pasta de rede não abre</a></li>
-  <li><a href="#as-pastas-ainda-abrem-no-thunar">As pastas ainda abrem no Thunar</a></li>
+  <li><a href="#as-pastas-abrem-em-outro-programa">As pastas abrem em outro programa</a></li>
   <li><a href="#o-script-abre-no-editor-em-vez-de-rodar">O script abre no editor em vez de rodar</a></li>
   <li><a href="#nao-consigo-mudar-um-arquivo">Não consigo mudar um arquivo</a></li>
-  <li><a href="#o-pacman-nao-encontra-o-thunar-ou-a-libxfce4ui-4-21-8">O pacman não encontra o thunar ou a libxfce4ui 4.21.8</a></li>
+  <li><a href="#o-pacman-nao-encontra-a-libthunarx-ou-a-libxfce4ui-4-21-8">O pacman não encontra a libthunarx ou a libxfce4ui 4.21.8</a></li>
   <li><a href="#mudei-o-tema-e-a-janela-nao-mudou">Mudei o tema e a janela não mudou</a></li>
   <li><a href="#quero-voltar-tudo-ao-comeco">Quero voltar tudo ao começo</a></li>
   <li><a href="#relatar">Relatar um problema</a></li>
@@ -1928,8 +1931,8 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
 <h3 id="a-pasta-de-rede-nao-abre">A pasta de rede não abre</h3>
 <p>Confira o <a href="#conectar">endereço e o pacote</a> do tipo de servidor. Por SSH, teste antes no terminal com <code>ssh usuario@servidor</code>.</p>
 
-<h3 id="as-pastas-ainda-abrem-no-thunar">As pastas ainda abrem no Thunar</h3>
-<p>Marque a opção em <a href="#pastas-do-ambiente">Abrir as pastas com ele</a>.</p>
+<h3 id="as-pastas-abrem-em-outro-programa">As pastas abrem em outro programa</h3>
+<p>Clique com o botão direito em uma pasta, <b class="menu">Abrir com › Definir aplicativo padrão...</b>, e escolha o <b>Big WM FileViewer</b>.</p>
 
 <h3 id="o-script-abre-no-editor-em-vez-de-rodar">O script abre no editor em vez de rodar</h3>
 <p>É de propósito, por segurança. Veja <a href="#executar">Programas e scripts</a>.</p>
@@ -1937,7 +1940,7 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
 <h3 id="nao-consigo-mudar-um-arquivo">Não consigo mudar um arquivo</h3>
 <p>Veja o dono e as <a href="#permissoes">permissões</a>. Arquivos fora da sua pasta pessoal costumam ser do sistema, e pendrives em NTFS podem montar só para leitura quando o Windows não foi desligado por completo.</p>
 
-<h3 id="o-pacman-nao-encontra-o-thunar-ou-a-libxfce4ui-4-21-8">O pacman não encontra o thunar ou a libxfce4ui 4.21.8</h3>
+<h3 id="o-pacman-nao-encontra-a-libthunarx-ou-a-libxfce4ui-4-21-8">O pacman não encontra a libthunarx ou a libxfce4ui 4.21.8</h3>
 <p>Ative o <a href="https://github.com/big-windowmaker/repo#ativar">repositório <code>[big-wm]</code></a> antes do <code>[core]</code> e rode <code>sudo pacman -Syu</code>.</p>
 
 <h3 id="mudei-o-tema-e-a-janela-nao-mudou">Mudei o tema e a janela não mudou</h3>

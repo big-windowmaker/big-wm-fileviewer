@@ -43,7 +43,7 @@ ISO RC 2 do Big em QEMU. Nada foi testado em um computador físico.
 | FV-05 | Renomear por fora, volume desmontado, sem permissão | passou | passou; volume na VM | `test_external_rename_and_removal_leave_a_usable_window`, `test_folder_without_permission_says_so_in_its_column` |
 | FV-06 | Conflito, lixeira, restaurar, nomes difíceis | passou | passou | `test_a_collision_asks_before_replacing`, `test_hard_names_are_copied_trashed_and_restored` |
 | FV-07 | Link quebrado, ciclo, pasta vazia, ocultos | passou | passou | `test_a_link_cycle_and_a_broken_link_are_listed_once`, `test_hidden_files_follow_the_setting` |
-| FV-08 | Com o Thunar, nas duas ordens; Dock, atalho, abertura externa | passou | passou | `test_thunar_and_the_viewer_live_together`; VM |
+| FV-08 | Dock, atalho, abertura externa e "Mostrar na pasta" | passou | passou | `test_other_programs_show_files_here`; VM |
 | FV-09 | Tarefa principal só com o teclado, claro e escuro | passou | passou | `test_the_main_task_by_keyboard` |
 | FV-10 | Instalar, atualizar, escolher, desfazer, remover | passou | passou | `package-tests`; VM |
 | FV-11 | Compilar e rodar sem `docs` e sem `README.md` | passou | passou | cópia descartável do repositório: compilação, testes do Meson e suíte gráfica |

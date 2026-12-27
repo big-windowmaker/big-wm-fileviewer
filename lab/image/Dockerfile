@@ -17,7 +17,7 @@ RUN set -eux; \
       base-devel git meson ninja glib2-devel gobject-introspection \
       gtk3 libgudev gexiv2 libnotify pcre2 libcanberra polkit vte3 xfconf exo xfce4-panel \
       desktop-file-utils xdg-utils appstream namcap \
-      libxfce4ui thunar-git tumbler gvfs thunar-archive-plugin file-roller \
+      libxfce4ui libthunarx tumbler gvfs thunar-archive-plugin thunar-volman file-roller \
       windowmaker wlmaker onestepback-gtk-theme openssh \
       xorg-server-xvfb xorg-server-xephyr xorg-xauth xorg-xprop xorg-xwininfo xorg-xrandr xorg-xwayland \
       xdotool imagemagick grim wl-clipboard xclip at-spi2-core python-atspi python-gobject python-pytest \

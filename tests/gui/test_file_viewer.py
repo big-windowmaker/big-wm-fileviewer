@@ -12,7 +12,6 @@ import pytest
 from conftest import (
     CHANNEL,
     PROGRAM,
-    ROOT,
     WAYLAND,
     Atspi,
     Role,
@@ -1117,56 +1116,61 @@ def test_the_main_task_by_keyboard(viewer, tree, theme):
     assert viewer.shelf()[1] == "Nova"
 
 
-def test_thunar_and_the_viewer_live_together(viewer, tree):
-    def owner(name):
-        reply = subprocess.run(
+def test_other_programs_show_files_here(viewer, tree):
+    def ask(method, *uris):
+        return subprocess.run(
             [
-                "busctl",
-                "--user",
+                "gdbus",
                 "call",
-                "org.freedesktop.DBus",
-                "/org/freedesktop/DBus",
-                "org.freedesktop.DBus",
-                "GetConnectionUnixProcessID",
-                "s",
-                name,
+                "--session",
+                "--dest=org.freedesktop.FileManager1",
+                "--object-path=/org/freedesktop/FileManager1",
+                f"--method=org.freedesktop.FileManager1.{method}",
+                str([str(uri) for uri in uris]),
+                "",
             ],
+            env=viewer.environment,
             capture_output=True,
             text=True,
             check=False,
-        ).stdout.split()
-        return int(reply[1]) if reply else None
-
-    environment = dict(viewer.environment)
-    for name in ("XDG_DATA_DIRS", "XDG_CONFIG_DIRS", "LD_LIBRARY_PATH"):
-        environment.pop(name)
-    for thunar_first in (True, False):
-        if not thunar_first:
-            viewer.start(tree)
-        thunar = subprocess.Popen(
-            ["/usr/bin/thunar", tree], env=environment, stderr=subprocess.DEVNULL
         )
-        try:
-            wait_for(
-                lambda pid=thunar.pid: owner("org.xfce.Thunar") == pid,
-                "the name of Thunar",
-                20,
-            )
-            # its window takes the focus when it appears
-            wait_for(
-                lambda: len(viewer.frames("Thunar")) > 0, "the window of Thunar", 20
-            )
-            if thunar_first:
-                viewer.start(tree)
-            assert viewer.process.poll() is None and thunar.poll() is None
-            assert owner("io.github.big_windowmaker.FileViewer") == viewer.process.pid
-            assert owner("org.freedesktop.FileManager1") != viewer.process.pid
-            assert len(viewer.frames()) == 1
-        finally:
-            thunar.terminate()
-            thunar.wait(10)
-        assert viewer.path()[-1] == "Casa"
+
+    viewer.start(tree)
+    icons = tree / "Projetos/BigWM/Ícones"
+    missing = (icons / "gone.ppm").as_uri()
+    assert ask("ShowItems", missing, (icons / "dock.ppm").as_uri()).returncode == 0
+    wait_for(lambda: frame(viewer, "Ícones"), "the folder of the file")
+    wait_for(
+        lambda: viewer.path(1)[-1] == "dock.ppm" or viewer.path(0)[-1] == "dock.ppm",
+        "the file selected",
+    )
+    assert ask("ShowItems", missing).returncode != 0
+    assert viewer.process.poll() is None
+    assert ask("ShowItemProperties", (icons / "menu.ppm").as_uri()).returncode == 0
+    wait_for(lambda: frame(viewer, "menu.ppm"), "the properties")
+
+
+def test_settings_of_thunar_come_along_once(viewer, tree):
+    thunar = HOME / ".config/Thunar"
+    own = HOME / ".config/big-wm-fileviewer"
+    shutil.rmtree(own, ignore_errors=True)
+    thunar.mkdir(parents=True, exist_ok=True)
+    actions = """<?xml version="1.0" encoding="UTF-8"?>
+<actions><action><icon>gtk-ok</icon><name>Sign it</name><unique-id>1-1</unique-id>
+<command>true %f</command><description/><patterns>*</patterns><other-files/><image-files/></action></actions>
+"""
+    (thunar / "uca.xml").write_text(actions)
+    try:
+        viewer.start(tree / "Projetos/BigWM/Ícones")
+        assert "Sign it" in (own / "uca.xml").read_text()
         viewer.stop()
+        (own / "uca.xml").write_text(actions.replace("Sign it", "Mine"))
+        viewer.start(tree)
+        assert "Mine" in (own / "uca.xml").read_text()
+        assert (thunar / "uca.xml").read_text() == actions
+    finally:
+        shutil.rmtree(thunar)
+        shutil.rmtree(own)
 
 
 # commands of the viewer
@@ -1264,59 +1268,6 @@ def test_folder_opens_as_the_root_of_a_window(viewer, tree):
         "the icons",
     )
     assert ["BigWM"] in (viewer.path(0), viewer.path(1))
-
-
-def test_folders_of_the_desktop_open_here_until_unchecked(viewer, tree):
-    choice = HOME / ".config/windowmaker-mimeapps.list"
-    choice.unlink(missing_ok=True)
-    # xdg-mime ignores an entry whose program is not in the PATH
-    viewer.environment = dict(
-        viewer.environment,
-        XDG_CURRENT_DESKTOP="WindowMaker",
-        PATH=f"{ROOT}/usr/bin:/usr/bin",
-    )
-
-    def query():
-        return subprocess.run(
-            ["xdg-mime", "query", "default", "inode/directory"],
-            env=viewer.environment,
-            capture_output=True,
-            text=True,
-            check=True,
-        ).stdout.strip()
-
-    before = query()
-    viewer.start(tree)
-    viewer.click(viewer.find(Role.MENU, "Edit"))
-    viewer.click(viewer.find(Role.MENU_ITEM, "Preferences..."))
-    viewer.click(viewer.find(Role.PAGE_TAB, "Behavior"))
-    check = viewer.find(
-        Role.CHECK_BOX, "Open folders of this desktop with Big WM FileViewer"
-    )
-    viewer.click(check)
-    wait_for(choice.exists, "the saved choice")
-    assert query() == "big-wm-fileviewer.desktop"
-    viewer.click(check)
-    wait_for(lambda: not choice.exists(), "the choice removed")
-    assert query() == before
-
-    choice.write_text(
-        "# mine\n[Default Applications]\ntext/plain=a.desktop;\ninode/directory=b.desktop;c.desktop;\n"
-    )
-    viewer.click(check)
-    wait_for(
-        lambda: "big-wm-fileviewer.desktop;b.desktop;c.desktop;" in choice.read_text(),
-        "the choice before the others",
-    )
-    viewer.click(check)
-    wait_for(
-        lambda: (
-            choice.read_text()
-            == "# mine\n[Default Applications]\ntext/plain=a.desktop;\ninode/directory=b.desktop;c.desktop;\n"
-        ),
-        "the list as it was",
-    )
-    choice.unlink()
 
 
 @pytest.mark.skipif(WAYLAND, reason="only X11 tells which window is active")

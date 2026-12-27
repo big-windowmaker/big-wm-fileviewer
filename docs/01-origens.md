@@ -7,7 +7,7 @@ Revisões fixadas em 26 de dezembro de 2026.
 | GWorkspace (GNUstep), o File Viewer original | <https://github.com/gnustep/apps-gworkspace> | `ecd28e56047700322f20fd1f336170384c25fe95` (8/12/2026) | tag `gworkspace-base-20261208`, ramo `reference/gworkspace` |
 | Thunar (Xfce), a base do produto | <https://gitlab.xfce.org/xfce/thunar> | `fe0938a20e7774ef4f04c61bfc00aae4f01645d2` (4.21.9 + 21 commits) | tag `thunar-base-4.21.9-r21`, ramo `reference/thunar` |
 
-A revisão do Thunar é a mesma do pacote `thunar-git 4.21.9+r21+gfe0938a20-1`, que o Big WindowMaker distribui
+A revisão do Thunar é a mesma do pacote `libthunarx 4.21.9+r21+gfe0938a20-1`, que o Big WindowMaker distribui
 (repositório `packages`, commit `6af35da6d5b367726b811aded525f706e01a7707`).
 
 Os ramos `reference/*` não recebem mudanças. O GWorkspace e o Thunar têm históricos independentes: nada foi
@@ -25,7 +25,7 @@ Também serviram de referência o [guia do GWorkspace](http://gnustep.made-it.co
 | Item | Origem | Licença |
 |---|---|---|
 | `thunar/`, `thunar-uca/`, `its/`, `po/`, `tests/` | Thunar, com os autores em `AUTHORS` e `THANKS` | GPL-2.0-or-later (`COPYING`) ou LGPL-2.0-or-later (`COPYING.LIB`), conforme o cabeçalho de cada arquivo |
-| `thunar/thunar-{column-pane,column-strip,columns-view,icon-path,shelf,shelf-model,appearance,default-handler}.*` | escritos para este projeto | GPL-2.0-or-later |
+| `thunar/thunar-{column-pane,column-strip,columns-view,icon-path,shelf,shelf-model,appearance}.*` | escritos para este projeto | GPL-2.0-or-later |
 | `thunar/style/*.css` | escritos para este projeto, com medidas tiradas das capturas do GWorkspace | GPL-2.0-or-later |
 | `thunar/style/icons/*.svg`, `icons/scalable/big-wm-fileviewer.svg` | desenhados para este projeto | GPL-2.0-or-later |
 | `lab/`, `tests/gui/`, `packaging/`, `docs/` | escritos para este projeto | GPL-2.0-or-later |

@@ -1584,18 +1584,17 @@ thunar_dbus_freedesktop_show_items (ThunarOrgFreedesktopFileManager1 *object,
   ThunarFile        *thunar_file = NULL;
   ThunarFile        *thunar_folder = NULL;
   GError            *error = NULL;
+  gboolean           shown = FALSE;
 
   screen = gdk_screen_get_default ();
   application = thunar_application_get ();
 
   for (n = 0; uris[n] != NULL; ++n)
     {
+      g_clear_error (&error);
       thunar_file = thunar_file_get_for_uri (uris[n], &error);
-      if (error)
-        {
-          g_dbus_method_invocation_take_error (invocation, error);
-          continue;
-        }
+      if (thunar_file == NULL)
+        continue;
 
       thunar_folder = NULL;
       if (G_LIKELY (thunar_file_has_parent (thunar_file)))
@@ -1612,6 +1611,7 @@ thunar_dbus_freedesktop_show_items (ThunarOrgFreedesktopFileManager1 *object,
 
       gfiles = g_list_append (gfiles, thunar_file_get_file (thunar_file));
       thunar_window_show_and_select_files (THUNAR_WINDOW (window), gfiles);
+      shown = TRUE;
 
       g_clear_list (&gfiles, NULL);
       g_object_unref (G_OBJECT (thunar_file));
@@ -1620,6 +1620,13 @@ thunar_dbus_freedesktop_show_items (ThunarOrgFreedesktopFileManager1 *object,
 
   g_object_unref (G_OBJECT (application));
 
+  if (error != NULL && !shown)
+    {
+      g_dbus_method_invocation_take_error (invocation, error);
+      return TRUE;
+    }
+
+  g_clear_error (&error);
   thunar_org_freedesktop_file_manager1_complete_show_items (object, invocation);
   return TRUE;
 }

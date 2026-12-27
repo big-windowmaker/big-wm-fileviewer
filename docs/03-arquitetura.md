@@ -16,7 +16,6 @@ de 7.100 linhas de C em arquivos novos e mudanças em 32 arquivos C herdados.
 | `thunar-icon-path` | O caminho de ícones, um por aba. Fica dono da barra horizontal que divide com as colunas. |
 | `thunar-shelf`, `thunar-shelf-model` | A prateleira e os favoritos salvos. Uma prateleira por janela, um modelo por processo. |
 | `thunar-appearance` | Carrega o estilo claro ou escuro, conforme o tema GTK em uso. |
-| `thunar-default-handler` | Escolhe e desfaz o uso do programa para abrir pastas na sessão atual. |
 
 ## Estado
 
@@ -54,21 +53,27 @@ própria X, na coluna do pai. Assim "Duplicar" cria uma irmã de X, e "Nova past
 - De um arquivo remoto só vem a miniatura, e as pastas remotas não são contadas: cada seleção custaria uma ida à rede.
 - Sem nada selecionado, o painel mostra a pasta atual.
 
-## Convivência com o Thunar
+## No lugar do Thunar
+
+O programa tem identidade própria, para o Window Maker, o wlmaker e os docks não o confundirem com o Thunar, e assume os
+papéis dele no sistema.
 
 | Recurso | Thunar | Big WM FileViewer |
 |---|---|---|
-| Comando e arquivo `.desktop` | `thunar` | `big-wm-fileviewer` |
-| Nome no D-Bus | `org.xfce.Thunar`, `org.xfce.FileManager`, `org.freedesktop.FileManager1` | `io.github.big_windowmaker.FileViewer` |
+| Comando e arquivo `.desktop` | `thunar` | `big-wm-fileviewer`; o pacote põe `/usr/bin/thunar` como atalho para ele |
+| Nome no D-Bus | `org.xfce.Thunar`, `org.xfce.FileManager`, `org.freedesktop.FileManager1` | `io.github.big_windowmaker.FileViewer`, `org.freedesktop.FileManager1` |
 | `WM_CLASS` e `app_id` | `Thunar` | `big-wm-fileviewer` |
 | Canal do xfconf | `thunar` | `big-wm-fileviewer` |
-| Configuração | `~/.config/Thunar` | `~/.config/big-wm-fileviewer` |
+| Configuração | `~/.config/Thunar` | `~/.config/big-wm-fileviewer`; `uca.xml` e `accels.scm` são copiados do Thunar na primeira vez |
 | Ordem, visão e zoom guardados por pasta | chaves `metadata::thunar-*` | chaves `metadata::big-wm-fileviewer-*` |
-| Ícone e destaque escolhidos para um arquivo | `metadata::thunar-custom-icon-name`, `metadata::thunar-highlight-*` | os mesmos, de propósito: valem nos dois |
+| Ícone e destaque escolhidos para um arquivo | `metadata::thunar-custom-icon-name`, `metadata::thunar-highlight-*` | os mesmos, para o que a pessoa já tinha escolhido continuar valendo |
 | Traduções | `thunar.mo` | `big-wm-fileviewer.mo` |
-| Biblioteca de plugins | `libthunarx-3` | a mesma, do Thunar instalado |
+| Biblioteca de plugins | `libthunarx-3` | a mesma, do pacote `libthunarx` |
 
-O repositório não leva cópia da `thunarx` nem dos plugins. O pacote depende de `thunar>=4.21.8`, que os fornece.
+O repositório não leva cópia da `thunarx` nem dos plugins. O pacote `libthunarx`, do repositório
+[packages](https://github.com/big-windowmaker/packages), tem a biblioteca e as extensões do Thunar sem o programa. Ele
+`provides` `thunar`, porque é esse nome que os pacotes `thunar-*-plugin` da distribuição pedem, e por isso não pode ficar
+ao lado do Thunar de verdade. O `replaces` do FileViewer faz a troca em uma atualização do sistema.
 
 ## Decisões que diferem do Thunar
 
@@ -83,7 +88,6 @@ O repositório não leva cópia da `thunarx` nem dos plugins. O pacote depende d
   código herdado cada repetição recomeçava a contagem.
 - O aviso de que uma pasta aberta foi removida só vale depois de conferir o disco: logo após um renomear, o inotify
   entrega ao nome novo o aviso do nome antigo.
-- Gerenciar mídias removíveis (`thunar-volman`) fica com o Thunar; a opção não existe aqui.
 - Os plugins ficam carregados. A `libthunarx` os descarrega e recarrega a cada menu montado, o que com a seleção
   acontecia a cada tecla e fazia a memória crescer.
 - As animações do GTK ficam desligadas no programa.

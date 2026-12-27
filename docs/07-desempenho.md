@@ -9,7 +9,8 @@ lista do Thunar.
 `lab/bin/benchmark`, no Window Maker sobre um servidor X virtual de 1366×768, sem GPU, em um AMD Ryzen 7 5700G. Os dois
 programas partem do mesmo commit do Thunar (`fe0938a20`); o Thunar é o pacote `thunar-git` do Big. São 10 repetições de
 cada caso, e 4 na pasta de 100 mil, com os arquivos já em cache, miniaturas desligadas e nada mais rodando no laboratório.
-O computador estava em uso leve, e mais ocupado durante a pasta de 100 mil. As medidas são da versão 0.3.0, com a
+O computador estava em uso leve, e mais ocupado durante a pasta de 100 mil. O laboratório
+já não traz o Thunar: para repetir, troque nele a `libthunarx` pelo pacote `thunar`. As medidas são da versão 0.3.0, com a
 pré-visualização aberta, como ela vem.
 
 Cada célula traz a mediana e, entre parênteses, o percentil 95. "Pasta pronta" é o tempo do comando até o programa

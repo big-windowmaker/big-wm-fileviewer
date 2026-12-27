@@ -5269,20 +5269,11 @@ msgstr "Visão por colunas"
 msgid "Path"
 msgstr "Caminho"
 
-msgid "Failed to change the program that opens folders"
-msgstr "Falha ao mudar o programa que abre as pastas"
-
 msgid "Big WM FileViewer Preferences"
 msgstr "Preferências do Big WM FileViewer"
 
 msgid "Columns View"
 msgstr "Visão por colunas"
-
-msgid "Open _folders of this desktop with Big WM FileViewer"
-msgstr "Abrir as _pastas deste ambiente com o Big WM FileViewer"
-
-msgid "Programs and shortcuts of the current desktop open folders here. Unchecking gives back the file manager used before; other desktops never change."
-msgstr "Os programas e atalhos do ambiente atual abrem as pastas aqui. Desmarcar devolve o gerenciador de arquivos usado antes; outros ambientes nunca mudam."
 
 msgid "%s - Inspector"
 msgstr "%s - Inspetor"

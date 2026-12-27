@@ -92,8 +92,8 @@ wlmaker (Wayland nativo). "Captura" e "manual" indicam o que não tem teste auto
 | J5 | Histórico por janela | Ctrl+← e Ctrl+→ | diferente: por aba, com Alt+←, Alt+→ e os botões laterais do mouse | `test_history_returns_to_the_folders_seen`, `test_side_buttons_of_the_mouse_go_back_and_forward` |
 | J6 | Abas e painel dividido | não há | extra: Ctrl+T, F3 | `test_tabs_and_panes_are_independent`, `test_files_dragged_to_the_other_pane` |
 | J7 | Finder, Terminal, Run, Fiend, serviços GNUstep | menu Tools | diferente: o Big já oferece terminal, executar e lançadores; busca com Ctrl+F | |
-| J8 | Abrir pastas do ambiente com este programa | o GWorkspace é o ambiente | extra: opção reversível em Preferências, só para a sessão atual | `test_folders_of_the_desktop_open_here_until_unchecked`; VM |
-| J9 | Thunar aberto ao mesmo tempo | não há | extra: nomes, configuração e janelas separados | `test_thunar_and_the_viewer_live_together`; VM |
+| J8 | Abrir pastas do ambiente com este programa | o GWorkspace é o ambiente | igual: é o padrão das duas sessões, e responde ao "Mostrar na pasta" | `test_other_programs_show_files_here`; `lab/bin/package-tests`; VM |
+| J9 | Vir do Thunar | não há | extra: ações personalizadas e atalhos copiados uma vez | `test_settings_of_thunar_come_along_once` |
 | J10 | Área de trabalho, Dock e Recycler do GWorkspace | mesmo processo | diferente: são do Window Maker e do wlmaker | |
 | J11 | Terminal dentro da janela | não tem | extra: F4, acompanha a pasta nos dois sentidos | `test_terminal_follows_the_folder_and_leads_it` |
 
