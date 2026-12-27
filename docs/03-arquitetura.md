@@ -1,16 +1,18 @@
 # Arquitetura
 
-O Big WM FileViewer é o Thunar com uma visão nova, uma prateleira e um caminho de ícones. Copiar, mover, lixeira,
-conflitos, progresso, abas, terminal, painéis, miniaturas e plugins são os do Thunar. Sobre a base há cerca de 4.800
-linhas de C em arquivos novos e mudanças em 29 arquivos C herdados.
+O Big WM FileViewer é o Thunar com uma visão nova, uma prateleira, um caminho de ícones e uma pré-visualização. Copiar,
+mover, lixeira, conflitos, progresso, abas, terminal, painéis, miniaturas e plugins são os do Thunar. Sobre a base há cerca
+de 7.100 linhas de C em arquivos novos e mudanças em 32 arquivos C herdados.
 
 ## Componentes novos (`thunar/`)
 
 | Arquivo | Papel |
 |---|---|
 | `thunar-columns-view` | A visão em colunas. É uma `ThunarStandardView`, como a de ícones e a de lista: menus, atalhos e operações chegam a ela pelo mesmo caminho. |
-| `thunar-column-strip` | A faixa horizontal: largura das colunas, divisores, rolagem até a coluna ativa. |
-| `thunar-column-pane` | Uma coluna: uma pasta, seu modelo e sua seleção. |
+| `thunar-column-strip` | A faixa horizontal: largura das colunas, divisores, rolagem até a coluna ativa. A última coluna fica com a largura que sobra. |
+| `thunar-column-pane` | Uma coluna: uma pasta, seu modelo e sua seleção. Mostra um arquivo por linha ou, na última, a lista compacta. |
+| `thunar-icon-list` | A `XfceIconView` das listas compactas e de ícones, com os arquivos na árvore de acessibilidade, que a biblioteca deixa vazia. |
+| `thunar-preview-pane` | A figura do arquivo selecionado, as propriedades e as permissões. Um painel por janela. |
 | `thunar-icon-path` | O caminho de ícones, um por aba. Fica dono da barra horizontal que divide com as colunas. |
 | `thunar-shelf`, `thunar-shelf-model` | A prateleira e os favoritos salvos. Uma prateleira por janela, um modelo por processo. |
 | `thunar-appearance` | Carrega o estilo claro ou escuro, conforme o tema GTK em uso. |
@@ -31,6 +33,8 @@ própria X, na coluna do pai. Assim "Duplicar" cria uma irmã de X, e "Nova past
   onde aparecer. Só as pastas das colunas abertas são monitoradas.
 - A lista usa `GtkTreeView`, não a `XfceTreeView` das outras visões, que atrasa a seleção em um temporizador e a
   desencontrava da coluna seguinte.
+- A última coluna troca a `GtkTreeView` por uma lista compacta, que segue para o lado. A troca destrói a visão, então
+  espera os tratadores dela voltarem, o botão do mouse subir e o arrasto acabar.
 - Uma coluna que fecha larga a pasta na hora e é destruída depois. Se ela é a origem de um arrasto, espera o arrasto
   acabar.
 - Quando uma pasta abre durante um arrasto, as colunas e o caminho não rolam sozinhos: o que está sob o ponteiro
@@ -38,6 +42,17 @@ própria X, na coluna do pai. Assim "Duplicar" cria uma irmã de X, e "Nova past
 - Soltar arquivos em uma pasta já aberta na coluna seguinte mantém essa coluna aberta.
 - Ordem e zoom valem para todas as colunas. Com "configurações por pasta", a ordem vale só para a pasta em foco.
 - A seta para a direita digitada antes de a coluna seguinte carregar fica guardada até a carga terminar.
+
+## Pré-visualização
+
+- A figura vem, nesta ordem: da miniatura do `tumbler`, da própria imagem, do começo do texto (4 KiB) ou do ícone do tipo.
+  Assim todo arquivo mostra algo, também sem o `tumbler`.
+- Ler o arquivo é assíncrono e é cancelado na troca de seleção: um disco lento não prende a janela, e uma resposta
+  atrasada não troca a figura. A miniatura só é pedida depois de 80 ms, para as setas passarem por muitos arquivos.
+- Mudar uma permissão usa a mesma tarefa da janela de propriedades. No fim o painel relê o arquivo: depois de um erro ele
+  mostra o que o arquivo tem.
+- De um arquivo remoto só vem a miniatura, e as pastas remotas não são contadas: cada seleção custaria uma ida à rede.
+- Sem nada selecionado, o painel mostra a pasta atual.
 
 ## Convivência com o Thunar
 

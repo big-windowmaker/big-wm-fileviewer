@@ -5,7 +5,7 @@
 | Comando | O que roda |
 |---|---|
 | `meson test -C build` | os testes herdados do Thunar e a validação dos arquivos `.desktop` |
-| `lab/lab test` | 63 testes gráficos no Window Maker (X11) |
+| `lab/lab test` | 77 testes gráficos no Window Maker (X11) |
 | `SESSION=wayland lab/lab test` | os mesmos no wlmaker, com o programa em Wayland nativo |
 | `lab/bin/package-tests PACOTE` | instalar, atualizar, escolher como padrão e remover, em um contêiner descartável |
 
@@ -17,12 +17,12 @@ teste.
 
 | Suíte | Sessão aninhada, X11 | Sessão aninhada, Wayland | Sessão real, em VM |
 |---|---|---|---|
-| 63 testes gráficos | 63 passaram | 60 passaram, 3 pulados | não se aplica |
-| 63 testes gráficos com AddressSanitizer e UBSan | 63 passaram, nenhum achado | 60 passaram, 3 pulados, nenhum achado | não se aplica |
+| 77 testes gráficos | 77 passaram | 73 passaram, 4 pulados | não se aplica |
+| 77 testes gráficos com AddressSanitizer e UBSan | 77 passaram, nenhum achado | 73 passaram, 4 pulados, nenhum achado | não se aplica |
 | Roteiro manual de [05-integracao](05-integracao.md) | | | passou no Window Maker e no wlmaker |
 
 Um dos pulados é o dos botões laterais do mouse, que o wlmaker aninhado em X11 não repassa. Foram conferidos na sessão
-real: "voltar" nas duas, "avançar" no Wayland. Os outros dois precisam pôr a janela em um lugar ou tamanho exato, o que no
+real: "voltar" nas duas, "avançar" no Wayland. Os outros três precisam pôr a janela em um lugar ou tamanho exato, o que no
 Wayland é do compositor.
 
 Quatro testes usam um servidor SFTP de verdade, iniciado por eles na própria máquina de testes: abrir um favorito remoto,
@@ -48,6 +48,8 @@ ISO RC 2 do Big em QEMU. Nada foi testado em um computador físico.
 | FV-10 | Instalar, atualizar, escolher, desfazer, remover | passou | passou | `package-tests`; VM |
 | FV-11 | Compilar e rodar sem `docs` e sem `README.md` | passou | passou | cópia descartável do repositório: compilação, testes do Meson e suíte gráfica |
 | FV-12 | As duas versões na mesma pasta | passou | aberto lado a lado | [02-paridade](02-paridade.md), `docs/capturas` |
+| FV-13 | Escolher arquivos de cada tipo e mudar a permissão | passou | passou | `test_preview.py` |
+| FV-14 | A última coluna segue para o lado, abre com duplo clique e recebe arquivos | passou | passou, sem o arrasto de outro programa | `test_only_the_last_column_goes_on_to_the_side`, `test_a_double_click_in_the_last_column_opens_the_file_once`, `test_a_drop_from_another_program_ends_the_wait_of_the_columns` |
 
 ## Com e sem as dependências opcionais
 
@@ -57,7 +59,7 @@ Conferido na sessão real, em X11:
 |---|---|
 | `thunar-archive-plugin` | o item "Criar arquivo…" some do menu |
 | um programa de compactação | o item continua e diz "Nenhum gerenciador de arquivos compactados localizado" |
-| `tumbler` | ícones no lugar das miniaturas |
+| `tumbler` | ícones no lugar das miniaturas; a pré-visualização ainda mostra imagens e textos |
 | `gvfs` | navegar, renomear e mover para a lixeira continuam |
 
 Com eles instalados, compactar abre o Xarchiver e "Abrir terminal aqui" abre o terminal na pasta.
