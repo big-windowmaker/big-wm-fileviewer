@@ -1,0 +1,2216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual do Big WM FileViewer</title>
+<meta name="description" content="Manual e tutorial completo do Big WM FileViewer, o gerenciador de arquivos do Big WindowMaker: cada parte da janela, cada opção e cada atalho, com capturas e busca.">
+<link rel="canonical" href="https://big-windowmaker.github.io/big-wm-fileviewer/help/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Big WindowMaker">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://big-windowmaker.github.io/big-wm-fileviewer/help/">
+<meta property="og:title" content="Manual do Big WM FileViewer">
+<meta property="og:description" content="Tutorial de dez minutos, cada parte do programa explicada, todos os atalhos e uma busca que encontra tudo.">
+<meta property="og:image" content="https://big-windowmaker.github.io/big-wm-fileviewer/help/img/capa.png">
+<meta property="og:image:alt" content="O Big WM FileViewer com a prateleira, o caminho de ícones, as colunas e a pré-visualização de uma foto">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#52566f" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a2c3a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="img/big-wm-fileviewer.svg">
+<style>
+:root {
+  color-scheme: light dark;
+  --desk: #52566f;
+  --face: #aaa;
+  --face-top: #c4c4c4;
+  --face-bottom: #8e8e8e;
+  --well: #c6c6c6;
+  --light: #e8e8e8;
+  --dark: #555;
+  --rule: #8a8a8a;
+  --ink: #000;
+  --link: #1a3b5c;
+  --visited: #43285f;
+  --found: #ffe48a;
+  --logo-first: #000;
+  --tile: min(64px, 100vh / 9);
+  --bar: 3.5rem;
+  --bevel: inset 1px 1px 0 var(--light), inset -1px -1px 0 var(--dark);
+  --sunken: inset 1px 1px 0 var(--dark), inset -1px -1px 0 var(--light);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --desk: #2a2c3a;
+    --face: #3a3a3d;
+    --face-top: #56565a;
+    --face-bottom: #38383b;
+    --well: #29292b;
+    --light: #6e6e73;
+    --dark: #1a1a1c;
+    --rule: #5c5c60;
+    --ink: #e6e6e6;
+    --link: #a3c8ec;
+    --visited: #cbb5e8;
+    --found: #6b5410;
+    --logo-first: #a9a9ad;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: calc(var(--bar) + 1rem); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font: 1rem/1.5 "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+}
+a { color: var(--link); }
+a:visited { color: var(--visited); }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+img { max-width: 100%; }
+p, ul, ol { margin: 0 0 1rem; max-width: 46rem; }
+ul, ol { padding-left: 1.75rem; }
+li { margin-bottom: .35rem; }
+code, pre { font-family: "DejaVu Sans Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: .875em; }
+code { overflow-wrap: anywhere; }
+kbd {
+  display: inline-block;
+  min-width: 1.5em;
+  padding: 0 .4em;
+  border: 1px solid #000;
+  background: linear-gradient(var(--face-top), var(--face));
+  box-shadow: var(--bevel);
+  font-family: inherit;
+  font-size: .8125em;
+  font-weight: bold;
+  line-height: 1.6;
+  text-align: center;
+  white-space: nowrap;
+}
+.keys { white-space: nowrap; }
+.drawings { display: none; }
+.reader { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: -99rem; z-index: 5; padding: .5rem 1rem; background: var(--face); }
+.skip:focus { left: 0; }
+
+/* Window Maker chrome: title bar, raised frame, resize bar */
+.window {
+  width: min(1240px, 100% - 2 * (var(--tile) + 1rem));
+  margin: 1rem auto 3rem;
+  background: var(--face);
+  border: 1px solid #000;
+  box-shadow: var(--bevel), 0 6px 16px rgb(0 0 0 / .45);
+}
+.titlebar {
+  display: flex;
+  background: linear-gradient(#3a3a3a, #000 60%);
+  border-bottom: 1px solid #000;
+  color: #fff;
+  font-size: .8125rem;
+  font-weight: bold;
+  line-height: 1.375rem;
+  text-align: center;
+}
+.titlebar > * { box-shadow: inset 1px 1px 0 #777, inset -1px -1px 0 #222; }
+.titlebar > :not(.name) { display: grid; flex: 0 0 1.375rem; place-items: center; }
+.titlebar svg { width: 10px; aspect-ratio: 1; fill: #fff; shape-rendering: crispEdges; }
+.titlebar .name { flex: 1; min-width: 0; overflow: hidden; border: solid #000; border-width: 0 1px; white-space: nowrap; }
+.resizebar { display: flex; height: 9px; border-top: 1px solid #000; }
+.resizebar i { flex: 1; box-shadow: var(--bevel); }
+.resizebar i:not(:nth-child(2)) { flex: 0 0 28px; }
+
+/* Dock */
+.dock { position: fixed; top: 0; right: 0; z-index: 2; }
+.dock a, .tile {
+  background: linear-gradient(135deg, var(--face-top), var(--face-bottom));
+  border: 1px solid #000;
+  box-shadow: var(--bevel);
+}
+.dock a { display: grid; place-items: center; position: relative; width: var(--tile); height: var(--tile); }
+.dock a:hover { filter: brightness(1.12); }
+.dock a:focus-visible { outline: 3px solid #000; outline-offset: -3px; box-shadow: inset 0 0 0 5px #fff; }
+.dock a:focus-visible::after {
+  content: attr(aria-label);
+  position: absolute;
+  top: 25%;
+  right: calc(100% + 6px);
+  padding: .2rem .5rem;
+  border: 1px solid #000;
+  background: #fff;
+  color: #000;
+  font-size: .8125rem;
+  white-space: nowrap;
+}
+.dock img { width: min(48px, 78%); height: min(48px, 78%); object-fit: contain; }
+
+/* Search */
+.search { position: sticky; top: 0; z-index: 3; padding: .5rem 2rem; border-bottom: 1px solid #000; background: var(--face); box-shadow: var(--bevel); }
+.search .field { display: flex; align-items: center; gap: .6rem; }
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 2.5rem;
+  padding: 0 .75rem;
+  border: 1px solid #000;
+  border-radius: 0;
+  background: var(--well);
+  box-shadow: var(--sunken);
+  color: var(--ink);
+  font: inherit;
+}
+.search input::placeholder { color: inherit; opacity: .72; }
+.results {
+  position: absolute;
+  top: 100%;
+  left: 2rem;
+  right: 2rem;
+  max-height: min(70vh, 34rem);
+  overflow-y: auto;
+  border: 1px solid #000;
+  background: var(--face);
+  box-shadow: var(--bevel), 0 6px 16px rgb(0 0 0 / .45);
+}
+.results [role=option] { display: block; padding: .5rem .9rem; border-bottom: 1px solid var(--rule); color: var(--ink); text-decoration: none; }
+.results [role=option]:is(:hover, [aria-selected=true]) { background: var(--well); box-shadow: inset 4px 0 0 var(--ink); }
+.results b { display: block; }
+.results small { display: block; font-size: .875rem; }
+.results mark, .found { background: var(--found); color: inherit; }
+.count { margin: 0; padding: .4rem .9rem; border-bottom: 1px solid var(--rule); font-size: .875rem; }
+
+/* Layout */
+.columns { display: grid; grid-template-columns: 17rem minmax(0, 1fr); }
+.toc { border-right: 1px solid var(--rule); font-size: .9375rem; }
+.toc details { position: sticky; top: var(--bar); max-height: calc(100vh - var(--bar)); padding: 1rem 0 2rem; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--rule) transparent; }
+.toc summary { display: none; padding: .75rem 1rem; cursor: pointer; font-weight: bold; }
+.toc h2 { margin: 1rem 0 .25rem; padding: 0 1rem; font-size: .8125rem; }
+.toc h2:first-of-type { margin-top: 0; }
+.toc ul { margin: 0; padding: 0; list-style: none; }
+.toc li { margin: 0; }
+.toc a, .toc a:visited { display: flex; gap: .6rem; padding: .25rem 1rem; color: var(--ink); text-decoration: none; }
+.toc a span { flex: 0 0 1.4em; text-align: center; }
+.toc a:hover { background: var(--well); }
+.toc a[aria-current] { background: #fff; color: #000; }
+main { min-width: 0; padding: 1.5rem 2rem 1rem; }
+
+header { display: grid; grid-template-columns: 1fr minmax(0, 30rem); align-items: center; gap: 2rem; padding: 1.25rem 2rem 1.5rem; }
+header img { display: block; height: auto; }
+header picture img { width: 100%; border: 1px solid #000; box-shadow: 3px 5px 7px rgb(0 0 0 / .45); }
+h1 { display: flex; align-items: center; gap: .3em; margin: 0 0 .75rem; font-size: clamp(1.5rem, 6vw, 2.75rem); line-height: 1.1; letter-spacing: -.02em; }
+h1 img { width: 1.6em; height: 1.6em; }
+h1 span { color: #fff; text-shadow: 0 0 .05em #000, 0 .06em .08em rgb(0 0 0 / .45); }
+h1 b { color: var(--logo-first); }
+h1 small { display: block; color: var(--ink); font-size: .5em; font-weight: normal; letter-spacing: 0; text-shadow: none; }
+section { margin-bottom: 4rem; }
+section h2 { display: flex; align-items: center; gap: .9rem; margin: 0 0 1rem; padding-bottom: .75rem; border-bottom: 1px solid var(--rule); font-size: 1.7rem; line-height: 1.2; }
+.tile { display: grid; flex: 0 0 3.25rem; height: 3.25rem; place-items: center; font-size: 1.6rem; }
+h3 { margin: 2.25rem 0 .75rem; font-size: 1.1875rem; line-height: 1.25; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.25rem 0; }
+.button, .button:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 48px;
+  padding: .25rem 1.25rem;
+  border: 1px solid #000;
+  background: linear-gradient(var(--face-top), var(--face));
+  box-shadow: var(--bevel);
+  color: var(--ink);
+  font: inherit;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover { filter: brightness(1.08); }
+.button:active { box-shadow: var(--sunken); }
+.inside { display: flex; flex-wrap: wrap; gap: .4rem .5rem; max-width: none; margin-bottom: 1.5rem; padding: 0; list-style: none; font-size: .875rem; }
+.inside li { margin: 0; }
+.inside a, .inside a:visited { display: block; padding: .15rem .6rem; border: 1px solid #000; box-shadow: var(--bevel); color: var(--ink); text-decoration: none; }
+.inside a:hover { background: var(--well); }
+
+.note { display: flex; gap: .75rem; padding: .75rem 1rem; background: var(--well); box-shadow: var(--sunken); }
+.note.warning { border-left: 5px solid #b3261e; }
+.note .mark { flex: none; font-size: 1.2em; line-height: 1.3; }
+.table { overflow-x: auto; margin-bottom: 1.25rem; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .45rem 1.25rem .45rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+thead th { font-size: .875rem; }
+.block { position: relative; margin: .5rem 0 1rem; max-width: 46rem; }
+pre { margin: .5rem 0 1rem; max-width: 46rem; padding: .75rem; overflow-x: auto; background: var(--well); box-shadow: var(--sunken); }
+.block pre { margin: 0; padding-right: 6rem; }
+pre code { font-size: inherit; white-space: pre-wrap; }
+td code { overflow-wrap: break-word; }
+.copy { position: absolute; top: .35rem; right: .35rem; min-height: 0; padding: .15rem .6rem; font-size: .8125rem; }
+
+figure { width: fit-content; max-width: 100%; margin: 1rem 0 1.5rem; }
+figure a { display: block; }
+figure img, .map, dialog img { display: block; height: auto; border: 1px solid #000; box-shadow: 3px 5px 7px rgb(0 0 0 / .45); }
+figcaption { width: 0; min-width: max(100%, min(16rem, 80vw)); margin-top: .6rem; font-size: .875rem; }
+.figures { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 2rem; }
+.map { position: relative; margin: 1rem 0 1.5rem; }
+.map img { display: block; width: 100%; height: auto; }
+.map a { position: absolute; border: 2px solid transparent; }
+.map a:is(:hover, :focus-visible) { border-color: #b3261e; background: rgb(179 38 30 / .12); outline: 0; }
+.map span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.9rem;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #b3261e;
+  box-shadow: 0 1px 4px rgb(0 0 0 / .6);
+  color: #fff;
+  font-weight: bold;
+  line-height: 1.65rem;
+  text-align: center;
+  translate: -50% -50%;
+}
+
+dialog { max-width: 96vw; max-height: 96vh; margin: auto; padding: 0; border: 1px solid #000; background: var(--face); color: var(--ink); box-shadow: var(--bevel), 0 6px 24px rgb(0 0 0 / .6); }
+dialog::backdrop { background: rgb(0 0 0 / .7); }
+dialog .view { padding: .75rem; }
+dialog img { max-width: 100%; max-height: calc(96vh - 9rem); margin: auto; box-shadow: none; }
+dialog p { min-height: 1.5em; margin: .6rem auto 0; text-align: center; }
+dialog .actions { justify-content: center; margin: .6rem 0 0; }
+dialog .button { min-height: 40px; }
+footer { padding: 0 2rem 1rem; font-size: .875rem; }
+
+@media (max-width: 1000px) {
+  header { grid-template-columns: 1fr; }
+  .columns { display: block; }
+  .toc { border: 0; border-bottom: 1px solid var(--rule); }
+  .toc details { position: static; max-height: none; padding: 0; }
+  .toc details[open] { padding-bottom: 1rem; }
+  .toc summary { display: block; }
+}
+@media (max-width: 720px) {
+  :root { --tile: calc(100vw / 9); }
+  html { scroll-padding-bottom: calc(var(--tile) + 1rem); }
+  body { padding-bottom: var(--tile); }
+  .window { width: 100%; margin: 0; border-width: 0 0 1px; }
+  header, main { padding: 1rem; }
+  .search { padding-inline: 1rem; }
+  .results { left: 0; right: 0; }
+  footer { padding-inline: 1rem; }
+  .dock { top: auto; bottom: 0; left: 0; display: flex; }
+  .dock a:focus-visible::after { top: auto; right: auto; bottom: calc(100% + 6px); left: 0; }
+  .dock a:nth-child(n+5):focus-visible::after { right: 0; left: auto; }
+  section h2 { font-size: 1.4rem; }
+  .tile { flex-basis: 2.75rem; height: 2.75rem; }
+  .map span { width: 1.3rem; border-width: 1px; font-size: .75rem; line-height: 1.15rem; }
+  th, td { padding-right: .75rem; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media print {
+  .dock, .search, .toc, .actions, .inside, .copy, .skip, .titlebar, .resizebar { display: none; }
+  .window { width: 100%; margin: 0; border: 0; box-shadow: none; }
+  body, .window { background: #fff; color: #000; }
+  .columns { display: block; }
+  section h2, h3 { break-after: avoid; }
+  figure, tr, pre, .note { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<svg class="drawings" aria-hidden="true">
+  <symbol id="icon-miniaturize" viewBox="0 0 10 10"><path d="M0 0h10v10H0zM1 3v6h8V3z" fill-rule="evenodd"/></symbol>
+  <symbol id="icon-close" viewBox="0 0 10 10"><path d="M0 0h2v1h-2zM8 0h2v1h-2zM0 1h3v1h-3zM7 1h3v1h-3zM1 2h3v1h-3zM6 2h3v1h-3zM2 3h6v1h-6zM3 4h4v1h-4zM3 5h4v1h-4zM2 6h6v1h-6zM1 7h3v1h-3zM6 7h3v1h-3zM0 8h3v1h-3zM7 8h3v1h-3zM0 9h2v1h-2zM8 9h2v1h-2z"/></symbol>
+</svg>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<nav class="dock" aria-label="Dock">
+  <a href="https://big-windowmaker.github.io/" title="Big WindowMaker" aria-label="Página do Big WindowMaker"><img src="https://raw.githubusercontent.com/big-windowmaker/big-wm/main/themes/logo/big-wm.svg" alt=""></a>
+  <a href="#inicio" title="Início do manual" aria-label="Início do manual"><img src="img/big-wm-fileviewer.svg" alt=""></a>
+  <a href="#tutorial" title="Tutorial" aria-label="Tutorial"><img src="https://big-windowmaker.github.io/icons/windowmaker/expert.png" alt=""></a>
+  <a href="#instalar" title="Instalar" aria-label="Instalar"><img src="https://big-windowmaker.github.io/icons/gnustep-icons/FileIcon_CD.png" alt=""></a>
+  <a href="#preferencias" title="Preferências" aria-label="Preferências"><img src="https://big-windowmaker.github.io/icons/windowmaker/appearance.png" alt=""></a>
+  <a href="#atalhos" title="Atalhos do teclado" aria-label="Atalhos do teclado"><img src="https://big-windowmaker.github.io/icons/windowmaker/keyboard.png" alt=""></a>
+  <a href="#problemas" title="Perguntas e problemas" aria-label="Perguntas e problemas"><img src="https://big-windowmaker.github.io/icons/gnustep-icons/ProjectCenter_Debug.png" alt=""></a>
+  <a href="https://forum.biglinux.com.br/t/big-windowmaker" title="Comunidade e fórum" aria-label="Comunidade e fórum"><img src="https://big-windowmaker.github.io/icons/gnustep-icons/MailIcon_addresses.png" alt=""></a>
+</nav>
+
+<div class="window" id="inicio">
+<div class="titlebar" aria-hidden="true"><span><svg><use href="#icon-miniaturize"/></svg></span><span class="name">Big WM FileViewer: Manual</span><span><svg><use href="#icon-close"/></svg></span></div>
+
+<header>
+  <div>
+  <h1><img src="img/big-wm-fileviewer.svg" width="70" height="70" alt=""><span><b>Big WM</b> FileViewer<small>Manual e tutorial</small></span></h1>
+  <p>O gerenciador de arquivos do <a href="https://big-windowmaker.github.io/">Big WindowMaker</a>, com a prateleira, o caminho e as colunas do NeXTSTEP. Aqui está cada parte dele: um tutorial de dez minutos, os menus, as opções, os atalhos e as respostas para o que costuma dar errado.</p>
+  <div class="actions">
+    <a class="button" href="#tutorial"><span aria-hidden="true">🎓</span> Começar o tutorial</a>
+    <a class="button" href="#atalhos"><span aria-hidden="true">⌨️</span> Ver os atalhos</a>
+    <a class="button" href="#problemas"><span aria-hidden="true">🆘</span> Resolver um problema</a>
+  </div>
+  <p>Este manual descreve a <b>versão 0.3.0</b>. A pré-visualização e a última coluna larga não existem nas anteriores; <code>big-wm-fileviewer --version</code> mostra a sua.</p>
+  </div>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="img/janela.webp">
+    <img src="../capturas/navegacao.gif" width="902" height="575" alt="O programa em uso: das pastas Projetos e Imagens até uma foto, com o caminho e as colunas acompanhando">
+  </picture>
+</header>
+
+<div class="search" role="search">
+  <div class="field">
+    <label for="busca"><span aria-hidden="true">🔎</span><span class="reader">Buscar no manual</span></label>
+    <input id="busca" type="search" placeholder="Buscar: renomear, pendrive, Ctrl+T…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="lista-de-resultados" aria-autocomplete="list">
+    <kbd title="Aperte / para buscar" aria-hidden="true">/</kbd>
+  </div>
+  <div class="results" hidden>
+    <p class="count" role="status"></p>
+    <div id="lista-de-resultados" role="listbox" aria-label="Resultados"></div>
+  </div>
+</div>
+
+<div class="columns">
+<nav class="toc" aria-label="Capítulos">
+  <details open>
+    <summary>Capítulos</summary>
+    <h2>Começar</h2>
+    <ul>
+      <li><a href="#conhecer"><span aria-hidden="true">🪟</span>Conheça a janela</a></li>
+      <li><a href="#tutorial"><span aria-hidden="true">🎓</span>Tutorial: os primeiros dez minutos</a></li>
+      <li><a href="#instalar"><span aria-hidden="true">📥</span>Instalar, atualizar e remover</a></li>
+    </ul>
+    <h2>Navegar</h2>
+    <ul>
+      <li><a href="#prateleira"><span aria-hidden="true">🗄️</span>Prateleira</a></li>
+      <li><a href="#caminho"><span aria-hidden="true">🧭</span>Caminho e localização</a></li>
+      <li><a href="#colunas"><span aria-hidden="true">🏛️</span>Colunas</a></li>
+      <li><a href="#previa"><span aria-hidden="true">👁️</span>Pré-visualização</a></li>
+      <li><a href="#visoes"><span aria-hidden="true">🖼️</span>Outras visões</a></li>
+    </ul>
+    <h2>Trabalhar com arquivos</h2>
+    <ul>
+      <li><a href="#abrir"><span aria-hidden="true">📂</span>Abrir arquivos</a></li>
+      <li><a href="#selecionar"><span aria-hidden="true">✅</span>Selecionar</a></li>
+      <li><a href="#organizar"><span aria-hidden="true">📋</span>Criar, copiar, mover e renomear</a></li>
+      <li><a href="#renomear-varios"><span aria-hidden="true">✏️</span>Renomear vários arquivos</a></li>
+      <li><a href="#lixeira"><span aria-hidden="true">🗑️</span>Lixeira</a></li>
+      <li><a href="#pesquisar"><span aria-hidden="true">🔍</span>Pesquisar arquivos</a></li>
+      <li><a href="#abas-e-paineis"><span aria-hidden="true">🗂️</span>Abas e painel dividido</a></li>
+      <li><a href="#propriedades"><span aria-hidden="true">🏷️</span>Propriedades e inspetor</a></li>
+      <li><a href="#dispositivos"><span aria-hidden="true">💽</span>Pendrives, celulares e discos</a></li>
+      <li><a href="#rede"><span aria-hidden="true">🌐</span>Pastas de rede</a></li>
+      <li><a href="#compactados"><span aria-hidden="true">📦</span>Compactar e enviar</a></li>
+      <li><a href="#painel-lateral"><span aria-hidden="true">📌</span>Painel lateral e favoritos</a></li>
+      <li><a href="#terminal"><span aria-hidden="true">💻</span>Terminal embutido</a></li>
+    </ul>
+    <h2>Ajustar</h2>
+    <ul>
+      <li><a href="#preferencias"><span aria-hidden="true">⚙️</span>Preferências</a></li>
+      <li><a href="#barra-de-ferramentas"><span aria-hidden="true">🧰</span>Barra de ferramentas e menus</a></li>
+      <li><a href="#acoes-personalizadas"><span aria-hidden="true">⚡</span>Ações personalizadas</a></li>
+    </ul>
+    <h2>Consultar</h2>
+    <ul>
+      <li><a href="#atalhos"><span aria-hidden="true">⌨️</span>Todos os atalhos</a></li>
+      <li><a href="#menus"><span aria-hidden="true">📜</span>Os menus, um a um</a></li>
+      <li><a href="#avancado"><span aria-hidden="true">🔧</span>Opções avançadas</a></li>
+      <li><a href="#sessoes"><span aria-hidden="true">🖥️</span>X11, Wayland e o Thunar</a></li>
+      <li><a href="#problemas"><span aria-hidden="true">🆘</span>Perguntas e problemas</a></li>
+      <li><a href="#glossario"><span aria-hidden="true">📖</span>Glossário</a></li>
+      <li><a href="#creditos"><span aria-hidden="true">🙏</span>Créditos e licença</a></li>
+    </ul>
+  </details>
+</nav>
+
+<main id="conteudo">
+
+<section aria-labelledby="conhecer">
+<h2 id="conhecer"><span class="tile" aria-hidden="true">🪟</span>Conheça a janela</h2>
+<p>O Big WM FileViewer mostra as suas pastas como o File Viewer do NeXTSTEP: favoritos em cima, o caminho no meio e uma coluna por pasta embaixo. O arquivo escolhido aparece à direita, com as propriedades. Clique em um número da imagem para ir ao capítulo daquela parte.</p>
+<div class="map">
+  <img src="img/janela.webp" width="1202" height="725" alt="A janela do programa com as seis partes numeradas">
+  <a href="#menus" title="Barra de menu" aria-label="1. Barra de menu" style="left:0.08%;top:3.59%;width:99.83%;height:3.86%"><span style="left:40%">1</span></a>
+  <a href="#prateleira" title="Prateleira" aria-label="2. Prateleira" style="left:0.75%;top:7.45%;width:98.5%;height:11.03%"><span style="left:80%">2</span></a>
+  <a href="#caminho" title="Caminho de ícones" aria-label="3. Caminho de ícones" style="left:0.83%;top:20.83%;width:75.46%;height:13.79%"><span style="left:88%">3</span></a>
+  <a href="#colunas" title="Colunas" aria-label="4. Colunas" style="left:0.83%;top:35.72%;width:30.3%;height:61.79%"><span style="left:30%;top:85%">4</span></a>
+  <a href="#ultima-coluna" title="Última coluna" aria-label="5. Última coluna" style="left:31.28%;top:35.72%;width:44.99%;height:61.79%"><span style="left:80%">5</span></a>
+  <a href="#previa" title="Pré-visualização" aria-label="6. Pré-visualização" style="left:77.45%;top:20.69%;width:22.46%;height:78.07%"><span>6</span></a>
+</div>
+<ol>
+  <li><b>Barra de menu</b>: todos os comandos do programa. Se ela sumir, <span class="keys"><kbd>Ctrl</kbd>+<kbd>M</kbd></span> a traz de volta. <a href="#menus">Os menus, um a um</a>.</li>
+  <li><b>Prateleira</b>: os seus favoritos, pastas ou arquivos, sempre à mão. <a href="#prateleira">Prateleira</a>.</li>
+  <li><b>Caminho de ícones</b>: da raiz do disco até o item escolhido. Um clique volta a qualquer pasta acima. <a href="#caminho">Caminho</a>.</li>
+  <li><b>Colunas</b>: uma por pasta. Escolher uma pasta mostra o conteúdo dela na coluna ao lado. <a href="#colunas">Colunas</a>.</li>
+  <li><b>Última coluna</b>: os arquivos ficam lado a lado e a lista segue para a direita. <a href="#ultima-coluna">Última coluna</a>.</li>
+  <li><b>Pré-visualização</b>: a imagem ou o começo do arquivo, com as propriedades e as permissões. <a href="#previa">Pré-visualização</a>.</li>
+</ol>
+<p>Entre a prateleira e o caminho há uma <b>divisória</b> com a contagem de itens, o tamanho da seleção e o espaço livre no disco. Arraste-a para dar mais ou menos linhas à prateleira.</p>
+
+<h3 id="claro-e-escuro">Claro ou escuro</h3>
+<p>A janela segue o tema do sistema. No Big WindowMaker, troque em <b class="menu">Aparência</b>, no menu da área de trabalho. A mudança vale para as janelas abertas depois dela.</p>
+<figure>
+  <a href="img/janela-escura.webp"><img src="img/janela-escura.webp" width="1202" height="725" loading="lazy" alt="A janela no tema escuro, com a foto serra 3.jpg selecionada"></a>
+  <figcaption>🌙 A mesma janela no tema escuro.</figcaption>
+</figure>
+
+<h3 id="convencoes">Como ler este manual</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Neste manual</th><th scope="col">Quer dizer</th></tr></thead>
+<tbody>
+<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>T</kbd></span></td><td>segure a primeira tecla e aperte a segunda</td></tr>
+<tr><td><b class="menu">Ver › Terminal</b></td><td>abra o menu <b>Ver</b> e escolha <b>Terminal</b></td></tr>
+<tr><td>clique, clique do meio, clique direito</td><td>botões esquerdo, do meio (a roda) e direito do mouse</td></tr>
+<tr><td>💡</td><td>uma dica que poupa tempo</td></tr>
+<tr><td>⚠️</td><td>leia antes de fazer</td></tr>
+</tbody>
+</table></div>
+<p>Procurando algo? Aperte <kbd>/</kbd> nesta página e digite. A busca encontra títulos, textos, opções e atalhos.</p>
+</section>
+
+<section aria-labelledby="tutorial">
+<h2 id="tutorial"><span class="tile" aria-hidden="true">🎓</span>Tutorial: os primeiros dez minutos</h2>
+<ul class="inside" aria-label="Neste capítulo">
+  <li><a href="#licao-1">1. Abra o programa</a></li>
+  <li><a href="#licao-2">2. Ande pelas pastas</a></li>
+  <li><a href="#licao-3">3. Volte com um clique</a></li>
+  <li><a href="#licao-4">4. Veja um arquivo sem abri-lo</a></li>
+  <li><a href="#licao-5">5. Guarde uma pasta na prateleira</a></li>
+  <li><a href="#licao-6">6. Crie uma pasta e renomeie</a></li>
+  <li><a href="#licao-7">7. Copie e mova</a></li>
+  <li><a href="#licao-8">8. Desfaça</a></li>
+  <li><a href="#licao-9">9. Trabalhe com duas pastas</a></li>
+  <li><a href="#licao-10">10. Encontre qualquer coisa</a></li>
+</ul>
+<p>Dez lições curtas, na ordem. Ao final você terá usado tudo o que faz falta no dia a dia. Nenhuma delas apaga os seus arquivos.</p>
+
+<h3 id="licao-1">1. Abra o programa</h3>
+<ol>
+  <li>No menu <b>Aplicativos</b>, escolha <b>Big WM FileViewer</b>. Pelo terminal, digite <code>big-wm-fileviewer</code>.</li>
+  <li>A janela abre na sua pasta pessoal.</li>
+</ol>
+
+<h3 id="licao-2">2. Ande pelas pastas</h3>
+<ol>
+  <li>Clique em <b>Documentos</b>. O conteúdo aparece na coluna da direita.</li>
+  <li>Clique em outra pasta dessa coluna. O caminho, em cima, cresce junto.</li>
+  <li>Use as setas: <kbd>→</kbd> entra na pasta, <kbd>←</kbd> volta para a de cima, <kbd>↑</kbd> e <kbd>↓</kbd> trocam de item.</li>
+  <li>Digite as primeiras letras de um nome: a seleção pula para ele.</li>
+</ol>
+<figure>
+  <a href="img/colunas.webp"><img src="img/colunas.webp" width="1202" height="725" loading="lazy" alt="As colunas BigWM e Fontes, com a pasta Fontes selecionada"></a>
+  <figcaption>🏛️ Cada pasta escolhida abre a coluna seguinte.</figcaption>
+</figure>
+
+<h3 id="licao-3">3. Volte com um clique</h3>
+<ol>
+  <li>No caminho de ícones, clique em qualquer pasta acima.</li>
+  <li><span class="keys"><kbd>Alt</kbd>+<kbd>←</kbd></span> volta para onde você estava antes, e <span class="keys"><kbd>Alt</kbd>+<kbd>→</kbd></span> avança, como no navegador.</li>
+  <li><span class="keys"><kbd>Alt</kbd>+<kbd>Home</kbd></span> leva à pasta pessoal.</li>
+</ol>
+
+<h3 id="licao-4">4. Veja um arquivo sem abri-lo</h3>
+<ol>
+  <li>Clique uma vez em uma foto, um PDF ou um texto.</li>
+  <li>A prévia aparece à direita, com tamanho, tipo, datas e permissões.</li>
+  <li><kbd>F7</kbd> esconde e mostra essa área.</li>
+</ol>
+<figure>
+  <a href="img/previa-texto.webp"><img src="img/previa-texto.webp" width="1202" height="725" loading="lazy" alt="O arquivo ideias.txt selecionado nas colunas, com o começo do texto na pré-visualização"></a>
+  <figcaption>📝 O começo de um texto, sem abrir o editor.</figcaption>
+</figure>
+
+<h3 id="licao-5">5. Guarde uma pasta na prateleira</h3>
+<ol>
+  <li>Arraste uma pasta para a prateleira e solte no espaço livre.</li>
+  <li>Clique nela a qualquer momento: a janela vai para lá.</li>
+  <li>Para tirar, arraste para fora da janela, ou use o clique direito e <b class="menu">Remover da prateleira</b>. A pasta em si não é apagada.</li>
+</ol>
+<figure>
+  <a href="img/arrastar-prateleira.webp"><img src="img/arrastar-prateleira.webp" width="1002" height="595" loading="lazy" alt="Uma pasta sendo arrastada, com o lugar vazio marcado na prateleira"></a>
+  <figcaption>🗄️ O espaço marcado mostra onde o favorito vai ficar.</figcaption>
+</figure>
+
+<h3 id="licao-6">6. Crie uma pasta e renomeie</h3>
+<ol>
+  <li>Vá até onde a pasta deve ficar e aperte <span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></span>.</li>
+  <li>Digite o nome e aperte <kbd>Enter</kbd>.</li>
+  <li>Com ela selecionada, <kbd>F2</kbd> muda o nome.</li>
+</ol>
+
+<h3 id="licao-7">7. Copie e mova</h3>
+<ol>
+  <li>Selecione um arquivo e aperte <span class="keys"><kbd>Ctrl</kbd>+<kbd>C</kbd></span>. Vá a outra pasta e aperte <span class="keys"><kbd>Ctrl</kbd>+<kbd>V</kbd></span>: ele foi copiado.</li>
+  <li>Com <span class="keys"><kbd>Ctrl</kbd>+<kbd>X</kbd></span> no lugar de <span class="keys"><kbd>Ctrl</kbd>+<kbd>C</kbd></span>, ele é movido.</li>
+  <li>Ou arraste com o <b>botão direito</b> do mouse e escolha <b class="menu">Copiar aqui</b> ou <b class="menu">Mover aqui</b>.</li>
+</ol>
+
+<h3 id="licao-8">8. Desfaça</h3>
+<ol>
+  <li>Aperte <span class="keys"><kbd>Ctrl</kbd>+<kbd>Z</kbd></span>. A última cópia, mudança de lugar ou de nome é desfeita.</li>
+  <li><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></span> refaz.</li>
+</ol>
+
+<h3 id="licao-9">9. Trabalhe com duas pastas</h3>
+<ol>
+  <li><kbd>F3</kbd> divide a janela em dois painéis. Arraste de um para o outro.</li>
+  <li><span class="keys"><kbd>Ctrl</kbd>+<kbd>T</kbd></span> abre uma aba. <span class="keys"><kbd>Ctrl</kbd>+<kbd>W</kbd></span> fecha.</li>
+</ol>
+<figure>
+  <a href="img/dividida.webp"><img src="img/dividida.webp" width="1122" height="694" loading="lazy" alt="Janela dividida em dois painéis, o da esquerda com duas abas"></a>
+  <figcaption>🗂️ Dois painéis, cada um com o próprio caminho.</figcaption>
+</figure>
+
+<h3 id="licao-10">10. Encontre qualquer coisa</h3>
+<ol>
+  <li><span class="keys"><kbd>Ctrl</kbd>+<kbd>F</kbd></span> e parte do nome: a busca olha também as pastas de dentro.</li>
+  <li><kbd>Esc</kbd> volta para a pasta.</li>
+  <li><kbd>F1</kbd> abre este manual.</li>
+</ol>
+<p class="note tip"><span class="mark" aria-hidden="true">🎉</span><span>Pronto. Os capítulos seguintes explicam cada parte a fundo; os atalhos estão todos em <a href="#atalhos">uma lista</a>.</span></p>
+</section>
+
+<section aria-labelledby="instalar">
+<h2 id="instalar"><span class="tile" aria-hidden="true">📥</span>Instalar, atualizar e remover</h2>
+<ul class="inside" aria-label="Neste capítulo">
+  <li><a href="#requisitos">O que é preciso</a></li>
+  <li><a href="#instalar-pacote">Instalar o pacote</a></li>
+  <li><a href="#opcionais">Pacotes que acrescentam recursos</a></li>
+  <li><a href="#atualizar">Atualizar</a></li>
+  <li><a href="#remover">Remover</a></li>
+</ul>
+
+<h3 id="requisitos">O que é preciso</h3>
+<ul>
+  <li>Big WindowMaker, BigLinux ou Manjaro, em computador de 64 bits (<code>x86_64</code>).</li>
+  <li>O repositório <code>[big-wm]</code>, de onde vêm o <code>thunar</code> e a <code>libxfce4ui</code> 4.21.8 ou mais novos.</li>
+</ul>
+<p>No <b>Big WindowMaker</b> o repositório já vem ativado. Nos outros sistemas, siga o <a href="https://github.com/big-windowmaker/repo#ativar">passo a passo do repositório</a>.</p>
+
+<h3 id="instalar-pacote">Instalar o pacote</h3>
+<ol>
+  <li>Abra a página de <a href="https://github.com/big-windowmaker/big-wm-fileviewer/releases/latest">Releases</a> e baixe o arquivo que termina em <code>.pkg.tar.zst</code> e o <code>SHA256SUMS</code>, na mesma pasta.</li>
+  <li>Abra um terminal nessa pasta e confira o arquivo baixado. A resposta deve terminar em <code>SUCESSO</code> ou <code>OK</code>:</li>
+</ol>
+<pre><code>sha256sum --ignore-missing -c SHA256SUMS</code></pre>
+<ol start="3">
+  <li>Atualize o sistema e instale:</li>
+</ol>
+<pre><code>sudo pacman -Syu
+sudo pacman -U big-wm-fileviewer-*-x86_64.pkg.tar.zst</code></pre>
+<p>Instalar <b>não muda</b> o gerenciador de arquivos padrão. Para que as pastas abram com ele, veja <a href="#pastas-do-ambiente">Abrir as pastas com ele</a>.</p>
+
+<h3 id="opcionais">Pacotes que acrescentam recursos</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Pacote</th><th scope="col">O que acrescenta</th></tr></thead>
+<tbody>
+<tr><td><code>gvfs</code></td><td>lixeira, pendrives e pastas de rede</td></tr>
+<tr><td><code>gvfs-smb</code>, <code>gvfs-nfs</code>, <code>gvfs-mtp</code></td><td>pastas do Windows e do Samba, NFS, e o celular pelo cabo</td></tr>
+<tr><td><code>openssh</code></td><td>pastas por SFTP e o terminal nelas</td></tr>
+<tr><td><code>tumbler</code>, <code>poppler-glib</code>, <code>ffmpegthumbnailer</code></td><td>miniaturas e prévias de imagens, de PDF e de vídeos</td></tr>
+<tr><td><code>thunar-archive-plugin</code>, <code>file-roller</code></td><td>criar e extrair arquivos compactados</td></tr>
+<tr><td><code>catfish</code></td><td>procurar dentro dos arquivos</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="atualizar">Atualizar</h3>
+<p>Repita a instalação com o pacote novo. As preferências, a prateleira e as ações personalizadas ficam como estão.</p>
+
+<h3 id="remover">Remover</h3>
+<pre><code>sudo pacman -Rn big-wm-fileviewer</code></pre>
+<p>Os seus arquivos, a lixeira e o Thunar não são tocados. Para apagar também as preferências e a prateleira:</p>
+<pre><code>rm -r ~/.config/big-wm-fileviewer
+xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
+</section>
+
+<section aria-labelledby="prateleira">
+<h2 id="prateleira"><span class="tile" aria-hidden="true">🗄️</span>Prateleira</h2>
+<ul class="inside" aria-label="Neste capítulo">
+  <li><a href="#prateleira-usar">Usar</a></li>
+  <li><a href="#prateleira-guardar">Pôr, mudar de lugar e tirar</a></li>
+  <li><a href="#prateleira-tamanho">Tamanho e visibilidade</a></li>
+  <li><a href="#prateleira-ausente">Favorito apagado</a></li>
+</ul>
+<p>A prateleira guarda o que você usa sempre: pastas, arquivos e programas. Ela é a mesma em todas as janelas e continua lá na próxima vez.</p>
+<figure>
+  <a href="img/prateleira.webp"><img src="img/prateleira.webp" width="1184" height="102" loading="lazy" alt="A prateleira com seis pastas e um arquivo de texto"></a>
+  <figcaption>A prateleira. Embaixo, a contagem e o espaço livre.</figcaption>
+</figure>
+
+<h3 id="prateleira-usar">Usar</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Gesto</th><th scope="col">O que acontece</th></tr></thead>
+<tbody>
+<tr><td>Clique em uma pasta</td><td>a janela vai para ela</td></tr>
+<tr><td>Clique em um arquivo</td><td>a janela vai para a pasta dele, com o arquivo selecionado</td></tr>
+<tr><td>Clique duplo em um arquivo</td><td>abre o arquivo</td></tr>
+<tr><td>Clique do meio em uma pasta</td><td>abre em outra janela, ou em aba, conforme a <a href="#pref-comportamento">preferência</a></td></tr>
+<tr><td>Clique direito</td><td>menu com abrir, abrir com, propriedades e <b class="menu">Remover da prateleira</b></td></tr>
+<tr><td>Soltar arquivos sobre uma pasta</td><td>move os arquivos para ela</td></tr>
+</tbody>
+</table></div>
+<figure>
+  <a href="img/contexto-prateleira.webp"><img src="img/contexto-prateleira.webp" width="1104" height="355" loading="lazy" alt="O menu do botão direito em um favorito, com Remover da prateleira no fim"></a>
+  <figcaption>O menu de um favorito.</figcaption>
+</figure>
+
+<h3 id="prateleira-guardar">Pôr, mudar de lugar e tirar</h3>
+<ul>
+  <li><b>Pôr</b>: arraste da coluna ou do caminho para um espaço livre, ou selecione e aperte <span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></span>. Sem nada selecionado, vai a pasta atual.</li>
+  <li><b>Mudar de lugar</b>: arraste dentro da prateleira, ou use <span class="keys"><kbd>Ctrl</kbd>+<kbd>←</kbd></span> e <span class="keys"><kbd>Ctrl</kbd>+<kbd>→</kbd></span> no favorito.</li>
+  <li><b>Tirar</b>: arraste para fora, aperte <kbd>Delete</kbd> no favorito ou use <b class="menu">Remover da prateleira</b>.</li>
+</ul>
+<p class="note warning"><span class="mark" aria-hidden="true">⚠️</span><span><span class="reader">Atenção: </span>No Wayland, arrastar para fora da janela não tira o favorito, porque o sistema não informa onde ele foi solto. Use <kbd>Delete</kbd> ou o menu.</span></p>
+<p class="note tip"><span class="mark" aria-hidden="true">💡</span><span><span class="reader">Dica: </span>Tirar da prateleira nunca apaga o arquivo. <kbd>Delete</kbd> só manda para a lixeira quando o foco está na lista de arquivos.</span></p>
+
+<h3 id="prateleira-tamanho">Tamanho e visibilidade</h3>
+<p>Arraste a divisória, abaixo da prateleira, para ter de uma a quatro linhas. Arrastada até em cima, ela esconde a prateleira. <b class="menu">Ver › Prateleira</b> mostra e esconde a desta janela.</p>
+
+<h3 id="prateleira-ausente">Favorito apagado</h3>
+<p>Um favorito de um pendrive ou de uma pasta de rede fica apagado enquanto o volume está desmontado, e volta quando ele volta. O clique pergunta se ele fica ou sai:</p>
+<figure>
+  <a href="img/prateleira-ausente.webp"><img src="img/prateleira-ausente.webp" width="532" height="167" loading="lazy" alt="Pergunta: Fora não está disponível, com os botões Remover da prateleira e Manter"></a>
+  <figcaption>Nada é removido sem você escolher.</figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="caminho">
+<h2 id="caminho"><span class="tile" aria-hidden="true">🧭</span>Caminho e localização</h2>
+<ul class="inside" aria-label="Neste capítulo">
+  <li><a href="#digitar-caminho">Digitar o caminho</a></li>
+  <li><a href="#barra-de-localizacao">Barra de localização</a></li>
+  <li><a href="#historico">Voltar e avançar</a></li>
+  <li><a href="#menu-ir-atalho">Lugares prontos</a></li>
+</ul>
+<p>O caminho mostra um ícone para cada pasta, da raiz até o item escolhido. Cada ícone fica acima da coluna correspondente, e a barra embaixo rola os dois juntos.</p>
+<figure>
+  <a href="img/caminho.webp"><img src="img/caminho.webp" width="907" height="100" loading="lazy" alt="O caminho usuario, Imagens, Viagem e a foto praia 2.jpg"></a>
+  <figcaption>Da pasta pessoal até a foto. O último ícone é o item escolhido.</figcaption>
+</figure>
+<ul>
+  <li><b>Voltar a uma pasta</b>: clique nela.</li>
+  <li><b>Abrir o arquivo</b>: clique duplo no último ícone.</li>
+  <li><b>Vários selecionados</b>: o último ícone vira uma pilha, com a contagem.</li>
+  <li><b>Mover para uma pasta acima</b>: solte os arquivos sobre o ícone dela.</li>
+  <li><b>Levar para outro lugar</b>: arraste um ícone do caminho para a prateleira ou para outro programa.</li>
+</ul>
+
+<h3 id="digitar-caminho">Digitar o caminho</h3>
+<p>Aperte <span class="keys"><kbd>Ctrl</kbd>+<kbd>L</kbd></span> ou comece a digitar com <code>/</code> ou <code>~</code>. As sugestões aparecem enquanto você escreve. <kbd>Enter</kbd> vai; <kbd>Esc</kbd> fecha.</p>
+<figure>
+  <a href="img/digitar-caminho.webp"><img src="img/digitar-caminho.webp" width="1122" height="688" loading="lazy" alt="O campo de localização com /home/usuario/Do e as sugestões Documentos e Downloads"></a>
+  <figcaption>As sugestões completam os nomes das pastas.</figcaption>
+</figure>
+<p>Servem também endereços especiais:</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Endereço</th><th scope="col">Abre</th></tr></thead>
+<tbody>
+<tr><td><code>~/Imagens</code></td><td>uma pasta da sua pasta pessoal</td></tr>
+<tr><td><code>trash:///</code></td><td>a lixeira</td></tr>
+<tr><td><code>recent:///</code></td><td>os arquivos usados há pouco</td></tr>
+<tr><td><code>computer:///</code></td><td>os discos do computador</td></tr>
+<tr><td><code>network:///</code></td><td>os computadores da rede</td></tr>
+<tr><td><code>sftp://usuario@servidor/pasta</code></td><td>uma <a href="#rede">pasta de rede</a></td></tr>
+</tbody>
+</table></div>
+
+<h3 id="barra-de-localizacao">Barra de localização</h3>
+<p>Quem prefere a barra do Thunar pode deixá-la à vista. Em <b class="menu">Ver › Seletor de localização</b> há dois estilos: <b class="menu">Estilo dos botões</b>, com um botão por pasta, e <b class="menu">Estilo de texto</b>, com o caminho para editar. Escolher de novo o mesmo estilo esconde a barra.</p>
+<div class="figures">
+<figure>
+  <a href="img/localizacao-botoes.webp"><img src="img/localizacao-botoes.webp" width="1122" height="675" loading="lazy" alt="A barra com botões usuario, Projetos, BigWM e Fontes"></a>
+  <figcaption>Estilo dos botões.</figcaption>
+</figure>
+<figure>
+  <a href="img/localizacao-texto.webp"><img src="img/localizacao-texto.webp" width="1122" height="675" loading="lazy" alt="A barra com o caminho /home/usuario/Projetos/BigWM/Fontes em texto"></a>
+  <figcaption>Estilo de texto.</figcaption>
+</figure>
+</div>
+
+<h3 id="historico">Voltar e avançar</h3>
+<p><span class="keys"><kbd>Alt</kbd>+<kbd>←</kbd></span> ou <kbd>Backspace</kbd> volta, <span class="keys"><kbd>Alt</kbd>+<kbd>→</kbd></span> avança. Cada aba e cada painel tem o próprio histórico. O mouse com botões laterais também funciona.</p>
+
+<h3 id="menu-ir-atalho">Lugares prontos</h3>
+<p>O menu <b class="menu">Ir</b> leva a Computador, Pasta pessoal, Área de trabalho, Recentes, Lixeira, Modelos, Sistema de arquivos e à rede.</p>
+<figure>
+  <a href="img/computador.webp"><img src="img/computador.webp" width="1122" height="713" loading="lazy" alt="O lugar Computador, com o sistema de arquivos e os discos"></a>
+  <figcaption><b class="menu">Ir › Computador</b> mostra os discos e volumes.</figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="colunas">
+<h2 id="colunas"><span class="tile" aria-hidden="true">🏛️</span>Colunas</h2>
+<p>Cada coluna é uma pasta. A pasta escolhida fica marcada, com o conteúdo na coluna à direita, então você sempre vê por onde passou. É a visão padrão; <span class="keys"><kbd>Ctrl</kbd>+<kbd>4</kbd></span> volta a ela.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Tecla ou gesto</th><th scope="col">O que faz</th></tr></thead>
+<tbody>
+<tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>troca de item na coluna</td></tr>
+<tr><td><kbd>→</kbd></td><td>entra na pasta</td></tr>
+<tr><td><kbd>←</kbd></td><td>volta para a pasta de cima</td></tr>
+<tr><td>letras</td><td>selecionam o nome que começa com elas</td></tr>
+<tr><td><kbd>Enter</kbd> ou clique duplo</td><td>abre o item</td></tr>
+<tr><td><kbd>Tab</kbd></td><td>passa para a próxima área: prateleira, caminho, colunas</td></tr>
+<tr><td>arrastar a borda de uma coluna</td><td>muda a largura das colunas</td></tr>
+<tr><td>parar 1 segundo sobre uma pasta durante um arrasto</td><td>entra na pasta, sem soltar o arquivo</td></tr>
+</tbody>
+</table></div>
+<p class="note tip"><span class="mark" aria-hidden="true">💡</span><span><span class="reader">Dica: </span>O triângulo ao lado do nome indica uma pasta. Um item sem triângulo é um arquivo.</span></p>
+
+<h3 id="ultima-coluna">A última coluna</h3>
+<p>A última coluna ocupa todo o espaço que sobra. Os arquivos descem e continuam na coluna ao lado, como na visão compacta, e a rolagem é para a direita. Cabem muito mais nomes na tela do que em uma lista de um por linha.</p>
+<figure>
+  <a href="img/ultima-coluna.webp"><img src="img/ultima-coluna.webp" width="536" height="425" loading="lazy" alt="Três fileiras de fotos lado a lado, com praia 2.jpg selecionada"></a>
+  <figcaption>As setas andam por todas as fileiras. A roda do mouse rola para o lado.</figcaption>
+</figure>
+<p><kbd>←</kbd> na primeira fileira volta para a pasta de cima; nas outras, vai para a fileira anterior.</p>
+
+<h3 id="abrir-como-raiz">Uma pasta como começo da janela</h3>
+<p>Selecione uma pasta e aperte <span class="keys"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>O</kbd></span>. Abre uma janela em que o caminho começa nela, sem as pastas de cima. É útil para trabalhar em um projeto fundo na árvore.</p>
+</section>
+
+<section aria-labelledby="previa">
+<h2 id="previa"><span class="tile" aria-hidden="true">👁️</span>Pré-visualização</h2>
+<p>O item escolhido aparece à direita. Imagens, a primeira página de PDF, vídeos e o começo de textos e scripts mostram o conteúdo; os outros, o ícone do tipo. Nada é aberto nem executado.</p>
+<figure>
+  <a href="img/previa-imagem.webp"><img src="img/previa-imagem.webp" width="270" height="566" loading="lazy" alt="A foto praia 2.jpg com caminho, tamanho, tipo, dimensões e datas"></a>
+  <figcaption>🖼️ Uma foto e as suas propriedades.</figcaption>
+</figure>
+<div class="table"><table>
+<thead><tr><th scope="col">Campo</th><th scope="col">O que mostra</th></tr></thead>
+<tbody>
+<tr><td>Caminho</td><td>a pasta e o nome completos; dá para selecionar e copiar</td></tr>
+<tr><td>Tamanho</td><td>em KiB, MiB ou GiB, e em bytes</td></tr>
+<tr><td>Tipo</td><td>o tipo técnico (MIME), por exemplo <code>image/jpeg</code></td></tr>
+<tr><td>Conteúdo</td><td>em uma pasta, quantos itens ela tem</td></tr>
+<tr><td>Link para</td><td>em um link simbólico, o arquivo ou a pasta para onde ele aponta</td></tr>
+<tr><td>Dimensões</td><td>em uma imagem, largura e altura em pixels</td></tr>
+<tr><td>Modificado, Criado, Acessado</td><td>as datas</td></tr>
+<tr><td>Extensão</td><td>o fim do nome, como <code>jpg</code></td></tr>
+<tr><td>Local original, Excluído em</td><td>na lixeira, de onde veio e quando saiu</td></tr>
+</tbody>
+</table></div>
+<ul>
+  <li><kbd>F7</kbd> ou <b class="menu">Ver › Painel lateral › Pré-visualização</b> mostra e esconde.</li>
+  <li>Arraste a divisória para mudar a largura. Os títulos <b>Geral</b> e <b>Permissões</b> recolhem cada parte.</li>
+  <li>A escolha vale para as próximas janelas.</li>
+</ul>
+
+<h3 id="permissoes">Mudar as permissões</h3>
+<p>Role até <b>Permissões</b>. A mudança vale na hora, sem botão de salvar.</p>
+<figure>
+  <a href="img/permissoes.webp"><img src="img/permissoes.webp" width="270" height="566" loading="lazy" alt="As caixas de leitura, escrita e execução para proprietário, grupo e outros, o número 755 e o grupo"></a>
+  <figcaption>🔐 As permissões de um script.</figcaption>
+</figure>
+<div class="table"><table>
+<thead><tr><th scope="col">Marca</th><th scope="col">Em um arquivo</th><th scope="col">Em uma pasta</th></tr></thead>
+<tbody>
+<tr><td><b>R</b> (ler)</td><td>ver o conteúdo</td><td>ver os nomes</td></tr>
+<tr><td><b>W</b> (escrever)</td><td>mudar o conteúdo</td><td>criar, renomear e apagar dentro dela</td></tr>
+<tr><td><b>X</b> (executar)</td><td>rodar como programa</td><td>entrar na pasta</td></tr>
+</tbody>
+</table></div>
+<p>As três linhas são o <b>proprietário</b> (o dono, quase sempre você), o <b>grupo</b> e os <b>outros</b> usuários. O campo <b>Octal</b> aceita o número direto: digite e aperte <kbd>Enter</kbd>.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Número</th><th scope="col">Significa</th><th scope="col">Uso comum</th></tr></thead>
+<tbody>
+<tr><td><code>644</code></td><td>o dono escreve, os outros leem</td><td>documentos</td></tr>
+<tr><td><code>600</code></td><td>só o dono lê e escreve</td><td>chaves e senhas</td></tr>
+<tr><td><code>755</code></td><td>o dono faz tudo, os outros leem e executam</td><td>pastas e programas</td></tr>
+<tr><td><code>700</code></td><td>só o dono entra</td><td>pastas particulares</td></tr>
+</tbody>
+</table></div>
+<p class="note warning"><span class="mark" aria-hidden="true">⚠️</span><span><span class="reader">Atenção: </span>Só o dono de um arquivo muda as permissões dele. Nos arquivos do sistema os controles ficam apagados. Marque <b>X</b> só em programas em que você confia.</span></p>
+</section>
+
+<section aria-labelledby="visoes">
+<h2 id="visoes"><span class="tile" aria-hidden="true">🖼️</span>Outras visões</h2>
+<ul class="inside" aria-label="Neste capítulo">
+  <li><a href="#icones">Ícones</a></li>
+  <li><a href="#compacta">Compacta</a></li>
+  <li><a href="#lista">Lista</a></li>
+  <li><a href="#ordenar">Ordenar e agrupar</a></li>
+  <li><a href="#ocultos">Arquivos ocultos</a></li>
+</ul>
+<p>Quatro jeitos de ver a mesma pasta. A pasta e a seleção não mudam ao trocar.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Visão</th><th scope="col">Tecla</th><th scope="col">Boa para</th></tr></thead>
+<tbody>
+<tr><td>Ícones</td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>1</kbd></span></td><td>fotos e vídeos</td></tr>
+<tr><td>Lista</td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>2</kbd></span></td><td>comparar tamanho, tipo e data</td></tr>
+<tr><td>Compacta</td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>3</kbd></span></td><td>pastas com muitos nomes</td></tr>
+<tr><td>Colunas</td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>4</kbd></span></td><td>andar entre pastas</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="icones">Ícones</h3>
+<figure>
+  <a href="img/icones.webp"><img src="img/icones.webp" width="1202" height="725" loading="lazy" alt="Miniaturas de fotos em grade, com noite 5.jpg selecionada"></a>
+  <figcaption>Com miniaturas.</figcaption>
+</figure>
+<p><span class="keys"><kbd>Ctrl</kbd>+<kbd>+</kbd></span> e <span class="keys"><kbd>Ctrl</kbd>+<kbd>−</kbd></span>, ou <kbd>Ctrl</kbd> com a roda do mouse, mudam o tamanho; <span class="keys"><kbd>Ctrl</kbd>+<kbd>0</kbd></span> volta ao normal. Arraste no fundo para selecionar vários com um retângulo.</p>
+
+<h3 id="compacta">Compacta</h3>
+<figure>
+  <a href="img/compacta.webp"><img src="img/compacta.webp" width="1202" height="725" loading="lazy" alt="A pasta Viagem com os nomes em fileiras lado a lado"></a>
+  <figcaption>Ícone pequeno e nome, em fileiras.</figcaption>
+</figure>
+
+<h3 id="lista">Lista</h3>
+<figure>
+  <a href="img/lista.webp"><img src="img/lista.webp" width="1202" height="725" loading="lazy" alt="A pasta Documentos em lista, com nome, tamanho, tipo e data de modificação"></a>
+  <figcaption>Clique em um título para ordenar por ele. Clique de novo para inverter.</figcaption>
+</figure>
+<p>Arraste a borda de um título para mudar a largura. O clique direito em um título escolhe as colunas; <b class="menu">Configurar colunas...</b> muda também a ordem.</p>
+<figure>
+  <a href="img/config-colunas.webp"><img src="img/config-colunas.webp" width="602" height="732" loading="lazy" alt="A janela de colunas da lista, com as colunas marcadas e os botões de ordem"></a>
+  <figcaption>As colunas marcadas aparecem na lista.</figcaption>
+</figure>
+<div class="table"><table>
+<thead><tr><th scope="col">Coluna</th><th scope="col">Mostra</th></tr></thead>
+<tbody>
+<tr><td>Nome</td><td>sempre visível</td></tr>
+<tr><td>Tamanho, Tamanho em bytes</td><td>arredondado ou exato</td></tr>
+<tr><td>Tipo, Tipo MIME</td><td>a descrição ou o nome técnico</td></tr>
+<tr><td>Data de modificação, criação e acesso</td><td>quando o conteúdo mudou, o arquivo nasceu ou foi lido</td></tr>
+<tr><td>Proprietário, Grupo, Permissões</td><td>de quem é e quem pode usar</td></tr>
+<tr><td>Localização</td><td>a pasta; aparece sozinha na busca e em Recentes</td></tr>
+<tr><td>Data de exclusão</td><td>aparece sozinha na lixeira</td></tr>
+</tbody>
+</table></div>
+<p><b>Expandir colunas automaticamente conforme necessário</b> ajusta a largura ao texto. Desmarque para usar larguras fixas. <b>Mostrar número de itens contidos</b> troca o tamanho das pastas pela contagem.</p>
+
+<h3 id="ordenar">Ordenar e agrupar</h3>
+<p><b class="menu">Ver › Organizar itens</b> vale em todas as visões: por nome, tamanho, tipo ou data de modificação, em ordem crescente ou decrescente. <b>Pastas primeiro</b> e <b>Arquivos ocultos por último</b> separam os grupos.</p>
+<figure>
+  <a href="img/menu-organizar.webp"><img src="img/menu-organizar.webp" width="529" height="564" loading="lazy" alt="O submenu Organizar itens, com as ordens e as opções de agrupamento"></a>
+  <figcaption>O submenu Organizar itens.</figcaption>
+</figure>
+
+<h3 id="ocultos">Arquivos ocultos</h3>
+<p>Nomes que começam com ponto, como <code>.config</code>, ficam escondidos. <span class="keys"><kbd>Ctrl</kbd>+<kbd>H</kbd></span> mostra e esconde. Para esconder um arquivo, ponha um ponto no começo do nome.</p>
+<p class="note warning"><span class="mark" aria-hidden="true">⚠️</span><span><span class="reader">Atenção: </span>Os ocultos guardam as configurações dos programas. Apagar um deles pode apagar as preferências de um programa.</span></p>
+</section>
+
+<section aria-labelledby="abrir">
+<h2 id="abrir"><span class="tile" aria-hidden="true">📂</span>Abrir arquivos</h2>
+<p><kbd>Enter</kbd>, <span class="keys"><kbd>Ctrl</kbd>+<kbd>O</kbd></span> ou clique duplo abre o item com o programa padrão do tipo dele. Com vários selecionados, todos abrem; acima de oito, o programa pergunta antes.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Quero</th><th scope="col">Como</th></tr></thead>
+<tbody>
+<tr><td>abrir em uma aba nova</td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></span></td></tr>
+<tr><td>abrir em outra janela</td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd></span></td></tr>
+<tr><td>abrir com um clique só</td><td><a href="#pref-comportamento">Preferências › Comportamento</a>, <b>Clique único para ativar itens</b></td></tr>
+</tbody>
+</table></div>
+
+<h3 id="abrir-com">Abrir com outro programa</h3>
+<p>O clique direito mostra <b class="menu">Abrir com</b>, com os programas que entendem aquele tipo.</p>
+<figure>
+  <a href="img/contexto-abrir-com.webp"><img src="img/contexto-abrir-com.webp" width="438" height="239" loading="lazy" alt="O submenu Abrir com, com Bloco de notas, Abrir com outro aplicativo e Definir aplicativo padrão"></a>
+  <figcaption>O submenu Abrir com.</figcaption>
+</figure>
+<ul>
+  <li><b class="menu">Abrir com outro aplicativo...</b> mostra todos os programas. <b>Usar um comando personalizado</b> aceita um comando digitado.</li>
+  <li><b class="menu">Definir aplicativo padrão...</b> escolhe o programa que o clique duplo vai usar daí em diante.</li>
+</ul>
+<figure>
+  <a href="img/abrir-com.webp"><img src="img/abrir-com.webp" width="482" height="472" loading="lazy" alt="A janela Abrir com, com o aplicativo padrão, os recomendados e os outros"></a>
+  <figcaption>Marque a opção de baixo para tornar o programa padrão daquele tipo.</figcaption>
+</figure>
+
+<h3 id="executar">Programas e scripts</h3>
+<p>Um script abre no editor de texto. Para que ele rode:</p>
+<ol>
+  <li>Marque <b>X</b> nas <a href="#permissoes">permissões</a>.</li>
+  <li>Em <a href="#pref-avancado">Preferências › Avançado</a>, mude <b>Executar shell scripts</b> para <b>Pergunte sempre</b>.</li>
+  <li>O clique duplo passa a perguntar se é para executar ou abrir.</li>
+</ol>
+<p class="note warning"><span class="mark" aria-hidden="true">⚠️</span><span><span class="reader">Atenção: </span>Execute só o que você conhece. Um script tem o mesmo poder que você sobre os seus arquivos.</span></p>
+</section>
+
+<section aria-labelledby="selecionar">
+<h2 id="selecionar"><span class="tile" aria-hidden="true">✅</span>Selecionar</h2>
+<div class="table"><table>
+<thead><tr><th scope="col">Quero</th><th scope="col">Como</th></tr></thead>
+<tbody>
+<tr><td>um item</td><td>clique, setas ou as primeiras letras do nome</td></tr>
+<tr><td>um intervalo</td><td>clique no primeiro e <kbd>Shift</kbd>+clique no último</td></tr>
+<tr><td>itens soltos</td><td><kbd>Ctrl</kbd>+clique em cada um</td></tr>
+<tr><td>todos</td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>A</kbd></span></td></tr>
+<tr><td>todos, menos estes</td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd></span> inverte a seleção</td></tr>
+<tr><td>pelo nome</td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>S</kbd></span></td></tr>
+<tr><td>nenhum</td><td><kbd>Esc</kbd></td></tr>
+</tbody>
+</table></div>
+<figure>
+  <a href="img/selecao-varios.webp"><img src="img/selecao-varios.webp" width="1202" height="725" loading="lazy" alt="Quatro fotos selecionadas, com a pilha no caminho e na pré-visualização"></a>
+  <figcaption>A pilha mostra quantos itens e o tamanho somado.</figcaption>
+</figure>
+
+<h3 id="selecionar-padrao">Selecionar por padrão</h3>
+<p><span class="keys"><kbd>Ctrl</kbd>+<kbd>S</kbd></span> seleciona por parte do nome. <code>*</code> vale por qualquer texto e <code>?</code> por uma letra.</p>
+<figure>
+  <a href="img/selecionar-padrao.webp"><img src="img/selecionar-padrao.webp" width="347" height="195" loading="lazy" alt="A janela Selecionar por padrão com praia*.jpg"></a>
+  <figcaption><code>praia*.jpg</code> seleciona todas as fotos que começam com praia.</figcaption>
+</figure>
+<div class="table"><table>
+<thead><tr><th scope="col">Padrão</th><th scope="col">Seleciona</th></tr></thead>
+<tbody>
+<tr><td><code>*.pdf</code></td><td>todos os PDF</td></tr>
+<tr><td><code>foto?.jpg</code></td><td>foto1.jpg, fotoA.jpg, mas não foto10.jpg</td></tr>
+<tr><td><code>*2026*</code></td><td>todo nome que tem 2026</td></tr>
+</tbody>
+</table></div>
+<figure>
+  <a href="img/selecionar-resultado.webp"><img src="img/selecionar-resultado.webp" width="1202" height="725" loading="lazy" alt="Nove fotos cujo nome começa com praia, selecionadas"></a>
+  <figcaption>O resultado: nove fotos de uma vez.</figcaption>
+</figure>
+<p><b>Diferenciar maiúsculas de minúsculas</b> separa <code>Foto</code> de <code>foto</code>. <b>Diferenciar letras acentuadas</b> separa <code>relatório</code> de <code>relatorio</code>.</p>
+
+<h3 id="caixas">Caixas de seleção</h3>
+<p>Para selecionar sem o teclado, ligue as caixas em <a href="#pref-exibicao">Preferências › Exibição</a>: <b>Ao passar o cursor</b> ou <b>Sempre</b>.</p>
+</section>
+
+<section aria-labelledby="organizar">
+<h2 id="organizar"><span class="tile" aria-hidden="true">📋</span>Criar, copiar, mover e renomear</h2>
+<ul class="inside" aria-label="Neste capítulo">
+  <li><a href="#criar">Criar pastas e documentos</a></li>
+  <li><a href="#modelos">Os seus modelos</a></li>
+  <li><a href="#copiar-e-mover">Copiar e mover</a></li>
+  <li><a href="#links">Links</a></li>
+  <li><a href="#renomear">Renomear um arquivo</a></li>
+  <li><a href="#conflitos">Quando já existe um arquivo com o mesmo nome</a></li>
+  <li><a href="#progresso">Acompanhar o progresso</a></li>
+  <li><a href="#desfazer">Desfazer e refazer</a></li>
+</ul>
+
+<h3 id="criar">Criar pastas e documentos</h3>
+<p><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></span> cria uma pasta. <b class="menu">Arquivo › Criar documento</b> cria um arquivo vazio ou a partir de um modelo.</p>
+<figure>
+  <a href="img/criar-pasta.webp"><img src="img/criar-pasta.webp" width="302" height="148" loading="lazy" alt="A janela Criar nova pasta com o nome Viagem de carro"></a>
+  <figcaption>O nome já vem selecionado: é só digitar.</figcaption>
+</figure>
+<figure>
+  <a href="img/criar-documento.webp"><img src="img/criar-documento.webp" width="302" height="148" loading="lazy" alt="A janela de criar um documento a partir do modelo Carta.txt"></a>
+  <figcaption>Um documento novo a partir do modelo Carta.</figcaption>
+</figure>
+
+<h3 id="modelos">Os seus modelos</h3>
+<p>Todo arquivo guardado na pasta <b>Modelos</b> aparece em <b class="menu">Criar documento</b>. Ponha ali uma carta com o seu cabeçalho ou uma planilha com as fórmulas, e cada documento novo já começa pronto. <b class="menu">Ir › Modelos</b> abre a pasta; subpastas viram submenus.</p>
+<figure>
+  <a href="img/menu-criar-documento.webp"><img src="img/menu-criar-documento.webp" width="518" height="491" loading="lazy" alt="O submenu Criar documento, com Carta.txt, Página da web.html, Planilha.csv e Arquivo vazio"></a>
+  <figcaption>Três modelos e o arquivo vazio.</figcaption>
+</figure>
+
+<h3 id="copiar-e-mover">Copiar e mover</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Quero</th><th scope="col">Teclado</th><th scope="col">Arrastando</th></tr></thead>
+<tbody>
+<tr><td>copiar</td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>C</kbd></span>, depois <span class="keys"><kbd>Ctrl</kbd>+<kbd>V</kbd></span></td><td>com <kbd>Ctrl</kbd></td></tr>
+<tr><td>mover</td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>X</kbd></span>, depois <span class="keys"><kbd>Ctrl</kbd>+<kbd>V</kbd></span></td><td>com <kbd>Shift</kbd></td></tr>
+<tr><td>criar um link</td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>C</kbd></span>, depois <b class="menu">Editar › Colar link</b></td><td>com <span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd></span></td></tr>
+<tr><td>escolher na hora</td><td></td><td>com o botão direito</td></tr>
+</tbody>
+</table></div>
+<p>Sem tecla nenhuma, arrastar <b>move</b> dentro do mesmo disco e <b>copia</b> para outro disco.</p>
+<figure>
+  <a href="img/arrastar-menu.webp"><img src="img/arrastar-menu.webp" width="122" height="104" loading="lazy" alt="O menu Copiar aqui, Mover aqui, Link aqui e Cancelar"></a>
+  <figcaption>O menu do arrasto com o botão direito.</figcaption>
+</figure>
+<p>Dá para soltar em uma coluna, no caminho, na prateleira, no outro painel ou em outro programa. Parado sobre uma pasta por um segundo, o arrasto entra nela.</p>
+<p class="note tip"><span class="mark" aria-hidden="true">💡</span><span><span class="reader">Dica: </span>No Wayland (wlmaker), as teclas não chegam ao programa durante o arrasto. Arraste com o botão direito para escolher.</span></p>
+<p><b class="menu">Editar › Duplicar</b> faz uma cópia na mesma pasta.</p>
+
+<h3 id="links">Links</h3>
+<p><b class="menu">Editar › Criar link</b> faz um atalho para o arquivo ou a pasta. Ele tem uma seta no ícone. Apagar o link não apaga o original; mover o original quebra o link.</p>
+
+<h3 id="renomear">Renomear um arquivo</h3>
+<p><kbd>F2</kbd> muda o nome. A parte antes da extensão já vem selecionada. Com vários itens, <kbd>F2</kbd> abre o <a href="#renomear-varios">renomeador em massa</a>.</p>
+<figure>
+  <a href="img/renomear.webp"><img src="img/renomear.webp" width="302" height="148" loading="lazy" alt="A janela Renomear com ideias.txt"></a>
+  <figcaption>A extensão fica protegida: só o começo do nome é trocado.</figcaption>
+</figure>
+
+<h3 id="conflitos">Quando já existe um arquivo com o mesmo nome</h3>
+<figure>
+  <a href="img/conflito.webp"><img src="img/conflito.webp" width="404" height="362" loading="lazy" alt="A pergunta Esta pasta já contém o arquivo ideias.txt, com tamanho e data dos dois"></a>
+  <figcaption>Compare o tamanho e a data antes de escolher.</figcaption>
+</figure>
+<div class="table"><table>
+<thead><tr><th scope="col">Botão</th><th scope="col">O que faz</th></tr></thead>
+<tbody>
+<tr><td>Cancelar</td><td>para a operação toda</td></tr>
+<tr><td>Pular</td><td>deixa este como está e segue</td></tr>
+<tr><td>Renomear</td><td>guarda os dois, o novo com outro nome</td></tr>
+<tr><td>Substituir</td><td>troca o antigo pelo novo</td></tr>
+</tbody>
+</table></div>
+<p><b>Aplicar a ação a todos os arquivos</b> repete a escolha sem perguntar de novo. Entre duas pastas de mesmo nome, a opção é <b>Mesclar</b>: o conteúdo das duas é juntado.</p>
+<p class="note warning"><span class="mark" aria-hidden="true">⚠️</span><span><span class="reader">Atenção: </span>O arquivo substituído não vai para a lixeira.</span></p>
+
+<h3 id="progresso">Acompanhar o progresso</h3>
+<figure>
+  <a href="img/progresso.webp"><img src="img/progresso.webp" width="452" height="152" loading="lazy" alt="Copiando arquivos para Downloads, com a barra de progresso e os botões de pausa e parar"></a>
+  <figcaption>⏸️ pausa e continua. ⏹️ para.</figcaption>
+</figure>
+<p>A janela aparece nas operações demoradas. Fechá-la não para a cópia. <a href="#pref-avancado">Preferências › Avançado</a> escolhe se várias cópias andam ao mesmo tempo.</p>
+
+<h3 id="desfazer">Desfazer e refazer</h3>
+<p><span class="keys"><kbd>Ctrl</kbd>+<kbd>Z</kbd></span> desfaz e <span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></span> refaz as últimas dez operações: copiar, mover, renomear, criar e mandar para a lixeira.</p>
+<p class="note warning"><span class="mark" aria-hidden="true">⚠️</span><span><span class="reader">Atenção: </span>Excluir sem passar pela lixeira, substituir um arquivo e esvaziar a lixeira não têm volta.</span></p>
+</section>
+
+<section aria-labelledby="renomear-varios">
+<h2 id="renomear-varios"><span class="tile" aria-hidden="true">✏️</span>Renomear vários arquivos</h2>
+<ul class="inside" aria-label="Neste capítulo">
+  <li><a href="#ren-inserir">Inserir ou sobrescrever</a></li>
+  <li><a href="#ren-data">Inserir data e hora</a></li>
+  <li><a href="#ren-maiusculas">Maiúsculas e minúsculas</a></li>
+  <li><a href="#ren-numeracao">Numeração</a></li>
+  <li><a href="#ren-substituir">Pesquisar e substituir</a></li>
+  <li><a href="#ren-remover">Remover caracteres</a></li>
+</ul>
+<p>Selecione os arquivos e aperte <kbd>F2</kbd>. A coluna <b>Novo nome</b> mostra o resultado antes de qualquer mudança. Nada acontece até você clicar em <b>Renomear</b>.</p>
+<figure>
+  <a href="img/ren-3.webp"><img src="img/ren-3.webp" width="622" height="525" loading="lazy" alt="Cinco ícones numerados de 1 a 5 na coluna Novo nome"></a>
+  <figcaption>A lista mostra o nome atual e o novo.</figcaption>
+</figure>
+<p>No alto dos ajustes, escolha a operação e a parte do nome que ela muda: <b>Apenas nome</b>, <b>Apenas extensão</b> ou <b>Nome e extensão</b>. Arraste os arquivos na lista para mudar a ordem da numeração.</p>
+
+<h3 id="ren-inserir">Inserir ou sobrescrever</h3>
+<p>Põe um texto em uma posição, contada da frente ou de trás. <b>Sobrescrever</b> troca as letras que estão ali. Exemplo: inserir <code>Férias </code> na posição 0 transforma <code>praia.jpg</code> em <code>Férias praia.jpg</code>.</p>
+<figure>
+  <a href="img/ren-1.webp"><img src="img/ren-1.webp" width="622" height="525" loading="lazy" alt="A operação Inserir e sobrescrever, com texto e posição"></a>
+</figure>
+
+<h3 id="ren-data">Inserir data e hora</h3>
+<figure>
+  <a href="img/ren-0.webp"><img src="img/ren-0.webp" width="622" height="525" loading="lazy" alt="A operação Inserir data e hora, com o formato %Y%m%d"></a>
+</figure>
+<p>A data pode ser a atual, a do último acesso, a da última modificação ou a <b>Data da foto tirada</b>. O formato usa estes códigos:</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Código</th><th scope="col">Vira</th><th scope="col">Código</th><th scope="col">Vira</th></tr></thead>
+<tbody>
+<tr><td><code>%Y</code></td><td>2026</td><td><code>%H</code></td><td>hora, 00 a 23</td></tr>
+<tr><td><code>%m</code></td><td>mês, 01 a 12</td><td><code>%M</code></td><td>minuto</td></tr>
+<tr><td><code>%d</code></td><td>dia, 01 a 31</td><td><code>%S</code></td><td>segundo</td></tr>
+</tbody>
+</table></div>
+<p><code>%Y-%m-%d_</code> dá <code>2026-12-27_</code>, e os arquivos ficam em ordem de data.</p>
+
+<h3 id="ren-maiusculas">Maiúsculas e minúsculas</h3>
+<figure>
+  <a href="img/ren-2.webp"><img src="img/ren-2.webp" width="622" height="525" loading="lazy" alt="A operação Maiúsculas e minúsculas, com a lista Converter para"></a>
+</figure>
+<p>Converte para minúsculas, MAIÚSCULAS, Primeira Letra De Cada Palavra ou Primeiro caractere maiúsculo.</p>
+
+<h3 id="ren-numeracao">Numeração</h3>
+<p>Escolha o formato (<code>1</code>, <code>01</code>, <code>001</code>, <code>a</code>…), o número inicial, o texto e a ordem deles. <code>Número - texto - nome antigo</code> com o texto <code>. </code> dá <code>1. praia.jpg</code>.</p>
+<p class="note tip"><span class="mark" aria-hidden="true">💡</span><span><span class="reader">Dica: </span>Mais de dez arquivos? Use <code>01, 02, 03</code>. Assim o 10 não aparece antes do 2 em outros programas.</span></p>
+
+<h3 id="ren-substituir">Pesquisar e substituir</h3>
+<figure>
+  <a href="img/ren-4.webp"><img src="img/ren-4.webp" width="622" height="525" loading="lazy" alt="A operação Pesquisar e substituir, com as opções de expressão regular e de maiúsculas"></a>
+</figure>
+<p>Troca um texto por outro em todos os nomes. Deixe <b>Substituir por</b> vazio para apagar o texto. <b>Expressão regular</b> aceita padrões:</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Pesquisar por</th><th scope="col">Substituir por</th><th scope="col">Efeito</th></tr></thead>
+<tbody>
+<tr><td><code>_</code></td><td>um espaço</td><td><code>minha_foto</code> vira <code>minha foto</code></td></tr>
+<tr><td><code>^IMG_</code></td><td><code>Viagem </code></td><td>só no começo do nome</td></tr>
+<tr><td><code>\s+</code></td><td><code>-</code></td><td>espaços seguidos viram um traço</td></tr>
+<tr><td><code>(\d+)-(\d+)</code></td><td><code>\2-\1</code></td><td>troca de lugar dois números</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="ren-remover">Remover caracteres</h3>
+<figure>
+  <a href="img/ren-5.webp"><img src="img/ren-5.webp" width="622" height="525" loading="lazy" alt="A operação Remover caracteres, com a posição inicial e a final"></a>
+</figure>
+<p>Apaga da primeira posição à segunda, contadas da frente ou de trás.</p>
+<p class="note tip"><span class="mark" aria-hidden="true">💡</span><span><span class="reader">Dica: </span>Dois arquivos com o mesmo nome novo aparecem marcados, e o botão Renomear fica apagado até você resolver. O menu <b class="menu">Aplicativos</b> tem também <b>Renomear em lote do Big WM FileViewer</b>: abra-o e arraste os arquivos para a lista.</span></p>
+</section>
+
+<section aria-labelledby="lixeira">
+<h2 id="lixeira"><span class="tile" aria-hidden="true">🗑️</span>Lixeira</h2>
+<p><kbd>Delete</kbd> manda para a lixeira. <b class="menu">Ir › Lixeira</b> a abre, e a pré-visualização mostra de onde o arquivo veio e quando saiu.</p>
+<figure>
+  <a href="img/lixeira.webp"><img src="img/lixeira.webp" width="1122" height="675" loading="lazy" alt="A lixeira com dois arquivos e os botões Restaurar itens selecionados e Esvaziar lixeira"></a>
+  <figcaption>A lixeira.</figcaption>
+</figure>
+<div class="table"><table>
+<thead><tr><th scope="col">Quero</th><th scope="col">Como</th></tr></thead>
+<tbody>
+<tr><td>devolver ao lugar</td><td>selecione e clique em <b>Restaurar itens selecionados</b></td></tr>
+<tr><td>devolver e ir até lá</td><td>clique direito e <b class="menu">Restaurar e mostrar</b></td></tr>
+<tr><td>esvaziar</td><td><b>Esvaziar lixeira</b></td></tr>
+<tr><td>apagar sem passar por ela</td><td><span class="keys"><kbd>Shift</kbd>+<kbd>Delete</kbd></span></td></tr>
+</tbody>
+</table></div>
+<p class="note warning"><span class="mark" aria-hidden="true">⚠️</span><span><span class="reader">Atenção: </span><span class="keys"><kbd>Shift</kbd>+<kbd>Delete</kbd></span> e <b>Esvaziar lixeira</b> apagam de vez. O programa pergunta antes.</span></p>
+<p>Cada pendrive e cada disco têm a sua lixeira. Se um pendrive continua cheio depois de você apagar arquivos, esvazie a lixeira com ele conectado.</p>
+</section>
+
+<section aria-labelledby="pesquisar">
+<h2 id="pesquisar"><span class="tile" aria-hidden="true">🔍</span>Pesquisar arquivos</h2>
+<p><span class="keys"><kbd>Ctrl</kbd>+<kbd>F</kbd></span> procura pelo nome na pasta atual e nas de dentro.</p>
+<figure>
+  <a href="img/pesquisa.webp"><img src="img/pesquisa.webp" width="1122" height="675" loading="lazy" alt="A busca por style com dois resultados e a coluna Localização"></a>
+  <figcaption>A coluna Localização diz em que pasta está cada resultado.</figcaption>
+</figure>
+<ul>
+  <li>Todas as palavras precisam estar no nome, em qualquer ordem: <code>praia 2026</code> acha <code>2026 férias praia.jpg</code>.</li>
+  <li>Maiúsculas e acentos não importam.</li>
+  <li>Clique direito e <b class="menu">Abrir localização do item</b> vai até a pasta do resultado.</li>
+  <li><kbd>Esc</kbd> termina a busca e volta para a pasta.</li>
+</ul>
+<p>A busca ficou lenta em uma pasta de rede? Em <a href="#pref-avancado">Preferências › Avançado</a>, mude <b>Incluir subpastas</b> para <b>Somente arquivos locais</b>.</p>
+
+<h3 id="catfish">Procurar dentro dos arquivos</h3>
+<p>Com o pacote <code>catfish</code> instalado, um botão leva a mesma busca para ele, que procura também no conteúdo, por data e por tipo.</p>
+</section>
+
+<section aria-labelledby="abas-e-paineis">
+<h2 id="abas-e-paineis"><span class="tile" aria-hidden="true">🗂️</span>Abas e painel dividido</h2>
+
+<h3 id="abas">Abas</h3>
+<figure>
+  <a href="img/abas.webp"><img src="img/abas.webp" width="1122" height="694" loading="lazy" alt="A janela com três abas: Fontes, Viagem e Documentos"></a>
+  <figcaption>Cada aba tem a sua pasta, o seu histórico e o seu terminal.</figcaption>
+</figure>
+<div class="table"><table>
+<thead><tr><th scope="col">Quero</th><th scope="col">Como</th></tr></thead>
+<tbody>
+<tr><td>abrir uma aba</td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>T</kbd></span></td></tr>
+<tr><td>fechar</td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>W</kbd></span> ou clique do meio na aba</td></tr>
+<tr><td>trocar</td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>PageDown</kbd></span>, <span class="keys"><kbd>Ctrl</kbd>+<kbd>PageUp</kbd></span> ou <span class="keys"><kbd>Ctrl</kbd>+<kbd>Tab</kbd></span></td></tr>
+<tr><td>mudar a ordem</td><td>arraste a aba</td></tr>
+<tr><td>levar para outra janela</td><td><b class="menu">Arquivo › Destacar aba</b></td></tr>
+<tr><td>abrir uma pasta em aba</td><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></span></td></tr>
+</tbody>
+</table></div>
+<p>Para reabrir as abas da última vez, marque <b>Restaurar abas na inicialização</b> nas <a href="#pref-comportamento">preferências</a>.</p>
+
+<h3 id="painel-dividido">Painel dividido</h3>
+<p><kbd>F3</kbd> divide a janela em duas e, de novo, junta. O menu, a barra e o terminal valem para o painel em uso; clique em um deles para trocar. Fechar o painel dividido deixa o que está em uso.</p>
+</section>
+
+<section aria-labelledby="propriedades">
+<h2 id="propriedades"><span class="tile" aria-hidden="true">🏷️</span>Propriedades e inspetor</h2>
+<ul class="inside" aria-label="Neste capítulo">
+  <li><a href="#prop-geral">Geral</a></li>
+  <li><a href="#emblemas">Emblemas</a></li>
+  <li><a href="#destaque">Destaque</a></li>
+  <li><a href="#prop-permissoes">Permissões</a></li>
+  <li><a href="#inspetor">Inspetor</a></li>
+</ul>
+<p><span class="keys"><kbd>Alt</kbd>+<kbd>Enter</kbd></span> ou <b class="menu">Propriedades...</b> no clique direito. Com vários itens, a janela soma os tamanhos e muda todos juntos.</p>
+
+<h3 id="prop-geral">Geral</h3>
+<figure>
+  <a href="img/propriedades-geral.webp"><img src="img/propriedades-geral.webp" width="508" height="500" loading="lazy" alt="A aba Geral de ideias.txt, com nome, tipo, abrir com, datas e tamanho"></a>
+  <figcaption>Dá para mudar o nome e o programa padrão ali mesmo.</figcaption>
+</figure>
+<p><b>Tamanho</b> é o conteúdo; <b>Espaço no disco</b> é o que ele ocupa de verdade. Em uma pasta, o programa conta tudo o que há dentro e mostra a capacidade e o uso do disco. O ícone de uma pasta é um botão: clique para trocar.</p>
+<div class="figures">
+<figure>
+  <a href="img/propriedades-varios.webp"><img src="img/propriedades-varios.webp" width="508" height="500" loading="lazy" alt="As propriedades de três fotos, com o tamanho somado"></a>
+  <figcaption>Três fotos juntas.</figcaption>
+</figure>
+<figure>
+  <a href="img/propriedades-imagem.webp"><img src="img/propriedades-imagem.webp" width="508" height="500" loading="lazy" alt="A aba Imagem com o tipo e o tamanho em pixels"></a>
+  <figcaption>Fotos ganham a aba Imagem, com o tamanho e os dados da câmera, se houver.</figcaption>
+</figure>
+</div>
+
+<h3 id="emblemas">Emblemas</h3>
+<p>Pequenas marcas sobre o ícone. Marque as que quiser. Elas aparecem em todas as visões e no painel lateral.</p>
+<figure>
+  <a href="img/propriedades-emblemas.webp"><img src="img/propriedades-emblemas.webp" width="508" height="500" loading="lazy" alt="A aba Emblemas com as marcas disponíveis"></a>
+  <figcaption>Os emblemas disponíveis dependem do tema de ícones.</figcaption>
+</figure>
+
+<h3 id="destaque">Destaque</h3>
+<p>A aba <b>Destacar</b> pinta o fundo ou o texto do nome. Escolha uma cor, clique em <b>Definir o primeiro plano</b> (o texto) ou <b>Definir o segundo plano</b> (o fundo) e em <b>Aplicar</b>. <b>Restaurar</b> tira a cor.</p>
+<div class="figures">
+<figure>
+  <a href="img/propriedades-destaque.webp"><img src="img/propriedades-destaque.webp" width="508" height="500" loading="lazy" alt="A aba Destacar com a paleta de cores"></a>
+  <figcaption>A paleta e o exemplo.</figcaption>
+</figure>
+<figure>
+  <a href="img/destaque.webp"><img src="img/destaque.webp" width="902" height="595" loading="lazy" alt="A lista Documentos com três arquivos destacados em azul, amarelo e verde"></a>
+  <figcaption>As cores na lista. Elas só aparecem com <b class="menu">Ver › Mostrar destaque de arquivo</b> marcado.</figcaption>
+</figure>
+</div>
+
+<h3 id="prop-permissoes">Permissões</h3>
+<p>As mesmas da <a href="#permissoes">pré-visualização</a>, em palavras: <b>Leitura e gravação</b>, <b>Apenas leitura</b>, <b>Nenhum</b>. <b>Permitir que este arquivo execute como um programa</b> é a marca X.</p>
+<figure>
+  <a href="img/propriedades-permissoes.webp"><img src="img/propriedades-permissoes.webp" width="508" height="500" loading="lazy" alt="A aba Permissões com proprietário, grupo, outros e a opção de executar"></a>
+  <figcaption>Em uma pasta, o programa pergunta se a mudança vale também para o conteúdo.</figcaption>
+</figure>
+
+<h3 id="inspetor">Inspetor</h3>
+<p><span class="keys"><kbd>Ctrl</kbd>+<kbd>I</kbd></span> abre as propriedades em uma janela que <b>acompanha a seleção</b>: ande pelos arquivos e ela muda junto. Aperte de novo para fechar.</p>
+<figure>
+  <a href="img/inspetor.webp"><img src="img/inspetor.webp" width="1366" height="768" loading="lazy" alt="A janela do programa com o inspetor ao lado mostrando orçamento.csv"></a>
+  <figcaption>O inspetor ao lado da janela.</figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="dispositivos">
+<h2 id="dispositivos"><span class="tile" aria-hidden="true">💽</span>Pendrives, celulares e discos</h2>
+<p>Requer o pacote <code>gvfs</code>. Os volumes aparecem em <b class="menu">Ir › Computador</b> e no <a href="#painel-lateral">painel de atalhos</a>.</p>
+<ol>
+  <li>Conecte o pendrive.</li>
+  <li>Clique nele: o programa o monta e mostra o conteúdo.</li>
+  <li>Ao terminar, clique direito e <b class="menu">Ejetar</b>. Espere o aviso antes de desconectar.</li>
+</ol>
+<p class="note warning"><span class="mark" aria-hidden="true">⚠️</span><span><span class="reader">Atenção: </span>Desconectar sem ejetar pode perder os últimos arquivos copiados, mesmo com a janela de progresso já fechada.</span></p>
+<ul>
+  <li><b>Celular</b>: instale <code>gvfs-mtp</code>, conecte pelo cabo e escolha <i>Transferência de arquivos</i> na tela do aparelho.</li>
+  <li><b>Disco com senha</b>: o programa pede a senha ao montar.</li>
+  <li><b>"O dispositivo está em uso"</b>: feche o programa ou o terminal que está em uma pasta dele.</li>
+</ul>
+<figure>
+  <a href="img/prop-disco.webp"><img src="img/prop-disco.webp" width="508" height="617" loading="lazy" alt="As propriedades do sistema de arquivos com capacidade e uso"></a>
+  <figcaption>As propriedades de um disco mostram a capacidade e o espaço livre.</figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="rede">
+<h2 id="rede"><span class="tile" aria-hidden="true">🌐</span>Pastas de rede</h2>
+
+<h3 id="gvfs">O que o GVfs faz</h3>
+<p>O <a href="https://wiki.gnome.org/Projects/gvfs">GVfs</a> é o serviço que dá ao programa a lixeira, os volumes, as pastas remotas e os dados extras dos arquivos, como o destaque e os emblemas. Sem ele, essas opções ficam apagadas ou somem. Instale com:</p>
+<pre><code>sudo pacman -S gvfs gvfs-smb gvfs-nfs gvfs-mtp</code></pre>
+<p>Depois, saia da sessão e entre de novo.</p>
+
+<h3 id="conectar">Conectar</h3>
+<p>Aperte <span class="keys"><kbd>Ctrl</kbd>+<kbd>L</kbd></span>, digite o endereço e <kbd>Enter</kbd>. O programa pede o usuário e a senha, e pergunta se deve lembrá-la.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Servidor</th><th scope="col">Endereço</th><th scope="col">Pacote</th></tr></thead>
+<tbody>
+<tr><td>Linux por SSH</td><td><code>sftp://usuario@servidor/home/usuario</code></td><td><code>openssh</code></td></tr>
+<tr><td>Windows ou Samba</td><td><code>smb://servidor/pasta</code></td><td><code>gvfs-smb</code></td></tr>
+<tr><td>NFS</td><td><code>nfs://servidor/pasta</code></td><td><code>gvfs-nfs</code></td></tr>
+<tr><td>WebDAV (Nextcloud e outros)</td><td><code>davs://servidor/caminho</code></td><td><code>gvfs</code></td></tr>
+<tr><td>FTP</td><td><code>ftp://servidor</code></td><td><code>gvfs</code></td></tr>
+</tbody>
+</table></div>
+<p><b class="menu">Ir › Navegar na rede</b> mostra os computadores que se anunciam na rede local.</p>
+<p class="note tip"><span class="mark" aria-hidden="true">💡</span><span><span class="reader">Dica: </span>Conectou? Arraste a pasta para a prateleira. Da próxima vez, um clique conecta e abre.</span></p>
+</section>
+
+<section aria-labelledby="compactados">
+<h2 id="compactados"><span class="tile" aria-hidden="true">📦</span>Compactar e enviar</h2>
+<ul class="inside" aria-label="Neste capítulo">
+  <li><a href="#compactar">Compactar e extrair</a></li>
+  <li><a href="#enviar-para">Enviar para</a></li>
+  <li><a href="#papel-de-parede">Imagem como papel de parede</a></li>
+</ul>
+
+<h3 id="compactar">Compactar e extrair</h3>
+<p>Requer <code>thunar-archive-plugin</code> e um compactador, como o <code>file-roller</code>.</p>
+<ul>
+  <li><b>Compactar</b>: selecione, clique direito e <b class="menu">Criar Arquivo...</b>. Escolha o nome e o formato: <code>.zip</code> abre em qualquer sistema; <code>.tar.zst</code> e <code>.7z</code> ficam menores.</li>
+  <li><b>Extrair</b>: clique direito no arquivo compactado. <b class="menu">Extrair aqui</b> põe tudo na mesma pasta; <b class="menu">Extrair para...</b> pergunta onde.</li>
+</ul>
+
+<h3 id="enviar-para">Enviar para</h3>
+<figure>
+  <a href="img/contexto-enviar-para.webp"><img src="img/contexto-enviar-para.webp" width="433" height="239" loading="lazy" alt="O submenu Enviar para, com Área de trabalho e Destinatário do email"></a>
+  <figcaption>O submenu Enviar para.</figcaption>
+</figure>
+<p>Cria um link na área de trabalho, anexa a um email ou copia para um pendrive conectado. Pastas vão também para os <a href="#favoritos">Favoritos</a>.</p>
+
+<h3 id="papel-de-parede">Imagem como papel de parede</h3>
+<p>Em uma imagem, o clique direito mostra <b class="menu">Definir como papel de parede</b>.</p>
+</section>
+
+<section aria-labelledby="painel-lateral">
+<h2 id="painel-lateral"><span class="tile" aria-hidden="true">📌</span>Painel lateral e favoritos</h2>
+<ul class="inside" aria-label="Neste capítulo">
+  <li><a href="#painel-atalhos">Atalhos</a></li>
+  <li><a href="#painel-arvore">Árvore</a></li>
+  <li><a href="#favoritos">Favoritos</a></li>
+</ul>
+<p>A prateleira e o caminho já fazem o papel do painel lateral, por isso ele começa escondido. Quem vem de outro programa pode ligá-lo. <kbd>F9</kbd> mostra e esconde o último usado.</p>
+
+<h3 id="painel-atalhos">Atalhos</h3>
+<figure>
+  <a href="img/painel-atalhos.webp"><img src="img/painel-atalhos.webp" width="1202" height="725" loading="lazy" alt="O painel com Locais, Dispositivos e Rede"></a>
+  <figcaption><span class="keys"><kbd>Ctrl</kbd>+<kbd>B</kbd></span>: locais, dispositivos e rede.</figcaption>
+</figure>
+<p>Arraste uma pasta para o painel para criar um favorito. O clique direito no fundo escolhe que itens aparecem. A barra sob cada disco mostra o quanto ele está cheio.</p>
+
+<h3 id="painel-arvore">Árvore</h3>
+<figure>
+  <a href="img/painel-arvore.webp"><img src="img/painel-arvore.webp" width="1202" height="725" loading="lazy" alt="O painel com a árvore de pastas, aberto até Fontes"></a>
+  <figcaption><span class="keys"><kbd>Ctrl</kbd>+<kbd>E</kbd></span>: todas as pastas, em árvore.</figcaption>
+</figure>
+
+<h3 id="favoritos">Favoritos</h3>
+<p><span class="keys"><kbd>Ctrl</kbd>+<kbd>D</kbd></span> põe a pasta no menu <b class="menu">Favoritos</b> e no painel de atalhos. Eles são os mesmos do Thunar e das janelas de abrir e salvar dos programas GTK; a prateleira é só deste programa.</p>
+</section>
+
+<section aria-labelledby="terminal">
+<h2 id="terminal"><span class="tile" aria-hidden="true">💻</span>Terminal embutido</h2>
+<p><kbd>F4</kbd> abre um terminal na pasta em que você está. Feche com <kbd>F4</kbd> ou <code>exit</code>.</p>
+<figure>
+  <a href="img/terminal.webp"><img src="img/terminal.webp" width="1122" height="725" loading="lazy" alt="O terminal embaixo das colunas, na pasta BigWM, com a saída de ls -l"></a>
+  <figcaption>Um terminal de verdade, com o seu shell.</figcaption>
+</figure>
+<figure>
+  <a href="img/terminal-menu.webp"><img src="img/terminal-menu.webp" width="212" height="183" loading="lazy" alt="O menu do terminal: copiar, colar, selecionar tudo, esquema de cores, tamanho da fonte, opções de SSH e sincronização de pasta"></a>
+  <figcaption>O clique direito no terminal.</figcaption>
+</figure>
+<div class="table"><table>
+<thead><tr><th scope="col">Opção</th><th scope="col">O que faz</th></tr></thead>
+<tbody>
+<tr><td>Copiar, Colar, Selecionar tudo</td><td>copie e cole por este menu: no terminal, <span class="keys"><kbd>Ctrl</kbd>+<kbd>C</kbd></span> interrompe o comando</td></tr>
+<tr><td>Esquema de cores</td><td>Sistema, Escuro, Claro, Solarized, Matrix, One Half e Monokai</td></tr>
+<tr><td>Tamanho da fonte</td><td>de 9 a 48</td></tr>
+<tr><td>Opções de SSH</td><td>conecta sozinho nas pastas <code>sftp://</code></td></tr>
+<tr><td>Sincronização de pasta</td><td>quem segue quem</td></tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead><tr><th scope="col">Sincronização</th><th scope="col">Efeito</th></tr></thead>
+<tbody>
+<tr><td>Desativado</td><td>cada um na sua pasta</td></tr>
+<tr><td>Gerenciador de arquivos → Terminal</td><td>trocar de pasta na janela faz <code>cd</code> no terminal</td></tr>
+<tr><td>Terminal → Gerenciador de arquivos</td><td>um <code>cd</code> no terminal muda a janela</td></tr>
+<tr><td>Nos dois sentidos</td><td>os dois efeitos</td></tr>
+</tbody>
+</table></div>
+<p class="note tip"><span class="mark" aria-hidden="true">💡</span><span><span class="reader">Dica: </span>O texto selecionado com o mouse também é colado com o clique do meio.</span></p>
+</section>
+
+<section aria-labelledby="preferencias">
+<h2 id="preferencias"><span class="tile" aria-hidden="true">⚙️</span>Preferências</h2>
+<ul class="inside" aria-label="Neste capítulo">
+  <li><a href="#pref-exibicao">Exibição</a></li>
+  <li><a href="#pref-painel">Painel lateral</a></li>
+  <li><a href="#pref-comportamento">Comportamento</a></li>
+  <li><a href="#pastas-do-ambiente">Abrir as pastas com ele</a></li>
+  <li><a href="#pref-avancado">Avançado</a></li>
+  <li><a href="#pref-atalhos">Atalhos</a></li>
+</ul>
+<p><b class="menu">Editar › Preferências...</b> abre a janela. As mudanças valem na hora, sem botão de aplicar. O botão <b>Ajuda</b> traz a este capítulo.</p>
+
+<h3 id="pref-exibicao">Exibição</h3>
+<figure>
+  <a href="img/pref-exibicao.webp"><img src="img/pref-exibicao.webp" width="774" height="747" loading="lazy" alt="A aba Exibição, com janela, visão, miniaturas, visão de ícone e data"></a>
+  <figcaption>A aba Exibição.</figcaption>
+</figure>
+<div class="table"><table>
+<thead><tr><th scope="col">Opção</th><th scope="col">O que faz</th></tr></thead>
+<tbody>
+<tr><td>Usar decorações de janela personalizadas</td><td>a barra de título passa a ser desenhada pelo programa; vale para janelas novas</td></tr>
+<tr><td>Usar ícone da pasta atual como ícone da janela</td><td>o ícone na barra de título e no dock muda com a pasta</td></tr>
+<tr><td>Ver novas pastas usando</td><td>a visão das janelas novas: ícones, lista, compacta, colunas ou a última usada</td></tr>
+<tr><td>Lembrar configurações de visão para cada pasta</td><td>cada pasta guarda a própria visão, a ordem e o zoom</td></tr>
+<tr><td>Mostrar tamanho dos arquivos em formato binário</td><td>marcado, 1 KiB = 1024 bytes; desmarcado, 1 kB = 1000</td></tr>
+<tr><td>Tamanho do texto segue o nível de zoom</td><td>o zoom aumenta também os nomes</td></tr>
+<tr><td>Selecionar itens com caixa de seleção</td><td>Desativado, Ao passar o cursor ou Sempre</td></tr>
+<tr><td>Mostrar miniaturas</td><td>Nunca, Somente arquivos locais ou Sempre</td></tr>
+<tr><td>Mostrar miniaturas apenas para arquivos menores que</td><td>economiza tempo com arquivos enormes</td></tr>
+<tr><td>Desenhar molduras ao redor das miniaturas</td><td>uma borda em cada foto</td></tr>
+<tr><td>Texto ao lado dos ícones</td><td>na visão de ícones, o nome fica à direita</td></tr>
+<tr><td>Formato (Data)</td><td>Hoje e Ontem, data longa, <code>2026-12-27</code>, <code>27-12-2026</code> ou personalizado</td></tr>
+</tbody>
+</table></div>
+<p>O formato personalizado usa os <a href="#ren-data">mesmos códigos</a> do renomeador. <code>%d/%m/%Y %H:%M</code> mostra <code>27/12/2026 14:30</code>.</p>
+
+<h3 id="pref-painel">Painel lateral</h3>
+<figure>
+  <a href="img/pref-painel.webp"><img src="img/pref-painel.webp" width="774" height="747" loading="lazy" alt="A aba Painel lateral, com atalhos, árvore, estilo de ícone e pré-visualização"></a>
+  <figcaption>A aba Painel lateral.</figcaption>
+</figure>
+<div class="table"><table>
+<thead><tr><th scope="col">Opção</th><th scope="col">O que faz</th></tr></thead>
+<tbody>
+<tr><td>Tamanho do ícone</td><td>separado para os atalhos e para a árvore</td></tr>
+<tr><td>Mostrar emblemas de ícones</td><td>as marcas aparecem também no painel</td></tr>
+<tr><td>Mostrar barra de uso de espaço em disco</td><td>uma barra sob cada disco</td></tr>
+<tr><td>Cor de aviso e cor de erro</td><td>a partir de quanto uso a barra muda de cor: 90% e 95%</td></tr>
+<tr><td>Usar ícones de pasta simbólicos</td><td>ícones de uma cor só</td></tr>
+<tr><td>Mostrar a pré-visualização</td><td><b>Independente</b>: coluna própria à direita. <b>Integrado</b>: dentro do painel lateral</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="pref-comportamento">Comportamento</h3>
+<figure>
+  <a href="img/pref-comportamento.webp"><img src="img/pref-comportamento.webp" width="774" height="747" loading="lazy" alt="A aba Comportamento, com abrir as pastas do ambiente, mouse, abas e caminho"></a>
+  <figcaption>A aba Comportamento.</figcaption>
+</figure>
+<div class="table"><table>
+<thead><tr><th scope="col">Opção</th><th scope="col">O que faz</th></tr></thead>
+<tbody>
+<tr><td>Abrir as pastas deste ambiente com o Big WM FileViewer</td><td>veja <a href="#pastas-do-ambiente">abaixo</a></td></tr>
+<tr><td>Clique único para ativar itens</td><td>um clique abre; o controle abaixo diz em quanto tempo parar sobre o item o seleciona</td></tr>
+<tr><td>Clique duplo para ativar itens</td><td>o padrão</td></tr>
+<tr><td>Comportamento de arrastar e soltar do arquivo</td><td>mostrar o menu Copiar/Mover nunca, só com o botão direito ou sempre</td></tr>
+<tr><td>Abrir pastas em novas abas no clique do meio</td><td>em vez de outra janela</td></tr>
+<tr><td>Abrir novas instâncias do Big WM FileViewer como abas</td><td>abrir uma pasta de outro programa cria uma aba na janela que já existe</td></tr>
+<tr><td>Mostrar caminhos completos de diretórios nos títulos das abas</td><td>ajuda quando duas pastas têm o mesmo nome</td></tr>
+<tr><td>Restaurar abas na inicialização</td><td>volta com as abas da última vez</td></tr>
+<tr><td>Resolver links simbólicos</td><td>entrar em um link leva ao caminho verdadeiro</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="pastas-do-ambiente">Abrir as pastas com ele</h3>
+<p>Instalar não muda nada: as pastas continuam no Thunar. Marque <b>Abrir as pastas deste ambiente com o Big WM FileViewer</b> para que <span class="keys"><kbd>Super</kbd>+<kbd>E</kbd></span> e os links de pastas usem este programa, só no ambiente em que você marcou. Desmarcar devolve o que havia antes.</p>
+<p class="note tip"><span class="mark" aria-hidden="true">💡</span><span><span class="reader">Dica: </span>O comando "Mostrar na pasta" de outros programas, como o do navegador, continua abrindo o Thunar.</span></p>
+
+<h3 id="pref-avancado">Avançado</h3>
+<figure>
+  <a href="img/pref-avancado.webp"><img src="img/pref-avancado.webp" width="774" height="747" loading="lazy" alt="A aba Avançado, com transferência, pesquisa, permissões e segurança"></a>
+  <figcaption>A aba Avançado.</figcaption>
+</figure>
+<div class="table"><table>
+<thead><tr><th scope="col">Opção</th><th scope="col">O que faz</th></tr></thead>
+<tbody>
+<tr><td>Transferir arquivos em paralelo</td><td>se várias cópias andam juntas ou em fila. O padrão espera o disco ficar livre, bom para HD</td></tr>
+<tr><td>Usar o arquivo intermediário na cópia</td><td>copia com um nome provisório e só troca no fim; uma cópia interrompida não estraga o arquivo antigo</td></tr>
+<tr><td>Verificar conteúdo do arquivo na cópia</td><td>lê de novo e compara; mais seguro e mais lento</td></tr>
+<tr><td>Incluir subpastas</td><td>se a busca entra nas pastas de dentro</td></tr>
+<tr><td>Permissões da pasta</td><td>se a mudança vale também para o conteúdo: perguntar, sempre ou nunca</td></tr>
+<tr><td>Executar shell scripts</td><td>Nunca, Sempre ou Pergunte sempre</td></tr>
+</tbody>
+</table></div>
+<p class="note tip"><span class="mark" aria-hidden="true">💡</span><span><span class="reader">Dica: </span>Vai copiar fotos importantes para um pendrive? Ligue a verificação com <b>Sempre</b> antes de copiar.</span></p>
+
+<h3 id="pref-atalhos">Atalhos</h3>
+<figure>
+  <a href="img/pref-atalhos.webp"><img src="img/pref-atalhos.webp" width="774" height="747" loading="lazy" alt="A aba Atalhos, com a lista de comandos e as teclas de cada um"></a>
+  <figcaption>A aba Atalhos.</figcaption>
+</figure>
+<p>Clique na tecla atual e aperte a nova. O botão com o <b>×</b> apaga o atalho e a seta devolve o original. Se a tecla já estiver em uso, o programa pergunta qual fica com ela.</p>
+</section>
+
+<section aria-labelledby="barra-de-ferramentas">
+<h2 id="barra-de-ferramentas"><span class="tile" aria-hidden="true">🧰</span>Barra de ferramentas e menus</h2>
+<ul class="inside" aria-label="Neste capítulo">
+  <li><a href="#mostrar-barra">A barra de ferramentas</a></li>
+  <li><a href="#menu-contexto">O menu do botão direito</a></li>
+  <li><a href="#tema">Cores, letras e ícones</a></li>
+</ul>
+
+<h3 id="mostrar-barra">A barra de ferramentas</h3>
+<p>A barra aparece com a <a href="#barra-de-localizacao">localização</a>: ligue um dos estilos em <b class="menu">Ver › Seletor de localização</b>. Depois, <b class="menu">Ver › Configurar barra de ferramentas...</b> escolhe os botões.</p>
+<div class="figures">
+<figure>
+  <a href="img/barra-de-ferramentas.webp"><img src="img/barra-de-ferramentas.webp" width="1122" height="675" loading="lazy" alt="A barra com botões de navegação, visões, zoom e localização"></a>
+  <figcaption>Uma barra com quase todos os botões.</figcaption>
+</figure>
+<figure>
+  <a href="img/config-barra.webp"><img src="img/config-barra.webp" width="602" height="562" loading="lazy" alt="A janela Configurar a barra de ferramentas, com a lista de itens e os botões de ordem"></a>
+  <figcaption>Marque o que deve aparecer e use as setas para a ordem.</figcaption>
+</figure>
+</div>
+<div class="table"><table>
+<thead><tr><th scope="col">Grupo</th><th scope="col">Botões</th></tr></thead>
+<tbody>
+<tr><td>Navegar</td><td>Voltar, Avançar, Abrir pai, Pasta pessoal, Barra de localização, Recarregar, Pesquisar</td></tr>
+<tr><td>Janela</td><td>Menu, Nova aba, Nova janela, Visão dividida</td></tr>
+<tr><td>Ver</td><td>Ícones, Lista, Compacta, Colunas, Alternador de visão, Mostrar ocultos, Ampliar, Diminuir, Tamanho normal</td></tr>
+<tr><td>Editar</td><td>Desfazer, Refazer</td></tr>
+<tr><td>Suas</td><td>as <a href="#acoes-personalizadas">ações personalizadas</a> que valem para pastas</td></tr>
+</tbody>
+</table></div>
+<p>Os botões embaixo da lista acrescentam e removem separadores, dão nome a eles e devolvem o padrão. <b>Ícones simbólicos</b> troca o desenho por um de uma cor só. O clique direito na barra também leva a essa janela.</p>
+
+<h3 id="menu-contexto">O menu do botão direito</h3>
+<p><b class="menu">Ver › Configurar o menu de contexto...</b> escolhe os itens e a ordem. Um item só aparece quando faz sentido: <b class="menu">Executar</b>, por exemplo, só em programas.</p>
+<figure>
+  <a href="img/config-contexto.webp"><img src="img/config-contexto.webp" width="602" height="615" loading="lazy" alt="A janela Configurar o menu de contexto com itens e separadores"></a>
+  <figcaption>Desmarque o que você não usa.</figcaption>
+</figure>
+<div class="figures">
+<figure>
+  <a href="img/contexto-pasta.webp"><img src="img/contexto-pasta.webp" width="266" height="366" loading="lazy" alt="O menu do botão direito em uma pasta"></a>
+  <figcaption>Em uma pasta.</figcaption>
+</figure>
+<figure>
+  <a href="img/contexto-arquivo.webp"><img src="img/contexto-arquivo.webp" width="217" height="239" loading="lazy" alt="O menu do botão direito em um arquivo"></a>
+  <figcaption>Em um arquivo.</figcaption>
+</figure>
+<figure>
+  <a href="img/contexto-varios.webp"><img src="img/contexto-varios.webp" width="274" height="239" loading="lazy" alt="O menu do botão direito com vários arquivos"></a>
+  <figcaption>Em vários arquivos.</figcaption>
+</figure>
+<figure>
+  <a href="img/contexto-fundo.webp"><img src="img/contexto-fundo.webp" width="179" height="262" loading="lazy" alt="O menu do botão direito no espaço vazio"></a>
+  <figcaption>No espaço vazio.</figcaption>
+</figure>
+</div>
+
+<h3 id="tema">Cores, letras e ícones</h3>
+<p>O programa usa o tema, a fonte e os ícones do sistema. No Big WindowMaker, mude-os em <b class="menu">Aparência</b>, no menu da área de trabalho. Com um tema <code>HighContrast</code>, ele deixa de lado o estilo próprio e segue o alto contraste.</p>
+</section>
+
+<section aria-labelledby="acoes-personalizadas">
+<h2 id="acoes-personalizadas"><span class="tile" aria-hidden="true">⚡</span>Ações personalizadas</h2>
+<ul class="inside" aria-label="Neste capítulo">
+  <li><a href="#criar-acao">Criar uma ação, passo a passo</a></li>
+  <li><a href="#codigos-acao">Códigos do comando</a></li>
+  <li><a href="#exemplos-acao">Ações prontas para copiar</a></li>
+</ul>
+<p>Uma ação é um comando seu no menu do botão direito. <b class="menu">Editar › Configurar ações personalizadas...</b> mostra a lista. Embaixo dela, o primeiro botão cria uma ação, o <b>−</b> apaga e o lápis edita.</p>
+<figure>
+  <a href="img/acoes.webp"><img src="img/acoes.webp" width="602" height="824" loading="lazy" alt="A janela Ações personalizadas com Abrir terminal aqui"></a>
+  <figcaption>A primeira ação já vem pronta.</figcaption>
+</figure>
+
+<h3 id="criar-acao">Criar uma ação, passo a passo</h3>
+<p>Uma ação que compara dois arquivos no Meld:</p>
+<ol>
+  <li>Clique no primeiro botão embaixo da lista.</li>
+  <li>Em <b>Nome</b>, escreva <code>Comparar com o Meld</code>.</li>
+  <li>Em <b>Comando</b>, escreva <code>meld %F</code>. O <code>%F</code> será trocado pelos arquivos selecionados.</li>
+  <li>Na aba <b>Condições para aparecer</b>, ponha <code>2-3</code> em <b>Intervalo</b> e marque <b>Arquivos de texto</b>.</li>
+  <li>Clique em <b>OK</b>. Selecione dois textos, clique com o direito e a ação está lá.</li>
+</ol>
+<div class="figures">
+<figure>
+  <a href="img/acao-basico.webp"><img src="img/acao-basico.webp" width="565" height="534" loading="lazy" alt="A aba Básico com nome, descrição e o comando meld %F"></a>
+  <figcaption>O comando.</figcaption>
+</figure>
+<figure>
+  <a href="img/acao-condicoes.webp"><img src="img/acao-condicoes.webp" width="565" height="534" loading="lazy" alt="A aba Condições para aparecer, com padrão, intervalo e tipos de arquivo"></a>
+  <figcaption>Quando a ação aparece.</figcaption>
+</figure>
+</div>
+<div class="table"><table>
+<thead><tr><th scope="col">Campo</th><th scope="col">Para quê</th></tr></thead>
+<tbody>
+<tr><td>Submenu</td><td>agrupa ações: <code>Imagens</code> põe a ação dentro de um menu Imagens</td></tr>
+<tr><td>Tecla de atalho</td><td>clique e aperte a combinação</td></tr>
+<tr><td>Ícone</td><td>o desenho ao lado do nome</td></tr>
+<tr><td>Usar notificação de inicialização</td><td>mostra que o programa está abrindo</td></tr>
+<tr><td>Padrão de arquivo</td><td>nomes separados por ponto e vírgula: <code>*.jpg;*.png</code></td></tr>
+<tr><td>Intervalo (mín-máx)</td><td>quantos itens precisam estar selecionados</td></tr>
+<tr><td>Aparece se a seleção contém</td><td>os tipos. Com <b>Diretórios</b>, a ação pode ir também para a barra de ferramentas</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="codigos-acao">Códigos do comando</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Código</th><th scope="col">Vira</th></tr></thead>
+<tbody>
+<tr><td><code>%f</code></td><td>o caminho do primeiro arquivo</td></tr>
+<tr><td><code>%F</code></td><td>os caminhos de todos</td></tr>
+<tr><td><code>%n</code></td><td>o nome do primeiro, sem a pasta</td></tr>
+<tr><td><code>%N</code></td><td>os nomes de todos</td></tr>
+<tr><td><code>%d</code></td><td>a pasta do primeiro</td></tr>
+<tr><td><code>%D</code></td><td>as pastas de todos</td></tr>
+</tbody>
+</table></div>
+<p>O programa já põe as aspas: escreva <code>%f</code>, e não <code>"%f"</code>. Uma ação só aparece com vários itens selecionados quando o comando usa <code>%F</code>, <code>%N</code> ou <code>%D</code>. O comando roda na pasta dos arquivos e aceita <code>|</code>, <code>&gt;</code> e <code>&amp;&amp;</code>, como no terminal. Para escrever um <code>%</code> de verdade, use <code>%%</code>.</p>
+
+<h3 id="exemplos-acao">Ações prontas para copiar</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Ação</th><th scope="col">Comando</th><th scope="col">Padrão e intervalo</th><th scope="col">Precisa de</th></tr></thead>
+<tbody>
+<tr><td>Converter para WebP</td><td><code>magick mogrify -format webp %F</code></td><td><code>*.jpg;*.png</code>, imagens</td><td><code>imagemagick</code></td></tr>
+<tr><td>Reduzir para 1920 pixels em uma cópia</td><td><code>mkdir -p menores &amp;&amp; magick mogrify -path menores -resize '1920x1920&gt;' %F</code></td><td><code>*.jpg</code>, imagens</td><td><code>imagemagick</code></td></tr>
+<tr><td>Juntar PDFs</td><td><code>pdfunite %F juntos.pdf</code></td><td><code>*.pdf</code>, <code>2-50</code>, outros arquivos</td><td><code>poppler</code></td></tr>
+<tr><td>Gravar as somas SHA-256</td><td><code>sha256sum -- %N &gt; SHA256SUMS</code></td><td><code>*</code></td><td>nada</td></tr>
+<tr><td>Copiar o caminho (X11)</td><td><code>printf '%%s' %f | xclip -selection clipboard</code></td><td><code>*</code></td><td><code>xclip</code></td></tr>
+<tr><td>Copiar o caminho (Wayland)</td><td><code>wl-copy -- %f</code></td><td><code>*</code></td><td><code>wl-clipboard</code></td></tr>
+</tbody>
+</table></div>
+<p class="note warning"><span class="mark" aria-hidden="true">⚠️</span><span><span class="reader">Atenção: </span>Uma ação roda com os seus poderes. Antes de usar um comando achado na internet, teste em uma cópia dos arquivos.</span></p>
+<p>As suas ações ficam em <code>~/.config/big-wm-fileviewer/uca.xml</code>. Copie esse arquivo para levá-las a outro computador.</p>
+</section>
+
+<section aria-labelledby="atalhos">
+<h2 id="atalhos"><span class="tile" aria-hidden="true">⌨️</span>Todos os atalhos</h2>
+<ul class="inside" aria-label="Neste capítulo">
+  <li><a href="#atalhos-navegar">Navegar</a></li>
+  <li><a href="#atalhos-arquivos">Arquivos</a></li>
+  <li><a href="#atalhos-janela">Janela</a></li>
+  <li><a href="#atalhos-prateleira">Na prateleira</a></li>
+</ul>
+<p>Dá para mudar quase todos em <a href="#pref-atalhos">Preferências › Atalhos</a>.</p>
+
+<h3 id="atalhos-navegar">Navegar</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Tecla</th><th scope="col">Ação</th></tr></thead>
+<tbody>
+<tr><td><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd></td><td>andar nas colunas</td></tr>
+<tr><td>letras</td><td>achar um nome</td></tr>
+<tr><td><kbd>Tab</kbd>, <span class="keys"><kbd>Shift</kbd>+<kbd>Tab</kbd></span></td><td>próxima área, área anterior</td></tr>
+<tr><td><kbd>Enter</kbd></td><td>abrir</td></tr>
+<tr><td><span class="keys"><kbd>Alt</kbd>+<kbd>←</kbd></span>, <kbd>Backspace</kbd></td><td>voltar</td></tr>
+<tr><td><span class="keys"><kbd>Alt</kbd>+<kbd>→</kbd></span></td><td>avançar</td></tr>
+<tr><td><span class="keys"><kbd>Alt</kbd>+<kbd>↑</kbd></span></td><td>pasta de cima (no Window Maker, use <kbd>←</kbd>)</td></tr>
+<tr><td><span class="keys"><kbd>Alt</kbd>+<kbd>Home</kbd></span></td><td>pasta pessoal</td></tr>
+<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>L</kbd></span>, <span class="keys"><kbd>Alt</kbd>+<kbd>D</kbd></span></td><td>digitar o caminho</td></tr>
+<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>F</kbd></span></td><td>pesquisar</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>sair da pesquisa ou desmarcar tudo</td></tr>
+<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>R</kbd></span>, <kbd>F5</kbd></td><td>recarregar</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="atalhos-arquivos">Arquivos</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Tecla</th><th scope="col">Ação</th></tr></thead>
+<tbody>
+<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>O</kbd></span></td><td>abrir</td></tr>
+<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></span></td><td>abrir em nova aba</td></tr>
+<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd></span></td><td>abrir em nova janela</td></tr>
+<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>O</kbd></span></td><td>abrir como raiz de uma nova janela</td></tr>
+<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>C</kbd></span>, <span class="keys"><kbd>Ctrl</kbd>+<kbd>Insert</kbd></span></td><td>copiar</td></tr>
+<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>X</kbd></span></td><td>recortar</td></tr>
+<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>V</kbd></span>, <span class="keys"><kbd>Shift</kbd>+<kbd>Insert</kbd></span></td><td>colar</td></tr>
+<tr><td><kbd>F2</kbd></td><td>renomear</td></tr>
+<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></span></td><td>criar pasta</td></tr>
+<tr><td><kbd>Delete</kbd></td><td>mover para a lixeira</td></tr>
+<tr><td><span class="keys"><kbd>Shift</kbd>+<kbd>Delete</kbd></span></td><td>excluir de vez</td></tr>
+<tr><td><span class="keys"><kbd>Alt</kbd>+<kbd>Enter</kbd></span></td><td>propriedades</td></tr>
+<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Z</kbd></span>, <span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></span></td><td>desfazer, refazer</td></tr>
+<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>A</kbd></span></td><td>selecionar tudo</td></tr>
+<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>S</kbd></span></td><td>selecionar por padrão</td></tr>
+<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd></span></td><td>inverter a seleção</td></tr>
+<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></span></td><td>pôr na prateleira</td></tr>
+<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>D</kbd></span></td><td>adicionar aos favoritos</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="atalhos-janela">Janela</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Tecla</th><th scope="col">Ação</th></tr></thead>
+<tbody>
+<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>N</kbd></span>, <span class="keys"><kbd>Ctrl</kbd>+<kbd>T</kbd></span></td><td>janela nova, aba nova</td></tr>
+<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>W</kbd></span>, <span class="keys"><kbd>Ctrl</kbd>+<kbd>Q</kbd></span></td><td>fechar a aba, fechar a janela</td></tr>
+<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd></span></td><td>fechar todas as janelas</td></tr>
+<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>PageDown</kbd></span>, <span class="keys"><kbd>Ctrl</kbd>+<kbd>PageUp</kbd></span></td><td>próxima aba, aba anterior</td></tr>
+<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>Tab</kbd></span>, <span class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd></span></td><td>próxima aba, aba anterior</td></tr>
+<tr><td><kbd>F1</kbd></td><td>este manual</td></tr>
+<tr><td><kbd>F3</kbd></td><td>painel dividido</td></tr>
+<tr><td><kbd>F4</kbd></td><td>terminal</td></tr>
+<tr><td><kbd>F7</kbd></td><td>pré-visualização</td></tr>
+<tr><td><kbd>F9</kbd></td><td>painel lateral</td></tr>
+<tr><td><kbd>F10</kbd></td><td>abrir o menu, mesmo escondido</td></tr>
+<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>M</kbd></span></td><td>mostrar ou esconder a barra de menu</td></tr>
+<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>B</kbd></span>, <span class="keys"><kbd>Ctrl</kbd>+<kbd>E</kbd></span></td><td>painel de atalhos, painel de árvore</td></tr>
+<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>I</kbd></span></td><td>inspetor</td></tr>
+<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>H</kbd></span></td><td>arquivos ocultos</td></tr>
+<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>1</kbd></span> a <span class="keys"><kbd>Ctrl</kbd>+<kbd>4</kbd></span></td><td>ícones, lista, compacta, colunas</td></tr>
+<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>+</kbd></span>, <span class="keys"><kbd>Ctrl</kbd>+<kbd>−</kbd></span>, <span class="keys"><kbd>Ctrl</kbd>+<kbd>0</kbd></span></td><td>ampliar, diminuir, tamanho normal</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="atalhos-prateleira">Na prateleira</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Tecla</th><th scope="col">Ação</th></tr></thead>
+<tbody>
+<tr><td><kbd>Enter</kbd></td><td>ir para o favorito</td></tr>
+<tr><td><span class="keys"><kbd>Ctrl</kbd>+<kbd>←</kbd></span>, <span class="keys"><kbd>Ctrl</kbd>+<kbd>→</kbd></span></td><td>mudar de lugar</td></tr>
+<tr><td><kbd>Delete</kbd></td><td>tirar da prateleira; a pasta fica</td></tr>
+</tbody>
+</table></div>
+<p class="note tip"><span class="mark" aria-hidden="true">💡</span><span><span class="reader">Dica: </span>O Window Maker usa <span class="keys"><kbd>Alt</kbd>+<kbd>↑</kbd></span>, <span class="keys"><kbd>Alt</kbd>+<kbd>↓</kbd></span>, <span class="keys"><kbd>Alt</kbd>+<kbd>M</kbd></span>, <span class="keys"><kbd>Alt</kbd>+<kbd>H</kbd></span> e <span class="keys"><kbd>Alt</kbd>+<kbd>1</kbd></span> a <span class="keys"><kbd>Alt</kbd>+<kbd>0</kbd></span> para as janelas. Essas teclas não chegam ao programa.</span></p>
+</section>
+
+<section aria-labelledby="menus">
+<h2 id="menus"><span class="tile" aria-hidden="true">📜</span>Os menus, um a um</h2>
+<ul class="inside" aria-label="Neste capítulo">
+  <li><a href="#menu-arquivo">Arquivo</a></li>
+  <li><a href="#menu-editar">Editar</a></li>
+  <li><a href="#menu-ver">Ver</a></li>
+  <li><a href="#menu-ir">Ir</a></li>
+  <li><a href="#menu-favoritos">Favoritos</a></li>
+  <li><a href="#menu-ajuda">Ajuda</a></li>
+</ul>
+
+<h3 id="menu-arquivo">Arquivo</h3>
+<figure>
+  <a href="img/menu-arquivo.webp"><img src="img/menu-arquivo.webp" width="347" height="491" loading="lazy" alt="O menu Arquivo"></a>
+</figure>
+<div class="table"><table>
+<thead><tr><th scope="col">Comando</th><th scope="col">O que faz</th></tr></thead>
+<tbody>
+<tr><td>Nova aba, Nova janela</td><td>mais um lugar com a mesma pasta</td></tr>
+<tr><td>Criar pasta..., Criar documento</td><td><a href="#criar">criar</a> na pasta atual</td></tr>
+<tr><td>Abrir, em nova aba, em nova janela, como raiz</td><td><a href="#abrir">abrir</a> o item selecionado</td></tr>
+<tr><td>Abrir com, Enviar para</td><td><a href="#abrir-com">outro programa</a> ou <a href="#enviar-para">outro lugar</a></td></tr>
+<tr><td>Criar Arquivo...</td><td><a href="#compactar">compactar</a>; vem do plugin de compactação</td></tr>
+<tr><td>Abrir terminal aqui</td><td>uma <a href="#acoes-personalizadas">ação personalizada</a> que já vem pronta: abre o terminal em outra janela</td></tr>
+<tr><td>Propriedades...</td><td><a href="#propriedades">propriedades</a></td></tr>
+<tr><td>Adicionar à prateleira</td><td><a href="#prateleira">prateleira</a></td></tr>
+<tr><td>Destacar aba</td><td>leva a aba para uma janela própria</td></tr>
+<tr><td>Fechar aba, janela, todas as janelas</td><td>fecha sem encerrar cópias em andamento</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="menu-editar">Editar</h3>
+<figure>
+  <a href="img/menu-editar.webp"><img src="img/menu-editar.webp" width="339" height="487" loading="lazy" alt="O menu Editar"></a>
+</figure>
+<div class="table"><table>
+<thead><tr><th scope="col">Comando</th><th scope="col">O que faz</th></tr></thead>
+<tbody>
+<tr><td>Desfazer, Refazer</td><td><a href="#desfazer">as últimas dez operações</a></td></tr>
+<tr><td>Recortar, Copiar, Colar</td><td><a href="#copiar-e-mover">mover e copiar</a></td></tr>
+<tr><td>Colar na pasta</td><td>cola dentro da pasta selecionada, sem entrar nela</td></tr>
+<tr><td>Colar link</td><td>cria um <a href="#links">link</a> para o que foi copiado</td></tr>
+<tr><td>Mover para lixeira, Excluir</td><td>com e sem <a href="#lixeira">volta</a></td></tr>
+<tr><td>Selecionar todos, por padrão, inverter, desmarcar</td><td><a href="#selecionar">seleção</a></td></tr>
+<tr><td>Duplicar, Criar link, Renomear...</td><td>na mesma pasta</td></tr>
+<tr><td>Configurar ações personalizadas...</td><td><a href="#acoes-personalizadas">ações</a></td></tr>
+<tr><td>Preferências...</td><td><a href="#preferencias">preferências</a></td></tr>
+</tbody>
+</table></div>
+
+<h3 id="menu-ver">Ver</h3>
+<figure>
+  <a href="img/menu-ver.webp"><img src="img/menu-ver.webp" width="310" height="564" loading="lazy" alt="O menu Ver"></a>
+</figure>
+<div class="table"><table>
+<thead><tr><th scope="col">Comando</th><th scope="col">O que faz</th></tr></thead>
+<tbody>
+<tr><td>Recarregar</td><td>lê a pasta de novo</td></tr>
+<tr><td>Visão dividida</td><td><a href="#painel-dividido">dois painéis</a></td></tr>
+<tr><td>Seletor de localização</td><td><a href="#barra-de-localizacao">barra de localização</a></td></tr>
+<tr><td>Painel lateral</td><td><a href="#painel-lateral">atalhos, árvore</a> e <a href="#previa">pré-visualização</a></td></tr>
+<tr><td>Inspetor</td><td><a href="#inspetor">propriedades que acompanham a seleção</a></td></tr>
+<tr><td>Prateleira, Barra de menu</td><td>mostram e escondem cada parte</td></tr>
+<tr><td>Barra de status</td><td>uma linha embaixo com a contagem e o espaço livre, para quem esconde a prateleira</td></tr>
+<tr><td>Terminal</td><td><a href="#terminal">terminal embutido</a></td></tr>
+<tr><td>Configurar barra de ferramentas..., o menu de contexto...</td><td><a href="#barra-de-ferramentas">personalizar</a></td></tr>
+<tr><td>Mostrar arquivos ocultos</td><td><a href="#ocultos">ocultos</a></td></tr>
+<tr><td>Mostrar destaque de arquivo</td><td><a href="#destaque">as cores</a> dos nomes</td></tr>
+<tr><td>Organizar itens</td><td><a href="#ordenar">ordem</a></td></tr>
+<tr><td>Ampliar, Diminuir, Tamanho normal</td><td>zoom</td></tr>
+<tr><td>Visão por colunas, por ícones, de lista, compacta</td><td><a href="#visoes">visões</a></td></tr>
+</tbody>
+</table></div>
+
+<h3 id="menu-ir">Ir</h3>
+<figure>
+  <a href="img/menu-ir.webp"><img src="img/menu-ir.webp" width="289" height="360" loading="lazy" alt="O menu Ir"></a>
+</figure>
+<p><b class="menu">Abrir pai</b> vai à pasta de cima. <b class="menu">Voltar</b> e <b class="menu">Avançar</b> seguem o <a href="#historico">histórico</a>. Os outros são <a href="#menu-ir-atalho">lugares prontos</a>, <b class="menu">Abrir localização...</b> <a href="#digitar-caminho">digita o caminho</a> e <b class="menu">Pesquisar por arquivos...</b> abre a <a href="#pesquisar">busca</a>.</p>
+
+<h3 id="menu-favoritos">Favoritos</h3>
+<p><b class="menu">Adicionar favorito</b> guarda a pasta atual. Os <a href="#favoritos">favoritos</a> aparecem abaixo dele.</p>
+
+<h3 id="menu-ajuda">Ajuda</h3>
+<p><b class="menu">Conteúdo</b>, ou <kbd>F1</kbd>, abre este manual. O programa pergunta antes de abrir o navegador; marque <b>Sempre abrir o manual sem perguntar</b> para ir direto. Os botões <b class="menu">Ajuda</b> das outras janelas abrem o capítulo daquela janela. <b class="menu">Sobre</b> mostra a versão, os créditos e a licença.</p>
+<figure>
+  <a href="img/ajuda.webp"><img src="img/ajuda.webp" width="502" height="193" loading="lazy" alt="A pergunta Quer ler o manual online, com Cancelar e Ler online"></a>
+  <figcaption>O programa pergunta antes de abrir o navegador.</figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="avancado">
+<h2 id="avancado"><span class="tile" aria-hidden="true">🔧</span>Opções avançadas</h2>
+<ul class="inside" aria-label="Neste capítulo">
+  <li><a href="#linha-de-comando">Linha de comando</a></li>
+  <li><a href="#arquivos-de-configuracao">Onde fica cada coisa</a></li>
+  <li><a href="#opcoes-ocultas">Opções sem botão</a></li>
+</ul>
+
+<h3 id="linha-de-comando">Linha de comando</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">Comando</th><th scope="col">O que faz</th></tr></thead>
+<tbody>
+<tr><td><code>big-wm-fileviewer ~/Documentos</code></td><td>abre uma pasta</td></tr>
+<tr><td><code>big-wm-fileviewer --window</code></td><td>abre sempre uma janela nova</td></tr>
+<tr><td><code>big-wm-fileviewer --bulk-rename *.jpg</code></td><td>abre o renomeador com esses arquivos</td></tr>
+<tr><td><code>big-wm-fileviewer --preferences</code></td><td>abre as preferências</td></tr>
+<tr><td><code>big-wm-fileviewer --daemon</code></td><td>fica pronto em segundo plano, para abrir mais rápido</td></tr>
+<tr><td><code>big-wm-fileviewer --quit</code></td><td>encerra o programa e todas as janelas</td></tr>
+<tr><td><code>big-wm-fileviewer --version</code></td><td>mostra a versão</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="arquivos-de-configuracao">Onde fica cada coisa</h3>
+<div class="table"><table>
+<thead><tr><th scope="col">O quê</th><th scope="col">Onde</th></tr></thead>
+<tbody>
+<tr><td>Prateleira</td><td><code>~/.config/big-wm-fileviewer/shelf</code></td></tr>
+<tr><td>Atalhos do teclado</td><td><code>~/.config/big-wm-fileviewer/accels.scm</code></td></tr>
+<tr><td>Ações personalizadas</td><td><code>~/.config/big-wm-fileviewer/uca.xml</code></td></tr>
+<tr><td>Ajustes do renomeador</td><td><code>~/.config/big-wm-fileviewer/renamerrc</code></td></tr>
+<tr><td>Preferências</td><td>canal <code>big-wm-fileviewer</code> do xfconf</td></tr>
+<tr><td>Lixeira</td><td><code>~/.local/share/Trash</code></td></tr>
+<tr><td>Modelos</td><td>a pasta <code>~/Modelos</code></td></tr>
+<tr><td>Favoritos</td><td><code>~/.config/gtk-3.0/bookmarks</code></td></tr>
+</tbody>
+</table></div>
+<p class="note tip"><span class="mark" aria-hidden="true">💡</span><span><span class="reader">Dica: </span>Para levar tudo a outro computador, copie a pasta <code>~/.config/big-wm-fileviewer</code> e o arquivo <code>~/.config/xfce4/xfconf/xfce-perchannel-xml/big-wm-fileviewer.xml</code>, com o programa fechado nos dois, e entre de novo na sessão.</span></p>
+
+<h3 id="opcoes-ocultas">Opções sem botão</h3>
+<p>Algumas opções só mudam pelo terminal, com <code>xfconf-query</code>. O modelo é este; troque o nome, o tipo e o valor:</p>
+<pre><code>xfconf-query -c big-wm-fileviewer -p /misc-undo-redo-history-size -n -t int -s 50</code></pre>
+<p>Para voltar ao padrão:</p>
+<pre><code>xfconf-query -c big-wm-fileviewer -p /misc-undo-redo-history-size -r</code></pre>
+<div class="table"><table>
+<thead><tr><th scope="col">Opção</th><th scope="col">Tipo</th><th scope="col">Padrão</th><th scope="col">O que faz</th></tr></thead>
+<tbody>
+<tr><td><code>misc-undo-redo-history-size</code></td><td>int</td><td>10</td><td>quantas operações dá para desfazer; −1 é sem limite</td></tr>
+<tr><td><code>misc-confirm-move-to-trash</code></td><td>bool</td><td>false</td><td>pergunta antes de mandar para a lixeira</td></tr>
+<tr><td><code>misc-confirm-close-multiple-tabs</code></td><td>bool</td><td>true</td><td>pergunta antes de fechar uma janela com várias abas</td></tr>
+<tr><td><code>misc-always-show-tabs</code></td><td>bool</td><td>false</td><td>mostra a barra de abas mesmo com uma só</td></tr>
+<tr><td><code>misc-switch-to-new-tab</code></td><td>bool</td><td>true</td><td>vai para a aba que acabou de abrir</td></tr>
+<tr><td><code>misc-tab-close-middle-click</code></td><td>bool</td><td>true</td><td>o clique do meio fecha a aba</td></tr>
+<tr><td><code>misc-case-sensitive</code></td><td>bool</td><td>false</td><td>separa maiúsculas de minúsculas na ordem dos nomes</td></tr>
+<tr><td><code>misc-ctrl-scroll-wheel-to-zoom</code></td><td>bool</td><td>true</td><td><kbd>Ctrl</kbd> e a roda do mouse mudam o zoom</td></tr>
+<tr><td><code>misc-horizontal-wheel-navigates</code></td><td>bool</td><td>false</td><td>a roda para os lados volta e avança</td></tr>
+<tr><td><code>misc-icon-view-max-text-lines</code></td><td>int</td><td>3</td><td>linhas do nome na visão de ícones; −1 é sem limite, 0 esconde</td></tr>
+<tr><td><code>misc-compact-view-max-chars</code></td><td>int</td><td>100</td><td>letras de um nome na visão compacta; negativo é sem limite</td></tr>
+<tr><td><code>misc-image-size-in-statusbar</code></td><td>bool</td><td>false</td><td>mostra largura e altura das imagens na contagem</td></tr>
+<tr><td><code>misc-always-enable-split-view</code></td><td>bool</td><td>false</td><td>toda janela abre dividida</td></tr>
+<tr><td><code>misc-vertical-split-pane</code></td><td>bool</td><td>false</td><td>os painéis ficam um sobre o outro</td></tr>
+<tr><td><code>misc-small-toolbar-icons</code></td><td>bool</td><td>false</td><td>ícones menores na barra de ferramentas</td></tr>
+<tr><td><code>misc-display-launcher-name-as-filename</code></td><td>bool</td><td>true</td><td>mostra o nome do programa no lugar de <code>nome.desktop</code></td></tr>
+<tr><td><code>misc-remember-geometry</code></td><td>bool</td><td>true</td><td>a janela abre com o tamanho da última vez</td></tr>
+<tr><td><code>misc-max-number-of-templates</code></td><td>int</td><td>100</td><td>quantos modelos cabem no menu</td></tr>
+<tr><td><code>terminal-height</code></td><td>int</td><td>200</td><td>altura do terminal embutido, em pixels</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section aria-labelledby="sessoes">
+<h2 id="sessoes"><span class="tile" aria-hidden="true">🖥️</span>X11, Wayland e o Thunar</h2>
+
+<h3 id="x11-e-wayland">As duas sessões</h3>
+<p>O programa é o mesmo no Window Maker (X11) e no wlmaker (Wayland). Estas são as diferenças:</p>
+<div class="table"><table>
+<thead><tr><th scope="col">O quê</th><th scope="col">Window Maker</th><th scope="col">wlmaker</th></tr></thead>
+<tbody>
+<tr><td><kbd>Ctrl</kbd> e <kbd>Shift</kbd> durante um arrasto</td><td>mudam entre copiar e mover</td><td>não chegam ao programa: arraste com o botão direito</td></tr>
+<tr><td>Tirar um favorito arrastando para fora</td><td>sim</td><td>use <kbd>Delete</kbd> ou o menu</td></tr>
+<tr><td><span class="keys"><kbd>Alt</kbd>+<kbd>↑</kbd></span></td><td>é do gerenciador de janelas: use <kbd>←</kbd></td><td>sobe uma pasta</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="com-o-thunar">Junto com o Thunar</h3>
+<p>Os dois ficam instalados e podem abrir ao mesmo tempo. Cada um tem o seu ícone, as suas preferências, os seus atalhos e as suas ações.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Separado</th><th scope="col">Compartilhado</th></tr></thead>
+<tbody>
+<tr><td>preferências, prateleira, atalhos, ações personalizadas</td><td>arquivos, lixeira, favoritos, modelos, emblemas e destaque, plugins, senhas de rede</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section aria-labelledby="problemas">
+<h2 id="problemas"><span class="tile" aria-hidden="true">🆘</span>Perguntas e problemas</h2>
+<ul class="inside" aria-label="Neste capítulo">
+  <li><a href="#o-menu-sumiu">O menu sumiu</a></li>
+  <li><a href="#a-prateleira-sumiu">A prateleira sumiu</a></li>
+  <li><a href="#um-favorito-esta-apagado">Um favorito está apagado</a></li>
+  <li><a href="#nao-aparecem-miniaturas">Não aparecem miniaturas</a></li>
+  <li><a href="#a-lixeira-ou-os-pendrives-nao-aparecem">A lixeira ou os pendrives não aparecem</a></li>
+  <li><a href="#a-pasta-de-rede-nao-abre">A pasta de rede não abre</a></li>
+  <li><a href="#as-pastas-ainda-abrem-no-thunar">As pastas ainda abrem no Thunar</a></li>
+  <li><a href="#o-script-abre-no-editor-em-vez-de-rodar">O script abre no editor em vez de rodar</a></li>
+  <li><a href="#nao-consigo-mudar-um-arquivo">Não consigo mudar um arquivo</a></li>
+  <li><a href="#o-pacman-nao-encontra-o-thunar-ou-a-libxfce4ui-4-21-8">O pacman não encontra o thunar ou a libxfce4ui 4.21.8</a></li>
+  <li><a href="#mudei-o-tema-e-a-janela-nao-mudou">Mudei o tema e a janela não mudou</a></li>
+  <li><a href="#quero-voltar-tudo-ao-comeco">Quero voltar tudo ao começo</a></li>
+  <li><a href="#relatar">Relatar um problema</a></li>
+</ul>
+
+<h3 id="o-menu-sumiu">O menu sumiu</h3>
+<p>Aperte <span class="keys"><kbd>Ctrl</kbd>+<kbd>M</kbd></span>. <kbd>F10</kbd> abre o menu mesmo com a barra escondida.</p>
+
+<h3 id="a-prateleira-sumiu">A prateleira sumiu</h3>
+<p>Marque <b class="menu">Ver › Prateleira</b>. Se já estiver marcada, ela foi encolhida: arraste a divisória para baixo.</p>
+
+<h3 id="um-favorito-esta-apagado">Um favorito está apagado</h3>
+<p>O volume está desmontado ou a pasta mudou de lugar. <a href="#prateleira-ausente">O clique pergunta se ele fica</a>.</p>
+
+<h3 id="nao-aparecem-miniaturas">Não aparecem miniaturas</h3>
+<p>Instale <code>tumbler</code>; para PDF, <code>poppler-glib</code>; para vídeos, <code>ffmpegthumbnailer</code>. Confira também <b>Mostrar miniaturas</b> em <a href="#pref-exibicao">Exibição</a>: pastas de rede só têm miniaturas com <b>Sempre</b>.</p>
+
+<h3 id="a-lixeira-ou-os-pendrives-nao-aparecem">A lixeira ou os pendrives não aparecem</h3>
+<p>Instale o <code>gvfs</code>, saia da sessão e entre de novo.</p>
+
+<h3 id="a-pasta-de-rede-nao-abre">A pasta de rede não abre</h3>
+<p>Confira o <a href="#conectar">endereço e o pacote</a> do tipo de servidor. Por SSH, teste antes no terminal com <code>ssh usuario@servidor</code>.</p>
+
+<h3 id="as-pastas-ainda-abrem-no-thunar">As pastas ainda abrem no Thunar</h3>
+<p>Marque a opção em <a href="#pastas-do-ambiente">Abrir as pastas com ele</a>.</p>
+
+<h3 id="o-script-abre-no-editor-em-vez-de-rodar">O script abre no editor em vez de rodar</h3>
+<p>É de propósito, por segurança. Veja <a href="#executar">Programas e scripts</a>.</p>
+
+<h3 id="nao-consigo-mudar-um-arquivo">Não consigo mudar um arquivo</h3>
+<p>Veja o dono e as <a href="#permissoes">permissões</a>. Arquivos fora da sua pasta pessoal costumam ser do sistema, e pendrives em NTFS podem montar só para leitura quando o Windows não foi desligado por completo.</p>
+
+<h3 id="o-pacman-nao-encontra-o-thunar-ou-a-libxfce4ui-4-21-8">O pacman não encontra o thunar ou a libxfce4ui 4.21.8</h3>
+<p>Ative o <a href="https://github.com/big-windowmaker/repo#ativar">repositório <code>[big-wm]</code></a> antes do <code>[core]</code> e rode <code>sudo pacman -Syu</code>.</p>
+
+<h3 id="mudei-o-tema-e-a-janela-nao-mudou">Mudei o tema e a janela não mudou</h3>
+<p>Feche e abra a janela. No Big WindowMaker, cada programa recebe o tema ao abrir.</p>
+
+<h3 id="quero-voltar-tudo-ao-comeco">Quero voltar tudo ao começo</h3>
+<p>Feche o programa, com <code>big-wm-fileviewer --quit</code>, e apague a configuração. Os seus arquivos não são tocados, mas a prateleira, os atalhos e as ações personalizadas são apagados:</p>
+<pre><code>rm -r ~/.config/big-wm-fileviewer
+xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
+
+<h3 id="relatar">Relatar um problema</h3>
+<p>Abra uma <a href="https://github.com/big-windowmaker/big-wm-fileviewer/issues">issue no GitHub</a> e conte: o que você fez, o que esperava, o que aconteceu, a sessão (X11 ou Wayland) e a saída destes comandos:</p>
+<pre><code>big-wm-fileviewer --version
+pacman -Q thunar libxfce4ui gtk3</code></pre>
+<p>Dúvidas e ideias cabem no <a href="https://forum.biglinux.com.br/t/big-windowmaker">fórum do BigLinux</a>.</p>
+</section>
+
+<section aria-labelledby="glossario">
+<h2 id="glossario"><span class="tile" aria-hidden="true">📖</span>Glossário</h2>
+<div class="table"><table>
+<thead><tr><th scope="col">Palavra</th><th scope="col">O que é</th></tr></thead>
+<tbody>
+<tr><td>Diretório</td><td>outro nome para pasta</td></tr>
+<tr><td>Raiz (<code>/</code>)</td><td>a pasta de onde saem todas as outras; aqui, <b>Sistema de arquivos</b></td></tr>
+<tr><td>Pasta pessoal (<code>~</code>)</td><td>onde ficam os seus arquivos, em <code>/home/</code></td></tr>
+<tr><td>Montar</td><td>ligar um disco ou uma pasta de rede para poder usá-los</td></tr>
+<tr><td>Ejetar</td><td>gravar o que falta e desligar o volume, para desconectar sem perda</td></tr>
+<tr><td>Extensão</td><td>o fim do nome, depois do ponto, que indica o tipo</td></tr>
+<tr><td>Tipo MIME</td><td>o nome técnico do tipo, como <code>image/png</code></td></tr>
+<tr><td>Link simbólico</td><td>um atalho para outro arquivo ou pasta</td></tr>
+<tr><td>Emblema</td><td>uma marca pequena sobre o ícone</td></tr>
+<tr><td>Prateleira</td><td>os favoritos no alto da janela</td></tr>
+<tr><td>Dock</td><td>a coluna de ícones de programas do Window Maker</td></tr>
+<tr><td>X11, Wayland</td><td>os dois sistemas que desenham as janelas no Linux</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section aria-labelledby="creditos">
+<h2 id="creditos"><span class="tile" aria-hidden="true">🙏</span>Créditos e licença</h2>
+<figure>
+  <a href="img/sobre.webp"><img src="img/sobre.webp" width="426" height="457" loading="lazy" alt="A janela Sobre o Big WM FileViewer"></a>
+  <figcaption><b class="menu">Ajuda › Sobre</b>.</figcaption>
+</figure>
+<ul>
+  <li><b>Melhorias de 2026 e este manual</b>: Rafael Ruscher, <a href="mailto:rruscher@gmail.com">rruscher@gmail.com</a>.</li>
+  <li><b>Base</b>: o <a href="https://docs.xfce.org/xfce/thunar/start">Thunar</a>, de Benedikt Meurer e da equipe do Xfce. O manual dele inspirou a ordem dos assuntos deste, que foi escrito do zero.</li>
+  <li><b>Referência</b>: o File Viewer do NeXTSTEP e o <a href="https://github.com/gnustep/apps-gworkspace">GWorkspace</a>, de Enrico Sersale e da equipe do GNUstep.</li>
+</ul>
+<p>O programa e este manual são livres, sob a GPL-2.0-or-later, com partes LGPL-2.0-or-later herdadas do Thunar. O código está no <a href="https://github.com/big-windowmaker/big-wm-fileviewer">GitHub</a>.</p>
+</section>
+</main>
+</div>
+
+<footer>
+  <p><a href="https://github.com/big-windowmaker/big-wm-fileviewer">Código no GitHub</a> · <a href="https://github.com/big-windowmaker/big-wm-fileviewer/issues">Relatar um problema</a> · Ícones do dock: Window Maker (GPL) e <a href="https://aiei.ch/gnustep/icons/icons.html">GNUstep Icon Distribution</a>, de Andrew Lindesay (LGPL).</p>
+</footer>
+<div class="resizebar" aria-hidden="true"><i></i><i></i><i></i></div>
+</div>
+
+<dialog aria-label="Captura ampliada">
+  <div class="titlebar" aria-hidden="true"><span class="name">Captura</span></div>
+  <div class="view">
+    <img src="data:," alt="">
+    <p></p>
+    <div class="actions"><button class="button" data-step="-1">← Anterior</button><button class="button" data-step="0">Fechar</button><button class="button" data-step="1">Próxima →</button></div>
+  </div>
+</dialog>
+
+<script>
+"use strict";
+const $ = (selector, root = document) => root.querySelector(selector);
+const all = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+/* Search. A block of text belongs to the heading above it; folding keeps one
+   character per character, so a match in the folded text marks the original. */
+const fold = text => [...text.normalize("NFC")].map(c => c.length > 1 ? c : c.normalize("NFD")[0].toLowerCase()[0]).join("");
+const SKIPPED = new Set("a as o os e em de da do das dos no na nos nas um uma para por com que se como onde meu minha eu faco fazer posso quero".split(" "));
+const SYNONYMS = new Map(Object.entries({
+  deletar: ["excluir", "lixeira"], apagar: ["excluir", "lixeira"], usb: ["pendrive"], zip: ["compactar"], celular: ["mtp"], foto: ["imagem"],
+  buscar: ["pesquisar"], procurar: ["pesquisar"], tecla: ["atalho"], desinstalar: ["remover"], configurar: ["preferencias"],
+  configuracao: ["preferencias"], configuracoes: ["preferencias"], sumiu: ["esconde"], favorito: ["prateleira"], split: ["dividido"], wifi: ["rede"]
+}));
+/* "permissão" and "permissões", "copiar" and "copia" share the stem */
+const stem = word => word.length > 4 && !word.includes("+") ? word.replace(/(oes|ao|ar|er|ir|as|os|es|a|o|e|s)$/, "") : word;
+const blocks = [];
+const index = () => {
+  for (const section of all("main section")) {
+    const chapter = $("h2", section).lastChild.textContent;
+    let heading = $("h2", section), title = chapter;
+    for (const node of all("h2, h3, p, li, tbody tr, figcaption, pre", section)) {
+      if (node.closest(".inside")) continue;
+      if (/^H[23]$/.test(node.tagName)) { heading = node; title = node.tagName === "H2" ? chapter : node.textContent; }
+      const isHeading = node === heading;
+      const text = (isHeading ? title : node.tagName === "TR" ? [...node.cells].map(cell => cell.textContent).join(" · ") : node.matches(".note") ? node.lastChild.textContent : node.textContent).trim().normalize("NFC");
+      blocks.push({ node, heading, title, chapter, isHeading, text, folded: fold(text), around: fold(chapter + " " + title) });
+    }
+  }
+};
+const letter = /[\p{L}\p{N}]/u;
+/* [start, end] of the word that begins with the term; one or two letters, also after
+   the + of a shortcut, are a whole word */
+const find = (folded, term) => {
+  for (let at = folded.indexOf(term); at >= 0; at = folded.indexOf(term, at + 1)) {
+    let end = at + term.length;
+    if (letter.test(term[0]) && letter.test(folded[at - 1] ?? " ")) continue;
+    while (letter.test(folded[end] ?? " ")) end++;
+    if (end === at + term.length || !/(^|\+)..?$/u.test(term)) return [at, end];
+  }
+  return null;
+};
+const search = query => {
+  const typed = fold(query).replace(/\s*\+\s*/g, "+").split(/\s+/).filter(Boolean), useful = typed.filter(word => !SKIPPED.has(word));
+  const words = useful.length ? useful : typed;
+  if (!words.length) return [];
+  const terms = words.map(word => [word, stem(word), ...(SYNONYMS.get(word) ?? []).map(stem)]);
+  const best = new Map();
+  for (const block of blocks) {
+    let score = 0, own = 0;
+    const marks = [];
+    for (const forms of terms) {
+      const form = forms.findIndex(term => find(block.folded, term));
+      if (form >= 0) { own++; marks.push(forms[form]); score += [10, 8][form] ?? 4; }
+      else if (forms.some(term => find(block.around, term))) score += 3;
+      else { score = -1; break; }
+    }
+    if (score < 0 || !own) continue;
+    if (block.isHeading) score += 3 * score;
+    if (block.isHeading && block.title === block.chapter) score += 5;
+    if (block.folded.startsWith(words.join(" "))) score += 8;
+    if (find(block.around, stem(words[0]))) score += 5;
+    const known = best.get(block.heading);
+    if (!known || known.score < score) best.set(block.heading, { block, score, marks });
+  }
+  return [...best.values()].sort((a, b) => b.score - a.score).slice(0, 40);
+};
+const marked = (text, terms) => {
+  const folded = fold(text), hits = terms.map(term => find(folded, term)).filter(Boolean).sort((a, b) => a[0] - b[0]);
+  const from = hits.length && hits[0][0] > 70 ? text.lastIndexOf(" ", hits[0][0] - 40) + 1 : 0;
+  const to = Math.min(text.length, from + 170), out = document.createDocumentFragment();
+  let at = from;
+  if (from) out.append("… ");
+  for (const [start, end] of hits) {
+    if (start < at || end > to) continue;
+    const mark = document.createElement("mark");
+    mark.textContent = text.slice(start, end);
+    out.append(text.slice(at, start), mark);
+    at = end;
+  }
+  out.append(text.slice(at, to), to < text.length ? "…" : "");
+  return out;
+};
+const input = $("#busca"), panel = $(".results"), list = $("#lista-de-resultados"), count = $(".count");
+let hits = [], current = -1;
+const select = at => {
+  current = at;
+  [...list.children].forEach((option, n) => option.setAttribute("aria-selected", n === at));
+  if (at >= 0) { input.setAttribute("aria-activedescendant", list.children[at].id); list.children[at].scrollIntoView({ block: "nearest", behavior: "instant" }); }
+  else input.removeAttribute("aria-activedescendant");
+};
+const open = shown => { panel.hidden = !shown; input.setAttribute("aria-expanded", shown); };
+const show = () => {
+  const query = input.value.trim();
+  if (!blocks.length) index();
+  hits = search(query);
+  list.replaceChildren(...hits.map(({ block, marks }, n) => {
+    const option = document.createElement("a"), title = document.createElement("b"), text = document.createElement("small");
+    option.id = `resultado-${n}`; option.href = "#" + block.heading.id; option.tabIndex = -1; option.setAttribute("role", "option");
+    title.append(marked(block.title, marks));
+    text.append(block.isHeading ? (block.title === block.chapter ? "Capítulo" : `Em ${block.chapter}`) : marked(block.text, marks));
+    option.append(title, text);
+    return option;
+  }));
+  count.textContent = hits.length ? `${hits.length} ${hits.length === 1 ? "resultado" : "resultados"}` : `Nada encontrado para “${query}”. Tente uma palavra só, ou veja os capítulos.`;
+  open(query !== "");
+  select(hits.length ? 0 : -1);
+};
+const go = at => {
+  const { node, heading } = hits[at].block;
+  open(false);
+  input.blur();
+  all(".found").forEach(old => old.classList.remove("found"));
+  node.classList.add("found");
+  history.pushState(null, "", "#" + heading.id);
+  (node.tagName === "TR" || node.offsetTop - heading.offsetTop > innerHeight / 2 ? node : heading).scrollIntoView({ block: node === heading ? "start" : "center" });
+  heading.tabIndex = -1;
+  heading.focus({ preventScroll: true });
+};
+input.addEventListener("input", show);
+input.addEventListener("focus", () => input.value.trim() && show());
+input.addEventListener("keydown", event => {
+  if (event.key === "Escape") { input.value = ""; open(false); input.blur(); }
+  else if (event.key === "Enter" && current >= 0 && !panel.hidden) go(current);
+  else if ((event.key === "ArrowDown" || event.key === "ArrowUp") && hits.length) select((current + (event.key === "ArrowDown" ? 1 : -1) + hits.length) % hits.length);
+  else return;
+  event.preventDefault();
+});
+list.addEventListener("click", event => {
+  const option = event.target.closest("[role=option]");
+  if (!option || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  go([...list.children].indexOf(option));
+});
+$(".search").addEventListener("focusout", event => { if (event.relatedTarget && !event.relatedTarget.closest(".search")) open(false); });
+document.addEventListener("pointerdown", event => { if (!event.target.closest(".search")) open(false); });
+document.addEventListener("keydown", event => {
+  if (event.key !== "/" || event.ctrlKey || event.altKey || event.target.closest("input") || $("dialog").open) return;
+  event.preventDefault();
+  input.focus();
+  input.select();
+});
+
+/* Chapters: the list follows the reading, and folds on narrow screens */
+const chapters = $(".toc details"), narrow = matchMedia("(max-width: 1000px)");
+const foldChapters = () => { chapters.open = !narrow.matches; };
+narrow.addEventListener("change", foldChapters);
+foldChapters();
+chapters.addEventListener("click", event => { if (narrow.matches && event.target.closest("a")) chapters.open = false; });
+const reading = new IntersectionObserver(entries => {
+  for (const entry of entries) entry.target.toggleAttribute("data-visible", entry.isIntersecting);
+  const id = $("main section[data-visible] h2")?.id;
+  if (!id) return;
+  for (const link of all(".toc a")) {
+    if (link.hash !== "#" + id) { link.removeAttribute("aria-current"); continue; }
+    link.setAttribute("aria-current", "true");
+    if (!narrow.matches) {
+      const box = link.getBoundingClientRect(), frame = chapters.getBoundingClientRect();
+      if (box.top < frame.top || box.bottom > frame.bottom) chapters.scrollTop += box.top - frame.top - frame.height / 2;
+    }
+  }
+}, { rootMargin: "-50% 0px -49%" });
+all("main section").forEach(section => reading.observe(section));
+
+/* Captures open over the page */
+const viewer = $("dialog"), captures = all("figure a");
+let shown = 0;
+const view = at => {
+  shown = (at + captures.length) % captures.length;
+  const thumbnail = $("img", captures[shown]), picture = $("img", viewer);
+  picture.src = captures[shown].href;
+  picture.alt = thumbnail.alt;
+  $(".view p", viewer).textContent = $("figcaption", captures[shown].parentElement)?.textContent ?? thumbnail.alt;
+  if (!viewer.open) viewer.showModal();
+};
+captures.forEach((link, at) => link.addEventListener("click", event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  view(at);
+}));
+viewer.addEventListener("click", event => {
+  const step = event.target.closest("button")?.dataset.step;
+  if (step === "0" || event.target === viewer) viewer.close();
+  else if (step) view(shown + Number(step));
+});
+viewer.addEventListener("keydown", event => {
+  const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+  if (step) view(shown + step);
+});
+
+/* Commands are copied with a button; clipboard needs https or localhost */
+if (navigator.clipboard) for (const code of all("main pre")) {
+  const block = document.createElement("div"), button = document.createElement("button");
+  block.className = "block";
+  button.className = "button copy";
+  button.textContent = "Copiar";
+  button.addEventListener("click", async () => {
+    await navigator.clipboard.writeText(code.textContent);
+    button.textContent = "Copiado";
+    setTimeout(() => { button.textContent = "Copiar"; }, 2000);
+  });
+  code.replaceWith(block);
+  block.append(code, button);
+}
+</script>
+</body>
+</html>
