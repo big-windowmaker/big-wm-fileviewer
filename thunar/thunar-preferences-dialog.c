@@ -243,6 +243,28 @@ on_execute_shell_scripts_changed (GtkWidget *combo,
 
 
 
+/* The page scrolls on a screen too small for it, and the buttons of the dialog stay in view. */
+static GtkWidget *
+append_page (GtkWidget *notebook,
+             GtkWidget *label)
+{
+  GtkWidget *scrolled_window;
+  GtkWidget *vbox;
+
+  scrolled_window = gtk_scrolled_window_new (NULL, NULL);
+  gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (scrolled_window), GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
+  gtk_scrolled_window_set_propagate_natural_width (GTK_SCROLLED_WINDOW (scrolled_window), TRUE);
+  gtk_notebook_append_page (GTK_NOTEBOOK (notebook), scrolled_window, label);
+  gtk_widget_show (scrolled_window);
+
+  vbox = g_object_new (GTK_TYPE_BOX, "orientation", GTK_ORIENTATION_VERTICAL, "border-width", 12, "spacing", 18, NULL);
+  gtk_container_add (GTK_CONTAINER (scrolled_window), vbox);
+
+  return vbox;
+}
+
+
+
 static void
 thunar_preferences_dialog_init (ThunarPreferencesDialog *dialog)
 {
@@ -271,7 +293,7 @@ thunar_preferences_dialog_init (ThunarPreferencesDialog *dialog)
 
   /* configure the dialog properties */
   gtk_window_set_icon_name (GTK_WINDOW (dialog), PACKAGE_NAME);
-  gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
+  gtk_window_set_default_size (GTK_WINDOW (dialog), -1, 620);
   gtk_window_set_title (GTK_WINDOW (dialog), _("Big WM FileViewer Preferences"));
 
   /* add the "Close" button */
@@ -299,8 +321,7 @@ thunar_preferences_dialog_init (ThunarPreferencesDialog *dialog)
      Display
    */
   label = gtk_label_new (_("Display"));
-  vbox = g_object_new (GTK_TYPE_BOX, "orientation", GTK_ORIENTATION_VERTICAL, "border-width", 12, "spacing", 18, NULL);
-  gtk_notebook_append_page (GTK_NOTEBOOK (notebook), vbox, label);
+  vbox = append_page (notebook, label);
   gtk_widget_show (label);
   gtk_widget_show (vbox);
 
@@ -661,8 +682,7 @@ thunar_preferences_dialog_init (ThunarPreferencesDialog *dialog)
      Side Pane
    */
   label = gtk_label_new (_("Side Pane"));
-  vbox = g_object_new (GTK_TYPE_BOX, "orientation", GTK_ORIENTATION_VERTICAL, "border-width", 12, "spacing", 18, NULL);
-  gtk_notebook_append_page (GTK_NOTEBOOK (notebook), vbox, label);
+  vbox = append_page (notebook, label);
   gtk_widget_show (label);
   gtk_widget_show (vbox);
 
@@ -988,8 +1008,7 @@ thunar_preferences_dialog_init (ThunarPreferencesDialog *dialog)
      Behavior
    */
   label = gtk_label_new (_("Behavior"));
-  vbox = g_object_new (GTK_TYPE_BOX, "orientation", GTK_ORIENTATION_VERTICAL, "border-width", 12, "spacing", 18, NULL);
-  gtk_notebook_append_page (GTK_NOTEBOOK (notebook), vbox, label);
+  vbox = append_page (notebook, label);
   gtk_widget_show (label);
   gtk_widget_show (vbox);
 
@@ -1252,8 +1271,7 @@ thunar_preferences_dialog_init (ThunarPreferencesDialog *dialog)
      Advanced
    */
   label = gtk_label_new (_("Advanced"));
-  vbox = g_object_new (GTK_TYPE_BOX, "orientation", GTK_ORIENTATION_VERTICAL, "border-width", 12, "spacing", 18, NULL);
-  gtk_notebook_append_page (GTK_NOTEBOOK (notebook), vbox, label);
+  vbox = append_page (notebook, label);
   gtk_widget_show (label);
   gtk_widget_show (vbox);
 
@@ -1591,8 +1609,7 @@ thunar_preferences_dialog_init (ThunarPreferencesDialog *dialog)
     Shortcuts
   */
   label = gtk_label_new (_("Shortcuts"));
-  vbox = g_object_new (GTK_TYPE_BOX, "orientation", GTK_ORIENTATION_VERTICAL, "border-width", 12, "spacing", 18, NULL);
-  gtk_notebook_append_page (GTK_NOTEBOOK (notebook), vbox, label);
+  vbox = append_page (notebook, label);
   gtk_widget_show (label);
   gtk_widget_show (vbox);
 
