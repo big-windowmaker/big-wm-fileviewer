@@ -2,10 +2,12 @@
 
 ## Instalar
 
-O pacote ainda não está no repositório `[big-wm]`. Baixe-o dos
-[Releases](https://github.com/big-windowmaker/big-wm-fileviewer/releases/latest), confira com `sha256sum -c SHA256SUMS` e
-instale com `sudo pacman -U`. O passo a passo, com o repositório e as dependências, está no
-[README](../README.md#-instalar).
+O Big WindowMaker já vem com ele, e uma instalação antiga troca o Thunar por ele em `sudo pacman -Syu`. Nos outros
+sistemas, ative o repositório `[big-wm]` ([README](../README.md#-instalar)) e instale:
+
+```sh
+sudo pacman -Syu big-wm-fileviewer
+```
 
 Para gerá-lo do clone:
 
@@ -16,7 +18,8 @@ FILEVIEWER_SOURCE="git+file://$PWD/..#commit=$(git rev-parse HEAD)" makepkg -fs
 sudo pacman -U big-wm-fileviewer-*.pkg.tar.zst
 ```
 
-Precisa de `thunar` e `libxfce4ui` 4.21.8 ou mais novos, que vêm do `[big-wm]`. O Thunar continua instalado e padrão.
+Precisa de `libthunarx` e `libxfce4ui` 4.21.8 ou mais novas, que vêm do `[big-wm]`. A `libthunarx` ocupa o lugar do
+pacote `thunar`, e o `pacman` pergunta antes de tirá-lo.
 
 Abra pelo menu **Aplicativos**, ou:
 
@@ -26,30 +29,39 @@ big-wm-fileviewer ~/Documentos
 
 ## Atualizar
 
-`pacman -U` com o pacote novo. As ações personalizadas do sistema em `/etc/xdg/big-wm-fileviewer/uca.xml` são
+`sudo pacman -Syu`. As ações personalizadas do sistema em `/etc/xdg/big-wm-fileviewer/uca.xml` são
 preservadas quando alguém as editou.
 
-## Desfazer
+## Voltar ao Thunar
 
-1. Se marcou a opção de abrir as pastas do ambiente, desmarque-a em **Editar → Preferências → Comportamento**. Pular
-   este passo não quebra nada: sem o programa, o padrão volta ao Thunar.
-2. Remova:
+O Thunar da distribuição entra no lugar dos dois pacotes, e os plugins ficam:
 
-   ```sh
-   sudo pacman -Rn big-wm-fileviewer
-   ```
+```sh
+sudo pacman -Rdd big-wm-fileviewer libthunarx
+sudo pacman -S thunar
+```
 
-3. Para apagar também as preferências e a prateleira:
+A próxima atualização do sistema oferece a troca de novo, porque o FileViewer substitui o Thunar. Para ficar com o Thunar,
+responda não, ou ponha `IgnorePkg = thunar` em `/etc/pacman.conf`. O Super+E e os links de pastas passam a abri-lo; o
+ícone do Clip também, ou troque o comando dele pelo menu do botão direito.
 
-   ```sh
-   rm -r ~/.config/big-wm-fileviewer
-   xfconf-query -c big-wm-fileviewer -p / -r -R
-   ```
+## Remover
 
-Os arquivos, a lixeira e as preferências do Thunar não são tocados.
+```sh
+sudo pacman -Rn big-wm-fileviewer
+```
+
+Para apagar também as preferências e a prateleira:
+
+```sh
+rm -r ~/.config/big-wm-fileviewer
+xfconf-query -c big-wm-fileviewer -p / -r -R
+```
+
+Os arquivos, a lixeira e as preferências do Thunar em `~/.config/Thunar` não são tocados.
 
 ## Verificado
 
-`lab/bin/package-tests` instala, atualiza, escolhe como padrão e remove o pacote em um contêiner descartável. Confere que
-nenhum arquivo do Thunar mudou, que nenhum nome D-Bus foi tomado, que a escolha não chega ao Plasma e que nada sobra em
-`/etc` e `/usr`. Instalar, atualizar, escolher e remover também foi feito à mão em uma máquina virtual com a ISO do Big.
+`lab/bin/package-tests` instala, atualiza e remove o pacote em um contêiner descartável. Confere que as pastas, a lixeira e
+o "Mostrar na pasta" abrem nele, que os plugins acham a biblioteca, que as ações editadas pelo administrador ficam e que
+nada sobra em `/etc` e `/usr`.

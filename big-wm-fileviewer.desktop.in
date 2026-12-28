@@ -1,5 +1,3 @@
-# No MimeType here: a desktop without a chosen file manager takes the first name
-# in the alphabet, so listing folders would take them from Thunar on install.
 [Desktop Entry]
 Type=Application
 Name=Big WM FileViewer
@@ -12,6 +10,7 @@ Terminal=false
 StartupNotify=true
 StartupWMClass=big-wm-fileviewer
 Categories=System;Core;GTK;FileTools;FileManager;
+MimeType=inode/directory;x-scheme-handler/trash;
 Actions=open-home;open-computer;open-trash;
 
 [Desktop Action open-home]

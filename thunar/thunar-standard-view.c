@@ -44,6 +44,7 @@
 #include "thunar/thunar-marshal.h"
 #include "thunar/thunar-menu.h"
 #include "thunar/thunar-pango-extensions.h"
+#include "thunar/thunar-preview-pane.h"
 #include "thunar/thunar-private.h"
 #include "thunar/thunar-properties-dialog.h"
 #include "thunar/thunar-renamer-dialog.h"
@@ -1191,7 +1192,6 @@ thunar_standard_view_setup_list_widget (ThunarStandardView *standard_view)
 
   /* setup the real view as drag source */
   thunar_standard_view_update_file_drag_mode (standard_view);
-  g_signal_connect_swapped (G_OBJECT (standard_view->preferences), "notify::misc-file-drag-mode", G_CALLBACK (thunar_standard_view_update_file_drag_mode), standard_view);
 
   g_signal_connect (G_OBJECT (view), "drag-begin", G_CALLBACK (thunar_standard_view_drag_begin), standard_view);
   g_signal_connect (G_OBJECT (view), "drag-data-get", G_CALLBACK (thunar_standard_view_drag_data_get), standard_view);
@@ -1239,7 +1239,10 @@ thunar_standard_view_constructor (GType                  type,
                            gtk_scrolled_window_get_vscrollbar (GTK_SCROLLED_WINDOW (standard_view)), G_CONNECT_SWAPPED);
 
   if (!thunar_standard_view_is_composed (standard_view))
-    thunar_standard_view_setup_list_widget (standard_view);
+    {
+      thunar_standard_view_setup_list_widget (standard_view);
+      g_signal_connect_swapped (G_OBJECT (standard_view->preferences), "notify::misc-file-drag-mode", G_CALLBACK (thunar_standard_view_update_file_drag_mode), standard_view);
+    }
 
   /* apply the default sort column and sort order */
   gtk_tree_sortable_set_sort_column_id (GTK_TREE_SORTABLE (standard_view->model), standard_view->priv->sort_column_default, standard_view->priv->sort_order_default);
@@ -2708,8 +2711,9 @@ thunar_standard_view_get_dest_actions (ThunarStandardView *standard_view,
   if (standard_view->priv->drag_enter_timer_id != 0 && (action == 0 || file != standard_view->priv->drag_enter_target))
     g_source_remove (standard_view->priv->drag_enter_timer_id);
 
-  /* skip if the drag target is the current directory */
-  if (action != 0 && file != standard_view->priv->current_directory && standard_view->priv->drag_enter_timer_id == 0)
+  /* a program accepts a drop too, but only another folder can be opened */
+  if (action != 0 && thunar_file_is_directory (file) && file != standard_view->priv->current_directory
+      && standard_view->priv->drag_enter_timer_id == 0)
     {
       gint delay = 1000;
 
@@ -3469,7 +3473,7 @@ thunar_standard_view_scroll_event (GtkWidget          *view,
  * @model : the used #GtkTreeModel (simplification)
  * @path : the #GtkTreePath which currently is selected
  *
- * If image preview is enabled, this method will preload XXL thumbnails for the previous and next files,
+ * If image preview is enabled, this method will preload its thumbnails for the previous and next files,
  * in order to allow responsive thumbnail previews.
  **/
 void
@@ -3499,7 +3503,7 @@ thunar_standard_view_preload_neighboring_preview_images (ThunarStandardView *sta
           g_autoptr (ThunarFile) file = NULL;
           gtk_tree_model_get (model, &iter, THUNAR_COLUMN_FILE, &file, -1);
           if (file != NULL)
-            thunar_file_request_thumbnail (file, THUNAR_THUMBNAIL_SIZE_XX_LARGE);
+            thunar_file_request_thumbnail (file, THUNAR_PREVIEW_THUMBNAIL_SIZE);
         }
     }
 
@@ -3508,7 +3512,7 @@ thunar_standard_view_preload_neighboring_preview_images (ThunarStandardView *sta
       g_autoptr (ThunarFile) file = NULL;
       gtk_tree_model_get (model, &iter, THUNAR_COLUMN_FILE, &file, -1);
       if (file != NULL)
-        thunar_file_request_thumbnail (file, THUNAR_THUMBNAIL_SIZE_XX_LARGE);
+        thunar_file_request_thumbnail (file, THUNAR_PREVIEW_THUMBNAIL_SIZE);
     }
 }
 
@@ -5307,10 +5311,8 @@ thunar_standard_view_highlight_option_changed (ThunarStandardView *standard_view
   if (thunar_standard_view_is_composed (standard_view))
     return;
 
-  if (THUNAR_IS_COLUMN_PANE (standard_view))
-    layout = GTK_CELL_LAYOUT (gtk_tree_view_get_column (GTK_TREE_VIEW (view), 0));
-  else if (GTK_IS_TREE_VIEW (view))
-    layout = GTK_CELL_LAYOUT (gtk_tree_view_get_column (GTK_TREE_VIEW (view), THUNAR_COLUMN_NAME));
+  if (GTK_IS_TREE_VIEW (view))
+    layout = GTK_CELL_LAYOUT (gtk_tree_view_get_column (GTK_TREE_VIEW (view), THUNAR_IS_COLUMN_PANE (standard_view) ? 0 : THUNAR_COLUMN_NAME));
   else
     layout = GTK_CELL_LAYOUT (view);
 
@@ -5578,20 +5580,33 @@ thunar_standard_view_set_terminal_widget (ThunarStandardView   *standard_view,
 void
 thunar_standard_view_select_first_file (ThunarStandardView *standard_view)
 {
-  GtkWidget        *child = gtk_bin_get_child (GTK_BIN (standard_view));
-  GtkTreeModel     *tree_model = gtk_tree_view_get_model (GTK_TREE_VIEW (child));
-  GtkTreeSelection *selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (child));
-  GtkTreeIter       iter;
-  GtkTreePath      *path;
+  g_autoptr (GtkTreePath) path = gtk_tree_path_new_first ();
+  GtkTreeIter             iter;
 
-  if (gtk_tree_model_get_iter_first (tree_model, &iter))
+  if (gtk_tree_model_get_iter (GTK_TREE_MODEL (standard_view->model), &iter, path))
     {
-      path = gtk_tree_model_get_path (GTK_TREE_MODEL (tree_model), &iter);
-      gtk_tree_view_set_cursor (GTK_TREE_VIEW (child), path, NULL, FALSE);
-      gtk_tree_path_free (path);
-
-      gtk_tree_selection_select_iter (selection, &iter);
+      (*THUNAR_STANDARD_VIEW_GET_CLASS (standard_view)->set_cursor) (standard_view, path, FALSE);
+      (*THUNAR_STANDARD_VIEW_GET_CLASS (standard_view)->select_path) (standard_view, path);
     }
+}
+
+
+
+/* Shows the files in @view instead of the tree or icon view there was. Its
+ * class has disconnected the old one already, and is in no handler of it. */
+void
+thunar_standard_view_replace_list_widget (ThunarStandardView *standard_view,
+                                          GtkWidget          *view)
+{
+  GtkWidget *old_view = gtk_bin_get_child (GTK_BIN (standard_view));
+
+  g_object_set (G_OBJECT (old_view), "model", NULL, NULL);
+  gtk_widget_destroy (old_view);
+
+  gtk_container_add (GTK_CONTAINER (standard_view), view);
+  thunar_standard_view_setup_list_widget (standard_view);
+  if (gtk_widget_get_realized (GTK_WIDGET (standard_view)))
+    thunar_standard_view_highlight_option_changed (standard_view);
 }
 
 

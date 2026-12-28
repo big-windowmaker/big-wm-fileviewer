@@ -20,6 +20,7 @@
 #include "thunar/thunar-column-order-editor.h"
 
 #include "thunar/thunar-column-model.h"
+#include "thunar/thunar-dialogs.h"
 #include "thunar/thunar-enum-types.h"
 #include "thunar/thunar-gtk-extensions.h"
 #include "thunar/thunar-pango-extensions.h"
@@ -248,10 +249,7 @@ static void
 thunar_column_order_editor_help (ThunarColumnOrderEditor *column_editor)
 {
   /* open the user manual */
-  xfce_dialog_show_help (GTK_WINDOW (column_editor),
-                         "thunar",
-                         "the-file-manager-window",
-                         "customizing_the_appearance");
+  thunar_dialogs_show_help (GTK_WINDOW (column_editor), "lista");
 }
 
 

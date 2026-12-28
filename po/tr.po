@@ -2757,10 +2757,10 @@ msgstr "Kopyalama sırasında dosya içeriğini doğrula:"
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
-"destination media, Thunar may be unable to bypass filesystem caches, so this"
+"destination media, Big WM FileViewer may be unable to bypass filesystem caches, so this"
 " comparison may not detect all instances of corruption. Enabling this option"
 " will increase copy time."
-msgstr "Veri kaybı olup olmadığını bulmak için orijinal dosya ile kopyanın içeriğini karşılaştır. Bu işlem sırasında Thunar dosya sistemi önbelleğini aşamaz ise medyanın asıl içeriği ile karşılaştırmada bütün veri kayıpları bulunamaz. Bu seçeneği aktifleştirmek kopyalama süresini artırır."
+msgstr "Veri kaybı olup olmadığını bulmak için orijinal dosya ile kopyanın içeriğini karşılaştır. Bu işlem sırasında Big WM FileViewer dosya sistemi önbelleğini aşamaz ise medyanın asıl içeriği ile karşılaştırmada bütün veri kayıpları bulunamaz. Bu seçeneği aktifleştirmek kopyalama süresini artırır."
 
 #: thunar/thunar-preferences-dialog.c:1374
 msgid "Search"
@@ -2827,8 +2827,8 @@ msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
 "Important features including trash support,\n"
 "removable media and remote location browsing\n"
-"will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "<a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a>kullanılamaz gibi görünüyor.\nÇöp desteği dahil önemli özellikler,\nçıkarılabilir ortam ve uzak konum tarama\nçalışmayacak. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Daha çoğunu oku]</a>"
+"will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "<a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a>kullanılamaz gibi görünüyor.\nÇöp desteği dahil önemli özellikler,\nçıkarılabilir ortam ve uzak konum tarama\nçalışmayacak. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Daha çoğunu oku]</a>"
 
 #. Shortcuts
 #: thunar/thunar-preferences-dialog.c:1585
@@ -2996,8 +2996,8 @@ msgstr "Vurgula"
 #: thunar/thunar-properties-dialog.c:863
 msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
-"This feature will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "Görünüyor ki <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> yok. \nBu özellik çalışmayacaktır. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Devamını oku]</a>"
+"This feature will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "Görünüyor ki <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> yok. \nBu özellik çalışmayacaktır. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Devamını oku]</a>"
 
 #: thunar/thunar-properties-dialog.c:891
 msgid "Example.txt"
@@ -4556,10 +4556,10 @@ msgstr "Bu klasördeki tüm dosyalar \"Belge Oluştur\" menüsünde görüntüle
 
 #: thunar/thunar-window.c:5046
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Thunar will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
-msgstr "Bazı tür belgeleri sıklıkla oluşturuyorsanız, bu klasör içine kopya bırakın. Thunar, bu kopyayı \"Belge Oluştur\" menüsüne ekleyecektir.\n\nDaha sonra bu kopyayı bulunduğunuz dizinde oluşturmak için \"Belge Oluştur\" menüsünü kullanabilirsiniz."
+msgstr "Bazı tür belgeleri sıklıkla oluşturuyorsanız, bu klasör içine kopya bırakın. Big WM FileViewer, bu kopyayı \"Belge Oluştur\" menüsüne ekleyecektir.\n\nDaha sonra bu kopyayı bulunduğunuz dizinde oluşturmak için \"Belge Oluştur\" menüsünü kullanabilirsiniz."
 
 #: thunar/thunar-window.c:5058
 msgid "Do _not display this message again"

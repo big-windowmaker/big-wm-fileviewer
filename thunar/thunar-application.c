@@ -42,6 +42,10 @@
 
 #include <stdlib.h>
 
+#ifdef HAVE_GUDEV
+#include <gudev/gudev.h>
+#endif
+
 #ifdef HAVE_LIBCANBERRA
 #include <canberra.h>
 #endif
@@ -74,6 +78,10 @@
 #include <xfconf/xfconf.h>
 
 #define ACCEL_MAP_PATH CONFIG_DIR_NAME "/accels.scm"
+
+/* how long to wait for an instance that is closing: two seconds at most */
+#define REGISTER_ATTEMPTS 40
+#define REGISTER_INTERVAL (50 * G_TIME_SPAN_MILLISECOND)
 
 
 
@@ -185,6 +193,25 @@ thunar_application_launch (ThunarApplication     *application,
                            gboolean               update_target_folders,
                            ThunarOperationLogMode log_mode,
                            GClosure              *new_files_closure);
+#ifdef HAVE_GUDEV
+static void
+thunar_application_uevent (GUdevClient       *client,
+                           const gchar       *action,
+                           GUdevDevice       *device,
+                           ThunarApplication *application);
+static gboolean
+thunar_application_volman_idle (gpointer user_data);
+static void
+thunar_application_volman_idle_destroy (gpointer user_data);
+static void
+thunar_application_volman_watch (GPid     pid,
+                                 gint     status,
+                                 gpointer user_data);
+static void
+thunar_application_volman_watch_destroy (gpointer user_data);
+static void
+thunar_application_initialize_media_fs_uuids (ThunarApplication *application);
+#endif
 static gboolean
 thunar_application_show_progress_dialog_timeout (gpointer user_data);
 static void
@@ -224,9 +251,19 @@ struct _ThunarApplication
   guint show_progress_dialog_n_jobs_before;
   guint show_progress_dialog_timer_id;
 
+#ifdef HAVE_GUDEV
+  GUdevClient *udev_client;
+
+  GSList *volman_udis;
+  guint   volman_idle_id;
+  guint   volman_watch_id;
+  GHashTable *media_fs_uuids;
+#endif
 
   GList                         *files_to_launch;
   ThunarApplicationProcessAction process_file_action;
+
+  guint file_manager_owner_id;
 
 #ifdef HAVE_LIBCANBERRA
   ca_context *canberra;
@@ -322,6 +359,39 @@ thunar_application_init (ThunarApplication *application)
 }
 
 
+
+/* Who used Thunar before keeps the custom actions and the keyboard shortcuts */
+static void
+thunar_application_import_settings (void)
+{
+  static const gchar *const names[] = { "uca.xml", "accels.scm" };
+
+  for (guint n = 0; n < G_N_ELEMENTS (names); ++n)
+    {
+      g_autofree gchar *resource = g_build_filename (CONFIG_DIR_NAME, names[n], NULL);
+      g_autofree gchar *old_path = g_build_filename (g_get_user_config_dir (), "Thunar", names[n], NULL);
+      g_autofree gchar *path = NULL;
+      g_autoptr (GFile)  source = NULL;
+      g_autoptr (GFile)  target = NULL;
+      g_autoptr (GError) error = NULL;
+
+      if (!g_file_test (old_path, G_FILE_TEST_EXISTS))
+        continue;
+
+      path = xfce_resource_save_location (XFCE_RESOURCE_CONFIG, resource, TRUE);
+      if (path == NULL)
+        continue;
+
+      source = g_file_new_for_path (old_path);
+      target = g_file_new_for_path (path);
+      if (!g_file_copy (source, target, G_FILE_COPY_NONE, NULL, NULL, NULL, &error)
+          && !g_error_matches (error, G_IO_ERROR, G_IO_ERROR_EXISTS))
+        g_warning ("Failed to import `%s': %s", old_path, error->message);
+    }
+}
+
+
+
 /* libthunarx loads all extensions for each question and drops those without an
  * answer, at every key pressed. The libraries they bring are read, relocated and
  * leaked again each time, so they stay until the end. */
@@ -345,10 +415,27 @@ thunar_application_startup (GApplication *gapp)
 {
   ThunarApplication *application = THUNAR_APPLICATION (gapp);
 
+#ifdef HAVE_GUDEV
+  static const gchar *subsystems[] = { "block", "input", "usb", NULL };
+#endif
+
+  thunar_application_import_settings ();
 
   /* initialize the application */
   application->preferences = thunar_preferences_get ();
 
+#ifdef HAVE_GUDEV
+  /* establish connection with udev */
+  application->udev_client = g_udev_client_new (subsystems);
+
+  /* connect to the client in order to be notified when devices are plugged in
+   * or disconnected from the computer */
+  g_signal_connect (application->udev_client, "uevent",
+                    G_CALLBACK (thunar_application_uevent), application);
+
+  /* create and populate the hash table with currently present media */
+  thunar_application_initialize_media_fs_uuids (application);
+#endif
 
 #ifdef HAVE_LIBCANBERRA
   /* initialize context for sound output */
@@ -357,6 +444,13 @@ thunar_application_startup (GApplication *gapp)
 #endif
 
   G_APPLICATION_CLASS (thunar_application_parent_class)->startup (gapp);
+
+  /* other programs show files through this name; another file manager may have it */
+  if (g_application_get_dbus_connection (gapp) != NULL)
+    application->file_manager_owner_id = g_bus_own_name_on_connection (g_application_get_dbus_connection (gapp),
+                                                                       "org.freedesktop.FileManager1",
+                                                                       G_BUS_NAME_OWNER_FLAGS_NONE,
+                                                                       NULL, NULL, NULL, NULL);
 
   /* connect to the session manager */
   application->session_client = thunar_session_client_new (opt_sm_client_id);
@@ -379,6 +473,8 @@ thunar_application_shutdown (GApplication *gapp)
 {
   ThunarApplication *application = THUNAR_APPLICATION (gapp);
 
+  g_clear_handle_id (&application->file_manager_owner_id, g_bus_unown_name);
+
   /* unqueue all files waiting to be processed */
   thunar_g_list_free_full (application->files_to_launch);
 
@@ -392,6 +488,23 @@ thunar_application_shutdown (GApplication *gapp)
   if (application->accel_map != NULL)
     g_object_unref (G_OBJECT (application->accel_map));
 
+#ifdef HAVE_GUDEV
+  /* cancel any pending volman watch source */
+  if (G_UNLIKELY (application->volman_watch_id != 0))
+    g_source_remove (application->volman_watch_id);
+
+  /* cancel any pending volman idle source */
+  if (G_UNLIKELY (application->volman_idle_id != 0))
+    g_source_remove (application->volman_idle_id);
+
+  /* drop all pending volume manager UDIs */
+  g_slist_free_full (application->volman_udis, g_free);
+
+  /* disconnect from the udev client */
+  g_object_unref (application->udev_client);
+
+  g_hash_table_destroy (application->media_fs_uuids);
+#endif
 
 #ifdef HAVE_LIBCANBERRA
   /* free the sound context */
@@ -443,6 +556,8 @@ static int
 thunar_application_handle_local_options (GApplication *gapp,
                                          GVariantDict *options)
 {
+  GError *error = NULL;
+
   /* check if we should print version information */
   if (G_UNLIKELY (opt_version))
     {
@@ -454,6 +569,18 @@ thunar_application_handle_local_options (GApplication *gapp,
       g_print (_("Please report bugs to <%s>."), PACKAGE_BUGREPORT);
       g_print ("\n");
       return EXIT_SUCCESS;
+    }
+
+  /* an instance that is closing keeps the name for a moment without answering:
+   * wait for it to leave, or this one would end without opening anything */
+  for (guint n = 0; n < REGISTER_ATTEMPTS && !g_application_register (gapp, NULL, &error); n++)
+    {
+      gboolean closing = error->domain == G_DBUS_ERROR;
+
+      g_clear_error (&error);
+      if (!closing)
+        break;
+      g_usleep (REGISTER_INTERVAL);
     }
 
   /* continue processing on the primary instance */
@@ -1083,6 +1210,239 @@ thunar_application_launch (ThunarApplication     *application,
 
 
 
+#ifdef HAVE_GUDEV
+static gboolean
+thunar_application_update_media_fs_uuids (GUdevDevice       *device,
+                                          ThunarApplication *application)
+{
+  const gchar *media_fs_uuid;
+  const gchar *sysfs_path;
+  gchar       *old_fs_uuid;
+
+  /* this function returns TRUE when a new media has been inserted otherwise returns FALSE */
+
+  /* check if the device is a CD drive */
+  if (!g_udev_device_get_property_as_boolean (device, "ID_CDROM"))
+    return FALSE;
+
+  sysfs_path = g_udev_device_get_sysfs_path (device);
+
+  /* check if the CD drive has a media */
+  if (!g_udev_device_get_property_as_boolean (device, "ID_CDROM_MEDIA"))
+    {
+      g_hash_table_remove (application->media_fs_uuids, sysfs_path);
+      return FALSE;
+    }
+
+  /* check if the media on this drive has changed */
+  media_fs_uuid = g_udev_device_get_property (device, "ID_FS_UUID");
+  old_fs_uuid = g_hash_table_lookup (application->media_fs_uuids, sysfs_path);
+
+  if (g_strcmp0 (old_fs_uuid, media_fs_uuid) == 0)
+    return FALSE;
+
+  g_hash_table_insert (application->media_fs_uuids, g_strdup (sysfs_path), g_strdup (media_fs_uuid));
+
+  return TRUE;
+}
+
+
+
+static void
+thunar_application_uevent (GUdevClient       *client,
+                           const gchar       *action,
+                           GUdevDevice       *device,
+                           ThunarApplication *application)
+{
+  const gchar *sysfs_path;
+  GSList      *lp;
+
+  _thunar_return_if_fail (G_UDEV_IS_CLIENT (client));
+  _thunar_return_if_fail (action != NULL && *action != '\0');
+  _thunar_return_if_fail (G_UDEV_IS_DEVICE (device));
+  _thunar_return_if_fail (THUNAR_IS_APPLICATION (application));
+  _thunar_return_if_fail (client == application->udev_client);
+
+  /* determine the sysfs path of the device */
+  sysfs_path = g_udev_device_get_sysfs_path (device);
+
+  /* distinguish between "add", "change" and "remove" actions, ignore "move" */
+  if (g_strcmp0 (action, "add") == 0
+      || (thunar_application_update_media_fs_uuids (device, application) && g_strcmp0 (action, "change") == 0))
+    {
+      /* only insert the path if we don't have it already */
+      if (g_slist_find_custom (application->volman_udis, sysfs_path,
+                               (GCompareFunc) (void (*) (void)) g_utf8_collate)
+          == NULL)
+        {
+          application->volman_udis = g_slist_prepend (application->volman_udis,
+                                                      g_strdup (sysfs_path));
+
+          /* check if there's currently no active or scheduled handler */
+          if (G_LIKELY (application->volman_idle_id == 0
+                        && application->volman_watch_id == 0))
+            {
+              /* schedule a new handler using the idle source, which invokes the handler */
+              application->volman_idle_id =
+              g_idle_add_full (G_PRIORITY_LOW, thunar_application_volman_idle,
+                               application, thunar_application_volman_idle_destroy);
+            }
+        }
+    }
+  else if (g_strcmp0 (action, "remove") == 0)
+    {
+      /* look for the sysfs path in the list of pending paths */
+      lp = g_slist_find_custom (application->volman_udis, sysfs_path,
+                                (GCompareFunc) (void (*) (void)) g_utf8_collate);
+
+      if (G_LIKELY (lp != NULL))
+        {
+          g_hash_table_remove (application->media_fs_uuids, sysfs_path);
+
+          /* free the sysfs path string */
+          g_free (lp->data);
+
+          /* drop the sysfs path from the list of pending device paths */
+          application->volman_udis = g_slist_delete_link (application->volman_udis, lp);
+        }
+    }
+}
+
+
+
+static void
+thunar_application_initialize_media_fs_uuids (ThunarApplication *application)
+{
+  GList       *devices;
+  GList       *lp;
+  GUdevDevice *device;
+
+  _thunar_return_if_fail (THUNAR_IS_APPLICATION (application));
+  _thunar_return_if_fail (G_UDEV_IS_CLIENT (application->udev_client));
+  _thunar_return_if_fail (application->media_fs_uuids == NULL);
+
+  application->media_fs_uuids = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, g_free);
+
+  /* query all block devices from udev */
+  devices = g_udev_client_query_by_subsystem (application->udev_client, "block");
+
+  for (lp = devices; lp != NULL; lp = lp->next)
+    {
+      device = G_UDEV_DEVICE (lp->data);
+      thunar_application_update_media_fs_uuids (device, application);
+    }
+
+  g_list_free_full (devices, g_object_unref);
+}
+
+
+
+static gboolean
+thunar_application_volman_idle (gpointer user_data)
+{
+  ThunarApplication *application = THUNAR_APPLICATION (user_data);
+  GdkScreen         *screen;
+  gboolean           misc_volume_management;
+  GError            *err = NULL;
+  gchar            **argv;
+  GPid               pid;
+  char              *display = NULL;
+
+  /* check if volume management is enabled (otherwise, we don't spawn anything, but clear the list here) */
+  g_object_get (G_OBJECT (application->preferences), "misc-volume-management", &misc_volume_management, NULL);
+  if (G_LIKELY (misc_volume_management))
+    {
+      /* check if we don't already have a handler, and we have a pending UDI */
+      if (application->volman_watch_id == 0 && application->volman_udis != NULL)
+        {
+          /* generate the argument list for the volman */
+          argv = g_new (gchar *, 4);
+          argv[0] = g_strdup ("thunar-volman");
+          argv[1] = g_strdup ("--device-added");
+          argv[2] = application->volman_udis->data;
+          argv[3] = NULL;
+
+          /* remove the first list item from the pending list */
+          application->volman_udis = g_slist_delete_link (application->volman_udis, application->volman_udis);
+
+          /* locate the currently active screen (the one with the pointer) */
+          screen = xfce_gdk_screen_get_active (NULL);
+
+          if (screen != NULL)
+            display = g_strdup (gdk_display_get_name (gdk_screen_get_display (screen)));
+
+          /* try to spawn the volman on the active screen */
+          if (g_spawn_async (NULL, argv, NULL, G_SPAWN_DO_NOT_REAP_CHILD | G_SPAWN_SEARCH_PATH, thunar_setup_display_cb, display, &pid, &err))
+            {
+              /* add a child watch for the volman handler */
+              application->volman_watch_id = g_child_watch_add_full (G_PRIORITY_LOW, pid, thunar_application_volman_watch,
+                                                                     application, thunar_application_volman_watch_destroy);
+            }
+          else
+            {
+              /* failed to spawn, tell the user, giving a hint to install the thunar-volman package */
+              g_warning ("Failed to launch the volume manager (%s), make sure you have the \"thunar-volman\" package installed.", err->message);
+              g_error_free (err);
+            }
+
+          /* cleanup */
+          g_free (display);
+          g_strfreev (argv);
+        }
+    }
+  else
+    {
+      /* drop all pending HAL device UDIs */
+      g_clear_slist (&application->volman_udis, g_free);
+    }
+
+  /* keep the idle source alive as long as no handler is
+   * active and we have pending UDIs that must be handled
+   */
+  return (application->volman_watch_id == 0
+          && application->volman_udis != NULL);
+}
+
+
+
+static void
+thunar_application_volman_idle_destroy (gpointer user_data)
+{
+  THUNAR_APPLICATION (user_data)->volman_idle_id = 0;
+}
+
+
+
+static void
+thunar_application_volman_watch (GPid     pid,
+                                 gint     status,
+                                 gpointer user_data)
+{
+  ThunarApplication *application = THUNAR_APPLICATION (user_data);
+
+  /* check if the idle source isn't active, but we have pending UDIs */
+  if (application->volman_idle_id == 0 && application->volman_udis != NULL)
+    {
+      /* schedule a new handler using the idle source, which invokes the handler */
+      application->volman_idle_id = gdk_threads_add_idle_full (G_PRIORITY_LOW, thunar_application_volman_idle,
+                                                               application, thunar_application_volman_idle_destroy);
+    }
+
+  /* be sure to close the pid handle */
+  g_spawn_close_pid (pid);
+}
+
+
+
+static void
+thunar_application_volman_watch_destroy (gpointer user_data)
+{
+  THUNAR_APPLICATION (user_data)->volman_watch_id = 0;
+}
+#endif /* HAVE_GUDEV */
+
+
+
 static gboolean
 thunar_application_show_progress_dialog_timeout (gpointer user_data)
 {
@@ -1096,7 +1456,8 @@ thunar_application_show_progress_dialog_timeout (gpointer user_data)
   show_progress_dialog_n_jobs_now = thunar_progress_dialog_n_jobs (THUNAR_PROGRESS_DIALOG (application->progress_dialog));
 
   /* Only raise the dialog if the new job is still present after the timeout */
-  if (show_progress_dialog_n_jobs_now != application->show_progress_dialog_n_jobs_before)
+  if (show_progress_dialog_n_jobs_now != application->show_progress_dialog_n_jobs_before
+      && !thunar_progress_dialog_has_question (THUNAR_PROGRESS_DIALOG (application->progress_dialog)))
     gtk_window_present (GTK_WINDOW (application->progress_dialog));
 
   return FALSE;

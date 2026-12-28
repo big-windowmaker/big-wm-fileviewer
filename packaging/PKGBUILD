@@ -4,29 +4,33 @@
 # example: FILEVIEWER_SOURCE="git+file://$PWD#branch=dev" makepkg
 
 pkgname=big-wm-fileviewer
-pkgver=0.2.1
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='File manager with the columns, icon path and shelf of the NeXTSTEP File Viewer, built on Thunar'
 arch=('x86_64')
 url='https://github.com/big-windowmaker/big-wm-fileviewer'
 license=('GPL-2.0-or-later' 'LGPL-2.0-or-later')
-# thunar owns libthunarx and the extensions, which both file managers load;
-# libxfce4ui also has xfce-open, which opens the terminal of the custom action.
-# Both come from [big-wm] while the distribution has 4.20.
+# libthunarx has the library of the thunar-*-plugin packages without the Thunar
+# program; libxfce4ui also has xfce-open, which opens the terminal of the custom
+# action. Both come from [big-wm] while the distribution has 4.20.
 depends=('at-spi2-core' 'cairo' 'gdk-pixbuf2' 'glib2>=2.80' 'glibc' 'gtk3' 'hicolor-icon-theme'
-         'libcanberra' 'libgcc' 'libnotify' 'libxfce4ui>=4.21.8' 'libxfce4util' 'pango'
-         'thunar>=4.21.8' 'vte3' 'xfconf')
+         'libcanberra' 'libgcc' 'libgudev' 'libnotify' 'libthunarx>=4.21.8' 'libxfce4ui>=4.21.8'
+         'libxfce4util' 'pango' 'vte3' 'xfconf')
 makedepends=('desktop-file-utils' 'git' 'glib2-devel' 'libx11' 'meson')
 optdepends=('gvfs: trash, mounting volumes and remote folders'
             'gvfs-smb: folders shared by Windows and Samba'
             'gvfs-nfs: folders shared by NFS'
             'gvfs-mtp: files of phones and media players'
+            'thunar-volman: mount pendrives and discs when they are plugged in'
             'openssh: SFTP folders and their terminal'
             'tumbler: thumbnails'
+            'poppler-glib: thumbnails of PDF files, through tumbler'
             'ffmpegthumbnailer: thumbnails of videos, through tumbler'
             'thunar-archive-plugin: create and extract archives'
             'file-roller: the archive program that the plugin opens'
             'catfish: search inside files')
+# The system update puts the program in the place of Thunar, which it descends from.
+replaces=('thunar' 'thunar-git')
 backup=('etc/xdg/big-wm-fileviewer/uca.xml')
 source=("$pkgname::${FILEVIEWER_SOURCE:-git+$url.git#tag=v$pkgver}")
 sha256sums=('SKIP')
@@ -42,4 +46,6 @@ check() {
 
 package() {
   meson install -C build --destdir "$pkgdir"
+  # The shortcuts and scripts that people wrote for Thunar keep opening folders.
+  ln -s "$pkgname" "$pkgdir/usr/bin/thunar"
 }

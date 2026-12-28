@@ -20,7 +20,6 @@
 #include "thunar/thunar-application.h"
 #include "thunar/thunar-columns-view.h"
 #include "thunar/thunar-compact-view.h"
-#include "thunar/thunar-default-handler.h"
 #include "thunar/thunar-details-view.h"
 #include "thunar/thunar-dialogs.h"
 #include "thunar/thunar-enum-types.h"
@@ -48,6 +47,8 @@ thunar_preferences_dialog_finalize (GObject *object);
 static void
 thunar_preferences_dialog_response (GtkDialog *dialog,
                                     gint       response);
+static void
+thunar_preferences_dialog_configure (ThunarPreferencesDialog *dialog);
 
 
 
@@ -238,24 +239,6 @@ on_execute_shell_scripts_changed (GtkWidget *combo,
   _thunar_return_if_fail (GTK_IS_WIDGET (image));
 
   gtk_widget_set_visible (image, gtk_combo_box_get_active (combobox) != THUNAR_EXECUTE_SHELL_SCRIPT_NEVER);
-}
-
-
-
-static void
-thunar_preferences_dialog_default_handler_toggled (GtkToggleButton         *button,
-                                                   ThunarPreferencesDialog *dialog)
-{
-  g_autoptr (GError) error = NULL;
-
-  if (gtk_toggle_button_get_active (button) == thunar_default_handler_get_active ())
-    return;
-
-  if (!thunar_default_handler_set_active (gtk_toggle_button_get_active (button), &error))
-    {
-      gtk_toggle_button_set_active (button, thunar_default_handler_get_active ());
-      thunar_dialogs_show_error (dialog, error, _("Failed to change the program that opens folders"));
-    }
 }
 
 
@@ -957,7 +940,7 @@ thunar_preferences_dialog_init (ThunarPreferencesDialog *dialog)
   gtk_box_pack_start (GTK_BOX (vbox), frame, FALSE, TRUE, 0);
   gtk_widget_show (frame);
 
-  label = gtk_label_new (_("Image Preview"));
+  label = gtk_label_new (_("Preview"));
   gtk_label_set_attributes (GTK_LABEL (label), thunar_pango_attr_list_bold ());
   gtk_frame_set_label_widget (GTK_FRAME (frame), label);
   gtk_widget_show (label);
@@ -973,10 +956,10 @@ thunar_preferences_dialog_init (ThunarPreferencesDialog *dialog)
   gtk_container_add (GTK_CONTAINER (frame), grid);
   gtk_widget_show (grid);
 
-  label = gtk_label_new_with_mnemonic (_("Image Preview Mode:"));
+  label = gtk_label_new_with_mnemonic (_("Show the pre_view:"));
   gtk_widget_set_tooltip_text (label, _(
-                                        "- Standalone: Image Preview uses a separate pane\n"
-                                        "- Embedded: Image Preview is embedded in the left sidepane\n"
+                                        "- Standalone: the preview has a pane of its own, with the properties of the file\n"
+                                        "- Embedded: the preview is at the bottom of the side pane, without the properties\n"
                                       ));
   gtk_label_set_xalign (GTK_LABEL (label), 0.0f);
   gtk_grid_attach (GTK_GRID (grid), label, 0, row, 1, 1);
@@ -1009,17 +992,6 @@ thunar_preferences_dialog_init (ThunarPreferencesDialog *dialog)
   gtk_notebook_append_page (GTK_NOTEBOOK (notebook), vbox, label);
   gtk_widget_show (label);
   gtk_widget_show (vbox);
-
-  if (thunar_default_handler_is_supported ())
-    {
-      button = gtk_check_button_new_with_mnemonic (_("Open _folders of this desktop with Big WM FileViewer"));
-      gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (button), thunar_default_handler_get_active ());
-      gtk_widget_set_tooltip_text (button, _("Programs and shortcuts of the current desktop open folders here. "
-                                             "Unchecking gives back the file manager used before; other desktops never change."));
-      g_signal_connect (G_OBJECT (button), "toggled", G_CALLBACK (thunar_preferences_dialog_default_handler_toggled), dialog);
-      gtk_box_pack_start (GTK_BOX (vbox), button, FALSE, TRUE, 0);
-      gtk_widget_show (button);
-    }
 
   frame = g_object_new (GTK_TYPE_FRAME, "border-width", 0, "shadow-type", GTK_SHADOW_NONE, NULL);
   gtk_box_pack_start (GTK_BOX (vbox), frame, FALSE, TRUE, 0);
@@ -1379,7 +1351,7 @@ thunar_preferences_dialog_init (ThunarPreferencesDialog *dialog)
   gtk_widget_show (label);
   gtk_widget_set_tooltip_text (label, _("Compare contents of original file and copy in order to detect corruption. "
                                         "While this will attempt to compare the actual contents that are on the "
-                                        "destination media, Thunar may be unable to bypass filesystem caches, so "
+                                        "destination media, Big WM FileViewer may be unable to bypass filesystem caches, so "
                                         "this comparison may not detect all instances of corruption. "
                                         "Enabling this option will increase copy time."));
 
@@ -1541,6 +1513,52 @@ thunar_preferences_dialog_init (ThunarPreferencesDialog *dialog)
 
   g_signal_connect (G_OBJECT (combo), "changed", G_CALLBACK (on_execute_shell_scripts_changed), image);
 
+  frame = g_object_new (GTK_TYPE_FRAME, "border-width", 0, "shadow-type", GTK_SHADOW_NONE, NULL);
+  gtk_box_pack_start (GTK_BOX (vbox), frame, FALSE, TRUE, 0);
+  gtk_widget_show (frame);
+
+  label = gtk_label_new (_("Volume Management"));
+  gtk_label_set_attributes (GTK_LABEL (label), thunar_pango_attr_list_bold ());
+  gtk_frame_set_label_widget (GTK_FRAME (frame), label);
+  gtk_widget_show (label);
+
+  /* new grid */
+  row = 0;
+
+  grid = gtk_grid_new ();
+  gtk_grid_set_column_spacing (GTK_GRID (grid), 12);
+  gtk_grid_set_row_spacing (GTK_GRID (grid), 6);
+  gtk_widget_set_margin_top (GTK_WIDGET (grid), 6);
+  gtk_widget_set_margin_start (GTK_WIDGET (grid), 12);
+  gtk_container_add (GTK_CONTAINER (frame), grid);
+  gtk_widget_show (grid);
+
+  /* add check button to enable/disable auto mounting */
+  button = gtk_check_button_new_with_mnemonic (_("Enable _volume management"));
+  g_object_bind_property (G_OBJECT (dialog->preferences),
+                          "misc-volume-management",
+                          G_OBJECT (button),
+                          "active",
+                          G_BINDING_BIDIRECTIONAL | G_BINDING_SYNC_CREATE);
+  gtk_widget_set_hexpand (button, TRUE);
+  gtk_grid_attach (GTK_GRID (grid), button, 0, row, 1, 1);
+  gtk_widget_show (button);
+
+  /* next row */
+  row++;
+
+  label = gtk_label_new (NULL);
+  gtk_label_set_xalign (GTK_LABEL (label), 0.0f);
+  g_object_bind_property (G_OBJECT (button), "active",
+                          G_OBJECT (label), "sensitive",
+                          G_BINDING_SYNC_CREATE);
+  g_signal_connect_swapped (G_OBJECT (label), "activate-link", G_CALLBACK (thunar_preferences_dialog_configure), dialog);
+  gtk_label_set_markup (GTK_LABEL (label), _("<a href=\"volman-config:\">Configure</a> the management of removable drives,\n"
+                                             "devices and media."));
+  gtk_widget_set_hexpand (label, TRUE);
+  gtk_grid_attach (GTK_GRID (grid), label, 0, row, 1, 1);
+  gtk_widget_show (label);
+
   /* check the most important gvfs-backends, and inform if they are missing */
   if (!thunar_g_vfs_is_uri_scheme_supported ("trash") || !thunar_g_vfs_is_uri_scheme_supported ("computer") || /* support for removable media */
       !thunar_g_vfs_is_uri_scheme_supported ("sftp"))
@@ -1560,7 +1578,7 @@ thunar_preferences_dialog_init (ThunarPreferencesDialog *dialog)
       gtk_label_set_markup (GTK_LABEL (label), _("It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
                                                  "Important features including trash support,\n"
                                                  "removable media and remote location browsing\n"
-                                                 "will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"));
+                                                 "will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"));
       vbox = gtk_info_bar_get_content_area (GTK_INFO_BAR (infobar));
       gtk_container_add (GTK_CONTAINER (vbox), label);
       gtk_info_bar_set_message_type (GTK_INFO_BAR (infobar), GTK_MESSAGE_WARNING);
@@ -1627,12 +1645,44 @@ thunar_preferences_dialog_response (GtkDialog *dialog,
   if (G_UNLIKELY (response == GTK_RESPONSE_HELP))
     {
       /* open the preferences section of the user manual */
-      xfce_dialog_show_help (GTK_WINDOW (dialog), "thunar",
-                             "preferences", NULL);
+      thunar_dialogs_show_help (GTK_WINDOW (dialog), "preferencias");
     }
   else
     {
       /* close the preferences dialog */
       gtk_widget_destroy (GTK_WIDGET (dialog));
     }
+}
+
+
+
+static void
+thunar_preferences_dialog_configure (ThunarPreferencesDialog *dialog)
+{
+  GError    *err = NULL;
+  gchar     *argv[3];
+  GdkScreen *screen;
+  char      *display = NULL;
+
+  _thunar_return_if_fail (THUNAR_IS_PREFERENCES_DIALOG (dialog));
+
+  /* prepare the argument vector */
+  argv[0] = (gchar *) "thunar-volman";
+  argv[1] = (gchar *) "--configure";
+  argv[2] = NULL;
+
+  screen = gtk_widget_get_screen (GTK_WIDGET (dialog));
+
+  if (screen != NULL)
+    display = g_strdup (gdk_display_get_name (gdk_screen_get_display (screen)));
+
+  /* invoke the configuration interface of thunar-volman */
+  if (!g_spawn_async (NULL, argv, NULL, G_SPAWN_SEARCH_PATH, thunar_setup_display_cb, display, NULL, &err))
+    {
+      /* tell the user that we failed to come up with the thunar-volman configuration dialog */
+      thunar_dialogs_show_error (dialog, err, _("Failed to display the volume management settings"));
+      g_error_free (err);
+    }
+
+  g_free (display);
 }

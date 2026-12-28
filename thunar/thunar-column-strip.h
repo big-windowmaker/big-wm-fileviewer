@@ -25,7 +25,8 @@
 G_BEGIN_DECLS;
 
 /* A row of cells of one width, which always fill the visible width with a
- * whole number of cells. Holds the columns and the icons of the path. */
+ * whole number of cells. Holds the columns, of which the last one takes several
+ * cells, and the icons of the path. */
 #define THUNAR_TYPE_COLUMN_STRIP (thunar_column_strip_get_type ())
 G_DECLARE_FINAL_TYPE (ThunarColumnStrip, thunar_column_strip, THUNAR, COLUMN_STRIP, GtkLayout)
 
@@ -42,11 +43,22 @@ void
 thunar_column_strip_set_resizable (ThunarColumnStrip *strip,
                                    gboolean           resizable);
 void
-thunar_column_strip_set_trailing (ThunarColumnStrip *strip,
-                                  guint              n_cells);
+thunar_column_strip_set_span (ThunarColumnStrip *strip,
+                              GtkWidget         *child,
+                              guint              n_cells);
+guint
+thunar_column_strip_get_span (ThunarColumnStrip *strip,
+                              GtkWidget         *child);
+guint
+thunar_column_strip_get_span_at_pointer (ThunarColumnStrip *strip,
+                                         GtkWidget         *child,
+                                         GdkDevice         *pointer);
 void
-thunar_column_strip_show_cell (ThunarColumnStrip *strip,
-                               gint               nth);
+thunar_column_strip_set_minimum_width (ThunarColumnStrip *strip,
+                                       gint               width);
+void
+thunar_column_strip_show_child (ThunarColumnStrip *strip,
+                                gint               nth);
 void
 thunar_column_strip_hold (ThunarColumnStrip *strip);
 void

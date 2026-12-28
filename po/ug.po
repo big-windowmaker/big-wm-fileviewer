@@ -2688,10 +2688,10 @@ msgstr "كۆچۈرگەندە ھۆججەت مەزمۇنىنى دەلىللەيد�
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
-"destination media, Thunar may be unable to bypass filesystem caches, so this"
+"destination media, Big WM FileViewer may be unable to bypass filesystem caches, so this"
 " comparison may not detect all instances of corruption. Enabling this option"
 " will increase copy time."
-msgstr "ئەسلى ھۆججەت بىلەن كۆپەيتىلمىسىنىڭ ھۆججەت مەزمۇنىنى سېلىشتۇرۇپ بۇزۇلغاننى بايقايدۇ. گەرچە بۇ نىشان ۋاسىتىدىكى ئەمەلىي مەزمۇننى سېلىشتۇرسىمۇ ئەمما Thunar ھۆججەت سىستېما غەملىكىدىن ئاتلاپ كېتەلمەسلىكى مۇمكىن، شۇڭا بۇ خىل تەكشۈرۈش بارلىق بۇزۇلۇش ئەمەلىي مىسالىنى بايقىيالىشى ناتايىن. بۇ تاللانما قوزغىتىلسا كۆچۈرۈش ۋاقتى ئۇزىرىشى مۇمكىن."
+msgstr "ئەسلى ھۆججەت بىلەن كۆپەيتىلمىسىنىڭ ھۆججەت مەزمۇنىنى سېلىشتۇرۇپ بۇزۇلغاننى بايقايدۇ. گەرچە بۇ نىشان ۋاسىتىدىكى ئەمەلىي مەزمۇننى سېلىشتۇرسىمۇ ئەمما Big WM FileViewer ھۆججەت سىستېما غەملىكىدىن ئاتلاپ كېتەلمەسلىكى مۇمكىن، شۇڭا بۇ خىل تەكشۈرۈش بارلىق بۇزۇلۇش ئەمەلىي مىسالىنى بايقىيالىشى ناتايىن. بۇ تاللانما قوزغىتىلسا كۆچۈرۈش ۋاقتى ئۇزىرىشى مۇمكىن."
 
 #: thunar/thunar-preferences-dialog.c:1296
 msgid "Search"
@@ -2758,8 +2758,8 @@ msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
 "Important features including trash support,\n"
 "removable media and remote location browsing\n"
-"will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "قارىغاندا <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> نى ئىشلەتكىلى بولمايدىغاندەك تۇرىدۇ.\nئەخلەتخانا قوللاش، كۆچمە ۋاسىتە ۋە يىراقتىن تور زىيارىتى قاتارلىق مۇھىم ئىقتىدارلار ئىشلىمەسلىكى مۇمكىن.\n<a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[تەپسىلاتىنى ئوقۇڭ]</a>"
+"will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "قارىغاندا <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> نى ئىشلەتكىلى بولمايدىغاندەك تۇرىدۇ.\nئەخلەتخانا قوللاش، كۆچمە ۋاسىتە ۋە يىراقتىن تور زىيارىتى قاتارلىق مۇھىم ئىقتىدارلار ئىشلىمەسلىكى مۇمكىن.\n<a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[تەپسىلاتىنى ئوقۇڭ]</a>"
 
 #. Shortcuts
 #: thunar/thunar-preferences-dialog.c:1507
@@ -2927,8 +2927,8 @@ msgstr "يورۇت"
 #: thunar/thunar-properties-dialog.c:863
 msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
-"This feature will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "قارىغاندا <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> نى ئىشلەتكىلى بولمايدىغاندەك تۇرىدۇ.\nبۇ ئىقتىدار ئىشلىمەسلىكى مۇمكىن.\n<a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[تەپسىلاتىنى ئوقۇڭ]</a>"
+"This feature will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "قارىغاندا <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> نى ئىشلەتكىلى بولمايدىغاندەك تۇرىدۇ.\nبۇ ئىقتىدار ئىشلىمەسلىكى مۇمكىن.\n<a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[تەپسىلاتىنى ئوقۇڭ]</a>"
 
 #: thunar/thunar-properties-dialog.c:891
 msgid "Example.txt"
@@ -4486,7 +4486,7 @@ msgstr "بۇ مۇندەرىجىدىكى بارلىق ھۆججەت «پۈتۈك �
 
 #: thunar/thunar-window.c:5027
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Thunar will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
 msgstr "مەلۇم تۈردىكى پۈتۈكنى دائىم قۇرماقچى بولسىڭىز، ئۇنىڭ كۆچۈرۈلمىسىنى بۇ قىسقۇچقا قويۇڭ. شۇنىڭ بىلەن تىزىملىكنىڭ «پۈتۈك قۇر» دېگەن يېرىگە ماس تىزىملىك قوشۇلىدۇ.\n\nئاندىن كېيىن تىزىملىكنىڭ «پۈتۈك قۇر» دىن قوشۇلغان تىزىملىكنى تاللاش ئارقىلىقلا كۆرسىتىلگەن قىسقۇچقا پۈتۈكنى كۆچۈرۈپ ئەكەلگىلى(قۇرغىلى) بولىدۇ."

@@ -20,6 +20,13 @@ option(
 )
 
 option(
+  'gudev',
+  type: 'feature',
+  value: 'auto',
+  description: 'GUDev support (required for thunar-volman)',
+)
+
+option(
   'libcanberra',
   type: 'feature',
   value: 'auto',

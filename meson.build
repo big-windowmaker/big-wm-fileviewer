@@ -1,7 +1,7 @@
 project(
   'big-wm-fileviewer',
   'c',
-  version : '0.2.1',
+  version : '0.4.0',
   license : 'GPL-2.0-or-later',
   meson_version : '>= 0.61.0',
   default_options : ['c_std=gnu11', 'buildtype=debugoptimized', 'warning_level=2']
@@ -25,11 +25,12 @@ dependency_versions = {
   'libxfce4session-client': '>= 4.21.2',
   'pango': '>= 1.52.1',
 
-  # extensions are shared with Thunar, which owns the library and the plugins
+  # the library and the plugins of Thunar, which are developed there
   'thunarx': '>= 4.21.8',
 
   'libx11': '>= 1.8.7',
 
+  'gudev': '>= 238',
   'libcanberra': '>= 0.30',
   'libnotify': '>= 0.8.3',
   'vte': '>= 0.76.0',
@@ -74,6 +75,11 @@ endif
 vte = dependency('vte-2.91', required: get_option('terminal'))
 if vte.found()
   feature_cflags += '-DHAVE_VTE=1'
+endif
+
+gudev = dependency('gudev-1.0', version: dependency_versions['gudev'], required: get_option('gudev'))
+if gudev.found()
+  feature_cflags += '-DHAVE_GUDEV=1'
 endif
 
 libcanberra = dependency('libcanberra', version: dependency_versions['libcanberra'], required: get_option('libcanberra'))
@@ -232,15 +238,22 @@ xfce_revision_h = vcs_tag(
   replace_string: '@REVISION@',
 )
 
-configure_file(
-  configuration: configuration_data({
-    'bindir': get_option('prefix') / get_option('bindir'),
-  }),
-  input: '@0@.service.in'.format(application_id),
-  output: '@0@.service'.format(application_id),
-  install: true,
-  install_dir: get_option('prefix') / get_option('datadir') / 'dbus-1' / 'services',
-)
+# the output name of the second one carries the program, as other file managers do
+service_files = {
+  '@0@.service.in'.format(application_id): '@0@.service'.format(application_id),
+  'org.freedesktop.FileManager1.service.in': '@0@.FileManager1.service'.format(application_id),
+}
+foreach input, output : service_files
+  configure_file(
+    configuration: configuration_data({
+      'bindir': get_option('prefix') / get_option('bindir'),
+    }),
+    input: input,
+    output: output,
+    install: true,
+    install_dir: get_option('prefix') / get_option('datadir') / 'dbus-1' / 'services',
+  )
+endforeach
 
 desktop_file_validate = find_program('desktop-file-validate', required: get_option('tests'))
 desktop_files = [

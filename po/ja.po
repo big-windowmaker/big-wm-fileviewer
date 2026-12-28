@@ -2704,10 +2704,10 @@ msgstr "コピー時にファイル内容を確認:"
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
-"destination media, Thunar may be unable to bypass filesystem caches, so this"
+"destination media, Big WM FileViewer may be unable to bypass filesystem caches, so this"
 " comparison may not detect all instances of corruption. Enabling this option"
 " will increase copy time."
-msgstr "間違いを検出するために、元のファイルとコピーの内容を比較します。これにより、指定先メディアにある実際のコンテンツを比較しようとしますが、Thunar はファイルシステムキャッシュをバイパスできない可能性があるため、この比較は間違いのすべてのインスタンスを検出しない可能性があります。このオプションを有効にすると、コピー時間が増大します。"
+msgstr "間違いを検出するために、元のファイルとコピーの内容を比較します。これにより、指定先メディアにある実際のコンテンツを比較しようとしますが、Big WM FileViewer はファイルシステムキャッシュをバイパスできない可能性があるため、この比較は間違いのすべてのインスタンスを検出しない可能性があります。このオプションを有効にすると、コピー時間が増大します。"
 
 #: thunar/thunar-preferences-dialog.c:1374
 msgid "Search"
@@ -2774,8 +2774,8 @@ msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
 "Important features including trash support,\n"
 "removable media and remote location browsing\n"
-"will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "<a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> が有効になっていないようです。\nゴミ箱サポート、リムーバブルメディアおよびリモートデータの参照など重要な機能は利用できません。\n<a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[詳細]</a>"
+"will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "<a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> が有効になっていないようです。\nゴミ箱サポート、リムーバブルメディアおよびリモートデータの参照など重要な機能は利用できません。\n<a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[詳細]</a>"
 
 #. Shortcuts
 #: thunar/thunar-preferences-dialog.c:1585
@@ -2943,8 +2943,8 @@ msgstr "ハイライト"
 #: thunar/thunar-properties-dialog.c:863
 msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
-"This feature will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "<a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> を利用できないようです。\nこの機能は動作しません。<a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[続きを読む]</a>"
+"This feature will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "<a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> を利用できないようです。\nこの機能は動作しません。<a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[続きを読む]</a>"
 
 #: thunar/thunar-properties-dialog.c:891
 msgid "Example.txt"
@@ -4492,7 +4492,7 @@ msgstr "このフォルダーにあるすべてのファイルは\nメニュー 
 
 #: thunar/thunar-window.c:5046
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Thunar will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
 msgstr "ある決まった種類のドキュメントを頻繁に作成するのでしたら、そのコピーを作成してこのフォルダーに置いてください。メニュー \"ドキュメントを作成\" にこのドキュメントのための項目が加えられます。\n\nその後で \"ドキュメントを作成\" メニューからこの項目を選択する事ができ、表示されているフォルダーにドキュメントのコピーが作成されます。"

@@ -2720,10 +2720,10 @@ msgstr "Egiaztatu fitxategien edukia kopiatzean:"
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
-"destination media, Thunar may be unable to bypass filesystem caches, so this"
+"destination media, Big WM FileViewer may be unable to bypass filesystem caches, so this"
 " comparison may not detect all instances of corruption. Enabling this option"
 " will increase copy time."
-msgstr "Alderatu jatorrizko fitxategiaren eta kopiaren edukia hondatzeak detektatzeko. Helburuko euskarrian dagoen benetako edukia alderatzen saiatuko bada ere, baliteke Thunar-ek fitxategi-sistemaren cacheak saihestu ezin izatea, eta, beraz, alderaketak ez ditu hondatze-kasu guztiak detektatuko. Aukera hau gaitzeak kopiatzeko denbora luzatuko du."
+msgstr "Alderatu jatorrizko fitxategiaren eta kopiaren edukia hondatzeak detektatzeko. Helburuko euskarrian dagoen benetako edukia alderatzen saiatuko bada ere, baliteke Big WM FileViewer-ek fitxategi-sistemaren cacheak saihestu ezin izatea, eta, beraz, alderaketak ez ditu hondatze-kasu guztiak detektatuko. Aukera hau gaitzeak kopiatzeko denbora luzatuko du."
 
 #: thunar/thunar-preferences-dialog.c:1341
 msgid "Search"
@@ -2790,8 +2790,8 @@ msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
 "Important features including trash support,\n"
 "removable media and remote location browsing\n"
-"will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "Badirudi <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> ez dagoela eskuragarri.\nZakarrontziaren euskarria, euskarri aldagarriak eta urruneko\nkokapenak arakatzea bezalako ezaugarri garrantzitsuek\nez dute funtzionatuko. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Irakurri gehiago]</a>"
+"will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "Badirudi <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> ez dagoela eskuragarri.\nZakarrontziaren euskarria, euskarri aldagarriak eta urruneko\nkokapenak arakatzea bezalako ezaugarri garrantzitsuek\nez dute funtzionatuko. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Irakurri gehiago]</a>"
 
 #. Shortcuts
 #: thunar/thunar-preferences-dialog.c:1552
@@ -2959,8 +2959,8 @@ msgstr "Nabarmendu"
 #: thunar/thunar-properties-dialog.c:863
 msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
-"This feature will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "Badirudi <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> ez dagoela eskuragarri.\nEzaugarri honek ez du funtzionatuko. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Irakurri gehiago]</a>"
+"This feature will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "Badirudi <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> ez dagoela eskuragarri.\nEzaugarri honek ez du funtzionatuko. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Irakurri gehiago]</a>"
 
 #: thunar/thunar-properties-dialog.c:891
 msgid "Example.txt"
@@ -4518,10 +4518,10 @@ msgstr "Karpeta honetako fitxategi guztiak \"Sortu dokumentua\" menuan agertuko 
 
 #: thunar/thunar-window.c:5027
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Thunar will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
-msgstr "Mota jakin bateko dokumentuak maiz sortzen badituzu, egin horietako baten kopia eta jarri karpeta honetan. Thunar-ek dokumentu horren sarrera bat gehituko du \"Sortu dokumentua\" menuan.\n\nOndoren, sarrera hori \"Sortu dokumentua\" menuan hautatu, eta dokumentuaren kopia bat sortuko da ikusten ari zaren direktorioan."
+msgstr "Mota jakin bateko dokumentuak maiz sortzen badituzu, egin horietako baten kopia eta jarri karpeta honetan. Big WM FileViewer-ek dokumentu horren sarrera bat gehituko du \"Sortu dokumentua\" menuan.\n\nOndoren, sarrera hori \"Sortu dokumentua\" menuan hautatu, eta dokumentuaren kopia bat sortuko da ikusten ari zaren direktorioan."
 
 #: thunar/thunar-window.c:5039
 msgid "Do _not display this message again"

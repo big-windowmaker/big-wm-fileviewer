@@ -52,6 +52,7 @@
 #include "thunar/thunar-pango-extensions.h"
 #include "thunar/thunar-preferences-dialog.h"
 #include "thunar/thunar-preferences.h"
+#include "thunar/thunar-preview-pane.h"
 #include "thunar/thunar-private.h"
 #include "thunar/thunar-properties-dialog.h"
 #include "thunar/thunar-shelf-model.h"
@@ -291,7 +292,7 @@ thunar_window_action_shortcuts_changed (ThunarWindow *window);
 static gboolean
 thunar_window_action_tree_changed (ThunarWindow *window);
 static gboolean
-thunar_window_action_image_preview (ThunarWindow *window);
+thunar_window_action_preview (ThunarWindow *window);
 static gboolean
 thunar_window_action_inspector (ThunarWindow *window);
 static void
@@ -493,15 +494,9 @@ thunar_window_trash_infobar_clicked (GtkInfoBar   *info_bar,
                                      gint          response_id,
                                      ThunarWindow *window);
 static void
-thunar_window_update_image_preview (ThunarWindow *window);
+thunar_window_update_preview (ThunarWindow *window);
 static void
 thunar_window_selection_changed (ThunarWindow *window);
-static void
-thunar_window_preview_file_destroyed (ThunarWindow *window);
-static void
-thunar_window_finished_thumbnailing (ThunarWindow       *window,
-                                     ThunarThumbnailSize size,
-                                     ThunarFile         *file);
 static void
 thunar_window_recent_reload (GtkRecentManager *recent_manager,
                              ThunarWindow     *window);
@@ -549,12 +544,6 @@ thunar_window_create_toolbar_view_switcher (ThunarWindow *window,
                                             guint         item_order);
 static void
 thunar_window_view_switcher_update (ThunarWindow *window);
-static void
-thunar_window_image_preview_mode_changed (ThunarWindow *window);
-static void
-image_preview_update (GtkWidget     *parent,
-                      GtkAllocation *allocation,
-                      GtkWidget     *image);
 
 
 struct _ThunarWindowClass
@@ -598,21 +587,15 @@ struct _ThunarWindow
   GtkWidget *paned_right;
   GtkWidget *sidepane;
   GtkWidget *sidepane_box;
-  GtkWidget *sidepane_preview_image;
+  GtkWidget *sidepane_preview;
   GtkWidget *view_box;
   GtkWidget *view;
   GtkWidget *shelf;
   GtkWidget *statusbar;
 
-  /* image preview pane */
+  /* the preview beside the list */
   GtkWidget *right_pane;
-  GtkWidget *right_pane_box;
-  GtkWidget *right_pane_grid;
-  GtkWidget *right_pane_preview_image;
-  GtkWidget *right_pane_image_label;
-  GtkWidget *right_pane_size_label;
-  GtkWidget *right_pane_size_value;
-  gboolean   image_preview_visible;
+  gboolean   preview_visible;
 
   /* the properties of the selection, while shown */
   GtkWidget *inspector;
@@ -684,10 +667,6 @@ struct _ThunarWindow
   /* type of the sidepane */
   ThunarSidepaneType sidepane_type;
 
-  /* Image Preview thumbnail generation */
-  ThunarFile *preview_image_file;
-  GdkPixbuf  *preview_image_pixbuf;
-
   /* Reference to the global job operation history */
   ThunarJobOperationHistory *job_operation_history;
 
@@ -726,7 +705,7 @@ static XfceGtkActionEntry thunar_window_action_entries[] =
     { THUNAR_WINDOW_ACTION_VIEW_SIDE_PANE_SHORTCUTS,       "<Actions>/ThunarWindow/view-side-pane-shortcuts",        "<Primary>b",           XFCE_GTK_CHECK_MENU_ITEM, N_ ("_Shortcuts"),             N_ ("Toggles the visibility of the shortcuts pane"),                                 NULL,                      G_CALLBACK (thunar_window_action_shortcuts_changed),  },
     { THUNAR_WINDOW_ACTION_VIEW_SIDE_PANE_TREE,            "<Actions>/ThunarWindow/view-side-pane-tree",             "<Primary>e",           XFCE_GTK_CHECK_MENU_ITEM, N_ ("_Tree"),                  N_ ("Toggles the visibility of the tree pane"),                                      NULL,                      G_CALLBACK (thunar_window_action_tree_changed),       },
     { THUNAR_WINDOW_ACTION_TOGGLE_SIDE_PANE,               "<Actions>/ThunarWindow/toggle-side-pane",                "F9",                   XFCE_GTK_MENU_ITEM,       NULL,                          NULL,                                                                                NULL,                      G_CALLBACK (thunar_window_toggle_sidepane),           },
-    { THUNAR_WINDOW_ACTION_TOGGLE_IMAGE_PREVIEW,           "<Actions>/ThunarWindow/toggle-image-preview",            "",                     XFCE_GTK_CHECK_MENU_ITEM, N_ ("_Image Preview"),          N_ ("Change the visibility of this window's image preview"),                         NULL,                     G_CALLBACK (thunar_window_action_image_preview),  },
+    { THUNAR_WINDOW_ACTION_TOGGLE_IMAGE_PREVIEW,           "<Actions>/ThunarWindow/toggle-image-preview",            "F7",                   XFCE_GTK_CHECK_MENU_ITEM, N_ ("Pre_view"),                N_ ("Show the selected file and its properties beside the list"),                    NULL,                     G_CALLBACK (thunar_window_action_preview),  },
     { THUNAR_WINDOW_ACTION_INSPECTOR,                      "<Actions>/ThunarWindow/inspector",                       "<Primary>i",           XFCE_GTK_CHECK_MENU_ITEM, N_ ("_Inspector"),              N_ ("Show the properties of whatever is selected in this window"),                   NULL,                      G_CALLBACK (thunar_window_action_inspector),          },
     { THUNAR_WINDOW_ACTION_VIEW_SHELF,                     "<Actions>/ThunarWindow/view-shelf",                      "",                     XFCE_GTK_CHECK_MENU_ITEM, N_ ("S_helf"),                 N_ ("Change the visibility of this window's shelf"),                                 NULL,                      G_CALLBACK (thunar_window_action_shelf_changed),      },
     { THUNAR_WINDOW_ACTION_ADD_TO_SHELF,                   "<Actions>/ThunarWindow/add-to-shelf",                    "<Primary><shift>D",    XFCE_GTK_IMAGE_MENU_ITEM, N_ ("Add to S_helf"),          N_ ("Put the selected files on the shelf. If nothing is selected, the current folder goes there."), "bookmark-new", G_CALLBACK (thunar_window_action_add_to_shelf),  },
@@ -768,7 +747,7 @@ static XfceGtkActionEntry thunar_window_action_entries[] =
     { THUNAR_WINDOW_ACTION_BOOKMARKS_MENU,                 "<Actions>/ThunarWindow/bookmarks-menu",                  "",                     XFCE_GTK_MENU_ITEM,       N_ ("_Bookmarks"),             NULL,                                                                                NULL,                      NULL                                                  },
 
     { THUNAR_WINDOW_ACTION_HELP_MENU,                      "<Actions>/ThunarWindow/contents/help-menu",              "",                     XFCE_GTK_MENU_ITEM      , N_ ("_Help"),                  NULL, NULL, NULL},
-    { THUNAR_WINDOW_ACTION_CONTENTS,                       "<Actions>/ThunarWindow/contents",                        "F1",                   XFCE_GTK_IMAGE_MENU_ITEM, N_ ("_Contents"),              N_ ("Display Thunar user manual"),                                                   "help-browser",            G_CALLBACK (thunar_window_action_contents),            },
+    { THUNAR_WINDOW_ACTION_CONTENTS,                       "<Actions>/ThunarWindow/contents",                        "F1",                   XFCE_GTK_IMAGE_MENU_ITEM, N_ ("_Contents"),              N_ ("Open the manual of Big WM FileViewer"),                                                   "help-browser",            G_CALLBACK (thunar_window_action_contents),            },
     { THUNAR_WINDOW_ACTION_ABOUT,                          "<Actions>/ThunarWindow/about",                           "",                     XFCE_GTK_IMAGE_MENU_ITEM, N_ ("_About"),                 N_ ("Display information about Big WM FileViewer"),                                             "help-about",              G_CALLBACK (thunar_window_action_about),               },
 
     { THUNAR_WINDOW_ACTION_BACK,                           "<Actions>/ThunarStandardView/back",                      "<Alt>Left",            XFCE_GTK_IMAGE_MENU_ITEM, N_ ("_Back"),                  N_ ("Go to the previous visited folder"),                                            "go-previous",             G_CALLBACK (thunar_window_action_back),                },
@@ -1159,12 +1138,8 @@ thunar_window_init (ThunarWindow *window)
   gtk_widget_show (window->sidepane_box);
 
   /* left sidepane - preview */
-  window->sidepane_preview_image = gtk_image_new ();
-  gtk_widget_set_margin_top (window->sidepane_preview_image, 10);
-  gtk_widget_set_margin_bottom (window->sidepane_preview_image, 10);
-  gtk_box_pack_end (GTK_BOX (window->sidepane_box), window->sidepane_preview_image, FALSE, TRUE, 0);
-
-  g_signal_connect (G_OBJECT (window->sidepane_box), "size-allocate", G_CALLBACK (image_preview_update), window->sidepane_preview_image);
+  window->sidepane_preview = thunar_preview_pane_new (FALSE);
+  gtk_box_pack_end (GTK_BOX (window->sidepane_box), window->sidepane_preview, FALSE, TRUE, 0);
 
   /* determine the last separator position and apply it to the paned view */
   gtk_paned_set_position (GTK_PANED (window->paned), last_separator_position);
@@ -1179,59 +1154,12 @@ thunar_window_init (ThunarWindow *window)
   gtk_paned_pack2 (GTK_PANED (window->paned), window->paned_right, TRUE, FALSE);
   gtk_widget_show (window->paned_right);
 
-  /* right sidepane */
-  window->right_pane = gtk_scrolled_window_new (NULL, NULL);
-  gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (window->right_pane), GTK_SHADOW_IN);
-  gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (window->right_pane), GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
-  gtk_paned_pack2 (GTK_PANED (window->paned_right), window->right_pane, TRUE, FALSE);
-  gtk_widget_show (window->right_pane);
+  /* right sidepane: it keeps its width, and the files take what a larger window gives */
+  window->right_pane = thunar_preview_pane_new (TRUE);
+  gtk_paned_pack2 (GTK_PANED (window->paned_right), window->right_pane, FALSE, FALSE);
 
-  gtk_style_context_add_class (gtk_widget_get_style_context (GTK_WIDGET (window->right_pane)), "preview-pane");
-
-  /* right sidepane - container */
-  window->right_pane_box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 10);
-  gtk_widget_set_margin_bottom (window->right_pane_box, 10);
-  gtk_container_add (GTK_CONTAINER (window->right_pane), window->right_pane_box);
-
-  /* right sidepane - preview */
-  window->right_pane_preview_image = gtk_image_new ();
-  gtk_widget_set_size_request (window->right_pane_preview_image, 276, -1); /* large thumbnail size + 20 */
-  gtk_box_set_center_widget (GTK_BOX (window->right_pane_box), window->right_pane_preview_image);
-
-  /* right sidepane - text */
-  window->right_pane_grid = gtk_grid_new ();
-  gtk_widget_set_halign (window->right_pane_grid, GTK_ALIGN_CENTER);
-  gtk_widget_set_vexpand (window->right_pane_grid, TRUE);
-  gtk_widget_set_hexpand (window->right_pane_grid, TRUE);
-  gtk_box_pack_end (GTK_BOX (window->right_pane_box), window->right_pane_grid, FALSE, TRUE, 0);
-
-  window->right_pane_image_label = gtk_label_new ("");
-  gtk_label_set_ellipsize (GTK_LABEL (window->right_pane_image_label), PANGO_ELLIPSIZE_END);
-  gtk_widget_set_margin_start (window->right_pane_image_label, 10);
-  gtk_widget_set_margin_end (window->right_pane_image_label, 10);
-  gtk_grid_attach (GTK_GRID (window->right_pane_grid), window->right_pane_image_label, 0, 1, 2, 1);
-
-  window->right_pane_size_label = gtk_label_new (_("Size: "));
-  gtk_label_set_xalign (GTK_LABEL (window->right_pane_size_label), 1.0);
-  gtk_label_set_attributes (GTK_LABEL (window->right_pane_size_label), thunar_pango_attr_list_small_italic ());
-  gtk_grid_attach (GTK_GRID (window->right_pane_grid), window->right_pane_size_label, 0, 2, 1, 1);
-  window->right_pane_size_value = gtk_label_new ("");
-  gtk_label_set_xalign (GTK_LABEL (window->right_pane_size_value), 0.0);
-  gtk_label_set_attributes (GTK_LABEL (window->right_pane_size_value), thunar_pango_attr_list_small_italic ());
-  gtk_grid_attach (GTK_GRID (window->right_pane_grid), window->right_pane_size_value, 1, 2, 1, 1);
-
-  /* right sidepane - setup */
-  gtk_widget_show_all (window->right_pane_box);
-
-  g_signal_connect (G_OBJECT (window->right_pane_box), "size-allocate", G_CALLBACK (image_preview_update), window->right_pane_preview_image);
-
-  /* initialize the image preview */
-  window->image_preview_visible = last_image_preview_visible;
-  window->preview_image_file = NULL;
-  window->preview_image_pixbuf = NULL;
-
-  g_signal_connect_swapped (window->preferences, "notify::misc-image-preview-mode", G_CALLBACK (thunar_window_image_preview_mode_changed), window);
-  thunar_window_image_preview_mode_changed (window);
+  window->preview_visible = last_image_preview_visible;
+  g_signal_connect_swapped (window->preferences, "notify::misc-image-preview-mode", G_CALLBACK (thunar_window_update_preview), window);
 
   /* split view: Create panes where the two notebooks */
   window->paned_notebooks = gtk_paned_new (GTK_ORIENTATION_HORIZONTAL);
@@ -1705,7 +1633,7 @@ thunar_window_update_view_menu (ThunarWindow *window,
                                                    thunar_window_has_tree_view_sidepane (window), GTK_MENU_SHELL (sub_items));
   xfce_gtk_menu_append_separator (GTK_MENU_SHELL (sub_items));
   xfce_gtk_toggle_menu_item_new_from_action_entry (get_action_entry (THUNAR_WINDOW_ACTION_TOGGLE_IMAGE_PREVIEW), G_OBJECT (window),
-                                                   window->image_preview_visible, GTK_MENU_SHELL (sub_items));
+                                                   window->preview_visible, GTK_MENU_SHELL (sub_items));
   gtk_menu_item_set_submenu (GTK_MENU_ITEM (item), GTK_WIDGET (sub_items));
   xfce_gtk_toggle_menu_item_new_from_action_entry (get_action_entry (THUNAR_WINDOW_ACTION_INSPECTOR), G_OBJECT (window),
                                                    window->inspector != NULL, GTK_MENU_SHELL (menu));
@@ -1910,8 +1838,6 @@ thunar_window_dispose (GObject *object)
 
   /* it was destroyed with its notebook */
   window->view = NULL;
-
-  thunar_window_preview_file_destroyed (window);
 }
 
 
@@ -1924,9 +1850,6 @@ thunar_window_finalize (GObject *object)
   thunar_window_free_bookmarks (window);
   g_list_free_full (window->thunarx_preferences_providers, g_object_unref);
   g_free (window->search_query);
-
-  /* clear image preview pixbuf */
-  g_clear_object (&window->preview_image_pixbuf);
 
   g_object_unref (window->device_monitor);
   g_object_unref (window->action_mgr);
@@ -3062,7 +2985,7 @@ thunar_window_create_view (ThunarWindow *window,
   view = g_object_new (view_type, "current-directory", directory,
                        "sort-column-default", sort_column,
                        "sort-order-default", sort_order,
-                       "preload-preview-images", window->image_preview_visible,
+                       "preload-preview-images", window->preview_visible,
                        NULL);
   thunar_view_set_show_hidden (THUNAR_VIEW (view), window->show_hidden);
 
@@ -4606,81 +4529,18 @@ thunar_window_action_inspector (ThunarWindow *window)
 
 
 static gboolean
-thunar_window_action_image_preview (ThunarWindow *window)
+thunar_window_action_preview (ThunarWindow *window)
 {
   _thunar_return_val_if_fail (THUNAR_IS_WINDOW (window), FALSE);
 
-  window->image_preview_visible = !window->image_preview_visible;
-  thunar_window_image_preview_mode_changed (window);
+  window->preview_visible = !window->preview_visible;
+  thunar_window_update_preview (window);
 
-  g_object_set (G_OBJECT (window->preferences), "last-image-preview-visible", window->image_preview_visible, NULL);
-  g_object_set (G_OBJECT (window->view), "preload-preview-images", window->image_preview_visible, NULL);
-
-  /* directly trigger a preview, in case an image currently is selected */
-  thunar_window_selection_changed (window);
+  g_object_set (G_OBJECT (window->preferences), "last-image-preview-visible", window->preview_visible, NULL);
+  g_object_set (G_OBJECT (window->view), "preload-preview-images", window->preview_visible, NULL);
 
   /* required in case of shortcut activation, in order to signal that the accel key got handled */
   return TRUE;
-}
-
-
-
-static void
-thunar_window_image_preview_mode_changed (ThunarWindow *window)
-{
-  ThunarImagePreviewMode misc_image_preview_mode;
-
-  _thunar_return_if_fail (THUNAR_IS_WINDOW (window));
-
-  g_object_get (G_OBJECT (window->preferences), "misc-image-preview-mode", &misc_image_preview_mode, NULL);
-
-  gtk_widget_set_visible (window->sidepane_preview_image, window->image_preview_visible && misc_image_preview_mode == THUNAR_IMAGE_PREVIEW_MODE_EMBEDDED);
-  gtk_widget_set_visible (window->right_pane, window->image_preview_visible && misc_image_preview_mode == THUNAR_IMAGE_PREVIEW_MODE_STANDALONE);
-
-  /* update the image preview */
-  thunar_window_update_image_preview (window);
-}
-
-
-
-static void
-image_preview_update (GtkWidget     *parent,
-                      GtkAllocation *allocation,
-                      GtkWidget     *image)
-{
-  ThunarWindow    *window = THUNAR_WINDOW (gtk_widget_get_toplevel (parent));
-  GdkPixbuf       *scaled_preview;
-  cairo_surface_t *surface;
-  gint             new_size;
-  gint             scale_factor;
-
-  _thunar_return_if_fail (THUNAR_IS_WINDOW (window));
-
-  /* there is no image to preview */
-  if (window->preview_image_pixbuf == NULL)
-    return;
-
-
-  if (allocation != NULL)
-    {
-      new_size = allocation->width < allocation->height ? allocation->width - 50 : allocation->height - 50;
-    }
-  else
-    {
-      GtkAllocation alloc;
-      gtk_widget_get_allocation (parent, &alloc);
-      if (alloc.width - 50 <= 0) /* the widget doesn't have any allocated space */
-        return;
-      new_size = alloc.width < alloc.height ? alloc.width - 50 : alloc.height - 50;
-    }
-
-  scale_factor = gtk_widget_get_scale_factor (parent);
-  scaled_preview = xfce_gdk_pixbuf_scale_ratio (window->preview_image_pixbuf, new_size * scale_factor);
-  surface = gdk_cairo_surface_create_from_pixbuf (scaled_preview, scale_factor, gtk_widget_get_window (parent));
-  gtk_image_set_from_surface (GTK_IMAGE (image), surface);
-
-  g_object_unref (G_OBJECT (scaled_preview));
-  cairo_surface_destroy (surface);
 }
 
 
@@ -5286,7 +5146,7 @@ thunar_window_action_open_templates (ThunarWindow *window)
 
       label = gtk_label_new (_("If you frequently create certain kinds "
                              " of documents, make a copy of one and put it in this "
-                             "folder. Thunar will add an entry for this document in the"
+                             "folder. Big WM FileViewer will add an entry for this document in the"
                              " \"Create Document\" menu.\n\n"
                              "You can then select the entry from the \"Create Document\" "
                              "menu and a copy of the document will be created in the "
@@ -5591,7 +5451,7 @@ static gboolean
 thunar_window_action_contents (ThunarWindow *window)
 {
   /* display the documentation index */
-  xfce_dialog_show_help (GTK_WINDOW (window), "thunar", NULL, NULL);
+  thunar_dialogs_show_help (GTK_WINDOW (window), NULL);
 
   /* required in case of shortcut activation, in order to signal that the accel key got handled */
   return TRUE;
@@ -5687,6 +5547,10 @@ gboolean
 thunar_window_action_stop_search (ThunarWindow *window)
 {
   _thunar_return_val_if_fail (THUNAR_IS_WINDOW (window), FALSE);
+
+  /* the view unselects its files with the same key */
+  if (!window->search_mode)
+    return FALSE;
 
   if (window->searching)
     thunar_standard_view_stop_search (THUNAR_STANDARD_VIEW (window->view));
@@ -6785,73 +6649,29 @@ thunar_window_trash_infobar_clicked (GtkInfoBar   *info_bar,
 
 
 
+/* The pane shows what is selected, or the folder of the window without a selection */
 static void
-thunar_window_update_image_preview (ThunarWindow *window)
+thunar_window_update_preview (ThunarWindow *window)
 {
-  ThunarImagePreviewMode misc_image_preview_mode;
+  ThunarImagePreviewMode mode;
+  GtkWidget             *pane;
+  GtkWidget             *other_pane;
+  GList                 *files = NULL;
+  GList                  folder = { window->current_directory, NULL, NULL };
 
-  if (window->image_preview_visible == FALSE)
-    return;
+  g_object_get (G_OBJECT (window->preferences), "misc-image-preview-mode", &mode, NULL);
+  pane = mode == THUNAR_IMAGE_PREVIEW_MODE_EMBEDDED ? window->sidepane_preview : window->right_pane;
+  other_pane = mode == THUNAR_IMAGE_PREVIEW_MODE_EMBEDDED ? window->right_pane : window->sidepane_preview;
 
-  g_object_get (G_OBJECT (window->preferences), "misc-image-preview-mode", &misc_image_preview_mode, NULL);
+  gtk_widget_set_visible (pane, window->preview_visible);
+  gtk_widget_hide (other_pane);
+  thunar_preview_pane_set_files (THUNAR_PREVIEW_PANE (other_pane), NULL);
 
-  if (misc_image_preview_mode == THUNAR_IMAGE_PREVIEW_MODE_EMBEDDED)
-    {
-      if (window->preview_image_pixbuf != NULL)
-        {
-          image_preview_update (window->sidepane_box, NULL, window->sidepane_preview_image);
-          gtk_widget_show (window->sidepane_preview_image);
-        }
-      else
-        gtk_widget_hide (window->sidepane_preview_image);
-    }
-  else
-    {
-      if (window->preview_image_pixbuf != NULL)
-        {
-          GList *selected_files = thunar_view_get_selected_files (THUNAR_VIEW (window->view));
-
-          image_preview_update (window->right_pane_box, NULL, window->right_pane_preview_image);
-
-          if (selected_files != NULL)
-            {
-              const gchar *display_name = thunar_file_get_display_name (selected_files->data);
-              gchar       *file_size;
-              gboolean     file_size_binary;
-
-              g_object_get (G_OBJECT (window->preferences), "misc-file-size-binary", &file_size_binary, NULL);
-
-              file_size = thunar_file_get_size_string_formatted (selected_files->data, file_size_binary);
-
-              if (display_name != NULL)
-                gtk_label_set_text (GTK_LABEL (window->right_pane_image_label), display_name);
-              gtk_widget_show (window->right_pane_size_label);
-              gtk_label_set_text (GTK_LABEL (window->right_pane_size_value), file_size);
-              gtk_widget_show (window->right_pane_size_value);
-
-              g_free (file_size);
-            }
-        }
-      else
-        {
-          gtk_image_clear (GTK_IMAGE (window->right_pane_preview_image));
-          gtk_label_set_text (GTK_LABEL (window->right_pane_image_label), _("Select an image to preview"));
-          gtk_widget_hide (window->right_pane_size_label);
-          gtk_widget_hide (window->right_pane_size_value);
-        }
-    }
-}
-
-
-
-static void
-thunar_window_preview_file_destroyed (ThunarWindow *window)
-{
-  if (window->preview_image_file != NULL)
-    {
-      g_signal_handlers_disconnect_by_data (window->preview_image_file, window);
-      g_clear_object (&window->preview_image_file);
-    }
+  if (window->preview_visible && window->view != NULL)
+    files = thunar_view_get_selected_files (THUNAR_VIEW (window->view));
+  if (window->preview_visible && files == NULL && window->current_directory != NULL)
+    files = &folder;
+  thunar_preview_pane_set_files (THUNAR_PREVIEW_PANE (pane), files);
 }
 
 
@@ -6872,64 +6692,7 @@ thunar_window_selection_changed (ThunarWindow *window)
         gtk_widget_set_sensitive (window->trash_infobar_restore_button, FALSE);
     }
 
-  /* update the image preview */
-  if (window->image_preview_visible == TRUE)
-    {
-      /* disconnect from previous file */
-      if (window->preview_image_file != NULL)
-        {
-          g_signal_handlers_disconnect_by_data (window->preview_image_file, window);
-          g_clear_object (&window->preview_image_file);
-        }
-
-      /* clear image preview */
-      g_clear_object (&window->preview_image_pixbuf);
-
-      /* get or request a thumbnail */
-      if (g_list_length (selected_files) >= 1)
-        {
-          ThunarFileThumbState state;
-
-          window->preview_image_file = g_object_ref (selected_files->data);
-          g_signal_connect_swapped (G_OBJECT (window->preview_image_file), "thumbnail-updated", G_CALLBACK (thunar_window_finished_thumbnailing), window);
-          g_signal_connect_swapped (G_OBJECT (window->preview_image_file), "destroy", G_CALLBACK (thunar_window_preview_file_destroyed), window);
-
-          state = thunar_file_get_thumb_state (window->preview_image_file, THUNAR_THUMBNAIL_SIZE_XX_LARGE);
-
-          if (state == THUNAR_FILE_THUMB_STATE_UNKNOWN)
-            thunar_file_request_thumbnail (window->preview_image_file, THUNAR_THUMBNAIL_SIZE_XX_LARGE);
-          else if (state == THUNAR_FILE_THUMB_STATE_READY)
-            {
-              const gchar *thumbnail_path = thunar_file_get_thumbnail_path (window->preview_image_file, THUNAR_THUMBNAIL_SIZE_XX_LARGE);
-              if (thumbnail_path != NULL)
-                window->preview_image_pixbuf = gdk_pixbuf_new_from_file (thumbnail_path, NULL);
-            }
-        }
-
-      thunar_window_update_image_preview (window);
-    }
-}
-
-
-
-static void
-thunar_window_finished_thumbnailing (ThunarWindow       *window,
-                                     ThunarThumbnailSize size,
-                                     ThunarFile         *file)
-{
-  _thunar_return_if_fail (THUNAR_IS_WINDOW (window));
-
-  if (file == window->preview_image_file && size == THUNAR_THUMBNAIL_SIZE_XX_LARGE)
-    {
-      /* there is no guarantee that the thumbnail will exist, the type of the selected file might be unsupported by the thumbnailer */
-      const gchar *path = thunar_file_get_thumbnail_path (file, THUNAR_THUMBNAIL_SIZE_XX_LARGE);
-      if (path == NULL)
-        return;
-
-      g_clear_object (&window->preview_image_pixbuf);
-      window->preview_image_pixbuf = gdk_pixbuf_new_from_file (path, NULL);
-      thunar_window_update_image_preview (window);
-    }
+  thunar_window_update_preview (window);
 }
 
 

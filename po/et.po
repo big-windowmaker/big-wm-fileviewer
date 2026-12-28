@@ -2732,10 +2732,10 @@ msgstr "Kopeerimisel võrdle faili sisu:"
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
-"destination media, Thunar may be unable to bypass filesystem caches, so this"
+"destination media, Big WM FileViewer may be unable to bypass filesystem caches, so this"
 " comparison may not detect all instances of corruption. Enabling this option"
 " will increase copy time."
-msgstr "Vigade tuvastamiseks võrdle algse faili ja koopia sisu. Kuigi selle võrdluse käigus Thunar üritab kasutada sihtmeedial asuvat faili, siis alati ei pruugi operatsioonisüsteemi puhverdamisest möödaminek õnnestuda ning seega ka vigade tuvastamine toimida. Sellele eelistuse kasutamine pikendab kopeerimise aega."
+msgstr "Vigade tuvastamiseks võrdle algse faili ja koopia sisu. Kuigi selle võrdluse käigus Big WM FileViewer üritab kasutada sihtmeedial asuvat faili, siis alati ei pruugi operatsioonisüsteemi puhverdamisest möödaminek õnnestuda ning seega ka vigade tuvastamine toimida. Sellele eelistuse kasutamine pikendab kopeerimise aega."
 
 #: thunar/thunar-preferences-dialog.c:1374
 msgid "Search"
@@ -2802,8 +2802,8 @@ msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
 "Important features including trash support,\n"
 "removable media and remote location browsing\n"
-"will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "Tundub et <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> ei ole saadaval.\nOlulised funktsionaalsused nagu prügikast,\neemaldatavad andmekandjad ja kaugketaste sirvimine\nei tööta. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Lisateave]</a>"
+"will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "Tundub et <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> ei ole saadaval.\nOlulised funktsionaalsused nagu prügikast,\neemaldatavad andmekandjad ja kaugketaste sirvimine\nei tööta. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Lisateave]</a>"
 
 #. Shortcuts
 #: thunar/thunar-preferences-dialog.c:1585
@@ -2971,8 +2971,8 @@ msgstr "Failide esiletõstmine"
 #: thunar/thunar-properties-dialog.c:863
 msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
-"This feature will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "Tundub et <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> ei ole saadaval.\nSee funktsionaalsus ei toimi. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Lisateave]</a>"
+"This feature will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "Tundub et <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> ei ole saadaval.\nSee funktsionaalsus ei toimi. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Lisateave]</a>"
 
 #: thunar/thunar-properties-dialog.c:891
 msgid "Example.txt"
@@ -4531,10 +4531,10 @@ msgstr "Selles kaustas olevad failid ilmuvad „Loo dokument” menüüsse."
 
 #: thunar/thunar-window.c:5046
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Thunar will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
-msgstr "Kui sa lood tihti sama tüüpi dokumente, kopeeri üks siia kausta. Thunar teeb selle faili jaoks kirje „Loo dokument” menüüsse.\n\nSeejärel võid „Loo dokument” menüü alt selle valida ning sellest failist tehakse koopia töökausta."
+msgstr "Kui sa lood tihti sama tüüpi dokumente, kopeeri üks siia kausta. Big WM FileViewer teeb selle faili jaoks kirje „Loo dokument” menüüsse.\n\nSeejärel võid „Loo dokument” menüü alt selle valida ning sellest failist tehakse koopia töökausta."
 
 #: thunar/thunar-window.c:5058
 msgid "Do _not display this message again"

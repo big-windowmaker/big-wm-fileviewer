@@ -12,25 +12,27 @@
   <description>
     <p>
       A file manager with the shelf, the icon path and the browser columns of the NeXTSTEP
-      File Viewer, built on the file operations, tabs and extensions of Thunar.
+      File Viewer, built on the file operations, tabs and extensions of Thunar. The file
+      that is selected is shown beside them, with its properties and permissions.
     </p>
   </description>
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/big-windowmaker/big-wm-fileviewer/v0.2.1/docs/capturas/janela-claro.png</image>
-      <caption>The shelf, the icon path and the columns</caption>
+      <image>https://raw.githubusercontent.com/big-windowmaker/big-wm-fileviewer/v0.4.0/docs/capturas/janela-claro.png</image>
+      <caption>The shelf, the icon path, the columns and the preview</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/big-windowmaker/big-wm-fileviewer/v0.2.1/docs/capturas/janela-escuro.png</image>
+      <image>https://raw.githubusercontent.com/big-windowmaker/big-wm-fileviewer/v0.4.0/docs/capturas/janela-escuro.png</image>
       <caption>The dark style</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/big-windowmaker/big-wm-fileviewer/v0.2.1/docs/capturas/terminal.png</image>
+      <image>https://raw.githubusercontent.com/big-windowmaker/big-wm-fileviewer/v0.4.0/docs/capturas/terminal.png</image>
       <caption>The embedded terminal follows the folder</caption>
     </screenshot>
   </screenshots>
   <url type="homepage">https://github.com/big-windowmaker/big-wm-fileviewer</url>
   <url type="bugtracker">https://github.com/big-windowmaker/big-wm-fileviewer/issues</url>
+  <url type="help">https://big-windowmaker.github.io/big-wm-fileviewer/help/</url>
   <url type="vcs-browser">https://github.com/big-windowmaker/big-wm-fileviewer</url>
   <provides>
     <binary>big-wm-fileviewer</binary>
@@ -38,6 +40,8 @@
   <translation type="gettext">big-wm-fileviewer</translation>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.4.0" date="2026-12-27"/>
+    <release version="0.3.0" date="2026-12-26"/>
     <release version="0.2.1" date="2026-12-26"/>
     <release version="0.2.0" date="2026-12-26"/>
   </releases>

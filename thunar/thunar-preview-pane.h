@@ -17,26 +17,27 @@
  * Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
+#ifndef __THUNAR_PREVIEW_PANE_H__
+#define __THUNAR_PREVIEW_PANE_H__
 
-#ifndef __THUNAR_DEFAULT_HANDLER_H__
-#define __THUNAR_DEFAULT_HANDLER_H__
+#include "thunar/thunar-enum-types.h"
 
-#include <glib.h>
+#include <gtk/gtk.h>
 
 G_BEGIN_DECLS;
 
-/* Whether this program opens the folders of the current desktop. The choice
- * lives in the mimeapps.list of that desktop alone, other desktops of the same
- * account keep theirs. */
+#define THUNAR_TYPE_PREVIEW_PANE (thunar_preview_pane_get_type ())
+G_DECLARE_FINAL_TYPE (ThunarPreviewPane, thunar_preview_pane, THUNAR, PREVIEW_PANE, GtkScrolledWindow)
 
-gboolean
-thunar_default_handler_is_supported (void);
-gboolean
-thunar_default_handler_get_active (void);
-gboolean
-thunar_default_handler_set_active (gboolean active,
-                                   GError **error);
+/* The thumbnails that the pane shows: enough for its width at twice the scale */
+#define THUNAR_PREVIEW_THUMBNAIL_SIZE THUNAR_THUMBNAIL_SIZE_X_LARGE
+
+GtkWidget *
+thunar_preview_pane_new (gboolean with_details);
+void
+thunar_preview_pane_set_files (ThunarPreviewPane *pane,
+                               GList             *files);
 
 G_END_DECLS;
 
-#endif /* !__THUNAR_DEFAULT_HANDLER_H__ */
+#endif /* !__THUNAR_PREVIEW_PANE_H__ */

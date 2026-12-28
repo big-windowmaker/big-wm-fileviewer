@@ -463,6 +463,78 @@ thunar_dialogs_show_about (GtkWindow   *parent,
 
 
 /**
+ * thunar_dialogs_show_help:
+ * @parent  : the parent #GtkWindow.
+ * @section : the id of a section of the manual or %NULL for its first page.
+ *
+ * Opens the manual in the web browser, after asking. The answer "always" is kept
+ * where libxfce4ui keeps it, so that one choice holds for every program.
+ **/
+void
+thunar_dialogs_show_help (GtkWindow   *parent,
+                          const gchar *section)
+{
+  GtkWidget *dialog;
+  GtkWidget *button;
+  XfceRc    *rc;
+  GError    *error = NULL;
+  gboolean   auto_online = FALSE;
+  gchar     *uri;
+
+  _thunar_return_if_fail (GTK_IS_WINDOW (parent));
+
+  rc = xfce_rc_config_open (XFCE_RESOURCE_CONFIG, "xfce4/help.rc", TRUE);
+  if (rc != NULL)
+    {
+      auto_online = xfce_rc_read_bool_entry (rc, "auto-online", FALSE);
+      xfce_rc_close (rc);
+    }
+
+  if (!auto_online)
+    {
+      dialog = xfce_message_dialog_new (parent, _("Manual"), "help-browser",
+                                        _("Do you want to read the manual online?"),
+                                        _("Your web browser will open the manual of Big WM FileViewer."),
+                                        _("_Cancel"), GTK_RESPONSE_CANCEL,
+                                        _("_Read Online"), GTK_RESPONSE_YES,
+                                        NULL);
+      gtk_dialog_set_default_response (GTK_DIALOG (dialog), GTK_RESPONSE_YES);
+
+      button = gtk_check_button_new_with_mnemonic (_("_Always open the manual without asking"));
+      gtk_widget_set_halign (button, GTK_ALIGN_CENTER);
+      gtk_box_pack_end (GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (dialog))), button, FALSE, FALSE, 5);
+      gtk_widget_show (button);
+
+      if (gtk_dialog_run (GTK_DIALOG (dialog)) != GTK_RESPONSE_YES)
+        {
+          gtk_widget_destroy (dialog);
+          return;
+        }
+
+      if (gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (button)))
+        {
+          rc = xfce_rc_config_open (XFCE_RESOURCE_CONFIG, "xfce4/help.rc", FALSE);
+          if (rc != NULL)
+            {
+              xfce_rc_write_bool_entry (rc, "auto-online", TRUE);
+              xfce_rc_close (rc);
+            }
+        }
+      gtk_widget_destroy (dialog);
+    }
+
+  uri = g_strconcat (THUNAR_MANUAL_URI, section != NULL ? "#" : NULL, section, NULL);
+  if (!gtk_show_uri_on_window (parent, uri, gtk_get_current_event_time (), &error))
+    {
+      thunar_dialogs_show_error (parent, error, _("Failed to open the documentation browser"));
+      g_error_free (error);
+    }
+  g_free (uri);
+}
+
+
+
+/**
  * thunar_dialogs_show_error:
  * @parent : a #GtkWidget on which the error dialog should be shown, or a #GdkScreen
  *           if no #GtkWidget is known. May also be %NULL, in which case the default

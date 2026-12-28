@@ -2736,10 +2736,10 @@ msgstr "Verifiko lëndë kartelash gjatë kopjimit:"
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
-"destination media, Thunar may be unable to bypass filesystem caches, so this"
+"destination media, Big WM FileViewer may be unable to bypass filesystem caches, so this"
 " comparison may not detect all instances of corruption. Enabling this option"
 " will increase copy time."
-msgstr "Krahasoni lëndën e kartelës origjinale dhe të kopjes, që të mund të pikasni futje hundësh. Teksa kjo do të përpiqet të krahasojë lëndët e tanishme që gjenden në median vendmbërritje, Thunar-i mund të mos jetë në gjendje të anashkalojë fshehtina sistemesh kartelash, ndaj ky krahasim mund të mos pikasë dot krejt instancat e dëmit. Aktivizimi i kësaj mundësie do të shtojë kohën e kopjimit."
+msgstr "Krahasoni lëndën e kartelës origjinale dhe të kopjes, që të mund të pikasni futje hundësh. Teksa kjo do të përpiqet të krahasojë lëndët e tanishme që gjenden në median vendmbërritje, Big WM FileViewer-i mund të mos jetë në gjendje të anashkalojë fshehtina sistemesh kartelash, ndaj ky krahasim mund të mos pikasë dot krejt instancat e dëmit. Aktivizimi i kësaj mundësie do të shtojë kohën e kopjimit."
 
 #: thunar/thunar-preferences-dialog.c:1374
 msgid "Search"
@@ -2806,8 +2806,8 @@ msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
 "Important features including trash support,\n"
 "removable media and remote location browsing\n"
-"will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "Duket sikur <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> s’është i passhëm.\nVeçori të rëndësishme, përfshi veprime me hedhurinat,\nmedia të heqshme dhe shfletim në largësi\nnuk do të funksionojnë. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Lexoni më tepër]</a>"
+"will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "Duket sikur <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> s’është i passhëm.\nVeçori të rëndësishme, përfshi veprime me hedhurinat,\nmedia të heqshme dhe shfletim në largësi\nnuk do të funksionojnë. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Lexoni më tepër]</a>"
 
 #. Shortcuts
 #: thunar/thunar-preferences-dialog.c:1585
@@ -2975,8 +2975,8 @@ msgstr "Theksoje"
 #: thunar/thunar-properties-dialog.c:863
 msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
-"This feature will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "Duket sikur s’ka <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a>.\nKjo veçori s’do të funksionojë. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Lexoni më tepër]</a>"
+"This feature will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "Duket sikur s’ka <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a>.\nKjo veçori s’do të funksionojë. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Lexoni më tepër]</a>"
 
 #: thunar/thunar-properties-dialog.c:891
 msgid "Example.txt"
@@ -4535,10 +4535,10 @@ msgstr "Tërë kartelat në këtë dosje do të duken te menuja \"Krijo Dokument
 
 #: thunar/thunar-window.c:5046
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Thunar will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
-msgstr "Nëse krijoni shpesh disa lloje të caktuar dokumentesh, bëni një kopje të njërit dhe vendoseni në këtë dosje. Thunar-i do të shtojë një zë për këtë dokument, te menuja \"Krijo Dokument\".\n\nMundeni mandej të përzgjidhni zërin prej menusë \"Krijo Dokument\" dhe një kopje e dokumentit do të krijohet te drejtoria që po shihni."
+msgstr "Nëse krijoni shpesh disa lloje të caktuar dokumentesh, bëni një kopje të njërit dhe vendoseni në këtë dosje. Big WM FileViewer-i do të shtojë një zë për këtë dokument, te menuja \"Krijo Dokument\".\n\nMundeni mandej të përzgjidhni zërin prej menusë \"Krijo Dokument\" dhe një kopje e dokumentit do të krijohet te drejtoria që po shihni."
 
 #: thunar/thunar-window.c:5058
 msgid "Do _not display this message again"

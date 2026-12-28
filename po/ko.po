@@ -2558,8 +2558,8 @@ msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
 "Important features including trash support,\n"
 "removable media and remote location browsing\n"
-"will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "<a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a>가 없는 것 같습니다.\n휴지통, 이동식 미디어, 원격 위치 탐색\n에 중요한 기능이며, 없을 경우 동작하지\n않습니다. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[자세히]</a>"
+"will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "<a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a>가 없는 것 같습니다.\n휴지통, 이동식 미디어, 원격 위치 탐색\n에 중요한 기능이며, 없을 경우 동작하지\n않습니다. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[자세히]</a>"
 
 #. Shortcuts
 #: ../thunar/thunar-preferences-dialog.c:1332
@@ -2693,8 +2693,8 @@ msgstr "강조"
 #: ../thunar/thunar-properties-dialog.c:754
 msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
-"This feature will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "<a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a>를 사용할 수 없는 것 같습니다.\n이 기능은 동작하지 않습니다. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[더 알아보기]</a>"
+"This feature will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "<a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a>를 사용할 수 없는 것 같습니다.\n이 기능은 동작하지 않습니다. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[더 알아보기]</a>"
 
 #: ../thunar/thunar-properties-dialog.c:782
 msgid "Example.txt"
@@ -3801,7 +3801,7 @@ msgstr "이 폴더의 모든 문서는 \"문서 만들기\" 메뉴에 나타납�
 
 #: ../thunar/thunar-window.c:4434
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Thunar will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
 msgstr "특정 종류의 문서를 자주 만든다면, 그것의 복사본을 만들고 이 폴더안에 넣으십시오. 투나는 해당 문서를 \"문서 만들기\" 메뉴에 추가합니다.\n\n\"문서 만들기\" 메뉴에서 항목을 선택하면 해당 문서의 복사본을 현재 보고 있는 디렉터리에 생성합니다."

@@ -26,6 +26,8 @@
 
 G_BEGIN_DECLS;
 
+#define THUNAR_MANUAL_URI "https://big-windowmaker.github.io/big-wm-fileviewer/help/"
+
 gchar *
 thunar_dialogs_show_create (gpointer     parent,
                             const gchar *content_type,
@@ -43,6 +45,9 @@ thunar_dialogs_show_about (GtkWindow   *parent,
                            const gchar *title,
                            const gchar *format,
                            ...) G_GNUC_PRINTF (3, 4);
+void
+thunar_dialogs_show_help (GtkWindow   *parent,
+                          const gchar *section);
 void
 thunar_dialogs_show_error (gpointer      parent,
                            const GError *error,

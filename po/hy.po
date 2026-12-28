@@ -2690,7 +2690,7 @@ msgstr ""
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
-"destination media, Thunar may be unable to bypass filesystem caches, so this"
+"destination media, Big WM FileViewer may be unable to bypass filesystem caches, so this"
 " comparison may not detect all instances of corruption. Enabling this option"
 " will increase copy time."
 msgstr ""
@@ -2760,8 +2760,8 @@ msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
 "Important features including trash support,\n"
 "removable media and remote location browsing\n"
-"will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "<a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs֊ը</a> հասանելի չէ։\nԿարևոր հատկությունները, ինչպիսիք են՝\nաղբամանի, հեռացվելի կրիչների կարգավորումը\nտեղադրության հակադարձ որոնումը՝\nչեն աշխատի։ <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Կարդալ ավելին]</a>"
+"will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "<a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs֊ը</a> հասանելի չէ։\nԿարևոր հատկությունները, ինչպիսիք են՝\nաղբամանի, հեռացվելի կրիչների կարգավորումը\nտեղադրության հակադարձ որոնումը՝\nչեն աշխատի։ <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Կարդալ ավելին]</a>"
 
 #. Shortcuts
 #: thunar/thunar-preferences-dialog.c:1507
@@ -2929,7 +2929,7 @@ msgstr ""
 #: thunar/thunar-properties-dialog.c:863
 msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
-"This feature will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
+"This feature will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
 msgstr ""
 
 #: thunar/thunar-properties-dialog.c:891
@@ -4488,10 +4488,10 @@ msgstr "Պանակի բոլոր նիշերը կհայտնվեն «Ստեղծել
 
 #: thunar/thunar-window.c:5027
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Thunar will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
-msgstr "Եթե դուք հաճախ ստեղծում եք որոշ տեսակի փաստաթղթեր, ստեղծեք որևէ մեկի պատճենը և դրեք այն այս պանակում։ Thunar֊ը կհավելի ընտրանք այս փաստաթղթի համար՝ «Ստեղծել փաստաթուղթ» ցանկում։\n\nԸնտրանքը կարելի ընտրել «Ստեղծել փաստաթուղթ» ցանկից և փաստաթղթի պատճենը կստեղծվի ընթացիկ նշարանում։"
+msgstr "Եթե դուք հաճախ ստեղծում եք որոշ տեսակի փաստաթղթեր, ստեղծեք որևէ մեկի պատճենը և դրեք այն այս պանակում։ Big WM FileViewer֊ը կհավելի ընտրանք այս փաստաթղթի համար՝ «Ստեղծել փաստաթուղթ» ցանկում։\n\nԸնտրանքը կարելի ընտրել «Ստեղծել փաստաթուղթ» ցանկից և փաստաթղթի պատճենը կստեղծվի ընթացիկ նշարանում։"
 
 #: thunar/thunar-window.c:5039
 msgid "Do _not display this message again"

@@ -2661,10 +2661,10 @@ msgstr "ກວດສອບເນື້ອໃນໄຟລ໌ເມື່ອສຳ
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
-"destination media, Thunar may be unable to bypass filesystem caches, so this"
+"destination media, Big WM FileViewer may be unable to bypass filesystem caches, so this"
 " comparison may not detect all instances of corruption. Enabling this option"
 " will increase copy time."
-msgstr "ປຽບທຽບເນື້ອໃນຂອງໄຟລ໌ຕົ້ນສະບັບ ແລະ ໄຟລ໌ທີ່ສຳເນົາ ເພື່ອກວດຫາຄວາມເສຍຫາຍ. ເຖິງວ່າຈະມີການພະຍາຍາມປຽບທຽບເນື້ອໃນຕົວຈິງໃນອຸປະກອນປາຍທາງ, ແຕ່ Thunar ອາດຈະບໍ່ສາມາດຂ້າມ Cache ຂອງລະບົບໄຟລ໌ໄດ້, ດັ່ງນັ້ນການປຽບທຽບນີ້ອາດຈະບໍ່ພົບຄວາມເສຍຫາຍໃນທຸກກໍລະນີ. ການເປີດໃຊ້ຕົວເລືອກນີ້ຈະເຮັດໃຫ້ໃຊ້ເວລາສຳເນົາດົນຂຶ້ນ."
+msgstr "ປຽບທຽບເນື້ອໃນຂອງໄຟລ໌ຕົ້ນສະບັບ ແລະ ໄຟລ໌ທີ່ສຳເນົາ ເພື່ອກວດຫາຄວາມເສຍຫາຍ. ເຖິງວ່າຈະມີການພະຍາຍາມປຽບທຽບເນື້ອໃນຕົວຈິງໃນອຸປະກອນປາຍທາງ, ແຕ່ Big WM FileViewer ອາດຈະບໍ່ສາມາດຂ້າມ Cache ຂອງລະບົບໄຟລ໌ໄດ້, ດັ່ງນັ້ນການປຽບທຽບນີ້ອາດຈະບໍ່ພົບຄວາມເສຍຫາຍໃນທຸກກໍລະນີ. ການເປີດໃຊ້ຕົວເລືອກນີ້ຈະເຮັດໃຫ້ໃຊ້ເວລາສຳເນົາດົນຂຶ້ນ."
 
 #: thunar/thunar-preferences-dialog.c:1296
 msgid "Search"
@@ -2731,8 +2731,8 @@ msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
 "Important features including trash support,\n"
 "removable media and remote location browsing\n"
-"will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "ເບິ່ງຄືວ່າ <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> ບໍ່ພ້ອມໃຊ້ງານ.\nຄຸນສົມບັດທີ່ສຳຄັນ ລວມທັງການຮອງຮັບຖັງຂີ້ເຫຍື້ອ,\nສື່ທີ່ຖອດອອກໄດ້ ແລະ ການເຂົ້າເບິ່ງຕຳແໜ່ງໄລຍະໄກ\nຈະບໍ່ສາມາດໃຊ້ງານໄດ້. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[ອ່ານເພີ່ມເຕີມ]</a>"
+"will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "ເບິ່ງຄືວ່າ <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> ບໍ່ພ້ອມໃຊ້ງານ.\nຄຸນສົມບັດທີ່ສຳຄັນ ລວມທັງການຮອງຮັບຖັງຂີ້ເຫຍື້ອ,\nສື່ທີ່ຖອດອອກໄດ້ ແລະ ການເຂົ້າເບິ່ງຕຳແໜ່ງໄລຍະໄກ\nຈະບໍ່ສາມາດໃຊ້ງານໄດ້. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[ອ່ານເພີ່ມເຕີມ]</a>"
 
 #. Shortcuts
 #: thunar/thunar-preferences-dialog.c:1507
@@ -2900,8 +2900,8 @@ msgstr "ເນັ້ນ"
 #: thunar/thunar-properties-dialog.c:863
 msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
-"This feature will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "ເບິ່ງຄືວ່າ <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> ບໍ່ພ້ອມໃຊ້ງານ.\nຄຸນສົມບັດນີ້ຈະບໍ່ສາມາດໃຊ້ໄດ້. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[ອ່ານເພີ່ມເຕີມ]</a>"
+"This feature will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "ເບິ່ງຄືວ່າ <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> ບໍ່ພ້ອມໃຊ້ງານ.\nຄຸນສົມບັດນີ້ຈະບໍ່ສາມາດໃຊ້ໄດ້. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[ອ່ານເພີ່ມເຕີມ]</a>"
 
 #: thunar/thunar-properties-dialog.c:891
 msgid "Example.txt"
@@ -4448,10 +4448,10 @@ msgstr "ໄຟລ໌ທັງໝົດໃນໂຟນເດີນີ້ຈະປ
 
 #: thunar/thunar-window.c:5027
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Thunar will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
-msgstr "ຖ້າທ່ານສ້າງເອກະສານບາງຊະນິດເລື້ອຍໆ, ໃຫ້ສຳເນົາໄຟລ໌ນັ້ນໄວ້ໃນໂຟນເດີນີ້. Thunar ຈະເພີ່ມລາຍການເອກະສານນີ້ເຂົ້າໃນເມນູ \"ສ້າງເອກະສານ\".\n\nຈາກນັ້ນທ່ານສາມາດເລືອກລາຍການດັ່ງກ່າວຈາກເມນູ \"ສ້າງເອກະສານ\" ແລະ ສຳເນົາຂອງເອກະສານຈະຖືກສ້າງຂຶ້ນໃນໄດເຣັກທໍຣີທີ່ທ່ານກຳລັງເບິ່ງຢູ່."
+msgstr "ຖ້າທ່ານສ້າງເອກະສານບາງຊະນິດເລື້ອຍໆ, ໃຫ້ສຳເນົາໄຟລ໌ນັ້ນໄວ້ໃນໂຟນເດີນີ້. Big WM FileViewer ຈະເພີ່ມລາຍການເອກະສານນີ້ເຂົ້າໃນເມນູ \"ສ້າງເອກະສານ\".\n\nຈາກນັ້ນທ່ານສາມາດເລືອກລາຍການດັ່ງກ່າວຈາກເມນູ \"ສ້າງເອກະສານ\" ແລະ ສຳເນົາຂອງເອກະສານຈະຖືກສ້າງຂຶ້ນໃນໄດເຣັກທໍຣີທີ່ທ່ານກຳລັງເບິ່ງຢູ່."
 
 #: thunar/thunar-window.c:5039
 msgid "Do _not display this message again"

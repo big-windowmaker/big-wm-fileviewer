@@ -21,6 +21,7 @@
 
 #include "thunar-uca/thunar-uca-model.h"
 #include "thunar/thunar-application.h"
+#include "thunar/thunar-dialogs.h"
 #include "thunar/thunar-preferences.h"
 #include "thunar/thunar-private.h"
 #include "thunar/thunar-uca-editor.h"
@@ -264,10 +265,7 @@ thunar_toolbar_order_editor_set_property (GObject      *object,
 static void
 thunar_toolbar_order_editor_help (ThunarOrderEditor *order_editor)
 {
-  xfce_dialog_show_help (GTK_WINDOW (order_editor),
-                         "thunar",
-                         "the-file-manager-window",
-                         "toolbar_customization");
+  thunar_dialogs_show_help (GTK_WINDOW (order_editor), "barra-de-ferramentas");
 }
 
 

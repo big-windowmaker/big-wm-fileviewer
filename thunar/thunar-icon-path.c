@@ -146,6 +146,15 @@ thunar_icon_path_dispose (GObject *object)
 
 
 static void
+thunar_icon_path_columns_resized (ThunarIconPath *icon_path)
+{
+  /* the last column can end after the last icon */
+  thunar_column_strip_set_minimum_width (icon_path->strip, gtk_adjustment_get_upper (icon_path->columns_adjustment));
+}
+
+
+
+static void
 thunar_icon_path_follow_columns (ThunarIconPath *icon_path)
 {
   if (icon_path->columns_adjustment != NULL)
@@ -345,7 +354,7 @@ thunar_icon_path_update (ThunarIconPath *icon_path)
   if (thunar_window_is_opening_for_drag (gtk_widget_get_toplevel (GTK_WIDGET (icon_path))))
     thunar_column_strip_hold (icon_path->strip);
   else /* with columns below, the path moves together with them */
-    thunar_column_strip_show_cell (icon_path->strip, icon_path->columns_adjustment == NULL ? (gint) n_tiles - 1 : -1);
+    thunar_column_strip_show_child (icon_path->strip, icon_path->columns_adjustment == NULL ? (gint) n_tiles - 1 : -1);
 }
 
 
@@ -397,12 +406,15 @@ thunar_icon_path_set_view (ThunarIconPath     *icon_path,
       /* the scroller moves the columns, which the path follows */
       icon_path->columns_adjustment = g_object_ref (gtk_scrolled_window_get_hadjustment (GTK_SCROLLED_WINDOW (view)));
       gtk_range_set_adjustment (scroller, icon_path->columns_adjustment);
-      thunar_column_strip_show_cell (icon_path->strip, -1);
+      thunar_column_strip_show_child (icon_path->strip, -1);
+      g_signal_connect_swapped (icon_path->columns_adjustment, "changed", G_CALLBACK (thunar_icon_path_columns_resized), icon_path);
       g_signal_connect_swapped (icon_path->columns_adjustment, "value-changed", G_CALLBACK (thunar_icon_path_follow_columns), icon_path);
+      thunar_icon_path_columns_resized (icon_path);
     }
   else
     {
       gtk_range_set_adjustment (scroller, gtk_scrollable_get_hadjustment (GTK_SCROLLABLE (icon_path->strip)));
+      thunar_column_strip_set_minimum_width (icon_path->strip, 0);
     }
 
   g_signal_connect_object (gtk_range_get_adjustment (scroller), "changed", G_CALLBACK (thunar_gtk_range_update_sensitive), scroller, G_CONNECT_SWAPPED);

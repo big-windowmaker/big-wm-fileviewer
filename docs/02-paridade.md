@@ -4,7 +4,7 @@ Compara o File Viewer do GWorkspace (revisão em [01-origens](01-origens.md)) co
 original vem do código (`GWorkspace/FileViewer/*.m`, `FSNode/*.m`) e das capturas do programa compilado.
 
 **Decisão**: *igual*, *diferente* (mudança consciente, com o motivo), *lacuna* (falta) ou *extra* (vem do Thunar).
-**Prova**: o teste de `tests/gui/test_file_viewer.py` que repete o gesto sobre arquivos reais, no Window Maker (X11) e no
+**Prova**: o teste de `tests/gui` que repete o gesto sobre arquivos reais, no Window Maker (X11) e no
 wlmaker (Wayland nativo). "Captura" e "manual" indicam o que não tem teste automático.
 
 ## Prateleira
@@ -44,12 +44,12 @@ wlmaker (Wayland nativo). "Captura" e "manual" indicam o que não tem teste auto
 | L1 | Escolher subpasta abre a próxima coluna | sim | igual | `test_arrows_walk_the_columns` |
 | L2 | Trocar de pasta depressa | mostra a última | igual, sem resultado antigo | `test_quick_change_of_folder_shows_only_the_last` |
 | L3 | Ancestrais mantêm a seleção | sim | igual | `test_opens_the_folder_of_the_command_line` |
-| L4 | Escolher arquivo mostra uma coluna vazia à direita | sim | igual | captura |
+| L4 | Escolher um arquivo | mostra uma coluna vazia à direita | diferente: a última coluna continua larga; o arquivo aparece no caminho e na pré-visualização | `test_a_file_ends_the_path_and_several_are_counted` |
 | L5 | Setas | ↑ ↓ na coluna, ← → entre colunas | igual | `test_arrows_walk_the_columns` |
 | L6 | Digitar o começo do nome | sim, por 5 s, sem mostrar as letras | igual, também sem acentos | `test_typed_letters_find_a_name_and_f2_changes_it` |
 | L7 | Várias seleções com Ctrl e Shift | sim | igual | `test_a_file_ends_the_path_and_several_are_counted` |
 | L8 | Largura | todas iguais, em colunas inteiras | igual, ajustável pela divisória | manual |
-| L9 | Rolagem própria por coluna, setas juntas embaixo | sim | igual | captura |
+| L9 | Lista de cada coluna | um arquivo por linha, com barra vertical | igual, menos na última: ela ocupa a largura que sobra, põe os arquivos lado a lado e rola na horizontal, para mostrar mais de uma vez | `test_only_the_last_column_goes_on_to_the_side` |
 | L10 | Nome longo com reticências no meio | sim | igual | captura |
 | L11 | Ocultos | mostrados no fim | diferente: ocultos por padrão, Ctrl+H mostra | `test_hidden_files_follow_the_setting` |
 | L12 | Abrir pasta com duplo clique ou Enter | abre outra janela com raiz nela | diferente: a seleção já a mostra; outra janela com raiz é Ctrl+Alt+O | `test_folder_opens_as_the_root_of_a_window` |
@@ -87,13 +87,13 @@ wlmaker (Wayland nativo). "Captura" e "manual" indicam o que não tem teste auto
 |---|---|---|---|---|
 | J1 | Inspetor segue a seleção | janela com Atributos, Conteúdo, Ferramentas, Anotações | igual para atributos, permissões, programa e imagem, na janela de propriedades do Thunar (Ctrl+I) | `test_inspector_follows_the_selection` |
 | J2 | Anotações por arquivo | painel do inspetor | lacuna | |
-| J3 | Prévia de texto, som e PDF no inspetor | painel Conteúdo | lacuna: só imagens e miniaturas | |
+| J3 | Prévia do conteúdo | painel Conteúdo do inspetor: texto, imagem, PDF e som | diferente: ao lado da lista, com as propriedades e as permissões; o som não toca | `test_each_kind_of_file_has_its_picture`, `test_properties_follow_the_selection`, `test_permissions_change_by_mark_and_by_number` |
 | J4 | Janela com raiz em uma pasta | sim | igual | `test_folder_opens_as_the_root_of_a_window` |
 | J5 | Histórico por janela | Ctrl+← e Ctrl+→ | diferente: por aba, com Alt+←, Alt+→ e os botões laterais do mouse | `test_history_returns_to_the_folders_seen`, `test_side_buttons_of_the_mouse_go_back_and_forward` |
 | J6 | Abas e painel dividido | não há | extra: Ctrl+T, F3 | `test_tabs_and_panes_are_independent`, `test_files_dragged_to_the_other_pane` |
 | J7 | Finder, Terminal, Run, Fiend, serviços GNUstep | menu Tools | diferente: o Big já oferece terminal, executar e lançadores; busca com Ctrl+F | |
-| J8 | Abrir pastas do ambiente com este programa | o GWorkspace é o ambiente | extra: opção reversível em Preferências, só para a sessão atual | `test_folders_of_the_desktop_open_here_until_unchecked`; VM |
-| J9 | Thunar aberto ao mesmo tempo | não há | extra: nomes, configuração e janelas separados | `test_thunar_and_the_viewer_live_together`; VM |
+| J8 | Abrir pastas do ambiente com este programa | o GWorkspace é o ambiente | igual: é o padrão das duas sessões, e responde ao "Mostrar na pasta" | `test_other_programs_show_files_here`; `lab/bin/package-tests`; VM |
+| J9 | Vir do Thunar | não há | extra: ações personalizadas e atalhos copiados, sem trocar os que já existem aqui | `test_settings_of_thunar_come_along_once` |
 | J10 | Área de trabalho, Dock e Recycler do GWorkspace | mesmo processo | diferente: são do Window Maker e do wlmaker | |
 | J11 | Terminal dentro da janela | não tem | extra: F4, acompanha a pasta nos dois sentidos | `test_terminal_follows_the_folder_and_leads_it` |
 

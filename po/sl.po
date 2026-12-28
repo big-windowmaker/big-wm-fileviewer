@@ -2779,10 +2779,10 @@ msgstr "Preverjanje vsebine datoteke pri kopiranju:"
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
-"destination media, Thunar may be unable to bypass filesystem caches, so this"
+"destination media, Big WM FileViewer may be unable to bypass filesystem caches, so this"
 " comparison may not detect all instances of corruption. Enabling this option"
 " will increase copy time."
-msgstr "Primerja vsebino izvorne datoteke in kopije, da zaznava okvare. Čeprav se primerja dejanska vsebina na ciljnem mediju, Thunar morda ne bo mogel obiti datotečnega predpomnilnika, zato primerjava ne bo zaznala vseh primerov okvar. Omogočanje te možnosti bo povečalo čas kopiranja."
+msgstr "Primerja vsebino izvorne datoteke in kopije, da zaznava okvare. Čeprav se primerja dejanska vsebina na ciljnem mediju, Big WM FileViewer morda ne bo mogel obiti datotečnega predpomnilnika, zato primerjava ne bo zaznala vseh primerov okvar. Omogočanje te možnosti bo povečalo čas kopiranja."
 
 #: thunar/thunar-preferences-dialog.c:1341
 msgid "Search"
@@ -2849,8 +2849,8 @@ msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
 "Important features including trash support,\n"
 "removable media and remote location browsing\n"
-"will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "Videti je, da <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> ni na voljo.\nPomembne funkcije, vključno s košem,\nizmenljivimi nosilci in brskanjem po oddaljenih lokacijah,\nne bodo delovale. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Preberite več]</a>"
+"will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "Videti je, da <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> ni na voljo.\nPomembne funkcije, vključno s košem,\nizmenljivimi nosilci in brskanjem po oddaljenih lokacijah,\nne bodo delovale. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Preberite več]</a>"
 
 #. Shortcuts
 #: thunar/thunar-preferences-dialog.c:1552
@@ -3018,8 +3018,8 @@ msgstr "Poudari"
 #: thunar/thunar-properties-dialog.c:863
 msgid ""
 "It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
-"This feature will not work. <a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"
-msgstr "Videti je, da <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> ni na voljo.\nTa funkcionalnost ne bo delovala.<a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Preberite več]</a>"
+"This feature will not work. <a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"
+msgstr "Videti je, da <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> ni na voljo.\nTa funkcionalnost ne bo delovala.<a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Preberite več]</a>"
 
 #: thunar/thunar-properties-dialog.c:891
 msgid "Example.txt"
@@ -4599,10 +4599,10 @@ msgstr "Vse datoteke v tej mapi bodo na voljo kot predloge v meniju \"Ustvari do
 
 #: thunar/thunar-window.c:5027
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Thunar will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
-msgstr "Če redno ustvarjate določene tipe dokumentov, lahko primer enega (predlogo) ustvarite v tej mapi. Thunar bo za vsako tako predlogo dodal vnos v meni \"Ustvari dokument\".\n\nNaknadno lahko izberete ta vnos v meniju \"Ustvari dokument\" in kopija predloge bo ustvarjena v mapi, kjer se nahajate."
+msgstr "Če redno ustvarjate določene tipe dokumentov, lahko primer enega (predlogo) ustvarite v tej mapi. Big WM FileViewer bo za vsako tako predlogo dodal vnos v meni \"Ustvari dokument\".\n\nNaknadno lahko izberete ta vnos v meniju \"Ustvari dokument\" in kopija predloge bo ustvarjena v mapi, kjer se nahajate."
 
 #: thunar/thunar-window.c:5039
 msgid "Do _not display this message again"

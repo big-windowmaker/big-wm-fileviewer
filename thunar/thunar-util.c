@@ -668,6 +668,9 @@ thunar_util_time_from_rfc3339 (const gchar *date_string)
   tm.tm_sec = strtoul (date_string, (gchar **) &date_string, 10);
 #endif /* !HAVE_STRPTIME */
 
+  /* the string says nothing about daylight saving time: the C library knows it */
+  tm.tm_isdst = -1;
+
   /* translate tm to time_t */
   return mktime (&tm);
 }

@@ -2804,7 +2804,7 @@ msgstr ""
 #: ../thunar/thunar-window.c:2904
 msgid ""
 "If you frequently create certain kinds  of documents, make a copy of one and "
-"put it in this folder. Thunar will add an entry for this document in the "
+"put it in this folder. Big WM FileViewer will add an entry for this document in the "
 "\"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy "

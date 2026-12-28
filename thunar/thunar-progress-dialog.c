@@ -447,3 +447,28 @@ thunar_progress_dialog_n_jobs (ThunarProgressDialog *dialog)
 
   return g_list_length (dialog->views) + g_list_length (dialog->views_waiting);
 }
+
+
+
+/**
+ * thunar_progress_dialog_has_question:
+ * @dialog : a #ThunarProgressDialog.
+ *
+ * Return value: %TRUE if a job waits for an answer of the user, which must not be
+ *               covered by @dialog.
+ **/
+gboolean
+thunar_progress_dialog_has_question (ThunarProgressDialog *dialog)
+{
+  GList   *windows;
+  gboolean found = FALSE;
+
+  _thunar_return_val_if_fail (THUNAR_IS_PROGRESS_DIALOG (dialog), FALSE);
+
+  windows = gtk_window_list_toplevels ();
+  for (GList *lp = windows; lp != NULL && !found; lp = lp->next)
+    found = gtk_window_get_transient_for (lp->data) == GTK_WINDOW (dialog) && gtk_widget_get_visible (lp->data);
+  g_list_free (windows);
+
+  return found;
+}

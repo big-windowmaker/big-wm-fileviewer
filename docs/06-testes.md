@@ -5,7 +5,7 @@
 | Comando | O que roda |
 |---|---|
 | `meson test -C build` | os testes herdados do Thunar e a validação dos arquivos `.desktop` |
-| `lab/lab test` | 63 testes gráficos no Window Maker (X11) |
+| `lab/lab test` | 85 testes gráficos no Window Maker (X11) |
 | `SESSION=wayland lab/lab test` | os mesmos no wlmaker, com o programa em Wayland nativo |
 | `lab/bin/package-tests PACOTE` | instalar, atualizar, escolher como padrão e remover, em um contêiner descartável |
 
@@ -17,20 +17,20 @@ teste.
 
 | Suíte | Sessão aninhada, X11 | Sessão aninhada, Wayland | Sessão real, em VM |
 |---|---|---|---|
-| 63 testes gráficos | 63 passaram | 60 passaram, 3 pulados | não se aplica |
-| 63 testes gráficos com AddressSanitizer e UBSan | 63 passaram, nenhum achado | 60 passaram, 3 pulados, nenhum achado | não se aplica |
+| 85 testes gráficos | 85 passaram | 80 passaram, 5 pulados | não se aplica |
+| 85 testes gráficos com AddressSanitizer e UBSan | 85 passaram, nenhum achado | 80 passaram, 5 pulados, nenhum achado | não se aplica |
 | Roteiro manual de [05-integracao](05-integracao.md) | | | passou no Window Maker e no wlmaker |
 
 Um dos pulados é o dos botões laterais do mouse, que o wlmaker aninhado em X11 não repassa. Foram conferidos na sessão
-real: "voltar" nas duas, "avançar" no Wayland. Os outros dois precisam pôr a janela em um lugar ou tamanho exato, o que no
-Wayland é do compositor.
+real: "voltar" nas duas, "avançar" no Wayland. Três precisam pôr a janela em um lugar ou tamanho exato, o que no
+Wayland é do compositor, e um pergunta qual janela está ativa, o que só o X11 informa.
 
 Quatro testes usam um servidor SFTP de verdade, iniciado por eles na própria máquina de testes: abrir um favorito remoto,
 um servidor que para de responder e uma janela fechada enquanto a pasta é montada, com e sem pré-visualização. O roteiro com o Samba (abrir, renomear,
 copiar, favoritar, apagar, perder o servidor e voltar) foi feito nas duas sessões.
 
-A sessão aninhada é o Window Maker ou o wlmaker de verdade dentro de um servidor X virtual, sem GPU. A sessão real é a
-ISO RC 2 do Big em QEMU. Nada foi testado em um computador físico.
+A sessão aninhada é o Window Maker ou o wlmaker de verdade dentro de um servidor X virtual, sem GPU. A sessão real é
+um sistema instalado pelo Calamares em QEMU. Nada foi testado em um computador físico.
 
 ## Cenários de aceite
 
@@ -43,11 +43,13 @@ ISO RC 2 do Big em QEMU. Nada foi testado em um computador físico.
 | FV-05 | Renomear por fora, volume desmontado, sem permissão | passou | passou; volume na VM | `test_external_rename_and_removal_leave_a_usable_window`, `test_folder_without_permission_says_so_in_its_column` |
 | FV-06 | Conflito, lixeira, restaurar, nomes difíceis | passou | passou | `test_a_collision_asks_before_replacing`, `test_hard_names_are_copied_trashed_and_restored` |
 | FV-07 | Link quebrado, ciclo, pasta vazia, ocultos | passou | passou | `test_a_link_cycle_and_a_broken_link_are_listed_once`, `test_hidden_files_follow_the_setting` |
-| FV-08 | Com o Thunar, nas duas ordens; Dock, atalho, abertura externa | passou | passou | `test_thunar_and_the_viewer_live_together`; VM |
+| FV-08 | Dock, atalho, abertura externa e "Mostrar na pasta" | passou | passou | `test_other_programs_show_files_here`; VM |
 | FV-09 | Tarefa principal só com o teclado, claro e escuro | passou | passou | `test_the_main_task_by_keyboard` |
 | FV-10 | Instalar, atualizar, escolher, desfazer, remover | passou | passou | `package-tests`; VM |
 | FV-11 | Compilar e rodar sem `docs` e sem `README.md` | passou | passou | cópia descartável do repositório: compilação, testes do Meson e suíte gráfica |
 | FV-12 | As duas versões na mesma pasta | passou | aberto lado a lado | [02-paridade](02-paridade.md), `docs/capturas` |
+| FV-13 | Escolher arquivos de cada tipo e mudar a permissão | passou | passou | `test_preview.py` |
+| FV-14 | A última coluna segue para o lado, abre com duplo clique e recebe arquivos | passou | passou, sem o arrasto de outro programa | `test_only_the_last_column_goes_on_to_the_side`, `test_a_double_click_in_the_last_column_opens_the_file_once`, `test_a_drop_from_another_program_ends_the_wait_of_the_columns` |
 
 ## Com e sem as dependências opcionais
 
@@ -57,7 +59,7 @@ Conferido na sessão real, em X11:
 |---|---|
 | `thunar-archive-plugin` | o item "Criar arquivo…" some do menu |
 | um programa de compactação | o item continua e diz "Nenhum gerenciador de arquivos compactados localizado" |
-| `tumbler` | ícones no lugar das miniaturas |
+| `tumbler` | ícones no lugar das miniaturas; a pré-visualização ainda mostra imagens e textos |
 | `gvfs` | navegar, renomear e mover para a lixeira continuam |
 
 Com eles instalados, compactar abre o Xarchiver e "Abrir terminal aqui" abre o terminal na pasta.

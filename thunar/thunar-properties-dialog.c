@@ -863,7 +863,7 @@ thunar_properties_dialog_constructed (GObject *object)
           label = gtk_label_new (NULL);
           gtk_label_set_markup (GTK_LABEL (label), _("It looks like <a href=\"https://wiki.gnome.org/Projects/gvfs\">gvfs</a> is not available.\n"
                                                     "This feature will not work. "
-                                                    "<a href=\"https://docs.xfce.org/xfce/thunar/unix-filesystem#gnome_virtual_file_system\">[Read more]</a>"));
+                                                    "<a href=\"https://big-windowmaker.github.io/big-wm-fileviewer/help/#gvfs\">[Read more]</a>"));
           box = gtk_info_bar_get_content_area (GTK_INFO_BAR (infobar));
           gtk_container_add (GTK_CONTAINER (box), label);
           gtk_info_bar_set_message_type (GTK_INFO_BAR (infobar), GTK_MESSAGE_WARNING);
@@ -1089,9 +1089,7 @@ thunar_properties_dialog_response (GtkDialog *dialog,
     }
   else if (response == GTK_RESPONSE_HELP)
     {
-      xfce_dialog_show_help (GTK_WINDOW (dialog), "thunar",
-                             "working-with-files-and-folders",
-                             "file_properties");
+      thunar_dialogs_show_help (GTK_WINDOW (dialog), "propriedades");
     }
   else if (GTK_DIALOG_CLASS (thunar_properties_dialog_parent_class)->response != NULL)
     {
@@ -1588,6 +1586,10 @@ thunar_properties_dialog_update_single (ThunarPropertiesDialog *dialog)
 
       gtk_label_set_text (GTK_LABEL (dialog->capacity_label), capacity_str);
 
+      gtk_widget_show (dialog->fs_data_separator);
+      gtk_widget_show (dialog->filesystem_vbox);
+      gtk_widget_show (dialog->capacity_vbox);
+
       /* free/used space */
       fs_string = thunar_g_file_get_free_space_string (&fs_size_info, dialog->file_size_binary);
       if (fs_size_info.fs_size_usable_read_ok && fs_size_info.fs_usable_space > 0)
@@ -1665,6 +1667,8 @@ thunar_properties_dialog_update_multiple (ThunarPropertiesDialog *dialog)
   gtk_widget_hide (dialog->deleted_label);
   gtk_widget_hide (dialog->modified_label);
   gtk_widget_hide (dialog->accessed_label);
+  gtk_widget_hide (dialog->fs_data_separator);
+  gtk_widget_hide (dialog->filesystem_vbox);
   gtk_widget_hide (dialog->capacity_vbox);
   gtk_widget_hide (dialog->freespace_vbox);
   gtk_widget_hide (dialog->origin_entry);
