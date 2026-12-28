@@ -32,7 +32,7 @@ def wait_for(condition, what="condition", timeout=TIMEOUT):
     while True:
         try:
             value = condition()
-        except GLib.Error:  # the widget went away while it was being read
+        except (GLib.Error, IndexError):  # a widget came or went while it was read
             value = None
         if value:
             return value

@@ -3,6 +3,7 @@
 import os
 import stat
 import subprocess
+from datetime import datetime
 
 import pytest
 from conftest import Atspi, Role, State, wait_for
@@ -206,8 +207,11 @@ def test_a_file_in_the_trash_shows_when_it_was_deleted(viewer, kinds):
     viewer.key("Delete")
     record = viewer.home / ".local/share/Trash/info/dados.bin.trashinfo"
     wait_for(record.exists, "the file in the trash")
-    time_of_day = record.read_text().split("DeletionDate=")[1].split("T")[1].strip()
+    deleted = datetime.fromisoformat(
+        record.read_text().split("DeletionDate=")[1].strip()
+    )
     viewer.stop()
     viewer.start("trash:///", size=WIDE)
     viewer.click(viewer.find(name="dados.bin"))
+    time_of_day = f"{deleted:%I:%M:%S %p}"  # as in en_US
     assert any(time_of_day in text for text in shown(viewer, "dados.bin"))

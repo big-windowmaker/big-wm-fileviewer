@@ -17,7 +17,7 @@ RUN set -eux; \
       base-devel git meson ninja glib2-devel gobject-introspection \
       gtk3 libgudev gexiv2 libnotify pcre2 libcanberra polkit vte3 xfconf exo xfce4-panel \
       desktop-file-utils xdg-utils appstream namcap \
-      libxfce4ui libthunarx tumbler gvfs thunar-archive-plugin thunar-volman file-roller \
+      libxfce4ui libthunarx tumbler poppler-glib gvfs thunar-archive-plugin thunar-volman file-roller \
       windowmaker wlmaker onestepback-gtk-theme openssh \
       xorg-server-xvfb xorg-server-xephyr xorg-xauth xorg-xprop xorg-xwininfo xorg-xrandr xorg-xwayland \
       xdotool imagemagick grim wl-clipboard xclip at-spi2-core python-atspi python-gobject python-pytest \
@@ -36,7 +36,7 @@ RUN localedef -i pt_BR -f UTF-8 pt_BR.UTF-8
 FROM product AS both
 RUN pacman -Syu --noconfirm --needed \
       gcc-objc gnustep-make gnustep-base cairo libxt libxmu libxft giflib libtiff libpng libjpeg-turbo \
-      libcups libsndfile libao sqlite poppler-glib; \
+      libcups libsndfile libao sqlite; \
     pacman -Scc --noconfirm
 
 # GNUstep GUI libraries are not packaged by Manjaro: built from fixed commits.
