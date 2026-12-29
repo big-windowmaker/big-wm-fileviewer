@@ -73,6 +73,11 @@ thunar_g_file_resolve_symlink (GFile *file);
 GFileType
 thunar_g_file_info_get_file_type (GFileInfo *info);
 
+GFileType
+thunar_g_file_query_file_type (GFile              *file,
+                               GFileQueryInfoFlags flags,
+                               GCancellable       *cancellable);
+
 gboolean
 thunar_g_file_is_root (GFile *file);
 gboolean
