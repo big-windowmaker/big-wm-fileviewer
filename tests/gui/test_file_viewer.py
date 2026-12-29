@@ -12,6 +12,7 @@ from pathlib import Path
 import pytest
 from conftest import (
     CHANNEL,
+    LISTS,
     PROGRAM,
     WAYLAND,
     Atspi,
@@ -243,7 +244,7 @@ def test_typed_letters_find_a_name_and_f2_changes_it(viewer, tree):
 
 
 def test_history_returns_to_the_folders_seen(viewer, tree):
-    viewer.start(tree / "Projetos/BigWM/Ícones", size=(1400, 600))
+    viewer.start(tree / "Projetos/BigWM/Ícones", size=(1600, 600))
     viewer.click(viewer.file("BigWM", "Temas"))
     wait_for(lambda: viewer.path()[-1] == "Temas", "the second folder")
     viewer.click(viewer.tile("Casa"))
@@ -740,7 +741,7 @@ def test_a_drop_on_an_open_folder_leaves_the_columns(viewer, tree):
 
 
 def test_path_stays_below_a_drag_that_opens_a_folder(viewer, tree):
-    viewer.start(tree / "Projetos/BigWM/Ícones", size=(970, 600))
+    viewer.start(tree / "Projetos/BigWM/Ícones", size=(1200, 600))
     viewer.click(viewer.file("Ícones", "dock.ppm"))
     viewer.drag(viewer.file("Ícones", "dock.ppm"), viewer.tile("Projetos"), hover=2)
     wait_for((tree / "Projetos/dock.ppm").is_file, "the file moved")
@@ -808,6 +809,11 @@ def test_folder_without_permission_says_so_in_its_column(viewer, tree):
     viewer.click(viewer.file("BigWM", "Vazia"))
     table = viewer.column("Vazia")
     wait_for(lambda: table.get_description(), "the reason in the column")
+    status = viewer.find(Role.STATUS_BAR)
+    wait_for(
+        lambda: viewer.find_all(name=table.get_description(), within=status),
+        "the reason in the status bar",
+    )
     viewer.click(viewer.file("BigWM", "Temas"))
     wait_for(lambda: viewer.path()[-1] == "Temas", "another folder")
 
@@ -843,6 +849,7 @@ def test_views_keep_the_folder_and_the_selection(viewer, tree):
 
 
 def test_a_folder_which_fails_goes_back_to_the_view_of_the_last(viewer, tree):
+    setting("last-side-pane", "THUNAR_SIDEPANE_TYPE_HIDDEN_TREE", "string")
     setting("misc-directory-specific-settings", "true")
     folder = tree / "Projetos"
     viewer.start(folder)
@@ -902,7 +909,7 @@ def test_location_is_typed_in_a_narrow_window(viewer, tree):
     viewer.key("asciitilde")
     viewer.find(Role.TEXT)
     xdotool("windowsize", viewer.window(), 200, 400)
-    wait_for(lambda: viewer.box(viewer.frames()[0])[2] < 400, "the narrow window")
+    wait_for(lambda: viewer.box(viewer.frames()[0])[2] < 500, "the narrow window")
     viewer.key("ctrl+a")
     viewer.type(str(tree / "Documentos"))
     viewer.key("Return")
@@ -1081,6 +1088,7 @@ def test_many_files_open_only_after_a_question(viewer, tree):
 
 
 def test_files_dragged_to_the_other_pane(viewer, tree):
+    setting("last-side-pane", "THUNAR_SIDEPANE_TYPE_HIDDEN_TREE", "string")
     viewer.start(tree / "Projetos/BigWM/Ícones", size=(1700, 600))
     viewer.key("F3")
     wait_for(lambda: len(viewer.find_all(Role.SCROLL_PANE, "Path")) == 2, "two panes")
@@ -1094,6 +1102,60 @@ def test_files_dragged_to_the_other_pane(viewer, tree):
         viewer.find_all(name="Vazia")[-1 if viewer.path(1)[-1] == "BigWM" else 0],
     )
     wait_for((tree / "Projetos/BigWM/Vazia/menu.ppm").is_file, "the file moved")
+    assert not (tree / "Projetos/BigWM/Ícones/menu.ppm").exists()
+
+
+def side_pane(viewer):
+    """The list nearest to the left edge, columns out of view not counted."""
+    edge = viewer.box(viewer.frames()[0])[0]
+    lists = [node for node in viewer.find_all() if node.get_role() in LISTS]
+    return min(lists, key=lambda pane: abs(viewer.box(pane)[0] - edge))
+
+
+def test_the_tree_and_the_status_bar_come_with_a_new_account(viewer, tree):
+    viewer.start(tree / "Projetos/BigWM")
+
+    def has_tree():
+        return "Computer" in viewer.rows(side_pane(viewer))[0]
+
+    wait_for(has_tree, "the tree")
+    _, y, _, height = viewer.box(viewer.frames()[0])
+    assert viewer.box(viewer.find(Role.STATUS_BAR))[1] > y + height - 60
+    viewer.key("F9")
+    wait_for(lambda: not has_tree(), "the tree hidden")
+    viewer.key("F9")
+    wait_for(has_tree, "the tree back")
+
+
+@pytest.mark.parametrize("pane", ["TREE", "SHORTCUTS"])
+def test_a_quick_drag_ends_in_a_folder_of_the_side_pane(viewer, tree, pane):
+    setting("last-side-pane", f"THUNAR_SIDEPANE_TYPE_{pane}", "string")
+    viewer.start(tree / "Projetos/BigWM/Ícones", size=(1700, 600))
+    if pane == "TREE":
+        target = tree / "Projetos/BigWM/Vazia"
+    else:
+        target = HOME
+    x, _, width, _ = viewer.box(side_pane(viewer))
+
+    def row():
+        name = target.name
+        for node in viewer.find_all(name=name):
+            left, top, _, tall = viewer.box(node)
+            if x <= left < x + width:
+                return left + 8, top + tall // 2
+        return None
+
+    place = wait_for(row, f"{target.name} in the side pane")
+    source = viewer.center(viewer.file("Ícones", "menu.ppm"))
+    xdotool("mousemove", *source, "mousedown", 1)
+    time.sleep(0.2)
+    # one jump: the pointer enters the pane and sends no other motion
+    xdotool("mousemove", source[0] - 40, source[1])
+    time.sleep(0.2)
+    xdotool("mousemove", *place)
+    time.sleep(0.5)
+    xdotool("mouseup", 1)
+    wait_for((target / "menu.ppm").is_file, "the file moved")
     assert not (tree / "Projetos/BigWM/Ícones/menu.ppm").exists()
 
 

@@ -77,9 +77,10 @@ ao lado do Thunar de verdade. O `replaces` do FileViewer faz a troca em uma atua
 
 ## Decisões que diferem do Thunar
 
-- Painel lateral e barra de localização vêm ocultos: a prateleira e o caminho fazem esses papéis. Ambos continuam no menu
-  Exibir.
-- O espaço livre e a contagem de itens ficam na divisória sob a prateleira, em vez de uma barra de estado.
+- A barra de localização vem oculta: o caminho de ícones faz esse papel. Ela continua no menu Exibir.
+- O painel lateral vem ligado com a árvore, e não com os atalhos, que a prateleira já oferece.
+- O espaço livre e a contagem de itens aparecem na divisória sob a prateleira, como no original, e também na barra de
+  status, que vem ligada.
 - Visões, botões de pasta e prateleira respondem ao arrasto assim que sabem o que é arrastado. No Thunar a resposta só
   sai no movimento seguinte do ponteiro, e um arrasto rápido é recusado. É uma correção que serve também ao Thunar.
 - Digitar letras em uma coluna seleciona o nome sem abrir a caixa de busca do `GtkTreeView`, que engolia a tecla
