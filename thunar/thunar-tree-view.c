@@ -240,6 +240,8 @@ struct _ThunarTreeView
   guint  drop_data_ready : 1; /* whether the drop data was received already */
   guint  drop_occurred : 1;
   GList *drop_file_list; /* the list of URIs that are contained in the drop data */
+  gint   drop_x;         /* the pointer during a drag */
+  gint   drop_y;
 
   /* sometimes we want to keep the cursor on a certain item to allow
    * more intuitive navigation, even though the main view shows another path
@@ -1041,6 +1043,11 @@ thunar_tree_view_drag_data_received (GtkWidget        *widget,
       /* disable the highlighting and release the drag data */
       thunar_tree_view_drag_leave (GTK_WIDGET (view), context, timestamp);
     }
+  else
+    {
+      /* a pointer already at rest sends no further motion to answer */
+      thunar_tree_view_get_dest_actions (view, context, view->drop_x, view->drop_y, timestamp, NULL);
+    }
 }
 
 
@@ -1088,6 +1095,9 @@ thunar_tree_view_drag_motion (GtkWidget      *widget,
   ThunarTreeView *view = THUNAR_TREE_VIEW (widget);
   GdkAtom         target;
 
+  view->drop_x = x;
+  view->drop_y = y;
+
   /* determine the drop target */
   target = gtk_drag_dest_find_target (widget, context, NULL);
   if (G_UNLIKELY (target != gdk_atom_intern_static_string ("text/uri-list")))
@@ -1105,11 +1115,12 @@ thunar_tree_view_drag_motion (GtkWidget      *widget,
       /* reset the "drop-file" of the icon renderer */
       g_object_set (G_OBJECT (view->icon_renderer), "drop-file", NULL, NULL);
 
+      /* tell Gdk that we don't know whether we can drop, before the data of a
+       * source in this process arrives within the request */
+      gdk_drag_status (context, 0, timestamp);
+
       /* request the drag data from the source */
       gtk_drag_get_data (widget, context, target, timestamp);
-
-      /* tell Gdk that we don't know whether we can drop */
-      gdk_drag_status (context, 0, timestamp);
     }
   else
     {
