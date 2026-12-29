@@ -87,7 +87,7 @@ thunar_io_scan_directory (ThunarJob          *job,
     cancellable = thunar_job_get_cancellable (THUNAR_JOB (job));
 
   /* query the file type */
-  type = g_file_query_file_type (file, flags, cancellable);
+  type = thunar_g_file_query_file_type (file, flags, cancellable);
 
   /* abort if the job was cancelled */
   if (job != NULL && thunar_job_set_error_if_cancelled (THUNAR_JOB (job), error))

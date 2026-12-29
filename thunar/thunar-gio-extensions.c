@@ -325,6 +325,26 @@ thunar_g_file_info_get_file_type (GFileInfo *info)
 
 
 
+/* g_file_query_file_type() without its warnings about such a file */
+GFileType
+thunar_g_file_query_file_type (GFile              *file,
+                               GFileQueryInfoFlags flags,
+                               GCancellable       *cancellable)
+{
+  GFileInfo *info;
+  GFileType  type;
+
+  info = g_file_query_info (file, G_FILE_ATTRIBUTE_STANDARD_TYPE, flags, cancellable, NULL);
+  if (info == NULL)
+    return G_FILE_TYPE_UNKNOWN;
+
+  type = thunar_g_file_info_get_file_type (info);
+  g_object_unref (info);
+  return type;
+}
+
+
+
 gboolean
 thunar_g_file_is_trashed (GFile *file)
 {
