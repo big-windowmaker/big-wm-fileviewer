@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/big-windowmaker/big-wm-fileviewer/actions/workflows/ci.yml"><img src="https://github.com/big-windowmaker/big-wm-fileviewer/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
-  <a href="https://github.com/big-windowmaker/big-wm-fileviewer/releases/latest"><img src="https://img.shields.io/badge/vers%C3%A3o-0.4.1-informational" alt="Versão 0.4.1"></a>
+  <a href="https://github.com/big-windowmaker/big-wm-fileviewer/releases/latest"><img src="https://img.shields.io/badge/vers%C3%A3o-0.4.2-informational" alt="Versão 0.4.2"></a>
   <img src="https://img.shields.io/badge/licen%C3%A7a-GPL--2.0--or--later-blue" alt="Licença GPL-2.0-or-later">
   <img src="https://img.shields.io/badge/sess%C3%B5es-X11%20%7C%20Wayland-555" alt="X11 e Wayland">
   <img src="https://img.shields.io/badge/GTK-3-4a86cf" alt="GTK 3">
@@ -63,7 +63,7 @@ na pasta" dos outros programas. Os plugins do Thunar continuam valendo, e as sua
 | | |
 |---|---|
 | **Pacote e comando** | `big-wm-fileviewer` |
-| **Versão** | 0.4.1, de 29 de dezembro de 2026 ([Releases](https://github.com/big-windowmaker/big-wm-fileviewer/releases)) |
+| **Versão** | 0.4.2, de 29 de dezembro de 2026 ([Releases](https://github.com/big-windowmaker/big-wm-fileviewer/releases)) |
 | **Sistema** | Big WindowMaker, BigLinux e Manjaro, `x86_64`, com o repositório `[big-wm]` |
 | **Sessões** | Window Maker (X11) e wlmaker (Wayland nativo) |
 | **Feito em** | C e GTK 3, sobre o Thunar 4.21.9 |
