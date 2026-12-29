@@ -323,6 +323,24 @@ thunar_properties_dialog_init (ThunarPropertiesDialog *dialog)
 
 
 
+/* The page scrolls on a screen too small for it, and the buttons of the dialog stay in view. */
+static void
+append_page (GtkWidget *notebook,
+             GtkWidget *page,
+             GtkWidget *label)
+{
+  GtkWidget *scrolled_window;
+
+  scrolled_window = gtk_scrolled_window_new (NULL, NULL);
+  gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (scrolled_window), GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
+  gtk_scrolled_window_set_propagate_natural_height (GTK_SCROLLED_WINDOW (scrolled_window), TRUE);
+  gtk_container_add (GTK_CONTAINER (scrolled_window), page);
+  gtk_notebook_append_page (GTK_NOTEBOOK (notebook), scrolled_window, label);
+  gtk_widget_show (scrolled_window);
+}
+
+
+
 static void
 thunar_properties_dialog_constructed (GObject *object)
 {
@@ -345,7 +363,7 @@ thunar_properties_dialog_constructed (GObject *object)
                           _("_Help"), GTK_RESPONSE_HELP,
                             _("_Close"), GTK_RESPONSE_CLOSE,
                           NULL);
-  gtk_window_set_default_size (GTK_WINDOW (dialog), 400, 450);
+  gtk_window_set_default_size (GTK_WINDOW (dialog), 400, -1);
 
   dialog->notebook = gtk_notebook_new ();
   gtk_container_set_border_width (GTK_CONTAINER (dialog->notebook), 6);
@@ -357,7 +375,7 @@ thunar_properties_dialog_constructed (GObject *object)
   gtk_grid_set_column_spacing (GTK_GRID (grid), 12);
   gtk_grid_set_row_spacing (GTK_GRID (grid), 6);
   gtk_container_set_border_width (GTK_CONTAINER (grid), 12);
-  gtk_notebook_append_page (GTK_NOTEBOOK (dialog->notebook), grid, label);
+  append_page (dialog->notebook, grid, label);
   gtk_widget_show (label);
   gtk_widget_show (grid);
 
@@ -827,7 +845,7 @@ thunar_properties_dialog_constructed (GObject *object)
       gtk_grid_set_column_spacing (GTK_GRID (grid), 12);
       gtk_grid_set_row_spacing (GTK_GRID (grid), 6);
       gtk_container_set_border_width (GTK_CONTAINER (grid), 12);
-      gtk_notebook_append_page (GTK_NOTEBOOK (dialog->notebook), grid, label);
+      append_page (dialog->notebook, grid, label);
       gtk_widget_show (label);
       gtk_widget_show (grid);
 
@@ -964,7 +982,7 @@ thunar_properties_dialog_constructed (GObject *object)
   g_object_bind_property (G_OBJECT (dialog), "files",
                           G_OBJECT (dialog->permissions_chooser), "files",
                           G_BINDING_SYNC_CREATE);
-  gtk_notebook_append_page (GTK_NOTEBOOK (dialog->notebook), dialog->permissions_chooser, label);
+  append_page (dialog->notebook, dialog->permissions_chooser, label);
   gtk_widget_show (dialog->permissions_chooser);
   gtk_widget_show (label);
 }
