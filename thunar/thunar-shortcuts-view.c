@@ -225,7 +225,7 @@ struct _ThunarShortcutsView
   guint  drop_data_ready : 1; /* whether the drop data was received already */
   guint  drop_occurred : 1;
   GList *drop_file_list; /* the list of URIs that are contained in the drop data */
-  gint   drop_x;         /* the pointer during a drag */
+  gint   drop_x;         /* the pointer during a drag, -1 after it left */
   gint   drop_y;
 
   /* id of the signal used to queue a resize on the
@@ -895,7 +895,7 @@ thunar_shortcuts_view_drag_data_received (GtkWidget        *widget,
       /* tell the peer that we handled the drop */
       gtk_drag_finish (context, succeed, FALSE, timestamp);
     }
-  else if (info == TEXT_URI_LIST)
+  else if (info == TEXT_URI_LIST && view->drop_x >= 0)
     {
       /* a pointer already at rest sends no further motion to answer */
       thunar_shortcuts_view_compute_drop_actions (view, context, view->drop_x, view->drop_y, &path, &action, &position);
@@ -1084,6 +1084,8 @@ thunar_shortcuts_view_drag_leave (GtkWidget      *widget,
                                   guint           timestamp)
 {
   ThunarShortcutsView *view = THUNAR_SHORTCUTS_VIEW (widget);
+
+  view->drop_x = -1;
 
   /* reset the "drop-file" of the icon renderer */
   g_object_set (G_OBJECT (view->icon_renderer), "drop-file", NULL, NULL);

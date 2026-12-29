@@ -336,7 +336,8 @@ append_page (GtkWidget *notebook,
   gtk_scrolled_window_set_propagate_natural_height (GTK_SCROLLED_WINDOW (scrolled_window), TRUE);
   gtk_container_add (GTK_CONTAINER (scrolled_window), page);
   gtk_notebook_append_page (GTK_NOTEBOOK (notebook), scrolled_window, label);
-  gtk_widget_show (scrolled_window);
+  /* the notebook hides the tab of a hidden page */
+  g_object_bind_property (G_OBJECT (page), "visible", G_OBJECT (scrolled_window), "visible", G_BINDING_SYNC_CREATE);
 }
 
 

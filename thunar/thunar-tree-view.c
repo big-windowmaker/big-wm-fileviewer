@@ -240,7 +240,7 @@ struct _ThunarTreeView
   guint  drop_data_ready : 1; /* whether the drop data was received already */
   guint  drop_occurred : 1;
   GList *drop_file_list; /* the list of URIs that are contained in the drop data */
-  gint   drop_x;         /* the pointer during a drag */
+  gint   drop_x;         /* the pointer during a drag, -1 after it left */
   gint   drop_y;
 
   /* sometimes we want to keep the cursor on a certain item to allow
@@ -1043,7 +1043,7 @@ thunar_tree_view_drag_data_received (GtkWidget        *widget,
       /* disable the highlighting and release the drag data */
       thunar_tree_view_drag_leave (GTK_WIDGET (view), context, timestamp);
     }
-  else
+  else if (view->drop_x >= 0)
     {
       /* a pointer already at rest sends no further motion to answer */
       thunar_tree_view_get_dest_actions (view, context, view->drop_x, view->drop_y, timestamp, NULL);
@@ -1147,6 +1147,8 @@ thunar_tree_view_drag_leave (GtkWidget      *widget,
                              guint           timestamp)
 {
   ThunarTreeView *view = THUNAR_TREE_VIEW (widget);
+
+  view->drop_x = -1;
 
   /* cancel any running autoscroll timer */
   if (G_LIKELY (view->drag_scroll_timer_id != 0))

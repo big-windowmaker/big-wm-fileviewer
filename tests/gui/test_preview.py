@@ -215,3 +215,22 @@ def test_a_file_in_the_trash_shows_when_it_was_deleted(viewer, kinds):
     viewer.click(viewer.find(name="dados.bin"))
     time_of_day = f"{deleted:%I:%M:%S %p}"  # as in en_US
     assert any(time_of_day in text for text in shown(viewer, "dados.bin"))
+
+
+def test_a_file_in_the_trash_has_no_permissions_page(viewer, kinds):
+    def pages(row):
+        viewer.click(row)
+        viewer.key("alt+Return")
+        viewer.find(Role.PAGE_TAB, "General")
+        return {tab.get_name() for tab in viewer.find_all(Role.PAGE_TAB)}
+
+    viewer.start(kinds, size=WIDE)
+    assert "Permissions" in pages(viewer.file("Tipos", "dados.bin"))
+    viewer.key("Escape")
+    wait_for(lambda: not viewer.find_all(Role.PAGE_TAB, "General"), "the dialog closed")
+    viewer.key("Delete")
+    record = viewer.home / ".local/share/Trash/info/dados.bin.trashinfo"
+    wait_for(record.exists, "the file in the trash")
+    viewer.stop()
+    viewer.start("trash:///", size=WIDE)
+    assert "Permissions" not in pages(viewer.find(name="dados.bin"))
