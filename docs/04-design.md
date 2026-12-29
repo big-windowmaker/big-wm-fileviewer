@@ -36,7 +36,7 @@ Lidas nas capturas do GWorkspace compilado, com DejaVu Sans 9 e escala 1.
 - **Última coluna**: ocupa a largura que sobra e põe os arquivos lado a lado, com rolagem horizontal. As outras seguem com
   um arquivo por linha.
 - **Árvore e barra de status**: o original não tem. Vêm ligadas para quem chega de outros gerenciadores de arquivos;
-  F9 e o menu Exibir as escondem.
+  F9 e o menu Ver as escondem.
 - **Pré-visualização**: no original o conteúdo fica em uma janela à parte. Aqui ele fica ao lado da lista, com 270 px,
   as propriedades e as permissões. Os controles têm o relevo do resto da janela.
 - **Escuro**: o original não tem. O estilo escuro mantém relevos e proporções e troca só a escala de cinza. A escolha

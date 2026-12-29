@@ -77,7 +77,7 @@ ao lado do Thunar de verdade. O `replaces` do FileViewer faz a troca em uma atua
 
 ## Decisões que diferem do Thunar
 
-- A barra de localização vem oculta: o caminho de ícones faz esse papel. Ela continua no menu Exibir.
+- A barra de localização vem oculta: o caminho de ícones faz esse papel. Ela continua no menu Ver.
 - O painel lateral vem ligado com a árvore, e não com os atalhos, que a prateleira já oferece.
 - O espaço livre e a contagem de itens aparecem na divisória sob a prateleira, como no original, e também na barra de
   status, que vem ligada.
