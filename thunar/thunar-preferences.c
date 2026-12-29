@@ -587,7 +587,7 @@ thunar_preferences_class_init (ThunarPreferencesClass *klass)
                      "LastSidePane",
                      NULL,
                      THUNAR_TYPE_SIDEPANE_TYPE,
-                     THUNAR_SIDEPANE_TYPE_HIDDEN_SHORTCUTS,
+                     THUNAR_SIDEPANE_TYPE_TREE,
                      G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
   /**
@@ -637,7 +637,7 @@ thunar_preferences_class_init (ThunarPreferencesClass *klass)
   g_param_spec_boolean ("last-statusbar-visible",
                         "LastStatusbarVisible",
                         NULL,
-                        FALSE,
+                        TRUE,
                         G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
   /**

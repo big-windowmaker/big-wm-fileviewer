@@ -225,6 +225,8 @@ struct _ThunarShortcutsView
   guint  drop_data_ready : 1; /* whether the drop data was received already */
   guint  drop_occurred : 1;
   GList *drop_file_list; /* the list of URIs that are contained in the drop data */
+  gint   drop_x;         /* the pointer during a drag, -1 after it left */
+  gint   drop_y;
 
   /* id of the signal used to queue a resize on the
    * column whenever the shortcuts icon size is changed.
@@ -795,9 +797,9 @@ thunar_shortcuts_view_drag_data_received (GtkWidget        *widget,
   GtkTreeViewDropPosition position = GTK_TREE_VIEW_DROP_BEFORE;
   ThunarShortcutsView    *view = THUNAR_SHORTCUTS_VIEW (widget);
   GdkDragAction           actions;
-  GdkDragAction           action;
+  GdkDragAction           action = 0;
   GtkTreeModel           *model;
-  GtkTreePath            *path;
+  GtkTreePath            *path = NULL;
   GtkTreeIter             iter;
   ThunarFile             *file;
   gboolean                succeed = FALSE;
@@ -892,6 +894,14 @@ thunar_shortcuts_view_drag_data_received (GtkWidget        *widget,
 
       /* tell the peer that we handled the drop */
       gtk_drag_finish (context, succeed, FALSE, timestamp);
+    }
+  else if (info == TEXT_URI_LIST && view->drop_x >= 0)
+    {
+      /* a pointer already at rest sends no further motion to answer */
+      thunar_shortcuts_view_compute_drop_actions (view, context, view->drop_x, view->drop_y, &path, &action, &position);
+      gtk_tree_view_set_drag_dest_row (GTK_TREE_VIEW (view), path, position);
+      g_clear_pointer (&path, gtk_tree_path_free);
+      gdk_drag_status (context, action, timestamp);
     }
   else
     {
@@ -998,6 +1008,9 @@ thunar_shortcuts_view_drag_motion (GtkWidget      *widget,
   GtkTreePath            *path = NULL;
   GdkAtom                 target;
 
+  view->drop_x = x;
+  view->drop_y = y;
+
   /* reset the "drop-file" of the icon renderer */
   g_object_set (G_OBJECT (view->icon_renderer), "drop-file", NULL, NULL);
 
@@ -1055,20 +1068,9 @@ thunar_shortcuts_view_drag_motion (GtkWidget      *widget,
       return FALSE;
     }
 
-  /* check if we have a drop path */
-  if (G_LIKELY (path != NULL))
-    {
-      /* highlight the appropriate row */
-      gtk_tree_view_set_drag_dest_row (GTK_TREE_VIEW (view), path, position);
-      gtk_tree_path_free (path);
-    }
-  else
-    {
-      /* remove highlight */
-      gtk_tree_view_set_drag_dest_row (GTK_TREE_VIEW (view), NULL, position);
-    }
-
-  /* tell Gdk whether we can drop here */
+  /* highlight the row, if any, and tell Gdk whether we can drop here */
+  gtk_tree_view_set_drag_dest_row (GTK_TREE_VIEW (view), path, position);
+  g_clear_pointer (&path, gtk_tree_path_free);
   gdk_drag_status (context, action, timestamp);
 
   return TRUE;
@@ -1082,6 +1084,8 @@ thunar_shortcuts_view_drag_leave (GtkWidget      *widget,
                                   guint           timestamp)
 {
   ThunarShortcutsView *view = THUNAR_SHORTCUTS_VIEW (widget);
+
+  view->drop_x = -1;
 
   /* reset the "drop-file" of the icon renderer */
   g_object_set (G_OBJECT (view->icon_renderer), "drop-file", NULL, NULL);

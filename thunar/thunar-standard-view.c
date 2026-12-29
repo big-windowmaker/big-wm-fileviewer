@@ -4370,6 +4370,8 @@ thunar_standard_view_error (ThunarTreeViewModel *model,
   if (THUNAR_STANDARD_VIEW_GET_CLASS (standard_view)->load_error != NULL)
     {
       (*THUNAR_STANDARD_VIEW_GET_CLASS (standard_view)->load_error) (standard_view, error);
+      thunar_standard_view_set_statusbar_text (standard_view, error->message);
+      g_object_notify_by_pspec (G_OBJECT (standard_view), standard_view_props[PROP_STATUSBAR_TEXT]);
       return;
     }
 
