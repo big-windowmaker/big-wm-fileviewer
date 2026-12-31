@@ -4667,8 +4667,11 @@ thunar_standard_view_context_menu (ThunarStandardView *standard_view)
                                               | THUNAR_MENU_SECTION_SENDTO
                                               | THUNAR_MENU_SECTION_CUT
                                               | THUNAR_MENU_SECTION_COPY_PASTE
+                                              | THUNAR_MENU_SECTION_COPY_PATH
                                               | THUNAR_MENU_SECTION_TRASH_DELETE
                                               | THUNAR_MENU_SECTION_EMPTY_TRASH
+                                              | THUNAR_MENU_SECTION_DUPLICATE
+                                              | THUNAR_MENU_SECTION_MAKELINK
                                               | THUNAR_MENU_SECTION_RENAME
                                               | THUNAR_MENU_SECTION_RESTORE
                                               | THUNAR_MENU_SECTION_REMOVE_FROM_RECENT
@@ -5572,7 +5575,7 @@ thunar_standard_view_set_terminal_widget (ThunarStandardView   *standard_view,
       standard_view->terminal_widget = terminal_widget;
 
       if (terminal_widget != NULL)
-        g_object_ref (terminal_widget);
+        g_object_ref_sink (terminal_widget);
     }
 }
 #endif /* HAVE_VTE */

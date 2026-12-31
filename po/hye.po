@@ -544,8 +544,8 @@ msgid "Run in daemon mode"
 msgstr "Գործարկել աւժանդակ ծրագրի աշխատակերպում"
 
 #: thunar/thunar-application.c:96
-msgid "Quit a running Big WM FileViewer instance"
-msgstr "Փակել Big WM FileViewer֊ի գործարկուող նմուշը"
+msgid "Quit a running Big FilesViewer instance"
+msgstr "Փակել Big FilesViewer֊ի գործարկուող նմուշը"
 
 #: thunar/thunar-application.c:97
 msgid "Print version information and exit"
@@ -2223,7 +2223,7 @@ msgstr ""
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Big WM FileViewer windows"
+"ones. - Only applied to new Big FilesViewer windows"
 msgstr ""
 
 #: thunar/thunar-preferences-dialog.c:338
@@ -2613,14 +2613,14 @@ msgid ""
 msgstr "Անիւի սեղմումով բացուում է նոր ներդիր, նոր պատուհանի փոխարէն"
 
 #: thunar/thunar-preferences-dialog.c:1127
-msgid "Open new Big WM FileViewer instances as tabs"
-msgstr "Բացել Big WM FileViewer֊ի նոր նմուշները որպէս ներդիրներ"
+msgid "Open new Big FilesViewer instances as tabs"
+msgstr "Բացել Big FilesViewer֊ի նոր նմուշները որպէս ներդիրներ"
 
 #: thunar/thunar-preferences-dialog.c:1133
 msgid ""
-"Select this option to open new Big WM FileViewer instances as tabs in an existing "
-"Big WM FileViewer window"
-msgstr "Բացում է Big WM FileViewer֊ի նոր նմուշները, որպէս ներդիրներ միացած պատուհանում "
+"Select this option to open new Big FilesViewer instances as tabs in an existing "
+"Big FilesViewer window"
+msgstr "Բացում է Big FilesViewer֊ի նոր նմուշները, որպէս ներդիրներ միացած պատուհանում "
 
 #: thunar/thunar-preferences-dialog.c:1141
 msgid "Show full directory paths in tab titles"
@@ -2639,7 +2639,7 @@ msgstr ""
 #: thunar/thunar-preferences-dialog.c:1160
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Big WM FileViewer"
+"Big FilesViewer"
 msgstr ""
 
 #. Advanced
@@ -2692,7 +2692,7 @@ msgstr ""
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
-"destination media, Big WM FileViewer may be unable to bypass filesystem caches, so this"
+"destination media, Big FilesViewer may be unable to bypass filesystem caches, so this"
 " comparison may not detect all instances of corruption. Enabling this option"
 " will increase copy time."
 msgstr ""
@@ -2788,7 +2788,7 @@ msgid "Status Bar"
 msgstr ""
 
 #: thunar/thunar-preferences-dialog.c:1534
-msgid "The Shortcuts Editor requires a Big WM FileViewer window to be present."
+msgid "The Shortcuts Editor requires a Big FilesViewer window to be present."
 msgstr ""
 
 #. tell the user that we failed to come up with the thunar-volman
@@ -3029,8 +3029,8 @@ msgid "_About"
 msgstr "_Ծրագրի մասին"
 
 #: thunar/thunar-renamer-dialog.c:232
-msgid "Display information about Big WM FileViewer Bulk Rename"
-msgstr "Ցուցադրել տեղեկոյթ Big WM FileViewer ծաւալի վերանուանման ծրագրի վերաբերեալ"
+msgid "Display information about Big FilesViewer Bulk Rename"
+msgstr "Ցուցադրել տեղեկոյթ Big FilesViewer ծաւալի վերանուանման ծրագրի վերաբերեալ"
 
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1841
 #: thunar-bulk-rename.desktop.in:4
@@ -3107,9 +3107,9 @@ msgstr "Զանգուածի վերանուանման ծրագիր"
 
 #: thunar/thunar-renamer-dialog.c:1267
 msgid ""
-"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
+"Big FilesViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
-msgstr "Big WM FileViewer զանգուածի վերանուանուանման ծրագիրը հզոր եւ \nընդլայնելի գործիք է, բազմակի նիշերի ակնթարթային վերանուանման համար։"
+msgstr "Big FilesViewer զանգուածի վերանուանուանման ծրագիրը հզոր եւ \nընդլայնելի գործիք է, բազմակի նիշերի ակնթարթային վերանուանման համար։"
 
 #. change title to reflect the standalone status
 #: thunar/thunar-renamer-dialog.c:1841
@@ -4052,7 +4052,7 @@ msgid "New _Window"
 msgstr "Նոր _պատուհան"
 
 #: thunar/thunar-window.c:669
-msgid "Open a new Big WM FileViewer window for the displayed location"
+msgid "Open a new Big FilesViewer window for the displayed location"
 msgstr "Բացել նոր պատուհան ցուցադրուած տեղադրութիւնում"
 
 #: thunar/thunar-window.c:670
@@ -4084,8 +4084,8 @@ msgid "Close _All Windows"
 msgstr "Փակել _բոլոր պատուհանները"
 
 #: thunar/thunar-window.c:673
-msgid "Close all Big WM FileViewer windows"
-msgstr "Փակել Big WM FileViewer֊ի բոլոր պատուհանները"
+msgid "Close all Big FilesViewer windows"
+msgstr "Փակել Big FilesViewer֊ի բոլոր պատուհանները"
 
 #: thunar/thunar-window.c:675
 msgid "_Edit"
@@ -4104,7 +4104,7 @@ msgid "Pr_eferences..."
 msgstr "Կար_գաւորումներ..."
 
 #: thunar/thunar-window.c:678
-msgid "Edit Big WM FileViewer's Preferences"
+msgid "Edit Big FilesViewer's Preferences"
 msgstr ""
 
 #: thunar/thunar-window.c:680
@@ -4379,8 +4379,8 @@ msgid "Display Thunar user manual"
 msgstr "Thunar֊ի աւգտատիրոջ ձեռնարկ"
 
 #: thunar/thunar-window.c:732
-msgid "Display information about Big WM FileViewer"
-msgstr "Տեղեկոյթ Big WM FileViewer֊ի վերաբերեալ"
+msgid "Display information about Big FilesViewer"
+msgstr "Տեղեկոյթ Big FilesViewer֊ի վերաբերեալ"
 
 #: thunar/thunar-window.c:734
 msgid "_Back"
@@ -4490,10 +4490,10 @@ msgstr "Պանակի բոլոր նիշերը կը յայտնուեն «Ստեղ�
 
 #: thunar/thunar-window.c:5027
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big FilesViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
-msgstr "Եթե դուք հաճախ ստեղծում էք որոշ տեսակի փաստաթղթեր, ստեղծէք որեւէ մեկի պատճէնը եւ դրէք այն այս պանակում։ Big WM FileViewer֊ը կը յաւելի ընտրանք այս փաստաթղթի համար՝ «Ստեղծել փաստաթուղթ» ցանկում։\n\nԸնտրանքը կարելի ընտրել «Ստեղծել փաստաթուղթ» ցանկից եւ փաստաթղթի պատճէնը կը ստեղծուի ընթացիկ նշարանում։"
+msgstr "Եթե դուք հաճախ ստեղծում էք որոշ տեսակի փաստաթղթեր, ստեղծէք որեւէ մեկի պատճէնը եւ դրէք այն այս պանակում։ Big FilesViewer֊ը կը յաւելի ընտրանք այս փաստաթղթի համար՝ «Ստեղծել փաստաթուղթ» ցանկում։\n\nԸնտրանքը կարելի ընտրել «Ստեղծել փաստաթուղթ» ցանկից եւ փաստաթղթի պատճէնը կը ստեղծուի ընթացիկ նշարանում։"
 
 #: thunar/thunar-window.c:5039
 msgid "Do _not display this message again"

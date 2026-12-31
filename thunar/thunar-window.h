@@ -68,7 +68,6 @@ typedef enum
   THUNAR_WINDOW_ACTION_TOGGLE_IMAGE_PREVIEW,
   THUNAR_WINDOW_ACTION_INSPECTOR,
   THUNAR_WINDOW_ACTION_VIEW_SHELF,
-  THUNAR_WINDOW_ACTION_ADD_TO_SHELF,
   THUNAR_WINDOW_ACTION_VIEW_STATUSBAR,
   THUNAR_WINDOW_ACTION_VIEW_MENUBAR,
   THUNAR_WINDOW_ACTION_VIEW_TERMINAL,
@@ -146,6 +145,12 @@ thunar_window_update_directories (ThunarWindow *window,
 void
 thunar_window_notebook_toggle_split_view (ThunarWindow *window);
 void
+thunar_window_open_in_split_view (ThunarWindow *window,
+                                  ThunarFile   *folder);
+void
+thunar_window_add_to_shelf (ThunarWindow *window,
+                            GList        *files);
+void
 thunar_window_notebook_open_new_tab (ThunarWindow *window,
                                      ThunarFile   *directory);
 void
@@ -212,6 +217,8 @@ thunar_window_get_action_entries (void);
 
 void
 thunar_window_reconnect_accelerators (ThunarWindow *window);
+void
+thunar_window_focus_current_view (ThunarWindow *window);
 void
 thunar_window_focus_view (ThunarWindow *window,
                           GtkWidget    *view);

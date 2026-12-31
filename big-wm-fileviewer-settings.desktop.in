@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=Big WM FileViewer Preferences
-Comment=Configure the Big WM FileViewer file manager
+Name=Big FilesViewer Preferences
+Comment=Configure the Big FilesViewer file manager
 Keywords=settings;preferences;configure;thumbnails;file size;date format;shelf;columns;tabs;
 Exec=big-wm-fileviewer --preferences
 Icon=big-wm-fileviewer

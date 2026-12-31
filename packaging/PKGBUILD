@@ -4,7 +4,7 @@
 # example: FILEVIEWER_SOURCE="git+file://$PWD#branch=dev" makepkg
 
 pkgname=big-wm-fileviewer
-pkgver=0.4.2
+pkgver=0.5.0
 pkgrel=1
 pkgdesc='File manager with the columns, icon path and shelf of the NeXTSTEP File Viewer, built on Thunar'
 arch=('x86_64')
@@ -24,6 +24,7 @@ optdepends=('gvfs: trash, mounting volumes and remote folders'
             'thunar-volman: mount pendrives and discs when they are plugged in'
             'openssh: SFTP folders and their terminal'
             'tumbler: thumbnails'
+            'imagemagick: thumbnails of Photoshop, GIMP, camera and other images, through tumbler'
             'poppler-glib: thumbnails of PDF files, through tumbler'
             'ffmpegthumbnailer: thumbnails of videos, through tumbler'
             'thunar-archive-plugin: create and extract archives'

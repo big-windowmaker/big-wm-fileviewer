@@ -1,6 +1,6 @@
 # Matriz de paridade
 
-Compara o File Viewer do GWorkspace (revisão em [01-origens](01-origens.md)) com o Big WM FileViewer. O comportamento
+Compara o File Viewer do GWorkspace (revisão em [01-origens](01-origens.md)) com o Big FilesViewer. O comportamento
 original vem do código (`GWorkspace/FileViewer/*.m`, `FSNode/*.m`) e das capturas do programa compilado.
 
 **Decisão**: *igual*, *diferente* (mudança consciente, com o motivo), *lacuna* (falta) ou *extra* (vem do Thunar).
@@ -35,7 +35,7 @@ wlmaker (Wayland nativo). "Captura" e "manual" indicam o que não tem teste auto
 | C6 | Menu de contexto de cada ícone | sim | igual, com as ações do Thunar | `test_menu_of_the_path_belongs_to_its_icon` |
 | C7 | Renomear no último ícone | edição no lugar | diferente: F2 abre a janela de renomear do Thunar, que valida o nome | `test_typed_letters_find_a_name_and_f2_changes_it` |
 | C8 | Barra horizontal dividida com as colunas | sim | igual | captura |
-| C9 | Digitar o caminho | não há | extra: Ctrl+L, com Esc para voltar aos ícones | `test_location_is_typed_and_escape_leaves` |
+| C9 | Digitar o caminho | não há | extra: barra à vista, Ctrl+L leva a ela e Esc volta aos arquivos | `test_a_hidden_location_comes_for_one_use`, `test_the_location_is_in_sight_and_leaves_the_keys_to_the_files` |
 
 ## Colunas
 
@@ -75,7 +75,7 @@ wlmaker (Wayland nativo). "Captura" e "manual" indicam o que não tem teste auto
 | A1 | Arrastar | move sem perguntar; modificadores mudam a ação | igual: Ctrl copia, Shift move, Ctrl+Shift cria link. Com o botão direito, um menu pergunta: é o caminho no Wayland, onde o compositor fica com o teclado durante o arrasto | `test_copy_drop_on_another_column` |
 | A2 | Lixeira | Backspace ou Command+d | igual, com Delete; Backspace volta no histórico | `test_trash_of_the_selected_folder_and_undo` |
 | A3 | Desfazer | não há | extra: Ctrl+Z e Ctrl+Shift+Z | idem |
-| A4 | Duplicar | Command+u | igual, no menu Editar | `test_duplicate_of_the_selected_folder_is_its_sibling` |
+| A4 | Duplicar | Command+u | igual, no menu Editar e no do botão direito | `test_duplicate_of_the_selected_folder_is_its_sibling`, `test_menu_duplicates_and_puts_on_the_shelf` |
 | A5 | Excluir sem lixeira | pergunta | igual, sempre com confirmação | `test_permanent_removal_is_always_confirmed` |
 | A6 | Conflito de nomes | pergunta | igual, com as opções do Thunar | `test_a_collision_asks_before_replacing` |
 | A7 | Nomes com espaço, aspas, acento e hífen inicial | aceitos | igual | `test_hard_names_are_copied_trashed_and_restored` |
@@ -95,5 +95,5 @@ wlmaker (Wayland nativo). "Captura" e "manual" indicam o que não tem teste auto
 | J8 | Abrir pastas do ambiente com este programa | o GWorkspace é o ambiente | igual: é o padrão das duas sessões, e responde ao "Mostrar na pasta" | `test_other_programs_show_files_here`; `lab/bin/package-tests`; VM |
 | J9 | Vir do Thunar | não há | extra: ações personalizadas e atalhos copiados, sem trocar os que já existem aqui | `test_settings_of_thunar_come_along_once` |
 | J10 | Área de trabalho, Dock e Recycler do GWorkspace | mesmo processo | diferente: são do Window Maker e do wlmaker | |
-| J11 | Terminal dentro da janela | não tem | extra: F4, acompanha a pasta nos dois sentidos | `test_terminal_follows_the_folder_and_leads_it` |
+| J11 | Terminal dentro da janela | não tem | extra: F4, na largura toda da janela, acompanha a pasta nos dois sentidos | `test_terminal_follows_the_folder_and_leads_it`, `test_terminal_has_the_whole_width_and_keeps_its_height` |
 

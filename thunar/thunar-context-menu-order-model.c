@@ -349,6 +349,7 @@ thunar_context_menu_order_model_get_items_default_order (ThunarContextMenuOrderM
   ITEM ("open");
   ITEM ("open-in-new-tab");
   ITEM ("open-in-new-window");
+  ITEM ("open-in-split-view");
   ITEM ("open-as-root");
 
   SEPARATOR;
@@ -366,6 +367,7 @@ thunar_context_menu_order_model_get_items_default_order (ThunarContextMenuOrderM
   SEPARATOR;
 
   ITEM ("sendto-menu");
+  ITEM ("add-to-shelf");
 
   SEPARATOR;
 
@@ -374,6 +376,11 @@ thunar_context_menu_order_model_get_items_default_order (ThunarContextMenuOrderM
   ITEM ("paste-into-folder");
   ITEM ("paste");
   ITEM ("paste-link");
+
+  SEPARATOR;
+
+  ITEM ("copy-location");
+  ITEM ("copy-path");
 
   SEPARATOR;
 

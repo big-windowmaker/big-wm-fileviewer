@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Manual do Big WM FileViewer</title>
-<meta name="description" content="Manual e tutorial completo do Big WM FileViewer, o gerenciador de arquivos do Big WindowMaker: cada parte da janela, cada opção e cada atalho, com capturas e busca.">
+<title>Manual do Big FilesViewer</title>
+<meta name="description" content="Manual e tutorial completo do Big FilesViewer, o gerenciador de arquivos do Big WindowMaker: cada parte da janela, cada opção e cada atalho, com capturas e busca.">
 <link rel="canonical" href="https://big-windowmaker.github.io/big-wm-fileviewer/help/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Big WindowMaker">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://big-windowmaker.github.io/big-wm-fileviewer/help/">
-<meta property="og:title" content="Manual do Big WM FileViewer">
+<meta property="og:title" content="Manual do Big FilesViewer">
 <meta property="og:description" content="Tutorial de dez minutos, cada parte do programa explicada, todos os atalhos e uma busca que encontra tudo.">
 <meta property="og:image" content="https://big-windowmaker.github.io/big-wm-fileviewer/help/img/capa.png">
-<meta property="og:image:alt" content="O Big WM FileViewer com a prateleira, o caminho de ícones, as colunas e a pré-visualização de uma foto">
+<meta property="og:image:alt" content="O Big FilesViewer com a prateleira, o caminho de ícones, as colunas e a pré-visualização de uma foto">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#52566f" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#2a2c3a" media="(prefers-color-scheme: dark)">
@@ -331,18 +331,18 @@ footer { padding: 0 2rem 1rem; font-size: .875rem; }
 </nav>
 
 <div class="window" id="inicio">
-<div class="titlebar" aria-hidden="true"><span><svg><use href="#icon-miniaturize"/></svg></span><span class="name">Big WM FileViewer: Manual</span><span><svg><use href="#icon-close"/></svg></span></div>
+<div class="titlebar" aria-hidden="true"><span><svg><use href="#icon-miniaturize"/></svg></span><span class="name">Big FilesViewer: Manual</span><span><svg><use href="#icon-close"/></svg></span></div>
 
 <header>
   <div>
-  <h1><img src="img/big-wm-fileviewer.svg" width="70" height="70" alt=""><span><b>Big WM</b> FileViewer<small>Manual e tutorial</small></span></h1>
+  <h1><img src="img/big-wm-fileviewer.svg" width="70" height="70" alt=""><span><b>Big</b> FilesViewer<small>Manual e tutorial</small></span></h1>
   <p>O gerenciador de arquivos do <a href="https://big-windowmaker.github.io/">Big WindowMaker</a>, com a prateleira, o caminho e as colunas do NeXTSTEP. Aqui está cada parte dele: um tutorial de dez minutos, os menus, as opções, os atalhos e as respostas para o que costuma dar errado.</p>
   <div class="actions">
     <a class="button" href="#tutorial"><span aria-hidden="true">🎓</span> Começar o tutorial</a>
     <a class="button" href="#atalhos"><span aria-hidden="true">⌨️</span> Ver os atalhos</a>
     <a class="button" href="#problemas"><span aria-hidden="true">🆘</span> Resolver um problema</a>
   </div>
-  <p>Este manual descreve a <b>versão 0.4.2</b>. A pré-visualização, a última coluna larga e as mídias removíveis não existem na 0.2; <code>big-wm-fileviewer --version</code> mostra a sua.</p>
+  <p>Este manual descreve a <b>versão 0.5.0</b>. A pré-visualização, a última coluna larga e as mídias removíveis não existem na 0.2; <code>big-wm-fileviewer --version</code> mostra a sua.</p>
   </div>
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="img/janela.webp">
@@ -419,15 +419,15 @@ footer { padding: 0 2rem 1rem; font-size: .875rem; }
 
 <section aria-labelledby="conhecer">
 <h2 id="conhecer"><span class="tile" aria-hidden="true">🪟</span>Conheça a janela</h2>
-<p>O Big WM FileViewer mostra as suas pastas como o File Viewer do NeXTSTEP: favoritos em cima, o caminho no meio e uma coluna por pasta embaixo. O arquivo escolhido aparece à direita, com as propriedades. Clique em um número da imagem para ir ao capítulo daquela parte.</p>
+<p>O Big FilesViewer mostra as suas pastas como o File Viewer do NeXTSTEP: favoritos em cima, o caminho no meio e uma coluna por pasta embaixo. O arquivo escolhido aparece à direita, com as propriedades. Clique em um número da imagem para ir ao capítulo daquela parte.</p>
 <div class="map">
   <img src="img/janela.webp" width="1202" height="725" alt="A janela do programa com as seis partes numeradas">
   <a href="#menus" title="Barra de menu" aria-label="1. Barra de menu" style="left:0.08%;top:3.59%;width:99.83%;height:3.86%"><span style="left:40%">1</span></a>
-  <a href="#prateleira" title="Prateleira" aria-label="2. Prateleira" style="left:0.75%;top:7.45%;width:98.5%;height:11.03%"><span style="left:80%">2</span></a>
-  <a href="#caminho" title="Caminho de ícones" aria-label="3. Caminho de ícones" style="left:0.83%;top:20.83%;width:75.46%;height:13.79%"><span style="left:88%">3</span></a>
-  <a href="#colunas" title="Colunas" aria-label="4. Colunas" style="left:0.83%;top:35.72%;width:30.3%;height:61.79%"><span style="left:30%;top:85%">4</span></a>
-  <a href="#ultima-coluna" title="Última coluna" aria-label="5. Última coluna" style="left:31.28%;top:35.72%;width:44.99%;height:61.79%"><span style="left:80%">5</span></a>
-  <a href="#previa" title="Pré-visualização" aria-label="6. Pré-visualização" style="left:77.45%;top:20.69%;width:22.46%;height:78.07%"><span>6</span></a>
+  <a href="#prateleira" title="Prateleira" aria-label="2. Prateleira" style="left:0.75%;top:12.41%;width:98.5%;height:11.03%"><span style="left:80%">2</span></a>
+  <a href="#caminho" title="Caminho de ícones" aria-label="3. Caminho de ícones" style="left:0.83%;top:25.79%;width:75.46%;height:13.79%"><span style="left:88%">3</span></a>
+  <a href="#colunas" title="Colunas" aria-label="4. Colunas" style="left:0.83%;top:40.69%;width:30.3%;height:57.93%"><span style="left:30%;top:85%">4</span></a>
+  <a href="#ultima-coluna" title="Última coluna" aria-label="5. Última coluna" style="left:31.28%;top:40.69%;width:44.99%;height:57.93%"><span style="left:80%">5</span></a>
+  <a href="#previa" title="Pré-visualização" aria-label="6. Pré-visualização" style="left:77.45%;top:25.66%;width:22.46%;height:73.1%"><span>6</span></a>
 </div>
 <ol>
   <li><b>Barra de menu</b>: todos os comandos do programa. Se ela sumir, <span class="keys"><kbd>Ctrl</kbd>+<kbd>M</kbd></span> a traz de volta. <a href="#menus">Os menus, um a um</a>.</li>
@@ -478,7 +478,7 @@ footer { padding: 0 2rem 1rem; font-size: .875rem; }
 
 <h3 id="licao-1">1. Abra o programa</h3>
 <ol>
-  <li>No menu <b>Aplicativos</b>, escolha <b>Big WM FileViewer</b>. Pelo terminal, digite <code>big-wm-fileviewer</code>.</li>
+  <li>No menu <b>Aplicativos</b>, escolha <b>Big FilesViewer</b>. Pelo terminal, digite <code>big-wm-fileviewer</code>.</li>
   <li>A janela abre na sua pasta pessoal.</li>
 </ol>
 
@@ -549,7 +549,7 @@ footer { padding: 0 2rem 1rem; font-size: .875rem; }
   <li><span class="keys"><kbd>Ctrl</kbd>+<kbd>T</kbd></span> abre uma aba. <span class="keys"><kbd>Ctrl</kbd>+<kbd>W</kbd></span> fecha.</li>
 </ol>
 <figure>
-  <a href="img/dividida.webp"><img src="img/dividida.webp" width="1122" height="694" loading="lazy" alt="Janela dividida em dois painéis, o da esquerda com duas abas"></a>
+  <a href="img/dividida.webp"><img src="img/dividida.webp" width="1122" height="675" loading="lazy" alt="Janela dividida em dois painéis, o da esquerda com duas abas"></a>
   <figcaption>🗂️ Dois painéis, cada um com o próprio caminho.</figcaption>
 </figure>
 
@@ -595,6 +595,7 @@ footer { padding: 0 2rem 1rem; font-size: .875rem; }
 <tr><td><code>thunar-volman</code></td><td>montar pendrives e discos assim que são conectados, depois de <a href="#pref-midias">ligar nas preferências</a></td></tr>
 <tr><td><code>openssh</code></td><td>pastas por SFTP e o terminal nelas</td></tr>
 <tr><td><code>tumbler</code>, <code>poppler-glib</code>, <code>ffmpegthumbnailer</code></td><td>miniaturas e prévias de imagens, de PDF e de vídeos</td></tr>
+<tr><td><code>imagemagick</code></td><td>miniaturas de Photoshop, GIMP, EPS, HDR, câmeras e outros formatos, junto com o <code>tumbler</code></td></tr>
 <tr><td><code>thunar-archive-plugin</code>, <code>file-roller</code></td><td>criar e extrair arquivos compactados</td></tr>
 <tr><td><code>catfish</code></td><td>procurar dentro dos arquivos</td></tr>
 </tbody>
@@ -637,7 +638,7 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
 </tbody>
 </table></div>
 <figure>
-  <a href="img/contexto-prateleira.webp"><img src="img/contexto-prateleira.webp" width="1104" height="355" loading="lazy" alt="O menu do botão direito em um favorito, com Remover da prateleira no fim"></a>
+  <a href="img/contexto-prateleira.webp"><img src="img/contexto-prateleira.webp" width="1104" height="457" loading="lazy" alt="O menu do botão direito em um favorito, com Remover da prateleira no fim"></a>
   <figcaption>O menu de um favorito.</figcaption>
 </figure>
 
@@ -683,9 +684,9 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
 </ul>
 
 <h3 id="digitar-caminho">Digitar o caminho</h3>
-<p>Aperte <span class="keys"><kbd>Ctrl</kbd>+<kbd>L</kbd></span> ou comece a digitar com <code>/</code> ou <code>~</code>. As sugestões aparecem enquanto você escreve. <kbd>Enter</kbd> vai; <kbd>Esc</kbd> fecha.</p>
+<p>Aperte <span class="keys"><kbd>Ctrl</kbd>+<kbd>L</kbd></span> ou comece a digitar com <code>/</code> ou <code>~</code>. As sugestões aparecem enquanto você escreve. <kbd>Enter</kbd> vai; <kbd>Esc</kbd> volta para os arquivos.</p>
 <figure>
-  <a href="img/digitar-caminho.webp"><img src="img/digitar-caminho.webp" width="1122" height="688" loading="lazy" alt="O campo de localização com /home/usuario/Do e as sugestões Documentos e Downloads"></a>
+  <a href="img/digitar-caminho.webp"><img src="img/digitar-caminho.webp" width="1122" height="675" loading="lazy" alt="O campo de localização com /home/usuario/Do e as sugestões Documentos e Downloads"></a>
   <figcaption>As sugestões completam os nomes das pastas.</figcaption>
 </figure>
 <p>Servem também endereços especiais:</p>
@@ -702,7 +703,7 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
 </table></div>
 
 <h3 id="barra-de-localizacao">Barra de localização</h3>
-<p>Quem prefere a barra do Thunar pode deixá-la à vista. Em <b class="menu">Ver › Seletor de localização</b> há dois estilos: <b class="menu">Estilo dos botões</b>, com um botão por pasta, e <b class="menu">Estilo de texto</b>, com o caminho para editar. Escolher de novo o mesmo estilo esconde a barra.</p>
+<p>O endereço da pasta fica à vista, em texto, no alto da janela. Em <b class="menu">Ver › Seletor de localização</b> há dois estilos: <b class="menu">Estilo dos botões</b>, com um botão por pasta, e <b class="menu">Estilo de texto</b>, com o caminho para editar, que já vem ligado. Escolher de novo o mesmo estilo esconde a barra.</p>
 <div class="figures">
 <figure>
   <a href="img/localizacao-botoes.webp"><img src="img/localizacao-botoes.webp" width="1122" height="675" loading="lazy" alt="A barra com botões usuario, Projetos, BigWM e Fontes"></a>
@@ -720,7 +721,7 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
 <h3 id="menu-ir-atalho">Lugares prontos</h3>
 <p>O menu <b class="menu">Ir</b> leva a Computador, Pasta pessoal, Área de trabalho, Recentes, Lixeira, Modelos, Sistema de arquivos e à rede.</p>
 <figure>
-  <a href="img/computador.webp"><img src="img/computador.webp" width="1122" height="713" loading="lazy" alt="O lugar Computador, com o sistema de arquivos e os discos"></a>
+  <a href="img/computador.webp"><img src="img/computador.webp" width="1122" height="675" loading="lazy" alt="O lugar Computador, com o sistema de arquivos e os discos"></a>
   <figcaption><b class="menu">Ir › Computador</b> mostra os discos e volumes.</figcaption>
 </figure>
 </section>
@@ -893,7 +894,7 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
 <h3 id="abrir-com">Abrir com outro programa</h3>
 <p>O clique direito mostra <b class="menu">Abrir com</b>, com os programas que entendem aquele tipo.</p>
 <figure>
-  <a href="img/contexto-abrir-com.webp"><img src="img/contexto-abrir-com.webp" width="438" height="239" loading="lazy" alt="O submenu Abrir com, com Bloco de notas, Abrir com outro aplicativo e Definir aplicativo padrão"></a>
+  <a href="img/contexto-abrir-com.webp"><img src="img/contexto-abrir-com.webp" width="438" height="366" loading="lazy" alt="O submenu Abrir com, com Bloco de notas, Abrir com outro aplicativo e Definir aplicativo padrão"></a>
   <figcaption>O submenu Abrir com.</figcaption>
 </figure>
 <ul>
@@ -985,7 +986,7 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
 <h3 id="modelos">Os seus modelos</h3>
 <p>Todo arquivo guardado na pasta <b>Modelos</b> aparece em <b class="menu">Criar documento</b>. Ponha ali uma carta com o seu cabeçalho ou uma planilha com as fórmulas, e cada documento novo já começa pronto. <b class="menu">Ir › Modelos</b> abre a pasta; subpastas viram submenus.</p>
 <figure>
-  <a href="img/menu-criar-documento.webp"><img src="img/menu-criar-documento.webp" width="518" height="491" loading="lazy" alt="O submenu Criar documento, com Carta.txt, Página da web.html, Planilha.csv e Arquivo vazio"></a>
+  <a href="img/menu-criar-documento.webp"><img src="img/menu-criar-documento.webp" width="444" height="312" loading="lazy" alt="O submenu Criar documento, com Carta.txt, Página da web.html, Planilha.csv e Arquivo vazio"></a>
   <figcaption>Três modelos e o arquivo vazio.</figcaption>
 </figure>
 
@@ -1006,7 +1007,7 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
 </figure>
 <p>Dá para soltar em uma coluna, no caminho, na prateleira, no outro painel ou em outro programa. Parado sobre uma pasta por um segundo, o arrasto entra nela.</p>
 <p class="note tip"><span class="mark" aria-hidden="true">💡</span><span><span class="reader">Dica: </span>No Wayland (wlmaker), as teclas não chegam ao programa durante o arrasto. Arraste com o botão direito para escolher.</span></p>
-<p><b class="menu">Editar › Duplicar</b> faz uma cópia na mesma pasta.</p>
+<p><b class="menu">Duplicar aqui</b>, no menu <b class="menu">Editar</b> e no do botão direito, faz uma cópia na mesma pasta.</p>
 
 <h3 id="links">Links</h3>
 <p><b class="menu">Editar › Criar link</b> faz um atalho para o arquivo ou a pasta. Ele tem uma seta no ícone. Apagar o link não apaga o original; mover o original quebra o link.</p>
@@ -1115,7 +1116,7 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
   <a href="img/ren-5.webp"><img src="img/ren-5.webp" width="622" height="525" loading="lazy" alt="A operação Remover caracteres, com a posição inicial e a final"></a>
 </figure>
 <p>Apaga da primeira posição à segunda, contadas da frente ou de trás.</p>
-<p class="note tip"><span class="mark" aria-hidden="true">💡</span><span><span class="reader">Dica: </span>Dois arquivos com o mesmo nome novo aparecem marcados, e o botão Renomear fica apagado até você resolver. O menu <b class="menu">Aplicativos</b> tem também <b>Renomear em lote do Big WM FileViewer</b>: abra-o e arraste os arquivos para a lista.</span></p>
+<p class="note tip"><span class="mark" aria-hidden="true">💡</span><span><span class="reader">Dica: </span>Dois arquivos com o mesmo nome novo aparecem marcados, e o botão Renomear fica apagado até você resolver. O menu <b class="menu">Aplicativos</b> tem também <b>Renomear em lote do Big FilesViewer</b>: abra-o e arraste os arquivos para a lista.</span></p>
 </section>
 
 <section aria-labelledby="lixeira">
@@ -1162,7 +1163,7 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
 
 <h3 id="abas">Abas</h3>
 <figure>
-  <a href="img/abas.webp"><img src="img/abas.webp" width="1122" height="694" loading="lazy" alt="A janela com três abas: Fontes, Viagem e Documentos"></a>
+  <a href="img/abas.webp"><img src="img/abas.webp" width="1122" height="675" loading="lazy" alt="A janela com três abas: Fontes, Viagem e Documentos"></a>
   <figcaption>Cada aba tem a sua pasta, o seu histórico e o seu terminal.</figcaption>
 </figure>
 <div class="table"><table>
@@ -1225,7 +1226,7 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
   <figcaption>A paleta e o exemplo.</figcaption>
 </figure>
 <figure>
-  <a href="img/destaque.webp"><img src="img/destaque.webp" width="902" height="595" loading="lazy" alt="A lista Documentos com três arquivos destacados em azul, amarelo e verde"></a>
+  <a href="img/destaque.webp"><img src="img/destaque.webp" width="1122" height="675" loading="lazy" alt="A lista Documentos com três arquivos destacados em azul, amarelo e verde"></a>
   <figcaption>As cores na lista. Elas só aparecem com <b class="menu">Ver › Mostrar destaque de arquivo</b> marcado.</figcaption>
 </figure>
 </div>
@@ -1306,7 +1307,7 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
 
 <h3 id="enviar-para">Enviar para</h3>
 <figure>
-  <a href="img/contexto-enviar-para.webp"><img src="img/contexto-enviar-para.webp" width="433" height="239" loading="lazy" alt="O submenu Enviar para, com Área de trabalho e Destinatário do email"></a>
+  <a href="img/contexto-enviar-para.webp"><img src="img/contexto-enviar-para.webp" width="433" height="366" loading="lazy" alt="O submenu Enviar para, com Área de trabalho e Destinatário do email"></a>
   <figcaption>O submenu Enviar para.</figcaption>
 </figure>
 <p>Cria um link na área de trabalho, anexa a um email ou copia para um pendrive conectado. Pastas vão também para os <a href="#favoritos">Favoritos</a>.</p>
@@ -1343,7 +1344,7 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
 
 <section aria-labelledby="terminal">
 <h2 id="terminal"><span class="tile" aria-hidden="true">💻</span>Terminal embutido</h2>
-<p><kbd>F4</kbd> abre um terminal na pasta em que você está. Feche com <kbd>F4</kbd> ou <code>exit</code>.</p>
+<p><kbd>F4</kbd> abre um terminal na pasta em que você está, na largura toda da janela. Arraste a barra acima dele para mudar a altura, que fica guardada. Feche com <kbd>F4</kbd> ou <code>exit</code>.</p>
 <figure>
   <a href="img/terminal.webp"><img src="img/terminal.webp" width="1122" height="725" loading="lazy" alt="O terminal embaixo das colunas, na pasta BigWM, com a saída de ls -l"></a>
   <figcaption>Um terminal de verdade, com o seu shell.</figcaption>
@@ -1389,7 +1390,7 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
 
 <h3 id="pref-exibicao">Exibição</h3>
 <figure>
-  <a href="img/pref-exibicao.webp"><img src="img/pref-exibicao.webp" width="774" height="747" loading="lazy" alt="A aba Exibição, com janela, visão, miniaturas, visão de ícone e data"></a>
+  <a href="img/pref-exibicao.webp"><img src="img/pref-exibicao.webp" width="774" height="655" loading="lazy" alt="A aba Exibição, com janela, visão, miniaturas, visão de ícone e data"></a>
   <figcaption>A aba Exibição.</figcaption>
 </figure>
 <div class="table"><table>
@@ -1413,7 +1414,7 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
 
 <h3 id="pref-painel">Painel lateral</h3>
 <figure>
-  <a href="img/pref-painel.webp"><img src="img/pref-painel.webp" width="774" height="747" loading="lazy" alt="A aba Painel lateral, com atalhos, árvore, estilo de ícone e pré-visualização"></a>
+  <a href="img/pref-painel.webp"><img src="img/pref-painel.webp" width="774" height="655" loading="lazy" alt="A aba Painel lateral, com atalhos, árvore, estilo de ícone e pré-visualização"></a>
   <figcaption>A aba Painel lateral.</figcaption>
 </figure>
 <div class="table"><table>
@@ -1430,7 +1431,7 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
 
 <h3 id="pref-comportamento">Comportamento</h3>
 <figure>
-  <a href="img/pref-comportamento.webp"><img src="img/pref-comportamento.webp" width="774" height="747" loading="lazy" alt="A aba Comportamento, com mouse, abas e caminho"></a>
+  <a href="img/pref-comportamento.webp"><img src="img/pref-comportamento.webp" width="774" height="655" loading="lazy" alt="A aba Comportamento, com mouse, abas e caminho"></a>
   <figcaption>A aba Comportamento.</figcaption>
 </figure>
 <div class="table"><table>
@@ -1440,7 +1441,7 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
 <tr><td>Clique duplo para ativar itens</td><td>o padrão</td></tr>
 <tr><td>Comportamento de arrastar e soltar do arquivo</td><td>mostrar o menu Copiar/Mover nunca, só com o botão direito ou sempre</td></tr>
 <tr><td>Abrir pastas em novas abas no clique do meio</td><td>em vez de outra janela</td></tr>
-<tr><td>Abrir novas instâncias do Big WM FileViewer como abas</td><td>abrir uma pasta de outro programa cria uma aba na janela que já existe</td></tr>
+<tr><td>Abrir novas instâncias do Big FilesViewer como abas</td><td>abrir uma pasta de outro programa cria uma aba na janela que já existe</td></tr>
 <tr><td>Mostrar caminhos completos de diretórios nos títulos das abas</td><td>ajuda quando duas pastas têm o mesmo nome</td></tr>
 <tr><td>Restaurar abas na inicialização</td><td>volta com as abas da última vez</td></tr>
 <tr><td>Resolver links simbólicos</td><td>entrar em um link leva ao caminho verdadeiro</td></tr>
@@ -1453,7 +1454,7 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
 
 <h3 id="pref-avancado">Avançado</h3>
 <figure>
-  <a href="img/pref-avancado.webp"><img src="img/pref-avancado.webp" width="774" height="747" loading="lazy" alt="A aba Avançado, com transferência, pesquisa, permissões, segurança e mídias removíveis"></a>
+  <a href="img/pref-avancado.webp"><img src="img/pref-avancado.webp" width="774" height="655" loading="lazy" alt="A aba Avançado, com transferência, pesquisa, permissões, segurança e mídias removíveis"></a>
   <figcaption>A aba Avançado.</figcaption>
 </figure>
 <div class="table"><table>
@@ -1474,7 +1475,7 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
 
 <h3 id="pref-atalhos">Atalhos</h3>
 <figure>
-  <a href="img/pref-atalhos.webp"><img src="img/pref-atalhos.webp" width="774" height="747" loading="lazy" alt="A aba Atalhos, com a lista de comandos e as teclas de cada um"></a>
+  <a href="img/pref-atalhos.webp"><img src="img/pref-atalhos.webp" width="774" height="655" loading="lazy" alt="A aba Atalhos, com a lista de comandos e as teclas de cada um"></a>
   <figcaption>A aba Atalhos.</figcaption>
 </figure>
 <p>Clique na tecla atual e aperte a nova. O botão com o <b>×</b> apaga o atalho e a seta devolve o original. Se a tecla já estiver em uso, o programa pergunta qual fica com ela.</p>
@@ -1489,7 +1490,7 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
 </ul>
 
 <h3 id="mostrar-barra">A barra de ferramentas</h3>
-<p>A barra aparece com a <a href="#barra-de-localizacao">localização</a>: ligue um dos estilos em <b class="menu">Ver › Seletor de localização</b>. Depois, <b class="menu">Ver › Configurar barra de ferramentas...</b> escolhe os botões.</p>
+<p>A barra fica no alto da janela, com a <a href="#barra-de-localizacao">localização</a>. <b class="menu">Ver › Configurar barra de ferramentas...</b> escolhe os botões.</p>
 <div class="figures">
 <figure>
   <a href="img/barra-de-ferramentas.webp"><img src="img/barra-de-ferramentas.webp" width="1122" height="675" loading="lazy" alt="A barra com botões de navegação, visões, zoom e localização"></a>
@@ -1514,21 +1515,31 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
 
 <h3 id="menu-contexto">O menu do botão direito</h3>
 <p><b class="menu">Ver › Configurar o menu de contexto...</b> escolhe os itens e a ordem. Um item só aparece quando faz sentido: <b class="menu">Executar</b>, por exemplo, só em programas.</p>
+<div class="table"><table>
+<thead><tr><th scope="col">Item</th><th scope="col">O que faz</th></tr></thead>
+<tbody>
+<tr><td>Abrir em visão dividida</td><td>mostra a pasta no painel ao lado</td></tr>
+<tr><td>Adicionar à prateleira</td><td>guarda o item como favorito</td></tr>
+<tr><td>Copiar localização</td><td>copia o endereço da pasta em que o item está</td></tr>
+<tr><td>Copiar o caminho inteiro</td><td>copia o endereço do próprio item, um por linha quando há vários</td></tr>
+<tr><td>Duplicar aqui</td><td>faz uma cópia ao lado do original</td></tr>
+</tbody>
+</table></div>
 <figure>
   <a href="img/config-contexto.webp"><img src="img/config-contexto.webp" width="602" height="615" loading="lazy" alt="A janela Configurar o menu de contexto com itens e separadores"></a>
   <figcaption>Desmarque o que você não usa.</figcaption>
 </figure>
 <div class="figures">
 <figure>
-  <a href="img/contexto-pasta.webp"><img src="img/contexto-pasta.webp" width="266" height="366" loading="lazy" alt="O menu do botão direito em uma pasta"></a>
+  <a href="img/contexto-pasta.webp"><img src="img/contexto-pasta.webp" width="266" height="518" loading="lazy" alt="O menu do botão direito em uma pasta"></a>
   <figcaption>Em uma pasta.</figcaption>
 </figure>
 <figure>
-  <a href="img/contexto-arquivo.webp"><img src="img/contexto-arquivo.webp" width="217" height="239" loading="lazy" alt="O menu do botão direito em um arquivo"></a>
+  <a href="img/contexto-arquivo.webp"><img src="img/contexto-arquivo.webp" width="217" height="366" loading="lazy" alt="O menu do botão direito em um arquivo"></a>
   <figcaption>Em um arquivo.</figcaption>
 </figure>
 <figure>
-  <a href="img/contexto-varios.webp"><img src="img/contexto-varios.webp" width="274" height="239" loading="lazy" alt="O menu do botão direito com vários arquivos"></a>
+  <a href="img/contexto-varios.webp"><img src="img/contexto-varios.webp" width="274" height="366" loading="lazy" alt="O menu do botão direito com vários arquivos"></a>
   <figcaption>Em vários arquivos.</figcaption>
 </figure>
 <figure>
@@ -1719,7 +1730,7 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
 
 <h3 id="menu-arquivo">Arquivo</h3>
 <figure>
-  <a href="img/menu-arquivo.webp"><img src="img/menu-arquivo.webp" width="347" height="491" loading="lazy" alt="O menu Arquivo"></a>
+  <a href="img/menu-arquivo.webp"><img src="img/menu-arquivo.webp" width="347" height="516" loading="lazy" alt="O menu Arquivo"></a>
 </figure>
 <div class="table"><table>
 <thead><tr><th scope="col">Comando</th><th scope="col">O que faz</th></tr></thead>
@@ -1739,7 +1750,7 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
 
 <h3 id="menu-editar">Editar</h3>
 <figure>
-  <a href="img/menu-editar.webp"><img src="img/menu-editar.webp" width="339" height="487" loading="lazy" alt="O menu Editar"></a>
+  <a href="img/menu-editar.webp"><img src="img/menu-editar.webp" width="339" height="462" loading="lazy" alt="O menu Editar"></a>
 </figure>
 <div class="table"><table>
 <thead><tr><th scope="col">Comando</th><th scope="col">O que faz</th></tr></thead>
@@ -1932,7 +1943,7 @@ xfconf-query -c big-wm-fileviewer -p / -r -R</code></pre>
 <p>Confira o <a href="#conectar">endereço e o pacote</a> do tipo de servidor. Por SSH, teste antes no terminal com <code>ssh usuario@servidor</code>.</p>
 
 <h3 id="as-pastas-abrem-em-outro-programa">As pastas abrem em outro programa</h3>
-<p>Clique com o botão direito em uma pasta, <b class="menu">Abrir com › Definir aplicativo padrão...</b>, e escolha o <b>Big WM FileViewer</b>.</p>
+<p>Clique com o botão direito em uma pasta, <b class="menu">Abrir com › Definir aplicativo padrão...</b>, e escolha o <b>Big FilesViewer</b>.</p>
 
 <h3 id="o-script-abre-no-editor-em-vez-de-rodar">O script abre no editor em vez de rodar</h3>
 <p>É de propósito, por segurança. Veja <a href="#executar">Programas e scripts</a>.</p>
@@ -1982,7 +1993,7 @@ pacman -Q thunar libxfce4ui gtk3</code></pre>
 <section aria-labelledby="creditos">
 <h2 id="creditos"><span class="tile" aria-hidden="true">🙏</span>Créditos e licença</h2>
 <figure>
-  <a href="img/sobre.webp"><img src="img/sobre.webp" width="426" height="457" loading="lazy" alt="A janela Sobre o Big WM FileViewer"></a>
+  <a href="img/sobre.webp"><img src="img/sobre.webp" width="426" height="457" loading="lazy" alt="A janela Sobre o Big FilesViewer"></a>
   <figcaption><b class="menu">Ajuda › Sobre</b>.</figcaption>
 </figure>
 <ul>

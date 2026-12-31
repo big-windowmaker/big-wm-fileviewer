@@ -317,6 +317,17 @@ thunar_preview_pane_pixbuf_ready (GObject      *stream,
 
 
 
+/* A drawing has no pixels of its own and is made at the size of the picture */
+static gboolean
+thunar_preview_pane_is_drawing (ThunarPreviewPane *pane)
+{
+  const gchar *content_type = thunar_file_get_content_type (pane->file);
+
+  return content_type != NULL && g_str_has_prefix (content_type, "image/svg+xml");
+}
+
+
+
 static void
 thunar_preview_pane_picture_opened (GObject      *file,
                                     GAsyncResult *result,
@@ -332,7 +343,7 @@ thunar_preview_pane_picture_opened (GObject      *file,
 
   if (stream == NULL)
     thunar_preview_pane_show_icon (pane);
-  else if (MAX (pane->image_width, pane->image_height) > PICTURE_SIZE)
+  else if (thunar_preview_pane_is_drawing (pane) || MAX (pane->image_width, pane->image_height) > PICTURE_SIZE)
     gdk_pixbuf_new_from_stream_at_scale_async (G_INPUT_STREAM (stream), PICTURE_SIZE, PICTURE_SIZE, TRUE, pane->cancellable,
                                                thunar_preview_pane_pixbuf_ready, g_object_ref (pane));
   else
@@ -574,7 +585,8 @@ thunar_preview_pane_load (ThunarPreviewPane *pane)
     }
   else
     {
-      if (thunar_file_get_thumb_state (pane->file, THUNAR_PREVIEW_THUMBNAIL_SIZE) == THUNAR_FILE_THUMB_STATE_READY)
+      if (thunar_file_get_thumb_state (pane->file, THUNAR_PREVIEW_THUMBNAIL_SIZE) == THUNAR_FILE_THUMB_STATE_READY
+          && !(is_image && thunar_preview_pane_is_drawing (pane)))
         thunar_preview_pane_load_thumbnail (pane);
       else
         thunar_preview_pane_show_without_thumbnail (pane);

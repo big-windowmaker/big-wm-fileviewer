@@ -14,6 +14,7 @@ from conftest import (
     CHANNEL,
     LISTS,
     PROGRAM,
+    TIMEOUT,
     WAYLAND,
     Atspi,
     Role,
@@ -193,7 +194,7 @@ def test_a_scrolled_list_tells_what_is_under_the_pointer(viewer, tree):
     folder.mkdir()
     for n in range(400):
         (folder / f"nota-{n:03}.txt").touch()
-    viewer.start(folder, size=(900, 500))
+    viewer.start(folder, size=(900, 550))
     viewer.click(viewer.file("Muitos", "nota-000.txt"))
     viewer.key("End")
     last = viewer.file("Muitos", "nota-399.txt")
@@ -377,7 +378,7 @@ def test_terminal_follows_the_folder_and_leads_it(viewer, tree):
     (HOME / "prompt").write_text(
         r"""PROMPT_COMMAND='printf "\033]7;file://%s\007" "$PWD"'"""
     )
-    viewer.start(folder, size=(900, 600))
+    viewer.start(folder, size=(900, 650))
     viewer.key("F4")
     terminal = viewer.find(Role.TERMINAL)
     wait_for(lambda: terminal.get_state_set().contains(State.FOCUSED), "the keys")
@@ -407,6 +408,64 @@ def test_terminal_follows_the_folder_and_leads_it(viewer, tree):
     wait_for(lambda: not viewer.find_all(Role.TERMINAL), "the terminal closed")
 
 
+def test_terminal_has_the_whole_width_and_keeps_its_height(viewer, tree):
+    for number in range(200):
+        (tree / f"Projetos/{number:03}.txt").touch()
+    viewer.start(tree / "Projetos", size=(1300, 700))
+    viewer.key("F4")
+
+    def terminal():
+        return viewer.box(viewer.find(Role.TERMINAL))
+
+    time.sleep(0.5)
+    left, top, width, height = terminal()
+    _, preview, _, preview_height = viewer.box(viewer.find(name="Preview"))
+    assert width > viewer.box(viewer.frames()[0])[2] - 10
+    assert preview + preview_height <= top
+
+    # each end of the divider moves it
+    for grip, step in ((top - 3, -70), (top - 70 - 9, -50)):
+        viewer.drag((left + width // 4, grip), (left + width // 4, grip + step))
+    assert abs(terminal()[3] - height - 120) <= 4
+
+    viewer.key("F4")
+    wait_for(lambda: not viewer.find_all(Role.TERMINAL), "the terminal closed")
+    viewer.key("F4")
+    assert abs(terminal()[3] - height - 120) <= 4
+    if not WAYLAND:  # the window opens there before the compositor gives it the screen
+        viewer.stop()
+        viewer.start(tree / "Projetos", size=(1300, 700))
+        assert abs(terminal()[3] - height - 120) <= 4
+
+
+def test_each_tab_and_pane_has_its_own_terminal(viewer, tree):
+    viewer.start(tree / "Projetos", size=(1300, 700))
+    viewer.key("F4")
+
+    def shell():
+        return Atspi.Text.get_text(viewer.find(Role.TERMINAL), 0, -1)
+
+    def mark(word):
+        viewer.find(Role.TERMINAL)
+        time.sleep(0.5)
+        viewer.type(f"echo {word}")
+        wait_for(lambda: word in shell(), f"the shell with {word}")
+
+    mark("primeira")
+    viewer.click(viewer.column("Projetos"))
+    viewer.key("ctrl+t")
+    wait_for(lambda: "primeira" not in shell(), "the shell of the new tab")
+    viewer.key("ctrl+w")
+    wait_for(lambda: "primeira" in shell(), "the shell of the first tab")
+    viewer.click(viewer.column("Projetos"))
+    viewer.key("F3")
+    wait_for(lambda: len(viewer.find_all(Role.SCROLL_PANE, "Path")) == 2, "two panes")
+    assert len(viewer.find_all(Role.TERMINAL)) == 1
+    viewer.key("F3")
+    wait_for(lambda: len(viewer.find_all(Role.SCROLL_PANE, "Path")) == 1, "one pane")
+    assert len(viewer.find_all(Role.TERMINAL)) == 1
+
+
 @pytest.mark.skipif(
     WAYLAND,
     reason="the X11 backend of the nested wlmaker drops the side buttons of the mouse",
@@ -428,6 +487,69 @@ def test_menu_of_a_file_in_the_path_is_the_menu_of_the_file(viewer, tree):
     viewer.click(viewer.tile("dock.ppm"), button=3)
     viewer.find(Role.MENU_ITEM, "Rename...")
     assert not viewer.find_all(Role.MENU_ITEM, "Create Folder...")
+
+
+def clipboard():
+    command = (
+        ["wl-paste", "-n"] if WAYLAND else ["xclip", "-selection", "clipboard", "-o"]
+    )
+    return subprocess.run(
+        command, capture_output=True, text=True, check=False, timeout=TIMEOUT
+    ).stdout
+
+
+def icon(viewer, folder, name):
+    """Where the last column takes a click for the file, whose cell is wider than it."""
+    x, y, _, height = viewer.box(viewer.file(folder, name))
+    return x + 10, y + height // 2
+
+
+def test_menu_copies_where_a_file_is(viewer, tree):
+    folder = tree / "Projetos/BigWM/Nomes difíceis"
+    viewer.start(folder)
+    viewer.click(icon(viewer, "Nomes difíceis", "com espaço.txt"))
+    viewer.click(icon(viewer, "Nomes difíceis", "com espaço.txt"), button=3)
+    viewer.click(viewer.find(Role.MENU_ITEM, "Copy Location"))
+    wait_for(lambda: clipboard() == str(folder), "the folder of the file")
+    viewer.click(icon(viewer, "Nomes difíceis", "com espaço.txt"))
+    viewer.key("ctrl+a")
+    viewer.click(icon(viewer, "Nomes difíceis", "com espaço.txt"), button=3)
+    viewer.click(viewer.find(Role.MENU_ITEM, "Copy Full Path"))
+    wait_for(
+        lambda: sorted(clipboard().splitlines()) == sorted(map(str, folder.iterdir())),
+        "the paths of all the files",
+    )
+
+
+def test_menu_duplicates_and_puts_on_the_shelf(viewer, tree):
+    folder = tree / "Projetos/BigWM/Temas"
+    viewer.start(folder)
+    before = set(os.listdir(folder))
+    viewer.click(icon(viewer, "Temas", "Escuro.style"), button=3)
+    viewer.click(viewer.find(Role.MENU_ITEM, "Duplicate"))
+    wait_for(lambda: len(set(os.listdir(folder)) - before) == 1, "the duplicate")
+    viewer.click(icon(viewer, "Temas", "OPENSTEP.style"), button=3)
+    viewer.click(viewer.find(Role.MENU_ITEM, "Add to Shelf"))
+    wait_for(lambda: "OPENSTEP.style" in viewer.shelf(), "the favorite")
+
+
+def test_menu_opens_a_folder_beside_the_current_one(viewer, tree):
+    viewer.start(tree / "Projetos/BigWM", size=(1300, 600))
+    viewer.click(viewer.file("BigWM", "LEIAME.txt"))
+    viewer.click(viewer.file("BigWM", "LEIAME.txt"), button=3)
+    viewer.find(Role.MENU_ITEM, "Copy Full Path")
+    assert not viewer.find_all(Role.MENU_ITEM, "Open in Split View")
+    viewer.key("Escape")
+    # the first one opens the other pane, and the second one finds it open
+    for name in ("Temas", "Vazia"):
+        viewer.click(viewer.file("BigWM", name))
+        wait_for(lambda name=name: viewer.path(0)[-1] == name, "the folder clicked")
+        viewer.click(viewer.file("BigWM", name), button=3)
+        viewer.click(viewer.find(Role.MENU_ITEM, "Open in Split View"))
+        wait_for(
+            lambda name=name: viewer.path(1)[-1] == name, "the folder in the other pane"
+        )
+        assert viewer.path(0)[-1] == name
 
 
 def test_custom_action_has_a_name_in_the_language_of_the_session(viewer, tree):
@@ -889,18 +1011,30 @@ def test_tabs_and_panes_are_independent(viewer, tree):
     wait_for(lambda: viewer.path()[-1] == folder, "the first tab as it was")
 
 
-def test_location_is_typed_and_escape_leaves(viewer, tree):
+def test_the_location_is_in_sight_and_leaves_the_keys_to_the_files(viewer, tree):
     viewer.start(tree / "Projetos")
+    entry = viewer.find(Role.TEXT)
+    assert Atspi.Text.get_text(entry, 0, -1).rstrip("/").endswith("/Projetos")
+    assert not entry.get_state_set().contains(State.FOCUSED)
+    viewer.key("ctrl+l", "Escape")
+    wait_for(
+        lambda: not viewer.find(Role.TEXT).get_state_set().contains(State.FOCUSED),
+        "the keys back in the files",
+    )
+    viewer.key("ctrl+l", "ctrl+a")
+    viewer.type(str(tree / "Documentos"))
+    viewer.key("Return")
+    wait_for(lambda: viewer.path()[-1] == "Documentos", "the typed folder")
+
+
+def test_a_hidden_location_comes_for_one_use(viewer, tree):
+    setting("last-location-bar", "void", "string")
+    viewer.start(tree / "Projetos")
+    assert not viewer.find_all(Role.TEXT)
     viewer.key("ctrl+l")
     viewer.find(Role.TEXT)
     viewer.key("Escape")
     wait_for(lambda: not viewer.find_all(Role.TEXT), "the entry closed")
-    viewer.key("ctrl+l")
-    viewer.find(Role.TEXT)
-    viewer.key("ctrl+a")
-    viewer.type(str(tree / "Documentos"))
-    viewer.key("Return")
-    wait_for(lambda: viewer.path()[-1] == "Documentos", "the typed folder")
 
 
 @pytest.mark.skipif(WAYLAND, reason="the compositor sets the size there")

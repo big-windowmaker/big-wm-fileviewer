@@ -1375,6 +1375,7 @@ thunar_shortcuts_view_context_menu (ThunarShortcutsView *view,
                                                   | THUNAR_MENU_SECTION_SENDTO);
           thunar_menu_add_sections (context_menu, THUNAR_MENU_SECTION_CREATE_NEW_FILES
                                                   | THUNAR_MENU_SECTION_COPY_PASTE
+                                                  | THUNAR_MENU_SECTION_COPY_PATH
                                                   | THUNAR_MENU_SECTION_CUSTOM_ACTIONS);
         }
 

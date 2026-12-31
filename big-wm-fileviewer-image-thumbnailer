@@ -1,0 +1,31 @@
+#!/bin/sh
+# Makes the thumbnail of an image that no loader of gdk-pixbuf reads:
+# big-wm-fileviewer-image-thumbnailer INPUT OUTPUT SIZE
+# The file comes from anywhere and ImageMagick reads hundreds of formats, so it
+# works without network, without the home and with one file to write to.
+set -eu
+input=$1 output=$2 size=$3
+
+# the format is told by the extension when the content does not tell it
+extension=${input##*.}
+case $extension in
+*[!A-Za-z0-9]*) extension=image ;;
+esac
+
+# the first frame of an image is the whole of it, except in the layers of GIMP
+case $extension in
+[Xx][Cc][Ff]) frame= ;;
+*) frame='[0]' ;;
+esac
+
+: >"$output"
+set --
+for directory in /lib /lib64 /bin /etc/ImageMagick-7 /etc/fonts /etc/ld.so.cache; do
+	[ ! -e "$directory" ] || set -- "$@" --ro-bind "$directory" "$directory"
+done
+exec bwrap --unshare-all --die-with-parent --new-session --clearenv --setenv PATH /usr/bin \
+	--ro-bind /usr /usr "$@" --dev /dev --tmpfs /tmp \
+	--ro-bind "$input" "/run/image.$extension" --bind "$output" /run/thumbnail \
+	timeout 30 magick -limit memory 1GiB -limit map 1GiB -limit disk 0 -limit thread 2 \
+	-background none "/run/image.$extension$frame" -auto-orient -layers merge \
+	-thumbnail "${size}x$size>" png:/run/thumbnail

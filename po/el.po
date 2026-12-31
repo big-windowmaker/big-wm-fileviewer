@@ -552,8 +552,8 @@ msgid "Run in daemon mode"
 msgstr "Εκτέλεση σε λειτουργία υπηρεσίας παρασκηνίου"
 
 #: thunar/thunar-application.c:96
-msgid "Quit a running Big WM FileViewer instance"
-msgstr "Τερματισμός της εκτελούμενης διεργασίας Big WM FileViewer"
+msgid "Quit a running Big FilesViewer instance"
+msgstr "Τερματισμός της εκτελούμενης διεργασίας Big FilesViewer"
 
 #: thunar/thunar-application.c:97
 msgid "Print version information and exit"
@@ -2231,8 +2231,8 @@ msgstr "Χρήση διακοσμήσεων παραθύρων από τον χ�
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Big WM FileViewer windows"
-msgstr "Χρήση διακόσμησης παραθύρων client-side αντί της γενικής του διακομιστή. - Εφαρμόζεται μόνο σε νέα παράθυρα στο Big WM FileViewer"
+"ones. - Only applied to new Big FilesViewer windows"
+msgstr "Χρήση διακόσμησης παραθύρων client-side αντί της γενικής του διακομιστή. - Εφαρμόζεται μόνο σε νέα παράθυρα στο Big FilesViewer"
 
 #: thunar/thunar-preferences-dialog.c:338
 msgid "Use current folder icon as window icon"
@@ -2631,14 +2631,14 @@ msgid ""
 msgstr "Επιλέξτε το για να ανοίγετε με το μεσαίο κλικ νέα καρτέλα αντί για νέο παράθυρο."
 
 #: thunar/thunar-preferences-dialog.c:1141
-msgid "Open new Big WM FileViewer instances as tabs"
-msgstr "Άνοιγμα του Big WM FileViewer με καρτέλες"
+msgid "Open new Big FilesViewer instances as tabs"
+msgstr "Άνοιγμα του Big FilesViewer με καρτέλες"
 
 #: thunar/thunar-preferences-dialog.c:1147
 msgid ""
-"Select this option to open new Big WM FileViewer instances as tabs in an existing "
-"Big WM FileViewer window"
-msgstr "Επιλέξτε το για να ανοίγει ο Big WM FileViewer με καρτέλες σε ένα υφιστάμενο παράθυρο."
+"Select this option to open new Big FilesViewer instances as tabs in an existing "
+"Big FilesViewer window"
+msgstr "Επιλέξτε το για να ανοίγει ο Big FilesViewer με καρτέλες σε ένα υφιστάμενο παράθυρο."
 
 #: thunar/thunar-preferences-dialog.c:1155
 msgid "Show full directory paths in tab titles"
@@ -2657,8 +2657,8 @@ msgstr "Επαναφορά καρτελών κατά την εκκίνηση"
 #: thunar/thunar-preferences-dialog.c:1174
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Big WM FileViewer"
-msgstr "Επιλέξτε το για να επαναφέρετε τις καρτέλες σας, όπως ήταν τη τελευταία φορά που χρησιμοποιήσατε το Big WM FileViewer."
+"Big FilesViewer"
+msgstr "Επιλέξτε το για να επαναφέρετε τις καρτέλες σας, όπως ήταν τη τελευταία φορά που χρησιμοποιήσατε το Big FilesViewer."
 
 #: thunar/thunar-preferences-dialog.c:1183
 msgid "Directory Path"
@@ -2724,10 +2724,10 @@ msgstr "Επαλήθευση περιεχομένων αρχείου κατά τ
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
-"destination media, Big WM FileViewer may be unable to bypass filesystem caches, so this"
+"destination media, Big FilesViewer may be unable to bypass filesystem caches, so this"
 " comparison may not detect all instances of corruption. Enabling this option"
 " will increase copy time."
-msgstr "Σύγκριση περιεχομένων του αρχικού αρχείου και του αντιγράφου του για τον εντοπισμό αλλοιώσεων.  Παρότι το Big WM FileViewer θα προσπαθήσει να συγκρίνει τα πραγματικά περιεχόμενα του αντιγράφου, ενδέχεται να μη μπορεί να παρακάμψει τις προσωρινές μνήμες του συστήματος αρχείων και συνεπώς να μην τις εντοπίσει όλες. Η ενεργοποίηση αυτής της επιλογής θα αυξήσει το χρόνο αντιγραφής."
+msgstr "Σύγκριση περιεχομένων του αρχικού αρχείου και του αντιγράφου του για τον εντοπισμό αλλοιώσεων.  Παρότι το Big FilesViewer θα προσπαθήσει να συγκρίνει τα πραγματικά περιεχόμενα του αντιγράφου, ενδέχεται να μη μπορεί να παρακάμψει τις προσωρινές μνήμες του συστήματος αρχείων και συνεπώς να μην τις εντοπίσει όλες. Η ενεργοποίηση αυτής της επιλογής θα αυξήσει το χρόνο αντιγραφής."
 
 #: thunar/thunar-preferences-dialog.c:1341
 msgid "Search"
@@ -2820,8 +2820,8 @@ msgid "Status Bar"
 msgstr "Γραμμή κατάστασης"
 
 #: thunar/thunar-preferences-dialog.c:1579
-msgid "The Shortcuts Editor requires a Big WM FileViewer window to be present."
-msgstr "Ο επεξεργαστής συντομεύσεων απαιτεί την ύπαρξη ενός παραθύρου Big WM FileViewer."
+msgid "The Shortcuts Editor requires a Big FilesViewer window to be present."
+msgstr "Ο επεξεργαστής συντομεύσεων απαιτεί την ύπαρξη ενός παραθύρου Big FilesViewer."
 
 #. tell the user that we failed to come up with the thunar-volman
 #. configuration dialog
@@ -3061,8 +3061,8 @@ msgid "_About"
 msgstr "Π_ερί"
 
 #: thunar/thunar-renamer-dialog.c:232
-msgid "Display information about Big WM FileViewer Bulk Rename"
-msgstr "Εμφάνιση πληροφοριών σχετικά με τη μαζική μετονομασία στο Big WM FileViewer"
+msgid "Display information about Big FilesViewer Bulk Rename"
+msgstr "Εμφάνιση πληροφοριών σχετικά με τη μαζική μετονομασία στο Big FilesViewer"
 
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1841
 #: thunar-bulk-rename.desktop.in:4
@@ -3139,7 +3139,7 @@ msgstr "Μαζική μετονομασία"
 
 #: thunar/thunar-renamer-dialog.c:1267
 msgid ""
-"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
+"Big FilesViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
 msgstr "Η μαζική μετονομασία είναι ένα ισχυρό και επεκτάσιμο\nεργαλείο για τη ταυτόχρονη μετονομασία πολλών αρχείων."
 
@@ -4084,7 +4084,7 @@ msgid "New _Window"
 msgstr "Νέο _παράθυρο"
 
 #: thunar/thunar-window.c:669
-msgid "Open a new Big WM FileViewer window for the displayed location"
+msgid "Open a new Big FilesViewer window for the displayed location"
 msgstr "Άνοιγμα νέου παραθύρου για την εμφανιζόμενη τοποθεσία"
 
 #: thunar/thunar-window.c:670
@@ -4116,8 +4116,8 @@ msgid "Close _All Windows"
 msgstr "Κλείσιμο όλ_ων των παραθύρων"
 
 #: thunar/thunar-window.c:673
-msgid "Close all Big WM FileViewer windows"
-msgstr "Κλείσιμο όλων των παραθύρων του Big WM FileViewer"
+msgid "Close all Big FilesViewer windows"
+msgstr "Κλείσιμο όλων των παραθύρων του Big FilesViewer"
 
 #: thunar/thunar-window.c:675
 msgid "_Edit"
@@ -4136,8 +4136,8 @@ msgid "Pr_eferences..."
 msgstr "_Προτιμήσεις..."
 
 #: thunar/thunar-window.c:678
-msgid "Edit Big WM FileViewer's Preferences"
-msgstr "Επεξεργασία προτιμήσεων του Big WM FileViewer"
+msgid "Edit Big FilesViewer's Preferences"
+msgstr "Επεξεργασία προτιμήσεων του Big FilesViewer"
 
 #: thunar/thunar-window.c:680
 msgid "_View"
@@ -4411,8 +4411,8 @@ msgid "Display Thunar user manual"
 msgstr "Εμφάνιση εγχειριδίου χρήσης του Thunar"
 
 #: thunar/thunar-window.c:732
-msgid "Display information about Big WM FileViewer"
-msgstr "Εμφάνιση πληροφοριών σχετικά με το Big WM FileViewer"
+msgid "Display information about Big FilesViewer"
+msgstr "Εμφάνιση πληροφοριών σχετικά με το Big FilesViewer"
 
 #: thunar/thunar-window.c:734
 msgid "_Back"
@@ -4522,10 +4522,10 @@ msgstr "Όλα τα αρχεία σε αυτόν το φάκελο θα εμφα
 
 #: thunar/thunar-window.c:5027
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big FilesViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
-msgstr "Εάν δημιουργείτε συχνά συγκεκριμένους τύπους εγγράφων, αντιγράψτε ένα μέσα σε αυτό το φάκελο. \nΟ Big WM FileViewer θα προσθέσει μια επιλογή για αυτό το έγγραφο στο μενού \"Δημιουργία εγγράφου\".\n\nΌταν το επιλέξετε, από το μενού \"Δημιουργία εγγράφου\", θα δημιουργηθεί ένα αντίγραφο του στον κατάλογο που βλέπετε."
+msgstr "Εάν δημιουργείτε συχνά συγκεκριμένους τύπους εγγράφων, αντιγράψτε ένα μέσα σε αυτό το φάκελο. \nΟ Big FilesViewer θα προσθέσει μια επιλογή για αυτό το έγγραφο στο μενού \"Δημιουργία εγγράφου\".\n\nΌταν το επιλέξετε, από το μενού \"Δημιουργία εγγράφου\", θα δημιουργηθεί ένα αντίγραφο του στον κατάλογο που βλέπετε."
 
 #: thunar/thunar-window.c:5039
 msgid "Do _not display this message again"

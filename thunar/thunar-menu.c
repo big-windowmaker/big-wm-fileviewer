@@ -520,7 +520,10 @@ thunar_menu_add_sections (ThunarMenu        *menu,
 
   if (menu_sections & THUNAR_MENU_SECTION_SENDTO)
     {
-      if (thunar_action_manager_append_menu_item (menu->action_mgr, GTK_MENU_SHELL (menu), THUNAR_ACTION_MANAGER_ACTION_SENDTO_MENU, FALSE) != NULL)
+      item_added = FALSE;
+      item_added |= (thunar_action_manager_append_menu_item (menu->action_mgr, GTK_MENU_SHELL (menu), THUNAR_ACTION_MANAGER_ACTION_SENDTO_MENU, FALSE) != NULL);
+      item_added |= (thunar_action_manager_append_menu_item (menu->action_mgr, GTK_MENU_SHELL (menu), THUNAR_ACTION_MANAGER_ACTION_ADD_TO_SHELF, FALSE) != NULL);
+      if (item_added)
         xfce_gtk_menu_append_separator (GTK_MENU_SHELL (menu));
     }
 
@@ -543,6 +546,15 @@ thunar_menu_add_sections (ThunarMenu        *menu,
     }
   if (item_added)
     xfce_gtk_menu_append_separator (GTK_MENU_SHELL (menu));
+
+  if (menu_sections & THUNAR_MENU_SECTION_COPY_PATH)
+    {
+      item_added = FALSE;
+      item_added |= (thunar_action_manager_append_menu_item (menu->action_mgr, GTK_MENU_SHELL (menu), THUNAR_ACTION_MANAGER_ACTION_COPY_LOCATION, FALSE) != NULL);
+      item_added |= (thunar_action_manager_append_menu_item (menu->action_mgr, GTK_MENU_SHELL (menu), THUNAR_ACTION_MANAGER_ACTION_COPY_PATH, FALSE) != NULL);
+      if (item_added)
+        xfce_gtk_menu_append_separator (GTK_MENU_SHELL (menu));
+    }
 
   if (menu_sections & THUNAR_MENU_SECTION_TRASH_DELETE)
     {

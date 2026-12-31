@@ -1,7 +1,7 @@
 project(
   'big-wm-fileviewer',
   'c',
-  version : '0.4.2',
+  version : '0.5.0',
   license : 'GPL-2.0-or-later',
   meson_version : '>= 0.61.0',
   default_options : ['c_std=gnu11', 'buildtype=debugoptimized', 'warning_level=2']
@@ -254,6 +254,21 @@ foreach input, output : service_files
     install_dir: get_option('prefix') / get_option('datadir') / 'dbus-1' / 'services',
   )
 endforeach
+
+install_data(
+  'big-wm-fileviewer-image-thumbnailer',
+  install_dir: get_option('prefix') / get_option('libexecdir'),
+  install_mode: 'rwxr-xr-x',
+)
+configure_file(
+  configuration: configuration_data({
+    'libexecdir': get_option('prefix') / get_option('libexecdir'),
+  }),
+  input: 'big-wm-fileviewer-images.thumbnailer.in',
+  output: 'big-wm-fileviewer-images.thumbnailer',
+  install: true,
+  install_dir: get_option('prefix') / get_option('datadir') / 'thumbnailers',
+)
 
 desktop_file_validate = find_program('desktop-file-validate', required: get_option('tests'))
 desktop_files = [

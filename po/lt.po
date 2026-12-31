@@ -86,8 +86,8 @@ msgid "Run in daemon mode"
 msgstr "Vykdyti tarnybos veiksenoje"
 
 #: ../thunar/thunar-application.c:81
-msgid "Quit a running Big WM FileViewer instance"
-msgstr "Baigti aktyvaus Big WM FileViewer egzemplioriaus darbą"
+msgid "Quit a running Big FilesViewer instance"
+msgstr "Baigti aktyvaus Big FilesViewer egzemplioriaus darbą"
 
 #: ../thunar/thunar-application.c:82
 msgid "Print version information and exit"
@@ -1952,14 +1952,14 @@ msgid ""
 msgstr "Pasirinkite šį parametrą, jei spustelėję viduriniuoju pelės mygtuku vietoj naujo lango norite atverti naują kortelę"
 
 #: ../thunar/thunar-preferences-dialog.c:697
-msgid "Open new Big WM FileViewer instances as tabs"
-msgstr "Atverti naujus Big WM FileViewer egzempliorius kaip korteles"
+msgid "Open new Big FilesViewer instances as tabs"
+msgstr "Atverti naujus Big FilesViewer egzempliorius kaip korteles"
 
 #: ../thunar/thunar-preferences-dialog.c:699
 msgid ""
-"Select this option to open new Big WM FileViewer instances as tabs in an existing "
-"Big WM FileViewer window"
-msgstr "Pasirinkite šį parametrą, norėdami naujus Big WM FileViewer egzempliorius atverti kaip naujas korteles esamame Big WM FileViewer lange"
+"Select this option to open new Big FilesViewer instances as tabs in an existing "
+"Big FilesViewer window"
+msgstr "Pasirinkite šį parametrą, norėdami naujus Big FilesViewer egzempliorius atverti kaip naujas korteles esamame Big FilesViewer lange"
 
 #: ../thunar/thunar-preferences-dialog.c:710
 msgid "Context Menu"
@@ -2182,8 +2182,8 @@ msgid "_About"
 msgstr "_Apie"
 
 #: ../thunar/thunar-renamer-dialog.c:195
-msgid "Display information about Big WM FileViewer Bulk Rename"
-msgstr "Rodyti informaciją apie Big WM FileViewer masinį pervadinimą"
+msgid "Display information about Big FilesViewer Bulk Rename"
+msgstr "Rodyti informaciją apie Big FilesViewer masinį pervadinimą"
 
 #: ../thunar/thunar-renamer-dialog.c:354
 #: ../thunar/thunar-renamer-dialog.c:1785
@@ -2267,9 +2267,9 @@ msgstr "Masinis pervadinimas"
 
 #: ../thunar/thunar-renamer-dialog.c:1214
 msgid ""
-"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
+"Big FilesViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
-msgstr "Big WM FileViewer Masinis Pervadinimas yra galingas ir lankstus\nįrankis, skirtas pervadinti daug failų iš karto."
+msgstr "Big FilesViewer Masinis Pervadinimas yra galingas ir lankstus\nįrankis, skirtas pervadinti daug failų iš karto."
 
 #. change title to reflect the standalone status
 #: ../thunar/thunar-renamer-dialog.c:1785
@@ -2674,8 +2674,8 @@ msgid "New _Window"
 msgstr "Naujas la_ngas"
 
 #: ../thunar/thunar-window.c:355
-msgid "Open a new Big WM FileViewer window for the displayed location"
-msgstr "Atverti naują Big WM FileViewer langą rodomai vietai"
+msgid "Open a new Big FilesViewer window for the displayed location"
+msgstr "Atverti naują Big FilesViewer langą rodomai vietai"
 
 #: ../thunar/thunar-window.c:356
 msgid "Detac_h Tab"
@@ -2706,8 +2706,8 @@ msgid "Close _All Windows"
 msgstr "Užverti _visus langus"
 
 #: ../thunar/thunar-window.c:359
-msgid "Close all Big WM FileViewer windows"
-msgstr "Užverti visus Big WM FileViewer langus"
+msgid "Close all Big FilesViewer windows"
+msgstr "Užverti visus Big FilesViewer langus"
 
 #: ../thunar/thunar-window.c:361
 msgid "_Edit"
@@ -2915,8 +2915,8 @@ msgid "Display Thunar user manual"
 msgstr "Rodyti Thunar naudotojo žinyną"
 
 #: ../thunar/thunar-window.c:399
-msgid "Display information about Big WM FileViewer"
-msgstr "Rodyti informaciją apie Big WM FileViewer"
+msgid "Display information about Big FilesViewer"
+msgstr "Rodyti informaciją apie Big FilesViewer"
 
 #: ../thunar/thunar-window.c:400
 msgid "Back"
@@ -2994,10 +2994,10 @@ msgstr "Visi failai šiame aplanke pasirodys meniu „Sukurti dokumentą“."
 
 #: ../thunar/thunar-window.c:3041
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big FilesViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
-msgstr "Jei dažnai kuriate tam tikrus dokumentus, sukelkite jų kopijas į šį aplanką. Pagal čia esančius failus, Big WM FileViewer automatiškai sukels nuorodas į dokumento kūrimo meniu.\n\nTuomet, pasirinkus atitinkamą nuorodą iš meniu „Sukurti dokumentą“, dokumento kopija atvertame kataloge bus sukurta automatiškai."
+msgstr "Jei dažnai kuriate tam tikrus dokumentus, sukelkite jų kopijas į šį aplanką. Pagal čia esančius failus, Big FilesViewer automatiškai sukels nuorodas į dokumento kūrimo meniu.\n\nTuomet, pasirinkus atitinkamą nuorodą iš meniu „Sukurti dokumentą“, dokumento kopija atvertame kataloge bus sukurta automatiškai."
 
 #: ../thunar/thunar-window.c:3053
 msgid "Do _not display this message again"

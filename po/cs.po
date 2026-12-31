@@ -601,8 +601,8 @@ msgid "Run in daemon mode"
 msgstr "Spustit v režimu démon"
 
 #: thunar/thunar-application.c:96
-msgid "Quit a running Big WM FileViewer instance"
-msgstr "Ukončit spuštěnou instanci aplikace Big WM FileViewer"
+msgid "Quit a running Big FilesViewer instance"
+msgstr "Ukončit spuštěnou instanci aplikace Big FilesViewer"
 
 #: thunar/thunar-application.c:97
 msgid "Print version information and exit"
@@ -2286,8 +2286,8 @@ msgstr "Použít vlastní dekorace okna (bude použito pouze na nová okna)"
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Big WM FileViewer windows"
-msgstr "Použít vlastní dekorace oken na straně klienta namísto globálních dekorací na straně serveru. - Platí pouze pro nová okna Big WM FileVieweru"
+"ones. - Only applied to new Big FilesViewer windows"
+msgstr "Použít vlastní dekorace oken na straně klienta namísto globálních dekorací na straně serveru. - Platí pouze pro nová okna Big FilesVieweru"
 
 #: thunar/thunar-preferences-dialog.c:338
 msgid "Use current folder icon as window icon"
@@ -2686,14 +2686,14 @@ msgid ""
 msgstr "Tuto možnost vyberte pro otevření nové karty místo nového okna při kliknutí prostředním tlačítkem"
 
 #: thunar/thunar-preferences-dialog.c:1141
-msgid "Open new Big WM FileViewer instances as tabs"
-msgstr "Otevřít instance Big WM FileVieweru jako karty"
+msgid "Open new Big FilesViewer instances as tabs"
+msgstr "Otevřít instance Big FilesVieweru jako karty"
 
 #: thunar/thunar-preferences-dialog.c:1147
 msgid ""
-"Select this option to open new Big WM FileViewer instances as tabs in an existing "
-"Big WM FileViewer window"
-msgstr "Tuto možnost vyberte pro otevření nových instancí Big WM FileVieweru na kartách místo v existujícím okně Big WM FileVieweru"
+"Select this option to open new Big FilesViewer instances as tabs in an existing "
+"Big FilesViewer window"
+msgstr "Tuto možnost vyberte pro otevření nových instancí Big FilesVieweru na kartách místo v existujícím okně Big FilesVieweru"
 
 #: thunar/thunar-preferences-dialog.c:1155
 msgid "Show full directory paths in tab titles"
@@ -2712,8 +2712,8 @@ msgstr "Obnovit karty po spuštění"
 #: thunar/thunar-preferences-dialog.c:1174
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Big WM FileViewer"
-msgstr "Tuto volbu vyberte pro obnovení karet tak, jak byly otevřené při posledním použití aplikace Big WM FileViewer"
+"Big FilesViewer"
+msgstr "Tuto volbu vyberte pro obnovení karet tak, jak byly otevřené při posledním použití aplikace Big FilesViewer"
 
 #: thunar/thunar-preferences-dialog.c:1183
 msgid "Directory Path"
@@ -2779,10 +2779,10 @@ msgstr "Při kopírování ověřit obsah souboru:"
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
-"destination media, Big WM FileViewer may be unable to bypass filesystem caches, so this"
+"destination media, Big FilesViewer may be unable to bypass filesystem caches, so this"
 " comparison may not detect all instances of corruption. Enabling this option"
 " will increase copy time."
-msgstr "Porovnává obsah původního souboru a kopie za účelem detekce poškození. Přestože se pokusí porovnat skutečný obsah na cílovém médiu, Big WM FileViewer nemusí být schopen obejít cache souborového systému, takže toto porovnání nemusí odhalit všechny případy poškození. Povolení této možnosti prodlouží dobu kopírování."
+msgstr "Porovnává obsah původního souboru a kopie za účelem detekce poškození. Přestože se pokusí porovnat skutečný obsah na cílovém médiu, Big FilesViewer nemusí být schopen obejít cache souborového systému, takže toto porovnání nemusí odhalit všechny případy poškození. Povolení této možnosti prodlouží dobu kopírování."
 
 #: thunar/thunar-preferences-dialog.c:1341
 msgid "Search"
@@ -2875,8 +2875,8 @@ msgid "Status Bar"
 msgstr "Stavový řádek"
 
 #: thunar/thunar-preferences-dialog.c:1579
-msgid "The Shortcuts Editor requires a Big WM FileViewer window to be present."
-msgstr "Editor klávesových zkratek vyžaduje, aby bylo otevřeno okno Big WM FileVieweru."
+msgid "The Shortcuts Editor requires a Big FilesViewer window to be present."
+msgstr "Editor klávesových zkratek vyžaduje, aby bylo otevřeno okno Big FilesVieweru."
 
 #. tell the user that we failed to come up with the thunar-volman
 #. configuration dialog
@@ -3116,8 +3116,8 @@ msgid "_About"
 msgstr "O _aplikaci"
 
 #: thunar/thunar-renamer-dialog.c:232
-msgid "Display information about Big WM FileViewer Bulk Rename"
-msgstr "Zobrazit informace o aplikaci Big WM FileViewer Hromadné přejmenování"
+msgid "Display information about Big FilesViewer Bulk Rename"
+msgstr "Zobrazit informace o aplikaci Big FilesViewer Hromadné přejmenování"
 
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1841
 #: thunar-bulk-rename.desktop.in:4
@@ -3198,9 +3198,9 @@ msgstr "Hromadné přejmenování"
 
 #: thunar/thunar-renamer-dialog.c:1267
 msgid ""
-"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
+"Big FilesViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
-msgstr "Big WM FileViewer Hromadné přejmenování je silný a rozšířitelný\nnástroj pro přejmenování více souborů."
+msgstr "Big FilesViewer Hromadné přejmenování je silný a rozšířitelný\nnástroj pro přejmenování více souborů."
 
 #. change title to reflect the standalone status
 #: thunar/thunar-renamer-dialog.c:1841
@@ -4161,8 +4161,8 @@ msgid "New _Window"
 msgstr "_Nové okno"
 
 #: thunar/thunar-window.c:669
-msgid "Open a new Big WM FileViewer window for the displayed location"
-msgstr "Otevře nové okno aplikace Big WM FileViewer pro zobrazené umístění"
+msgid "Open a new Big FilesViewer window for the displayed location"
+msgstr "Otevře nové okno aplikace Big FilesViewer pro zobrazené umístění"
 
 #: thunar/thunar-window.c:670
 msgid "Detac_h Tab"
@@ -4193,8 +4193,8 @@ msgid "Close _All Windows"
 msgstr "Zavří_t všechna okna"
 
 #: thunar/thunar-window.c:673
-msgid "Close all Big WM FileViewer windows"
-msgstr "Zavře všechna okna aplikace Big WM FileViewer"
+msgid "Close all Big FilesViewer windows"
+msgstr "Zavře všechna okna aplikace Big FilesViewer"
 
 #: thunar/thunar-window.c:675
 msgid "_Edit"
@@ -4213,8 +4213,8 @@ msgid "Pr_eferences..."
 msgstr "V_lastnosti..."
 
 #: thunar/thunar-window.c:678
-msgid "Edit Big WM FileViewer's Preferences"
-msgstr "Upravit předvolby Big WM FileVieweru"
+msgid "Edit Big FilesViewer's Preferences"
+msgstr "Upravit předvolby Big FilesVieweru"
 
 #: thunar/thunar-window.c:680
 msgid "_View"
@@ -4488,8 +4488,8 @@ msgid "Display Thunar user manual"
 msgstr "Zobrazí uživatelský manuál aplikace Thunar"
 
 #: thunar/thunar-window.c:732
-msgid "Display information about Big WM FileViewer"
-msgstr "Zobrazí informace o aplikaci Big WM FileViewer"
+msgid "Display information about Big FilesViewer"
+msgstr "Zobrazí informace o aplikaci Big FilesViewer"
 
 #: thunar/thunar-window.c:734
 msgid "_Back"
@@ -4599,10 +4599,10 @@ msgstr "Všechny soubory v této složce se objeví v nabídce \"Vytvořit dokum
 
 #: thunar/thunar-window.c:5027
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big FilesViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
-msgstr "Pokud často vytváříte určitý typ dokumentů, vytvořte si jednu kopii a tu umístěte do této složky. Aplikace Big WM FileViewer přidá položku pro tento dokument do nabídky \"Vytvořit dokument\".\n\nPotom se volbou položky z menu \"Vytvořit dokument\" v aktuálním adresáři vytvoří kopie tohoto dokumentu."
+msgstr "Pokud často vytváříte určitý typ dokumentů, vytvořte si jednu kopii a tu umístěte do této složky. Aplikace Big FilesViewer přidá položku pro tento dokument do nabídky \"Vytvořit dokument\".\n\nPotom se volbou položky z menu \"Vytvořit dokument\" v aktuálním adresáři vytvoří kopie tohoto dokumentu."
 
 #: thunar/thunar-window.c:5039
 msgid "Do _not display this message again"

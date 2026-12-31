@@ -472,6 +472,8 @@ thunar_location_entry_button_press_event (GtkWidget           *path_entry,
 static gboolean
 thunar_location_entry_reset (ThunarLocationEntry *location_entry)
 {
+  GtkWidget *window = gtk_widget_get_toplevel (GTK_WIDGET (location_entry));
+
   /* just reset the path entry to our current directory... */
   thunar_path_entry_set_current_file (THUNAR_PATH_ENTRY (location_entry->path_entry), location_entry->current_directory);
 
@@ -479,6 +481,10 @@ thunar_location_entry_reset (ThunarLocationEntry *location_entry)
   gtk_editable_select_region (GTK_EDITABLE (location_entry->path_entry), 0, -1);
 
   thunar_location_entry_emit_edit_done (location_entry);
+
+  /* an entry which stays in sight gives the keys back to the files */
+  if (THUNAR_IS_WINDOW (window) && gtk_widget_has_focus (location_entry->path_entry))
+    thunar_window_focus_current_view (THUNAR_WINDOW (window));
 
   return TRUE;
 }

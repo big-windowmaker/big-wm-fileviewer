@@ -570,8 +570,8 @@ msgid "Run in daemon mode"
 msgstr "Palaist dēmona režīmā"
 
 #: thunar/thunar-application.c:96
-msgid "Quit a running Big WM FileViewer instance"
-msgstr "Beigt darbojošās Big WM FileViewer instances darbu"
+msgid "Quit a running Big FilesViewer instance"
+msgstr "Beigt darbojošās Big FilesViewer instances darbu"
 
 #: thunar/thunar-application.c:97
 msgid "Print version information and exit"
@@ -2258,8 +2258,8 @@ msgstr "Izmantot pielāgotu logu noformējumu (tikai jauniem logiem)"
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Big WM FileViewer windows"
-msgstr "Izmantot pielāgotu klienta puses logu noformējumu, nevis globālo servera puses noformējumu. Tiek lietots tikai jauniem Big WM FileViewer logiem"
+"ones. - Only applied to new Big FilesViewer windows"
+msgstr "Izmantot pielāgotu klienta puses logu noformējumu, nevis globālo servera puses noformējumu. Tiek lietots tikai jauniem Big FilesViewer logiem"
 
 #: thunar/thunar-preferences-dialog.c:338
 msgid "Use current folder icon as window icon"
@@ -2669,14 +2669,14 @@ msgid ""
 msgstr "Atzīmējiet šo opciju, lai ar vidējo klikšķi atvērtu jaunu cilni, nevis jaunu logu"
 
 #: thunar/thunar-preferences-dialog.c:1174
-msgid "Open new Big WM FileViewer instances as tabs"
-msgstr "Atvērt jaunas Big WM FileViewer instances kā cilnes"
+msgid "Open new Big FilesViewer instances as tabs"
+msgstr "Atvērt jaunas Big FilesViewer instances kā cilnes"
 
 #: thunar/thunar-preferences-dialog.c:1180
 msgid ""
-"Select this option to open new Big WM FileViewer instances as tabs in an existing "
-"Big WM FileViewer window"
-msgstr "Atzīmējiet šo opciju, lai jaunas Big WM FileViewer instances atvērtu kā cilnes esošā Big WM FileViewer logā"
+"Select this option to open new Big FilesViewer instances as tabs in an existing "
+"Big FilesViewer window"
+msgstr "Atzīmējiet šo opciju, lai jaunas Big FilesViewer instances atvērtu kā cilnes esošā Big FilesViewer logā"
 
 #: thunar/thunar-preferences-dialog.c:1188
 msgid "Show full directory paths in tab titles"
@@ -2695,8 +2695,8 @@ msgstr "Atjaunot cilnes startējot"
 #: thunar/thunar-preferences-dialog.c:1207
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Big WM FileViewer"
-msgstr "Atzīmējiet šo opciju, lai atjaunotu cilnes tādas, kādas tās bija, kad pēdējo reizi lietojāt Big WM FileViewer"
+"Big FilesViewer"
+msgstr "Atzīmējiet šo opciju, lai atjaunotu cilnes tādas, kādas tās bija, kad pēdējo reizi lietojāt Big FilesViewer"
 
 #: thunar/thunar-preferences-dialog.c:1216
 msgid "Directory Path"
@@ -2762,10 +2762,10 @@ msgstr "Kopējot pārbaudīt datņu saturu:"
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
-"destination media, Big WM FileViewer may be unable to bypass filesystem caches, so this"
+"destination media, Big FilesViewer may be unable to bypass filesystem caches, so this"
 " comparison may not detect all instances of corruption. Enabling this option"
 " will increase copy time."
-msgstr "Salīdzināt oriģinālās datnes un kopijas saturu, lai atklātu bojājumus. Lai gan tiek mēģināts salīdzināt galamērķa datu nesējā faktiski esošo saturu, Big WM FileViewer var neizdoties apiet datņu sistēmas kešatmiņas, tāpēc ne visi bojājumi var tikt atklāti. Šī opcija palielina kopēšanas laiku."
+msgstr "Salīdzināt oriģinālās datnes un kopijas saturu, lai atklātu bojājumus. Lai gan tiek mēģināts salīdzināt galamērķa datu nesējā faktiski esošo saturu, Big FilesViewer var neizdoties apiet datņu sistēmas kešatmiņas, tāpēc ne visi bojājumi var tikt atklāti. Šī opcija palielina kopēšanas laiku."
 
 #: thunar/thunar-preferences-dialog.c:1374
 msgid "Search"
@@ -2858,8 +2858,8 @@ msgid "Status Bar"
 msgstr "Statusa josla"
 
 #: thunar/thunar-preferences-dialog.c:1612
-msgid "The Shortcuts Editor requires a Big WM FileViewer window to be present."
-msgstr "Saīsņu redaktoram vajadzīgs Big WM FileViewer logs."
+msgid "The Shortcuts Editor requires a Big FilesViewer window to be present."
+msgstr "Saīsņu redaktoram vajadzīgs Big FilesViewer logs."
 
 #. tell the user that we failed to come up with the thunar-volman
 #. configuration dialog
@@ -3099,8 +3099,8 @@ msgid "_About"
 msgstr "_Par"
 
 #: thunar/thunar-renamer-dialog.c:232
-msgid "Display information about Big WM FileViewer Bulk Rename"
-msgstr "Parādīt informāciju par Big WM FileViewer grupveida pārdēvēšanu"
+msgid "Display information about Big FilesViewer Bulk Rename"
+msgstr "Parādīt informāciju par Big FilesViewer grupveida pārdēvēšanu"
 
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1838
 #: thunar-bulk-rename.desktop.in:4
@@ -3179,9 +3179,9 @@ msgstr "Grupveida pārdēvēšana"
 
 #: thunar/thunar-renamer-dialog.c:1266
 msgid ""
-"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
+"Big FilesViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
-msgstr "Big WM FileViewer grupveida pārdēvēšana ir jaudīgs un paplašināms\nrīks vairāku datņu vienlaicīgai pārdēvēšanai."
+msgstr "Big FilesViewer grupveida pārdēvēšana ir jaudīgs un paplašināms\nrīks vairāku datņu vienlaicīgai pārdēvēšanai."
 
 #. change title to reflect the standalone status
 #: thunar/thunar-renamer-dialog.c:1838
@@ -4134,8 +4134,8 @@ msgid "New _Window"
 msgstr "Jauns _logs"
 
 #: thunar/thunar-window.c:673
-msgid "Open a new Big WM FileViewer window for the displayed location"
-msgstr "Atvērt jaunu Big WM FileViewer logu ar redzamo vietu"
+msgid "Open a new Big FilesViewer window for the displayed location"
+msgstr "Atvērt jaunu Big FilesViewer logu ar redzamo vietu"
 
 #: thunar/thunar-window.c:674
 msgid "Detac_h Tab"
@@ -4166,8 +4166,8 @@ msgid "Close _All Windows"
 msgstr "Aizvērt _visus logus"
 
 #: thunar/thunar-window.c:677
-msgid "Close all Big WM FileViewer windows"
-msgstr "Aizvērt visus Big WM FileViewer logus"
+msgid "Close all Big FilesViewer windows"
+msgstr "Aizvērt visus Big FilesViewer logus"
 
 #: thunar/thunar-window.c:679
 msgid "_Edit"
@@ -4186,8 +4186,8 @@ msgid "Pr_eferences..."
 msgstr "Ie_statījumi..."
 
 #: thunar/thunar-window.c:682
-msgid "Edit Big WM FileViewer's Preferences"
-msgstr "Rediģēt Big WM FileViewer iestatījumus"
+msgid "Edit Big FilesViewer's Preferences"
+msgstr "Rediģēt Big FilesViewer iestatījumus"
 
 #: thunar/thunar-window.c:684
 msgid "_View"
@@ -4461,8 +4461,8 @@ msgid "Display Thunar user manual"
 msgstr "Rādīt Thunar lietotāja rokasgrāmatu"
 
 #: thunar/thunar-window.c:736
-msgid "Display information about Big WM FileViewer"
-msgstr "Rādīt informāciju par Big WM FileViewer"
+msgid "Display information about Big FilesViewer"
+msgstr "Rādīt informāciju par Big FilesViewer"
 
 #: thunar/thunar-window.c:738
 msgid "_Back"
@@ -4572,10 +4572,10 @@ msgstr "Visas šīs mapes datnes tiks rādītas izvēlnē „Izveidot dokumentu�
 
 #: thunar/thunar-window.c:5046
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big FilesViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
-msgstr "Ja bieži veidojat noteikta veida dokumentus, izveidojiet viena tāda dokumenta kopiju un ievietojiet to šajā mapē. Big WM FileViewer izvēlnē „Izveidot dokumentu” pievienos šim dokumentam vienumu.\n\nPēc tam šo vienumu var izvēlēties izvēlnē „Izveidot dokumentu”, un pašlaik skatītajā mapē tiks izveidota dokumenta kopija."
+msgstr "Ja bieži veidojat noteikta veida dokumentus, izveidojiet viena tāda dokumenta kopiju un ievietojiet to šajā mapē. Big FilesViewer izvēlnē „Izveidot dokumentu” pievienos šim dokumentam vienumu.\n\nPēc tam šo vienumu var izvēlēties izvēlnē „Izveidot dokumentu”, un pašlaik skatītajā mapē tiks izveidota dokumenta kopija."
 
 #: thunar/thunar-window.c:5058
 msgid "Do _not display this message again"

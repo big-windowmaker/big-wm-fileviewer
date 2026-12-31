@@ -560,8 +560,8 @@ msgid "Run in daemon mode"
 msgstr "Futtatás démon módban"
 
 #: thunar/thunar-application.c:96
-msgid "Quit a running Big WM FileViewer instance"
-msgstr "Kilépés futó Big WM FileViewer példányból"
+msgid "Quit a running Big FilesViewer instance"
+msgstr "Kilépés futó Big FilesViewer példányból"
 
 #: thunar/thunar-application.c:97
 msgid "Print version information and exit"
@@ -2239,8 +2239,8 @@ msgstr "Egyéni ablakdekoráció használata (csak új ablakokra érvényes)"
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Big WM FileViewer windows"
-msgstr "Egyéni, kliensoldali ablakdekorációk használata a globális, kiszolgálóoldali helyett. – Csak az új Big WM FileViewer-ablakokra vonatkozik."
+"ones. - Only applied to new Big FilesViewer windows"
+msgstr "Egyéni, kliensoldali ablakdekorációk használata a globális, kiszolgálóoldali helyett. – Csak az új Big FilesViewer-ablakokra vonatkozik."
 
 #: thunar/thunar-preferences-dialog.c:338
 msgid "Use current folder icon as window icon"
@@ -2629,14 +2629,14 @@ msgid ""
 msgstr "Válassza ezt a lehetőséget, hogy a középső gombra a mappák új lapokon nyíljanak meg"
 
 #: thunar/thunar-preferences-dialog.c:1127
-msgid "Open new Big WM FileViewer instances as tabs"
-msgstr "Laponként új Big WM FileViewer példányok jönnek létre"
+msgid "Open new Big FilesViewer instances as tabs"
+msgstr "Laponként új Big FilesViewer példányok jönnek létre"
 
 #: thunar/thunar-preferences-dialog.c:1133
 msgid ""
-"Select this option to open new Big WM FileViewer instances as tabs in an existing "
-"Big WM FileViewer window"
-msgstr "Válassza ezt a lehetőséget, hogy minden új Big WM FileViewer példány lapként nyíljon meg egy meglévő Big WM FileViewer ablakban"
+"Select this option to open new Big FilesViewer instances as tabs in an existing "
+"Big FilesViewer window"
+msgstr "Válassza ezt a lehetőséget, hogy minden új Big FilesViewer példány lapként nyíljon meg egy meglévő Big FilesViewer ablakban"
 
 #: thunar/thunar-preferences-dialog.c:1141
 msgid "Show full directory paths in tab titles"
@@ -2655,8 +2655,8 @@ msgstr "Lapok helyreállítása indításkor"
 #: thunar/thunar-preferences-dialog.c:1160
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Big WM FileViewer"
-msgstr "Válassza ezt a lehetőséget, hogy helyreállítsa a legutóbb használt lapjait a Big WM FileViewerban"
+"Big FilesViewer"
+msgstr "Válassza ezt a lehetőséget, hogy helyreállítsa a legutóbb használt lapjait a Big FilesViewerban"
 
 #. Advanced
 #: thunar/thunar-preferences-dialog.c:1168
@@ -2708,10 +2708,10 @@ msgstr "Fájltartalom ellenőrzése másoláskor:"
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
-"destination media, Big WM FileViewer may be unable to bypass filesystem caches, so this"
+"destination media, Big FilesViewer may be unable to bypass filesystem caches, so this"
 " comparison may not detect all instances of corruption. Enabling this option"
 " will increase copy time."
-msgstr "Összehasonlítja az eredeti fájl és a másolat tartalmát, hogy észlelje az esetleges hibákat. Bár igyekszik a célmédián lévő tényleges tartalmat összehasonlítani, a Big WM FileViewer lehet, hogy nem tudja megkerülni a fájlrendszer-gyorsítótárakat, így ez az összehasonlítás nem biztos, hogy minden sérülést észre tud venni. A beállítás bekapcsolása megnöveli a másolási időt."
+msgstr "Összehasonlítja az eredeti fájl és a másolat tartalmát, hogy észlelje az esetleges hibákat. Bár igyekszik a célmédián lévő tényleges tartalmat összehasonlítani, a Big FilesViewer lehet, hogy nem tudja megkerülni a fájlrendszer-gyorsítótárakat, így ez az összehasonlítás nem biztos, hogy minden sérülést észre tud venni. A beállítás bekapcsolása megnöveli a másolási időt."
 
 #: thunar/thunar-preferences-dialog.c:1296
 msgid "Search"
@@ -2804,8 +2804,8 @@ msgid "Status Bar"
 msgstr "Állapotsor"
 
 #: thunar/thunar-preferences-dialog.c:1534
-msgid "The Shortcuts Editor requires a Big WM FileViewer window to be present."
-msgstr "A Gyorsbillentyű-szerkesztő számára szükséges, hogy nyitva legyen egy Big WM FileViewer ablak."
+msgid "The Shortcuts Editor requires a Big FilesViewer window to be present."
+msgstr "A Gyorsbillentyű-szerkesztő számára szükséges, hogy nyitva legyen egy Big FilesViewer ablak."
 
 #. tell the user that we failed to come up with the thunar-volman
 #. configuration dialog
@@ -3045,8 +3045,8 @@ msgid "_About"
 msgstr "_Névjegy"
 
 #: thunar/thunar-renamer-dialog.c:232
-msgid "Display information about Big WM FileViewer Bulk Rename"
-msgstr "Információk megjelenítése a Big WM FileViewer csoportos átnevezőjéről"
+msgid "Display information about Big FilesViewer Bulk Rename"
+msgstr "Információk megjelenítése a Big FilesViewer csoportos átnevezőjéről"
 
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1841
 #: thunar-bulk-rename.desktop.in:4
@@ -3123,9 +3123,9 @@ msgstr "Csoportos átnevezés"
 
 #: thunar/thunar-renamer-dialog.c:1267
 msgid ""
-"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
+"Big FilesViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
-msgstr "A Big WM FileViewer csoportos átnevezés hatékony és bővíthető\neszköz több fájl egyidejű átnevezésére."
+msgstr "A Big FilesViewer csoportos átnevezés hatékony és bővíthető\neszköz több fájl egyidejű átnevezésére."
 
 #. change title to reflect the standalone status
 #: thunar/thunar-renamer-dialog.c:1841
@@ -4068,8 +4068,8 @@ msgid "New _Window"
 msgstr "Új _ablak"
 
 #: thunar/thunar-window.c:669
-msgid "Open a new Big WM FileViewer window for the displayed location"
-msgstr "A megjelenített hely megnyitása új Big WM FileViewer ablakban"
+msgid "Open a new Big FilesViewer window for the displayed location"
+msgstr "A megjelenített hely megnyitása új Big FilesViewer ablakban"
 
 #: thunar/thunar-window.c:670
 msgid "Detac_h Tab"
@@ -4100,8 +4100,8 @@ msgid "Close _All Windows"
 msgstr "Össz_es ablak bezárása"
 
 #: thunar/thunar-window.c:673
-msgid "Close all Big WM FileViewer windows"
-msgstr "Az összes Big WM FileViewer ablak bezárása"
+msgid "Close all Big FilesViewer windows"
+msgstr "Az összes Big FilesViewer ablak bezárása"
 
 #: thunar/thunar-window.c:675
 msgid "_Edit"
@@ -4120,8 +4120,8 @@ msgid "Pr_eferences..."
 msgstr "_Beállítások…"
 
 #: thunar/thunar-window.c:678
-msgid "Edit Big WM FileViewer's Preferences"
-msgstr "A Big WM FileViewer beállításainak szerkesztése"
+msgid "Edit Big FilesViewer's Preferences"
+msgstr "A Big FilesViewer beállításainak szerkesztése"
 
 #: thunar/thunar-window.c:680
 msgid "_View"
@@ -4395,8 +4395,8 @@ msgid "Display Thunar user manual"
 msgstr "A Thunar felhasználói kézikönyvének megjelenítése"
 
 #: thunar/thunar-window.c:732
-msgid "Display information about Big WM FileViewer"
-msgstr "Információk megjelenítése a Big WM FileViewerról"
+msgid "Display information about Big FilesViewer"
+msgstr "Információk megjelenítése a Big FilesViewerról"
 
 #: thunar/thunar-window.c:734
 msgid "_Back"
@@ -4506,10 +4506,10 @@ msgstr "Ezen mappa összes fájlja megjelenik a „Dokumentum létrehozása” m
 
 #: thunar/thunar-window.c:5027
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big FilesViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
-msgstr "Ha gyakran hoz létre bizonyos típusú dokumentumokat, akkor készítsen másolatot az egyikről és helyezze ebbe a mappába. A Big WM FileViewer felvesz egy erre a dokumentumra mutató bejegyzést a „Dokumentum létrehozása” menübe.\n\nEzután kiválaszthatja a „Dokumentum létrehozása” menü elemét, és az éppen megjelenített könyvtárban létrejön a dokumentum egy másolata."
+msgstr "Ha gyakran hoz létre bizonyos típusú dokumentumokat, akkor készítsen másolatot az egyikről és helyezze ebbe a mappába. A Big FilesViewer felvesz egy erre a dokumentumra mutató bejegyzést a „Dokumentum létrehozása” menübe.\n\nEzután kiválaszthatja a „Dokumentum létrehozása” menü elemét, és az éppen megjelenített könyvtárban létrejön a dokumentum egy másolata."
 
 #: thunar/thunar-window.c:5039
 msgid "Do _not display this message again"

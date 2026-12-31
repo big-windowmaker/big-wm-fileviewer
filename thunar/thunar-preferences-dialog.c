@@ -294,7 +294,7 @@ thunar_preferences_dialog_init (ThunarPreferencesDialog *dialog)
   /* configure the dialog properties */
   gtk_window_set_icon_name (GTK_WINDOW (dialog), PACKAGE_NAME);
   gtk_window_set_default_size (GTK_WINDOW (dialog), -1, 620);
-  gtk_window_set_title (GTK_WINDOW (dialog), _("Big WM FileViewer Preferences"));
+  gtk_window_set_title (GTK_WINDOW (dialog), _("Big FilesViewer Preferences"));
 
   /* add the "Close" button */
   button = gtk_button_new_with_mnemonic (_("_Close"));
@@ -355,7 +355,7 @@ thunar_preferences_dialog_init (ThunarPreferencesDialog *dialog)
                           "active",
                           G_BINDING_BIDIRECTIONAL | G_BINDING_SYNC_CREATE);
   gtk_widget_set_tooltip_text (button,
-                               _("Use custom, client-side window decorations instead of global, server-side ones. - Only applied to new Big WM FileViewer windows"));
+                               _("Use custom, client-side window decorations instead of global, server-side ones. - Only applied to new Big FilesViewer windows"));
 
   gtk_grid_attach (GTK_GRID (grid), button, 0, row, 1, 1);
   gtk_widget_show (button);
@@ -1198,13 +1198,13 @@ thunar_preferences_dialog_init (ThunarPreferencesDialog *dialog)
   /* next row */
   row++;
 
-  button = gtk_check_button_new_with_mnemonic (_("Open new Big WM FileViewer instances as tabs"));
+  button = gtk_check_button_new_with_mnemonic (_("Open new Big FilesViewer instances as tabs"));
   g_object_bind_property (G_OBJECT (dialog->preferences),
                           "misc-open-new-window-as-tab",
                           G_OBJECT (button),
                           "active",
                           G_BINDING_BIDIRECTIONAL | G_BINDING_SYNC_CREATE);
-  gtk_widget_set_tooltip_text (button, _("Select this option to open new Big WM FileViewer instances as tabs in an existing Big WM FileViewer window"));
+  gtk_widget_set_tooltip_text (button, _("Select this option to open new Big FilesViewer instances as tabs in an existing Big FilesViewer window"));
   gtk_widget_set_hexpand (button, TRUE);
   gtk_grid_attach (GTK_GRID (grid), button, 0, row, 1, 1);
   gtk_widget_show (button);
@@ -1231,7 +1231,7 @@ thunar_preferences_dialog_init (ThunarPreferencesDialog *dialog)
                           G_OBJECT (button),
                           "active",
                           G_BINDING_BIDIRECTIONAL | G_BINDING_SYNC_CREATE);
-  gtk_widget_set_tooltip_text (button, _("Select this option to restore your tabs as they were last time you used Big WM FileViewer"));
+  gtk_widget_set_tooltip_text (button, _("Select this option to restore your tabs as they were last time you used Big FilesViewer"));
   gtk_widget_set_hexpand (button, TRUE);
   gtk_grid_attach (GTK_GRID (grid), button, 0, row, 1, 1);
   gtk_widget_show (button);
@@ -1369,7 +1369,7 @@ thunar_preferences_dialog_init (ThunarPreferencesDialog *dialog)
   gtk_widget_show (label);
   gtk_widget_set_tooltip_text (label, _("Compare contents of original file and copy in order to detect corruption. "
                                         "While this will attempt to compare the actual contents that are on the "
-                                        "destination media, Big WM FileViewer may be unable to bypass filesystem caches, so "
+                                        "destination media, Big FilesViewer may be unable to bypass filesystem caches, so "
                                         "this comparison may not detect all instances of corruption. "
                                         "Enabling this option will increase copy time."));
 
@@ -1634,7 +1634,7 @@ thunar_preferences_dialog_init (ThunarPreferencesDialog *dialog)
     }
   else
     {
-      label = gtk_label_new (_("The Shortcuts Editor requires a Big WM FileViewer window to be present."));
+      label = gtk_label_new (_("The Shortcuts Editor requires a Big FilesViewer window to be present."));
       gtk_container_add (GTK_CONTAINER (frame), label);
       gtk_widget_show (label);
     }

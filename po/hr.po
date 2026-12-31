@@ -92,8 +92,8 @@ msgid "Run in daemon mode"
 msgstr "Pokreni kao pozadinski program"
 
 #: ../thunar/thunar-application.c:82
-msgid "Quit a running Big WM FileViewer instance"
-msgstr "Prekini postojeću Big WM FileViewer instancu"
+msgid "Quit a running Big FilesViewer instance"
+msgstr "Prekini postojeću Big FilesViewer instancu"
 
 #: ../thunar/thunar-application.c:83
 msgid "Print version information and exit"
@@ -1844,14 +1844,14 @@ msgid ""
 msgstr "Odaberite ovu opciju za otvaranje kartice umjesto prozora srednjim klikom"
 
 #: ../thunar/thunar-preferences-dialog.c:661
-msgid "Open new Big WM FileViewer instances as tabs"
-msgstr "Otvori karticu kao novu instancu Big WM FileViewera"
+msgid "Open new Big FilesViewer instances as tabs"
+msgstr "Otvori karticu kao novu instancu Big FilesViewera"
 
 #: ../thunar/thunar-preferences-dialog.c:663
 msgid ""
-"Select this option to open new Big WM FileViewer instances as tabs in an existing "
-"Big WM FileViewer window"
-msgstr "Odaberite ovu opciju za stavarnje nove instance Big WM FileViewera prilikom otvaranje kartice u postojećem Big WM FileViewer prozoru"
+"Select this option to open new Big FilesViewer instances as tabs in an existing "
+"Big FilesViewer window"
+msgstr "Odaberite ovu opciju za stavarnje nove instance Big FilesViewera prilikom otvaranje kartice u postojećem Big FilesViewer prozoru"
 
 #: ../thunar/thunar-preferences-dialog.c:674
 msgid "Context Menu"
@@ -2069,8 +2069,8 @@ msgid "_About"
 msgstr "_O programu"
 
 #: ../thunar/thunar-renamer-dialog.c:195
-msgid "Display information about Big WM FileViewer Bulk Rename"
-msgstr "Prikaži informacije o Big WM FileViewerovom grupnom preimenovanju "
+msgid "Display information about Big FilesViewer Bulk Rename"
+msgstr "Prikaži informacije o Big FilesViewerovom grupnom preimenovanju "
 
 #: ../thunar/thunar-renamer-dialog.c:196 ../thunar/thunar-standard-view.c:404
 msgid "View the properties of the selected file"
@@ -2142,9 +2142,9 @@ msgstr "Grupno preimenovanje"
 
 #: ../thunar/thunar-renamer-dialog.c:1216
 msgid ""
-"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
+"Big FilesViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
-msgstr "Big WM FileViewerovo grupno preimenovanje je snažan i proširiv \nalat za preimenovanje više datoteka odjednom. "
+msgstr "Big FilesViewerovo grupno preimenovanje je snažan i proširiv \nalat za preimenovanje više datoteka odjednom. "
 
 #: ../thunar/thunar-renamer-dialog.c:1694
 msgid "Remove File"
@@ -2660,8 +2660,8 @@ msgid "New _Window"
 msgstr "Novi _prozor"
 
 #: ../thunar/thunar-window.c:356
-msgid "Open a new Big WM FileViewer window for the displayed location"
-msgstr "Otvori novi Big WM FileViewer prozor za prikazanu lokaciju"
+msgid "Open a new Big FilesViewer window for the displayed location"
+msgstr "Otvori novi Big FilesViewer prozor za prikazanu lokaciju"
 
 #: ../thunar/thunar-window.c:359
 msgid "Detac_h Tab"
@@ -2692,8 +2692,8 @@ msgid "Close _All Windows"
 msgstr "Zatvori _sve prozore"
 
 #: ../thunar/thunar-window.c:362
-msgid "Close all Big WM FileViewer windows"
-msgstr "Zatvori sve Big WM FileViewer prozore "
+msgid "Close all Big FilesViewer windows"
+msgstr "Zatvori sve Big FilesViewer prozore "
 
 #: ../thunar/thunar-window.c:363
 msgid "C_lose Tab"
@@ -2828,8 +2828,8 @@ msgid "Display Thunar user manual"
 msgstr "Prikaži Thunar korisnički priručnik"
 
 #: ../thunar/thunar-window.c:386
-msgid "Display information about Big WM FileViewer"
-msgstr "Prikaži informacije o Big WM FileViewer-u"
+msgid "Display information about Big FilesViewer"
+msgstr "Prikaži informacije o Big FilesViewer-u"
 
 #: ../thunar/thunar-window.c:391
 msgid "Show _Hidden Files"
@@ -2975,10 +2975,10 @@ msgstr "Sve datoteke u ovoj mapi pojaviti će se u \"Napravi dokument\" izbornik
 
 #: ../thunar/thunar-window.c:3192
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big FilesViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
-msgstr "Ako često pravite određenu vrstu dokumenata, napravite kopiju jednoga i stavite je u ovu mapu. Big WM FileViewer će dodati unos za ovaj dokument u \"Napravi dokument\"izborniku.\n\nTada možete odabrati unos iz \"Napravi dokument\" izbornika i kopija dokumenta će biti napravljena u direktoriju koji gledate."
+msgstr "Ako često pravite određenu vrstu dokumenata, napravite kopiju jednoga i stavite je u ovu mapu. Big FilesViewer će dodati unos za ovaj dokument u \"Napravi dokument\"izborniku.\n\nTada možete odabrati unos iz \"Napravi dokument\" izbornika i kopija dokumenta će biti napravljena u direktoriju koji gledate."
 
 #: ../thunar/thunar-window.c:3204
 msgid "Do _not display this message again"

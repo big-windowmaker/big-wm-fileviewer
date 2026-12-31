@@ -33,9 +33,11 @@ def shown(viewer, name):
     }
 
 
-def colors(viewer, name):
-    """The colors down the middle of the picture, where a text has lines and spaces."""
+def colors(viewer, name, side=0):
+    """The colors down the middle of the picture, where a text has lines and spaces,
+    or so many pixels to its side."""
     x, y = viewer.center(viewer.find(name=f"Preview of {name}"))
+    x += side
     pixels = subprocess.run(
         [
             *("magick", "import", "-window", "root"),
@@ -91,6 +93,16 @@ def test_each_kind_of_file_has_its_picture(viewer, kinds, name, near, texts):
             for color in colors(viewer, name)
         ),
         f"a picture with the color {near}",
+    )
+
+
+def test_a_small_drawing_fills_the_picture(viewer, kinds):
+    viewer.start(kinds, size=WIDE)
+    viewer.click(viewer.file("Tipos", "arte.svg"))
+    shown(viewer, "arte.svg")
+    wait_for(
+        lambda: (0, 255, 0) in colors(viewer, "arte.svg", 100),
+        "the color of the drawing far from its center",
     )
 
 
