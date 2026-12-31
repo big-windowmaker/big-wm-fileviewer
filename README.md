@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/big-windowmaker/big-wm-fileviewer/actions/workflows/ci.yml"><img src="https://github.com/big-windowmaker/big-wm-fileviewer/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
-  <a href="https://github.com/big-windowmaker/big-wm-fileviewer/releases/latest"><img src="https://img.shields.io/badge/vers%C3%A3o-0.4.2-informational" alt="Versão 0.4.2"></a>
+  <a href="https://github.com/big-windowmaker/big-wm-fileviewer/releases/latest"><img src="https://img.shields.io/badge/vers%C3%A3o-0.5.0-informational" alt="Versão 0.5.0"></a>
   <img src="https://img.shields.io/badge/licen%C3%A7a-GPL--2.0--or--later-blue" alt="Licença GPL-2.0-or-later">
   <img src="https://img.shields.io/badge/sess%C3%B5es-X11%20%7C%20Wayland-555" alt="X11 e Wayland">
   <img src="https://img.shields.io/badge/GTK-3-4a86cf" alt="GTK 3">
@@ -51,7 +51,9 @@ terminal embutido, ações personalizadas e plugins são os dele.
 | 🔍 | **Inspetor** | Ctrl+I: a janela de propriedades acompanha a seleção. |
 | 🗂️ | **Abas e painel dividido** | Ctrl+T e F3, cada um com a sua pasta e o seu histórico. |
 | 🔌 | **Pendrives e discos** | Um clique monta e outro ejeta. Com o `thunar-volman`, podem montar sozinhos ao conectar. |
-| 💻 | **Terminal embutido** | F4: o terminal do Thunar, dentro da janela. Ele acompanha a pasta, e um `cd` nele muda a janela. |
+| 💻 | **Terminal embutido** | F4: o terminal do Thunar, na largura toda da janela. Ele acompanha a pasta, e um `cd` nele muda a janela. |
+| 📍 | **Localização à vista** | O endereço da pasta fica em texto no alto da janela: Ctrl+L para digitar, Esc para voltar. |
+| 🖱️ | **Menu do botão direito** | Copiar a localização ou o caminho inteiro, duplicar aqui, pôr na prateleira, abrir em visão dividida. |
 | 🌐 | **Pastas de rede** | SFTP, SMB e NFS pelo GVfs. Um favorito remoto conecta antes de abrir. |
 | 🌗 | **Claro e escuro** | Os cinzas do NeXTSTEP, ou a mesma janela em tons escuros, conforme o tema do sistema. |
 
@@ -63,7 +65,7 @@ na pasta" dos outros programas. Os plugins do Thunar continuam valendo, e as sua
 | | |
 |---|---|
 | **Pacote e comando** | `big-wm-fileviewer` |
-| **Versão** | 0.4.2, de 29 de dezembro de 2026 ([Releases](https://github.com/big-windowmaker/big-wm-fileviewer/releases)) |
+| **Versão** | 0.5.0, de 31 de dezembro de 2026 ([Releases](https://github.com/big-windowmaker/big-wm-fileviewer/releases)) |
 | **Sistema** | Big WindowMaker, BigLinux e Manjaro, `x86_64`, com o repositório `[big-wm]` |
 | **Sessões** | Window Maker (X11) e wlmaker (Wayland nativo) |
 | **Feito em** | C e GTK 3, sobre o Thunar 4.21.9 |
@@ -97,7 +99,7 @@ As capturas têm a árvore e a barra de status escondidas.
 </p>
 
 <p align="center">
-  <img src="docs/capturas/terminal.png" width="100%" alt="A janela com o terminal embutido embaixo das colunas, na mesma pasta, com a saída de ls -l">
+  <img src="docs/capturas/terminal.png" width="100%" alt="A janela com o terminal embutido embaixo das colunas e da pré-visualização, na mesma pasta, com a saída de ls -l">
   <br><sub>💻 O terminal embutido (F4), na mesma pasta da janela.</sub>
 </p>
 
@@ -211,6 +213,7 @@ O `pacman` instala as obrigatórias sozinho. A lista que vale é a do [packaging
 | `thunar-volman` | montar pendrives e discos assim que são conectados, depois de ligar isso nas preferências |
 | `openssh` | pastas SFTP e o terminal nelas |
 | `tumbler`, `poppler-glib`, `ffmpegthumbnailer` | miniaturas e pré-visualização de imagens, de PDF e de vídeos |
+| `imagemagick` | miniaturas de Photoshop, GIMP, EPS, HDR, câmeras e outros formatos, pelo `tumbler` |
 | `thunar-archive-plugin`, `file-roller` | criar e extrair arquivos compactados |
 | `catfish` | procurar dentro dos arquivos |
 
@@ -269,7 +272,7 @@ imagens e busca. No programa, ele abre com F1 ou em **Ajuda → Conteúdo**.
 | O que acontece | O que fazer |
 |---|---|
 | O `pacman` não encontra `libthunarx>=4.21.8` ou `libxfce4ui>=4.21.8` | ative o [`[big-wm]`](#1-ative-o-repositório-big-wm) antes do `[core]` e rode `sudo pacman -Syu` |
-| Não há miniaturas, ou o PDF mostra só o ícone | instale o `tumbler`, para PDF o `poppler-glib` e, para vídeos, o `ffmpegthumbnailer` |
+| Não há miniaturas, ou o PDF mostra só o ícone | instale o `tumbler`, para PDF o `poppler-glib`, para vídeos o `ffmpegthumbnailer` e, para Photoshop, GIMP e câmeras, o `imagemagick` |
 | Pastas de rede não abrem | instale o `gvfs` e o complemento do tipo de pasta: `gvfs-smb` ou `gvfs-nfs`; para SFTP, o `openssh` |
 | Um favorito está apagado | o volume está desmontado, ou a pasta mudou de lugar; o clique pergunta se ele fica |
 | No Wayland, arrastar um favorito para fora não o tira | use Delete ou o menu do botão direito: o Wayland não informa onde ele foi solto |

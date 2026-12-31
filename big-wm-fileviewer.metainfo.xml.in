@@ -18,15 +18,15 @@
   </description>
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/big-windowmaker/big-wm-fileviewer/v0.4.2/docs/capturas/janela-claro.png</image>
+      <image>https://raw.githubusercontent.com/big-windowmaker/big-wm-fileviewer/v0.5.0/docs/capturas/janela-claro.png</image>
       <caption>The shelf, the icon path, the columns and the preview</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/big-windowmaker/big-wm-fileviewer/v0.4.2/docs/capturas/janela-escuro.png</image>
+      <image>https://raw.githubusercontent.com/big-windowmaker/big-wm-fileviewer/v0.5.0/docs/capturas/janela-escuro.png</image>
       <caption>The dark style</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/big-windowmaker/big-wm-fileviewer/v0.4.2/docs/capturas/terminal.png</image>
+      <image>https://raw.githubusercontent.com/big-windowmaker/big-wm-fileviewer/v0.5.0/docs/capturas/terminal.png</image>
       <caption>The embedded terminal follows the folder</caption>
     </screenshot>
   </screenshots>
@@ -40,6 +40,7 @@
   <translation type="gettext">big-wm-fileviewer</translation>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.5.0" date="2026-12-31"/>
     <release version="0.4.2" date="2026-12-29"/>
     <release version="0.4.1" date="2026-12-29"/>
     <release version="0.4.0" date="2026-12-27"/>

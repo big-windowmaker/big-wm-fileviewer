@@ -65,7 +65,7 @@ Lidas nas capturas do GWorkspace compilado, com DejaVu Sans 9 e escala 1.
 | F7 | mostra e esconde a pré-visualização; Tab chega às permissões, Enter aplica o número |
 | Ctrl+Alt+O | abre a pasta como raiz de outra janela |
 | Ctrl+1 a Ctrl+4 | ícones, lista, compacta, colunas |
-| Ctrl+L | digita o caminho |
+| Ctrl+L | digita o caminho; Esc volta para os arquivos |
 | Ctrl+T, F3 | aba nova, painel dividido |
 | F4 | abre e fecha o terminal da aba |
 | Alt+←, Alt+→, Backspace | histórico |

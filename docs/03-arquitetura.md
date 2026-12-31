@@ -45,7 +45,11 @@ própria X, na coluna do pai. Assim "Duplicar" cria uma irmã de X, e "Nova past
 ## Pré-visualização
 
 - A figura vem, nesta ordem: da miniatura do `tumbler`, da própria imagem, do começo do texto (4 KiB) ou do ícone do tipo.
-  Assim todo arquivo mostra algo, também sem o `tumbler`.
+  Assim todo arquivo mostra algo, também sem o `tumbler`. Um SVG é sempre desenhado no tamanho da figura: a miniatura de
+  um ícone de 16 pixels pareceria o ícone do tipo.
+- Os formatos que o `gdk-pixbuf` não lê (Photoshop, GIMP, EPS, HDR, câmeras e outros) ganham miniatura por
+  `big-wm-fileviewer-image-thumbnailer`, que o `tumbler` chama. Ele roda o ImageMagick dentro do `bubblewrap`, sem rede e
+  sem a pasta pessoal, por no máximo 30 segundos: o arquivo pode vir de qualquer lugar.
 - Ler o arquivo é assíncrono e é cancelado na troca de seleção: um disco lento não prende a janela, e uma resposta
   atrasada não troca a figura. A miniatura só é pedida depois de 80 ms, para as setas passarem por muitos arquivos.
 - Mudar uma permissão usa a mesma tarefa da janela de propriedades. No fim o painel relê o arquivo: depois de um erro ele
@@ -77,7 +81,10 @@ ao lado do Thunar de verdade. O `replaces` do FileViewer faz a troca em uma atua
 
 ## Decisões que diferem do Thunar
 
-- A barra de localização vem oculta: o caminho de ícones faz esse papel. Ela continua no menu Ver.
+- A barra de localização vem à vista em estilo de texto, mas as teclas começam nos arquivos: Ctrl+L leva a ela e Esc
+  volta. O estilo muda, ou a barra some, no menu Ver.
+- O terminal fica embaixo das colunas e da pré-visualização, na largura toda da janela, e a barra de status embaixo dele.
+  Com a janela dividida, aparece o do painel em uso.
 - O painel lateral vem ligado com a árvore, e não com os atalhos, que a prateleira já oferece.
 - O espaço livre e a contagem de itens aparecem na divisória sob a prateleira, como no original, e também na barra de
   status, que vem ligada.
