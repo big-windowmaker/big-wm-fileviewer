@@ -238,7 +238,9 @@ static gboolean
 thunar_window_action_view_terminal (ThunarWindow *window,
                                     GtkWidget    *menu_item);
 static gboolean
-on_tab_paned_drag_finished (GtkWidget *paned, GdkEventButton *event, gpointer user_data);
+thunar_window_save_terminal_height (ThunarWindow *window);
+static void
+thunar_window_restore_terminal_height (ThunarWindow *window);
 #endif
 
 static void
@@ -589,6 +591,11 @@ struct _ThunarWindow
   GtkWidget *view_box;
   GtkWidget *view;
   GtkWidget *shelf;
+#ifdef HAVE_VTE
+  /* the terminal of the current view, below everything else */
+  GtkWidget *terminal_paned;
+  GtkWidget *terminal_box;
+#endif
   GtkWidget *statusbar;
 
   /* the preview beside the list */
@@ -1126,8 +1133,23 @@ thunar_window_init (ThunarWindow *window)
   gtk_container_set_border_width (GTK_CONTAINER (window->paned), 0);
   gtk_widget_set_hexpand (window->paned, TRUE);
   gtk_widget_set_vexpand (window->paned, TRUE);
-  gtk_grid_attach (GTK_GRID (window->grid), window->paned, 0, 4, 1, 1);
   gtk_widget_show (window->paned);
+
+#ifdef HAVE_VTE
+  window->terminal_paned = gtk_paned_new (GTK_ORIENTATION_VERTICAL);
+  gtk_paned_set_wide_handle (GTK_PANED (window->terminal_paned), TRUE);
+  gtk_style_context_add_class (gtk_widget_get_style_context (window->terminal_paned), "terminal-paned");
+  gtk_grid_attach (GTK_GRID (window->grid), window->terminal_paned, 0, 4, 1, 1);
+  gtk_paned_pack1 (GTK_PANED (window->terminal_paned), window->paned, TRUE, FALSE);
+  g_signal_connect_swapped (window->terminal_paned, "button-release-event", G_CALLBACK (thunar_window_save_terminal_height), window);
+  gtk_widget_show (window->terminal_paned);
+
+  window->terminal_box = gtk_event_box_new ();
+  gtk_paned_pack2 (GTK_PANED (window->terminal_paned), window->terminal_box, FALSE, FALSE);
+  g_signal_connect_swapped (window->terminal_box, "show", G_CALLBACK (thunar_window_restore_terminal_height), window);
+#else
+  gtk_grid_attach (GTK_GRID (window->grid), window->paned, 0, 4, 1, 1);
+#endif
 
   /* left sidepane - container */
   window->sidepane_box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
@@ -1145,6 +1167,7 @@ thunar_window_init (ThunarWindow *window)
 
   /* nested paned widget */
   window->paned_right = gtk_paned_new (GTK_ORIENTATION_HORIZONTAL);
+  gtk_style_context_add_class (gtk_widget_get_style_context (window->paned_right), "preview-paned");
   gtk_container_set_border_width (GTK_CONTAINER (window->paned_right), 0);
   gtk_widget_set_hexpand (window->paned_right, TRUE);
   gtk_widget_set_vexpand (window->paned_right, TRUE);
@@ -1268,7 +1291,7 @@ thunar_window_init (ThunarWindow *window)
   thunar_statusbar_append_accelerators (THUNAR_STATUSBAR (window->statusbar), window->accel_group);
   gtk_widget_set_hexpand (window->statusbar, TRUE);
   gtk_container_add (GTK_CONTAINER (event_box), window->statusbar);
-  gtk_grid_attach (GTK_GRID (window->view_box), event_box, 0, 3, 1, 1);
+  gtk_grid_attach (GTK_GRID (window->grid), event_box, 0, 5, 1, 1);
   if (last_statusbar_visible)
     gtk_widget_show (window->statusbar);
   gtk_widget_show (event_box);
@@ -2430,6 +2453,7 @@ thunar_window_switch_current_view (ThunarWindow *window,
   gchar         *search_query;
 #ifdef HAVE_VTE
   GtkWidget     *terminal;
+  GtkWidget     *previous_terminal;
 #endif
 
   _thunar_return_if_fail (THUNAR_IS_WINDOW (window));
@@ -2508,10 +2532,16 @@ thunar_window_switch_current_view (ThunarWindow *window,
     }
 
 #ifdef HAVE_VTE
-  /* connect to the terminal (if any) */
+  /* show the terminal of the view, and connect to it (if any) */
   terminal = GTK_WIDGET (thunar_standard_view_get_terminal_widget (THUNAR_STANDARD_VIEW (new_view)));
+  previous_terminal = gtk_bin_get_child (GTK_BIN (window->terminal_box));
+  if (previous_terminal != NULL && previous_terminal != terminal)
+    gtk_container_remove (GTK_CONTAINER (window->terminal_box), previous_terminal);
   if (terminal != NULL)
     {
+      if (previous_terminal != terminal)
+        gtk_container_add (GTK_CONTAINER (window->terminal_box), terminal);
+      thunar_window_create_view_binding (window, terminal, "visible", window->terminal_box, "visible", G_BINDING_SYNC_CREATE);
       thunar_window_create_view_binding (window, G_OBJECT (new_view), "current-directory",
                                          G_OBJECT (terminal), "current-directory",
                                          G_BINDING_DEFAULT);
@@ -2993,29 +3023,6 @@ thunar_window_create_view (ThunarWindow *window,
 }
 
 
-#ifdef HAVE_VTE
-/* VTE widgets treat their initial size as their minimum size. To allow resizing to
- * a smaller height, we must let VTE initialize with its natural minimum height and then
- * programmatically set the paned position to the user's saved height. That waits for
- * the terminal to be shown, since the window may be resized while it is hidden. */
-static void
-_set_initial_terminal_height (GtkWidget     *paned,
-                              GtkAllocation *allocation,
-                              GtkWidget     *terminal)
-{
-  g_autoptr (ThunarPreferences) preferences = NULL;
-  gint height;
-
-  if (!gtk_widget_get_visible (terminal))
-    return;
-
-  preferences = thunar_preferences_get ();
-  g_object_get (preferences, "terminal-height", &height, NULL);
-  g_signal_handlers_disconnect_by_func (paned, G_CALLBACK (_set_initial_terminal_height), terminal);
-  gtk_paned_set_position (GTK_PANED (paned), MAX (allocation->height - height, 0));
-}
-#endif
-
 
 static void
 thunar_window_notebook_update_view_for_page (ThunarWindow *window,
@@ -3054,7 +3061,6 @@ thunar_window_notebook_insert_page (ThunarWindow *window,
   GtkWidget *button;
   GtkWidget *spinner;
   GtkWidget *icon;
-  GtkWidget *tab_content_paned;
   GtkWidget *view_box;
   GtkWidget *icon_path;
 #ifdef HAVE_VTE
@@ -3098,57 +3104,38 @@ thunar_window_notebook_insert_page (ThunarWindow *window,
   gtk_container_add (GTK_CONTAINER (button), icon);
   gtk_widget_show (icon);
 
-  /* Create tab content - always use paned container */
-  tab_content_paned = gtk_paned_new (GTK_ORIENTATION_VERTICAL);
   view_box = gtk_box_new (GTK_ORIENTATION_VERTICAL, AREA_MARGIN);
-  gtk_paned_pack1 (GTK_PANED (tab_content_paned), view_box, TRUE, FALSE);
 
   icon_path = thunar_icon_path_new ();
   thunar_icon_path_set_view (THUNAR_ICON_PATH (icon_path), THUNAR_STANDARD_VIEW (view));
-  g_object_set_data (G_OBJECT (tab_content_paned), "icon-path", icon_path);
+  g_object_set_data (G_OBJECT (view_box), "icon-path", icon_path);
   gtk_box_pack_start (GTK_BOX (view_box), icon_path, FALSE, FALSE, 0);
   gtk_box_pack_start (GTK_BOX (view_box), view, TRUE, TRUE, 0);
-  g_object_set (view_box, "margin-start", AREA_MARGIN, "margin-end", AREA_MARGIN, "margin-bottom", AREA_MARGIN, NULL);
-
-#ifdef HAVE_VTE
-  /* With VTE: Add terminal widget */
-  terminal = thunar_terminal_widget_new ();
-  /* Prevent the terminal from being shown by gtk_widget_show_all() */
-  gtk_widget_set_no_show_all (GTK_WIDGET (terminal), TRUE);
-  gtk_paned_pack2 (GTK_PANED (tab_content_paned), GTK_WIDGET (terminal), FALSE, FALSE);
-  g_object_set (terminal, "margin-start", AREA_MARGIN, "margin-end", AREA_MARGIN, "margin-bottom", AREA_MARGIN, NULL);
-#else
-  /* Without VTE: Add placeholder widget */
-  {
-    GtkWidget *placeholder = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
-    gtk_paned_pack2 (GTK_PANED (tab_content_paned), placeholder, FALSE, TRUE);
-    gtk_widget_hide (placeholder); /* Hide placeholder by default */
-  }
-#endif
+  g_object_set (view_box, "margin-start", AREA_MARGIN, "margin-end", AREA_MARGIN, NULL);
 
   /* Connect signals */
-  g_signal_connect_swapped (G_OBJECT (button), "clicked", G_CALLBACK (gtk_widget_destroy), tab_content_paned);
+  g_signal_connect_swapped (G_OBJECT (button), "clicked", G_CALLBACK (gtk_widget_destroy), view_box);
   gtk_widget_show (button);
+
 #ifdef HAVE_VTE
-  g_signal_connect (tab_content_paned, "button-release-event", G_CALLBACK (on_tab_paned_drag_finished), NULL);
+  /* the window shows the terminal of its current view only */
+  terminal = thunar_terminal_widget_new ();
+  thunar_standard_view_set_terminal_widget (THUNAR_STANDARD_VIEW (view), terminal);
 #endif
+
   /* Insert page into notebook */
-  gtk_notebook_insert_page (GTK_NOTEBOOK (window->notebook_selected), tab_content_paned, label_box, position);
-  gtk_container_child_set (GTK_CONTAINER (window->notebook_selected), tab_content_paned, "tab-expand", TRUE, NULL);
-  gtk_notebook_set_tab_reorderable (GTK_NOTEBOOK (window->notebook_selected), tab_content_paned, TRUE);
-  gtk_notebook_set_tab_detachable (GTK_NOTEBOOK (window->notebook_selected), tab_content_paned, TRUE);
-  gtk_widget_show_all (tab_content_paned);
+  gtk_notebook_insert_page (GTK_NOTEBOOK (window->notebook_selected), view_box, label_box, position);
+  gtk_container_child_set (GTK_CONTAINER (window->notebook_selected), view_box, "tab-expand", TRUE, NULL);
+  gtk_notebook_set_tab_reorderable (GTK_NOTEBOOK (window->notebook_selected), view_box, TRUE);
+  gtk_notebook_set_tab_detachable (GTK_NOTEBOOK (window->notebook_selected), view_box, TRUE);
+  gtk_widget_show_all (view_box);
 
   /* Link relevant widgets to the tab and update it according to the used view */
-  g_object_set_data (G_OBJECT (tab_content_paned), "label", label);
-  g_object_set_data (G_OBJECT (tab_content_paned), "spinner", spinner);
+  g_object_set_data (G_OBJECT (view_box), "label", label);
+  g_object_set_data (G_OBJECT (view_box), "spinner", spinner);
   thunar_window_notebook_update_view_for_page (window, position, view);
 
 #ifdef HAVE_VTE
-  g_signal_connect (tab_content_paned, "size-allocate", G_CALLBACK (_set_initial_terminal_height), terminal);
-
-  thunar_standard_view_set_terminal_widget (THUNAR_STANDARD_VIEW (view), terminal);
-
   /* Create binding between terminal and view */
   thunar_window_create_view_binding (window, G_OBJECT (view), "current-directory",
                                      G_OBJECT (terminal), "current-directory",
@@ -3403,6 +3390,10 @@ void
 thunar_window_notebook_toggle_split_view (ThunarWindow *window)
 {
   thunar_window_action_toggle_split_view (window);
+}
+
+
+
 /**
  * thunar_window_open_in_split_view:
  * @window : a #ThunarWindow instance.
@@ -3419,10 +3410,6 @@ thunar_window_open_in_split_view (ThunarWindow *window,
 
   thunar_window_paned_notebooks_switch (window);
   thunar_window_set_current_directory (window, folder, TRUE);
-}
-
-
-
 }
 
 
@@ -3601,19 +3588,35 @@ thunar_window_get_view_terminal (GtkWidget *view)
 }
 
 static gboolean
-on_tab_paned_drag_finished (GtkWidget *paned, GdkEventButton *event, gpointer user_data)
+thunar_window_save_terminal_height (ThunarWindow *window)
 {
-  int position = gtk_paned_get_position (GTK_PANED (paned));
-  int total_height = gtk_widget_get_allocated_height (paned);
+  gint height = gtk_widget_get_allocated_height (window->terminal_paned) - gtk_paned_get_position (GTK_PANED (window->terminal_paned));
 
-  if (total_height > 0)
-    {
-      int height = total_height - position;
-      if (height >= THUNAR_TERMINAL_MIN_TERMINAL_HEIGHT)
-        g_object_set (thunar_preferences_get (), "terminal-height", height, NULL);
-    }
+  g_object_set (window->preferences, "terminal-height", MAX (height, THUNAR_TERMINAL_MIN_TERMINAL_HEIGHT), NULL);
+  return GDK_EVENT_PROPAGATE;
+}
 
-  return FALSE;
+
+
+static void
+thunar_window_terminal_paned_allocated (ThunarWindow *window)
+{
+  gint height;
+
+  g_signal_handlers_disconnect_by_func (window->terminal_paned, thunar_window_terminal_paned_allocated, window);
+  g_object_get (window->preferences, "terminal-height", &height, NULL);
+  gtk_paned_set_position (GTK_PANED (window->terminal_paned), MAX (gtk_widget_get_allocated_height (window->terminal_paned) - height, 0));
+}
+
+
+
+/* The window may have changed its size while it had no terminal, and a window
+ * which opens has none yet. */
+static void
+thunar_window_restore_terminal_height (ThunarWindow *window)
+{
+  g_signal_handlers_disconnect_by_func (window->terminal_paned, thunar_window_terminal_paned_allocated, window);
+  g_signal_connect_swapped (window->terminal_paned, "size-allocate", G_CALLBACK (thunar_window_terminal_paned_allocated), window);
 }
 #endif /* HAVE_VTE */
 
@@ -4039,9 +4042,7 @@ thunar_window_action_detach_tab (ThunarWindow *window,
   _thunar_return_val_if_fail (THUNAR_IS_VIEW (view_to_move), FALSE);
   _thunar_return_val_if_fail (THUNAR_IS_WINDOW (window), FALSE);
 
-  /* Get the top-level container for the tab page, which is the GtkPaned. */
-  tab_page_container = gtk_widget_get_ancestor (view_to_move, GTK_TYPE_PANED);
-  _thunar_return_val_if_fail (GTK_IS_PANED (tab_page_container), FALSE);
+  tab_page_container = gtk_widget_get_parent (view_to_move);
 
   /* Create a new window and get its notebook. */
   new_notebook = thunar_window_notebook_create_window (window->notebook_selected, tab_page_container, -1, -1, window);
@@ -4086,7 +4087,6 @@ thunar_window_action_view_terminal (ThunarWindow *window,
                                     GtkWidget    *menu_item)
 {
   ThunarTerminalWidget *current_terminal;
-  GtkWidget            *paned;
   gboolean              is_visible, should_be_visible;
 
   _thunar_return_val_if_fail (THUNAR_IS_WINDOW (window), FALSE);
@@ -4103,10 +4103,8 @@ thunar_window_action_view_terminal (ThunarWindow *window,
 
   if (should_be_visible)
     {
-      paned = gtk_widget_get_parent (GTK_WIDGET (current_terminal));
-      g_signal_handlers_disconnect_by_func (paned, G_CALLBACK (_set_initial_terminal_height), current_terminal);
-      g_signal_connect (paned, "size-allocate", G_CALLBACK (_set_initial_terminal_height), current_terminal);
       gtk_widget_show (GTK_WIDGET (current_terminal));
+      gtk_widget_grab_focus (GTK_WIDGET (current_terminal));
     }
   else
     {
@@ -4151,17 +4149,7 @@ thunar_window_action_close_tab (ThunarWindow *window,
   GtkWidget *tab_page_to_destroy = NULL;
 
   if (window->view != NULL)
-    {
-      /* Get the top-level container for the tab page, which is the GtkPaned. */
-      tab_page_to_destroy = gtk_widget_get_ancestor (window->view, GTK_TYPE_PANED);
-
-      /* Sanity check that the parent is indeed a paned widget */
-      if (!GTK_IS_PANED (tab_page_to_destroy))
-        {
-          g_warning ("Could not find the parent GtkPaned for the current view. Aborting tab close.");
-          return TRUE;
-        }
-    }
+    tab_page_to_destroy = gtk_widget_get_parent (window->view);
 
   if (thunar_window_split_view_is_active (window))
     {
@@ -4781,28 +4769,11 @@ thunar_window_replace_view (ThunarWindow *window,
 
   _thunar_assert (current_directory != NULL);
 
-  /* Replace the view in-place, preserving the paned container and terminal widget. */
+  /* Replace the view in-place, preserving the terminal widget. */
   GtkWidget *view_box = gtk_widget_get_parent (view_to_replace);
-  GtkWidget *paned_container = gtk_widget_get_parent (view_box);
 
 #ifdef HAVE_VTE
   ThunarTerminalWidget *terminal_to_reuse = thunar_window_get_view_terminal (view_to_replace);
-
-  /* Ensure the widget hierarchy is as expected. */
-  if (!GTK_IS_PANED (paned_container) || !THUNAR_IS_TERMINAL_WIDGET (terminal_to_reuse))
-    {
-      g_warning ("Could not replace view in-place: view is not in a recognized paned container with a terminal.");
-      if (file)
-        g_object_unref (file);
-      if (current_directory)
-        g_object_unref (current_directory);
-      return;
-    }
-#endif
-
-#ifdef HAVE_VTE
-  /* Keep terminal alive during the swap. */
-  g_object_ref (terminal_to_reuse);
 #endif
 
   /* Create the new view. */
@@ -4814,7 +4785,7 @@ thunar_window_replace_view (ThunarWindow *window,
   g_object_ref (view_to_replace); /* Keep old view alive for selection transfer. */
   gtk_container_remove (GTK_CONTAINER (view_box), view_to_replace);
   gtk_box_pack_start (GTK_BOX (view_box), new_view, TRUE, TRUE, 0);
-  thunar_icon_path_set_view (g_object_get_data (G_OBJECT (paned_container), "icon-path"), THUNAR_STANDARD_VIEW (new_view));
+  thunar_icon_path_set_view (g_object_get_data (G_OBJECT (view_box), "icon-path"), THUNAR_STANDARD_VIEW (new_view));
   gtk_widget_show (new_view);
 
   /* Transfer the file selection from the old view to the new one. */

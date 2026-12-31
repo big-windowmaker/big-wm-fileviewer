@@ -5575,7 +5575,7 @@ thunar_standard_view_set_terminal_widget (ThunarStandardView   *standard_view,
       standard_view->terminal_widget = terminal_widget;
 
       if (terminal_widget != NULL)
-        g_object_ref (terminal_widget);
+        g_object_ref_sink (terminal_widget);
     }
 }
 #endif /* HAVE_VTE */

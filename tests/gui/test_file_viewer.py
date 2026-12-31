@@ -408,6 +408,64 @@ def test_terminal_follows_the_folder_and_leads_it(viewer, tree):
     wait_for(lambda: not viewer.find_all(Role.TERMINAL), "the terminal closed")
 
 
+def test_terminal_has_the_whole_width_and_keeps_its_height(viewer, tree):
+    for number in range(200):
+        (tree / f"Projetos/{number:03}.txt").touch()
+    viewer.start(tree / "Projetos", size=(1300, 700))
+    viewer.key("F4")
+
+    def terminal():
+        return viewer.box(viewer.find(Role.TERMINAL))
+
+    time.sleep(0.5)
+    left, top, width, height = terminal()
+    _, preview, _, preview_height = viewer.box(viewer.find(name="Preview"))
+    assert width > viewer.box(viewer.frames()[0])[2] - 10
+    assert preview + preview_height <= top
+
+    # each end of the divider moves it
+    for grip, step in ((top - 3, -70), (top - 70 - 9, -50)):
+        viewer.drag((left + width // 4, grip), (left + width // 4, grip + step))
+    assert abs(terminal()[3] - height - 120) <= 4
+
+    viewer.key("F4")
+    wait_for(lambda: not viewer.find_all(Role.TERMINAL), "the terminal closed")
+    viewer.key("F4")
+    assert abs(terminal()[3] - height - 120) <= 4
+    if not WAYLAND:  # the window opens there before the compositor gives it the screen
+        viewer.stop()
+        viewer.start(tree / "Projetos", size=(1300, 700))
+        assert abs(terminal()[3] - height - 120) <= 4
+
+
+def test_each_tab_and_pane_has_its_own_terminal(viewer, tree):
+    viewer.start(tree / "Projetos", size=(1300, 700))
+    viewer.key("F4")
+
+    def shell():
+        return Atspi.Text.get_text(viewer.find(Role.TERMINAL), 0, -1)
+
+    def mark(word):
+        viewer.find(Role.TERMINAL)
+        time.sleep(0.5)
+        viewer.type(f"echo {word}")
+        wait_for(lambda: word in shell(), f"the shell with {word}")
+
+    mark("primeira")
+    viewer.click(viewer.column("Projetos"))
+    viewer.key("ctrl+t")
+    wait_for(lambda: "primeira" not in shell(), "the shell of the new tab")
+    viewer.key("ctrl+w")
+    wait_for(lambda: "primeira" in shell(), "the shell of the first tab")
+    viewer.click(viewer.column("Projetos"))
+    viewer.key("F3")
+    wait_for(lambda: len(viewer.find_all(Role.SCROLL_PANE, "Path")) == 2, "two panes")
+    assert len(viewer.find_all(Role.TERMINAL)) == 1
+    viewer.key("F3")
+    wait_for(lambda: len(viewer.find_all(Role.SCROLL_PANE, "Path")) == 1, "one pane")
+    assert len(viewer.find_all(Role.TERMINAL)) == 1
+
+
 @pytest.mark.skipif(
     WAYLAND,
     reason="the X11 backend of the nested wlmaker drops the side buttons of the mouse",

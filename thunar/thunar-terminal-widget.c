@@ -392,10 +392,14 @@ thunar_terminal_widget_handle_show (ThunarTerminalWidget *self)
       GFile *location = thunar_file_get_file (priv->current_directory);
       change_directory_in_terminal (self, location);
     }
+}
 
-  /* the terminal of a tab in the background would take keys that it cannot get */
-  if (gtk_widget_get_mapped (gtk_widget_get_parent (GTK_WIDGET (self))))
-    gtk_widget_grab_focus (GTK_WIDGET (priv->terminal));
+
+
+static void
+thunar_terminal_widget_grab_focus (GtkWidget *widget)
+{
+  gtk_widget_grab_focus (GTK_WIDGET (THUNAR_TERMINAL_WIDGET (widget)->priv->terminal));
 }
 
 
@@ -412,6 +416,8 @@ thunar_terminal_widget_class_init (ThunarTerminalWidgetClass *klass)
   object_class->set_property = thunar_terminal_widget_set_property;
   object_class->get_property = thunar_terminal_widget_get_property;
   object_class->finalize = thunar_terminal_widget_finalize;
+
+  GTK_WIDGET_CLASS (klass)->grab_focus = thunar_terminal_widget_grab_focus;
 
   navigator_iface = g_type_default_interface_peek (THUNAR_TYPE_NAVIGATOR);
   properties[PROP_NAVIGATOR_CURRENT_DIRECTORY] =

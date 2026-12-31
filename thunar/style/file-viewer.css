@@ -221,6 +221,26 @@
   outline-offset: -1px;
 }
 
+/* preview: the divider is dragged by the space beside the files, not over the picture */
+
+.thunar .preview-paned > separator {
+  margin: 0 0 0 -10px;
+  padding: 0 0 0 10px;
+}
+
+/* terminal: the whole height of the divider can be dragged */
+
+.thunar .terminal-paned > separator {
+  min-height: 10px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background-color: @fv_body;
+  background-clip: border-box;
+  background-image: radial-gradient(circle 3px at center, @fv_line 0, @fv_line 1px, @fv_shine 2px, alpha(@fv_shine, 0) 3px);
+  background-size: auto;
+}
+
 /* files */
 
 .thunar .view:selected,

@@ -404,7 +404,7 @@ thunar_column_pane_create_icon_view (ThunarColumnPane *pane)
 
   pane->tree_view = NULL;
   pane->icon_view = XFCE_ICON_VIEW (icon_view);
-  gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (pane), GTK_POLICY_ALWAYS, GTK_POLICY_NEVER);
+  gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (pane), GTK_POLICY_ALWAYS, GTK_POLICY_EXTERNAL);
 
   xfce_icon_view_set_layout_mode (pane->icon_view, XFCE_ICON_VIEW_LAYOUT_COLS);
   xfce_icon_view_set_orientation (pane->icon_view, GTK_ORIENTATION_HORIZONTAL);
