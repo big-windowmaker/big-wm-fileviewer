@@ -3232,6 +3232,15 @@ thunar_window_paned_notebooks_switch (ThunarWindow *window)
 
 
 void
+thunar_window_focus_current_view (ThunarWindow *window)
+{
+  if (window->view != NULL)
+    gtk_widget_grab_focus (window->view);
+}
+
+
+
+void
 thunar_window_focus_view (ThunarWindow *window,
                           GtkWidget    *view)
 {

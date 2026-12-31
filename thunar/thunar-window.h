@@ -218,6 +218,8 @@ thunar_window_get_action_entries (void);
 void
 thunar_window_reconnect_accelerators (ThunarWindow *window);
 void
+thunar_window_focus_current_view (ThunarWindow *window);
+void
 thunar_window_focus_view (ThunarWindow *window,
                           GtkWidget    *view);
 void

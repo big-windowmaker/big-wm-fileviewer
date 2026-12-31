@@ -194,7 +194,7 @@ def test_a_scrolled_list_tells_what_is_under_the_pointer(viewer, tree):
     folder.mkdir()
     for n in range(400):
         (folder / f"nota-{n:03}.txt").touch()
-    viewer.start(folder, size=(900, 500))
+    viewer.start(folder, size=(900, 550))
     viewer.click(viewer.file("Muitos", "nota-000.txt"))
     viewer.key("End")
     last = viewer.file("Muitos", "nota-399.txt")
@@ -378,7 +378,7 @@ def test_terminal_follows_the_folder_and_leads_it(viewer, tree):
     (HOME / "prompt").write_text(
         r"""PROMPT_COMMAND='printf "\033]7;file://%s\007" "$PWD"'"""
     )
-    viewer.start(folder, size=(900, 600))
+    viewer.start(folder, size=(900, 650))
     viewer.key("F4")
     terminal = viewer.find(Role.TERMINAL)
     wait_for(lambda: terminal.get_state_set().contains(State.FOCUSED), "the keys")
@@ -489,64 +489,6 @@ def test_menu_of_a_file_in_the_path_is_the_menu_of_the_file(viewer, tree):
     assert not viewer.find_all(Role.MENU_ITEM, "Create Folder...")
 
 
-def test_custom_action_has_a_name_in_the_language_of_the_session(viewer, tree):
-    viewer.environment = dict(viewer.environment, LANG="pt_BR.UTF-8", LANGUAGE="pt_BR")
-    viewer.start(tree / "Projetos/BigWM")
-    viewer.click(viewer.file("BigWM", "Temas"), button=3)
-    viewer.find(Role.MENU_ITEM, "Abrir terminal aqui")
-
-
-def test_a_link_can_lead_to_its_target(viewer, tree):
-    setting("misc-resolve-links", "true")
-    (tree / "Projetos/BigWM/Imagens").symlink_to(tree / "Imagens")
-    viewer.start(tree / "Projetos/BigWM", size=(1700, 600))
-    viewer.click(viewer.file("Casa", "Atalho"))
-    wait_for(
-        lambda: viewer.path()[-3:] == ["Casa", "Projetos", "BigWM"],
-        "the target of the link",
-    )
-    assert selected(viewer, "Casa") == ["Projetos"]
-    # this one closes the column that has it
-    viewer.click(viewer.file("BigWM", "Imagens"))
-    wait_for(
-        lambda: viewer.path()[-2:] == ["Casa", "Imagens"],
-        "the target in another folder",
-    )
-    assert viewer.process.poll() is None
-
-
-# shelf
-
-
-def test_favorite_survives_a_restart_and_opens(viewer, tree):
-    viewer.start(tree / "Projetos/BigWM/Ícones")
-    assert viewer.shelf() == [HOME.name]
-    viewer.key("ctrl+shift+d")
-    wait_for(lambda: viewer.shelf() == [HOME.name, "Ícones"], "the favorite")
-    viewer.restart(tree)
-    assert viewer.shelf() == [HOME.name, "Ícones"]
-    viewer.click(viewer.tile("Ícones", "Shelf"))
-    wait_for(lambda: viewer.path()[-1] == "Ícones", "the favorite open")
-    assert selected(viewer, "BigWM") == ["Ícones"]
-
-
-def test_favorites_are_placed_moved_and_removed_by_dragging(viewer, tree):
-    viewer.start(tree / "Projetos/BigWM")
-    viewer.drag(viewer.file("BigWM", "Temas"), viewer.cell(2))
-    wait_for(lambda: viewer.shelf() == [HOME.name, "Temas"], "the dropped folder")
-    viewer.drag(viewer.tile("BigWM"), viewer.cell(1))
-    wait_for(
-        lambda: viewer.shelf() == [HOME.name, "BigWM", "Temas"],
-        "the folder of the path",
-    )
-    viewer.drag(viewer.tile("Temas", "Shelf"), viewer.cell(5))
-    wait_for(
-        lambda: (
-            abs(viewer.center(viewer.tile("Temas", "Shelf"))[0] - viewer.cell(5)[0]) < 3
-        ),
-        "the new place",
-    )
-    viewer.restart(tree)
 def clipboard():
     command = (
         ["wl-paste", "-n"] if WAYLAND else ["xclip", "-selection", "clipboard", "-o"]
@@ -610,6 +552,64 @@ def test_menu_opens_a_folder_beside_the_current_one(viewer, tree):
         assert viewer.path(0)[-1] == name
 
 
+def test_custom_action_has_a_name_in_the_language_of_the_session(viewer, tree):
+    viewer.environment = dict(viewer.environment, LANG="pt_BR.UTF-8", LANGUAGE="pt_BR")
+    viewer.start(tree / "Projetos/BigWM")
+    viewer.click(viewer.file("BigWM", "Temas"), button=3)
+    viewer.find(Role.MENU_ITEM, "Abrir terminal aqui")
+
+
+def test_a_link_can_lead_to_its_target(viewer, tree):
+    setting("misc-resolve-links", "true")
+    (tree / "Projetos/BigWM/Imagens").symlink_to(tree / "Imagens")
+    viewer.start(tree / "Projetos/BigWM", size=(1700, 600))
+    viewer.click(viewer.file("Casa", "Atalho"))
+    wait_for(
+        lambda: viewer.path()[-3:] == ["Casa", "Projetos", "BigWM"],
+        "the target of the link",
+    )
+    assert selected(viewer, "Casa") == ["Projetos"]
+    # this one closes the column that has it
+    viewer.click(viewer.file("BigWM", "Imagens"))
+    wait_for(
+        lambda: viewer.path()[-2:] == ["Casa", "Imagens"],
+        "the target in another folder",
+    )
+    assert viewer.process.poll() is None
+
+
+# shelf
+
+
+def test_favorite_survives_a_restart_and_opens(viewer, tree):
+    viewer.start(tree / "Projetos/BigWM/Ícones")
+    assert viewer.shelf() == [HOME.name]
+    viewer.key("ctrl+shift+d")
+    wait_for(lambda: viewer.shelf() == [HOME.name, "Ícones"], "the favorite")
+    viewer.restart(tree)
+    assert viewer.shelf() == [HOME.name, "Ícones"]
+    viewer.click(viewer.tile("Ícones", "Shelf"))
+    wait_for(lambda: viewer.path()[-1] == "Ícones", "the favorite open")
+    assert selected(viewer, "BigWM") == ["Ícones"]
+
+
+def test_favorites_are_placed_moved_and_removed_by_dragging(viewer, tree):
+    viewer.start(tree / "Projetos/BigWM")
+    viewer.drag(viewer.file("BigWM", "Temas"), viewer.cell(2))
+    wait_for(lambda: viewer.shelf() == [HOME.name, "Temas"], "the dropped folder")
+    viewer.drag(viewer.tile("BigWM"), viewer.cell(1))
+    wait_for(
+        lambda: viewer.shelf() == [HOME.name, "BigWM", "Temas"],
+        "the folder of the path",
+    )
+    viewer.drag(viewer.tile("Temas", "Shelf"), viewer.cell(5))
+    wait_for(
+        lambda: (
+            abs(viewer.center(viewer.tile("Temas", "Shelf"))[0] - viewer.cell(5)[0]) < 3
+        ),
+        "the new place",
+    )
+    viewer.restart(tree)
     assert viewer.shelf() == [HOME.name, "BigWM", "Temas"]
     assert abs(viewer.center(viewer.tile("Temas", "Shelf"))[0] - viewer.cell(5)[0]) < 3
 
@@ -1011,18 +1011,30 @@ def test_tabs_and_panes_are_independent(viewer, tree):
     wait_for(lambda: viewer.path()[-1] == folder, "the first tab as it was")
 
 
-def test_location_is_typed_and_escape_leaves(viewer, tree):
+def test_the_location_is_in_sight_and_leaves_the_keys_to_the_files(viewer, tree):
     viewer.start(tree / "Projetos")
+    entry = viewer.find(Role.TEXT)
+    assert Atspi.Text.get_text(entry, 0, -1).rstrip("/").endswith("/Projetos")
+    assert not entry.get_state_set().contains(State.FOCUSED)
+    viewer.key("ctrl+l", "Escape")
+    wait_for(
+        lambda: not viewer.find(Role.TEXT).get_state_set().contains(State.FOCUSED),
+        "the keys back in the files",
+    )
+    viewer.key("ctrl+l", "ctrl+a")
+    viewer.type(str(tree / "Documentos"))
+    viewer.key("Return")
+    wait_for(lambda: viewer.path()[-1] == "Documentos", "the typed folder")
+
+
+def test_a_hidden_location_comes_for_one_use(viewer, tree):
+    setting("last-location-bar", "void", "string")
+    viewer.start(tree / "Projetos")
+    assert not viewer.find_all(Role.TEXT)
     viewer.key("ctrl+l")
     viewer.find(Role.TEXT)
     viewer.key("Escape")
     wait_for(lambda: not viewer.find_all(Role.TEXT), "the entry closed")
-    viewer.key("ctrl+l")
-    viewer.find(Role.TEXT)
-    viewer.key("ctrl+a")
-    viewer.type(str(tree / "Documentos"))
-    viewer.key("Return")
-    wait_for(lambda: viewer.path()[-1] == "Documentos", "the typed folder")
 
 
 @pytest.mark.skipif(WAYLAND, reason="the compositor sets the size there")

@@ -482,7 +482,7 @@ thunar_preferences_class_init (ThunarPreferencesClass *klass)
   g_param_spec_string ("last-location-bar",
                        "LastLocationBar",
                        NULL,
-                       "void",
+                       "ThunarLocationEntry",
                        G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
 
   /**
