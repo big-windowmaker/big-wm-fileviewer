@@ -1241,6 +1241,7 @@ thunar_location_button_create_menu (ThunarLocationButton *location_button,
                                               | THUNAR_MENU_SECTION_SENDTO);
       thunar_menu_add_sections (context_menu, THUNAR_MENU_SECTION_CREATE_NEW_FILES
                                               | THUNAR_MENU_SECTION_COPY_PASTE
+                                              | THUNAR_MENU_SECTION_COPY_PATH
                                               | THUNAR_MENU_SECTION_EMPTY_TRASH
                                               | THUNAR_MENU_SECTION_CUSTOM_ACTIONS
                                               | THUNAR_MENU_SECTION_PROPERTIES);
@@ -1251,6 +1252,7 @@ thunar_location_button_create_menu (ThunarLocationButton *location_button,
       thunar_menu_add_sections (context_menu, THUNAR_MENU_SECTION_OPEN
                                               | THUNAR_MENU_SECTION_SENDTO
                                               | THUNAR_MENU_SECTION_COPY_PASTE
+                                              | THUNAR_MENU_SECTION_COPY_PATH
                                               | THUNAR_MENU_SECTION_CUSTOM_ACTIONS
                                               | THUNAR_MENU_SECTION_PROPERTIES);
     }

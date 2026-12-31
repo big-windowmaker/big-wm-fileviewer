@@ -14,6 +14,7 @@ from conftest import (
     CHANNEL,
     LISTS,
     PROGRAM,
+    TIMEOUT,
     WAYLAND,
     Atspi,
     Role,
@@ -488,6 +489,69 @@ def test_favorites_are_placed_moved_and_removed_by_dragging(viewer, tree):
         "the new place",
     )
     viewer.restart(tree)
+def clipboard():
+    command = (
+        ["wl-paste", "-n"] if WAYLAND else ["xclip", "-selection", "clipboard", "-o"]
+    )
+    return subprocess.run(
+        command, capture_output=True, text=True, check=False, timeout=TIMEOUT
+    ).stdout
+
+
+def icon(viewer, folder, name):
+    """Where the last column takes a click for the file, whose cell is wider than it."""
+    x, y, _, height = viewer.box(viewer.file(folder, name))
+    return x + 10, y + height // 2
+
+
+def test_menu_copies_where_a_file_is(viewer, tree):
+    folder = tree / "Projetos/BigWM/Nomes difíceis"
+    viewer.start(folder)
+    viewer.click(icon(viewer, "Nomes difíceis", "com espaço.txt"))
+    viewer.click(icon(viewer, "Nomes difíceis", "com espaço.txt"), button=3)
+    viewer.click(viewer.find(Role.MENU_ITEM, "Copy Location"))
+    wait_for(lambda: clipboard() == str(folder), "the folder of the file")
+    viewer.click(icon(viewer, "Nomes difíceis", "com espaço.txt"))
+    viewer.key("ctrl+a")
+    viewer.click(icon(viewer, "Nomes difíceis", "com espaço.txt"), button=3)
+    viewer.click(viewer.find(Role.MENU_ITEM, "Copy Full Path"))
+    wait_for(
+        lambda: sorted(clipboard().splitlines()) == sorted(map(str, folder.iterdir())),
+        "the paths of all the files",
+    )
+
+
+def test_menu_duplicates_and_puts_on_the_shelf(viewer, tree):
+    folder = tree / "Projetos/BigWM/Temas"
+    viewer.start(folder)
+    before = set(os.listdir(folder))
+    viewer.click(icon(viewer, "Temas", "Escuro.style"), button=3)
+    viewer.click(viewer.find(Role.MENU_ITEM, "Duplicate"))
+    wait_for(lambda: len(set(os.listdir(folder)) - before) == 1, "the duplicate")
+    viewer.click(icon(viewer, "Temas", "OPENSTEP.style"), button=3)
+    viewer.click(viewer.find(Role.MENU_ITEM, "Add to Shelf"))
+    wait_for(lambda: "OPENSTEP.style" in viewer.shelf(), "the favorite")
+
+
+def test_menu_opens_a_folder_beside_the_current_one(viewer, tree):
+    viewer.start(tree / "Projetos/BigWM", size=(1300, 600))
+    viewer.click(viewer.file("BigWM", "LEIAME.txt"))
+    viewer.click(viewer.file("BigWM", "LEIAME.txt"), button=3)
+    viewer.find(Role.MENU_ITEM, "Copy Full Path")
+    assert not viewer.find_all(Role.MENU_ITEM, "Open in Split View")
+    viewer.key("Escape")
+    # the first one opens the other pane, and the second one finds it open
+    for name in ("Temas", "Vazia"):
+        viewer.click(viewer.file("BigWM", name))
+        wait_for(lambda name=name: viewer.path(0)[-1] == name, "the folder clicked")
+        viewer.click(viewer.file("BigWM", name), button=3)
+        viewer.click(viewer.find(Role.MENU_ITEM, "Open in Split View"))
+        wait_for(
+            lambda name=name: viewer.path(1)[-1] == name, "the folder in the other pane"
+        )
+        assert viewer.path(0)[-1] == name
+
+
     assert viewer.shelf() == [HOME.name, "BigWM", "Temas"]
     assert abs(viewer.center(viewer.tile("Temas", "Shelf"))[0] - viewer.cell(5)[0]) < 3
 

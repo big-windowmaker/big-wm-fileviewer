@@ -200,6 +200,14 @@ thunar_action_manager_action_open_in_new_windows (ThunarActionManager *action_mg
 static gboolean
 thunar_action_manager_action_open_as_root (ThunarActionManager *action_mgr);
 static gboolean
+thunar_action_manager_action_open_in_split_view (ThunarActionManager *action_mgr);
+static gboolean
+thunar_action_manager_action_add_to_shelf (ThunarActionManager *action_mgr);
+static gboolean
+thunar_action_manager_action_copy_location (ThunarActionManager *action_mgr);
+static gboolean
+thunar_action_manager_action_copy_path (ThunarActionManager *action_mgr);
+static gboolean
 thunar_action_manager_action_open_location (ThunarActionManager *action_mgr);
 static gboolean
 thunar_action_manager_action_open_with_other (ThunarActionManager *action_mgr);
@@ -332,6 +340,7 @@ static XfceGtkActionEntry thunar_action_manager_action_entries[] =
     { THUNAR_ACTION_MANAGER_ACTION_EDIT_LAUNCHER,      "<Actions>/ThunarActionManager/edit-launcher",      "",                  XFCE_GTK_IMAGE_MENU_ITEM, N_ ("Edit _Launcher"),                  N_ ("Edit the selected launcher"),                                                                           "gtk-edit",            G_CALLBACK (thunar_action_manager_action_edit_launcher),       },
     { THUNAR_ACTION_MANAGER_ACTION_OPEN_IN_TAB,        "<Actions>/ThunarActionManager/open-in-new-tab",    "<Primary><shift>P", XFCE_GTK_MENU_ITEM,       N_ ("Open in new _Tab"),                NULL,                                                                                                        NULL,                  G_CALLBACK (thunar_action_manager_action_open_in_new_tabs),    },
     { THUNAR_ACTION_MANAGER_ACTION_OPEN_IN_WINDOW,     "<Actions>/ThunarActionManager/open-in-new-window", "<Primary><shift>O", XFCE_GTK_MENU_ITEM,       N_ ("Open in new _Window"),             NULL,                                                                                                        NULL,                  G_CALLBACK (thunar_action_manager_action_open_in_new_windows), },
+    { THUNAR_ACTION_MANAGER_ACTION_OPEN_IN_SPLIT_VIEW, "<Actions>/ThunarActionManager/open-in-split-view", "",                  XFCE_GTK_IMAGE_MENU_ITEM, N_ ("Open in _Split View"),             N_ ("Open the selected folder beside the current one"),                                                      "view-dual",           G_CALLBACK (thunar_action_manager_action_open_in_split_view), },
     { THUNAR_ACTION_MANAGER_ACTION_OPEN_AS_ROOT,       "<Actions>/ThunarActionManager/open-as-root",       "<Primary><Alt>O",   XFCE_GTK_MENU_ITEM,       N_ ("Open as _Root of a new Window"),   N_ ("Open the selected folder in a new window whose path starts at it"),                                      NULL,                  G_CALLBACK (thunar_action_manager_action_open_as_root),       },
     { THUNAR_ACTION_MANAGER_ACTION_OPEN_LOCATION,      "<Actions>/ThunarActionManager/open-location",      "",                  XFCE_GTK_IMAGE_MENU_ITEM, N_ ("Open Item _Location"),             N_ ("Navigate to the folder in which the selected file is located"),                                         "go-jump",             G_CALLBACK (thunar_action_manager_action_open_location),       },
     { THUNAR_ACTION_MANAGER_ACTION_OPEN_WITH_OTHER,    "<Actions>/ThunarActionManager/open-with-other",    "",                  XFCE_GTK_MENU_ITEM,       N_ ("Ope_n With Other Application..."), N_ ("Choose another application with which to open the selected file"),                                      NULL,                  G_CALLBACK (thunar_action_manager_action_open_with_other),     },
@@ -342,6 +351,7 @@ static XfceGtkActionEntry thunar_action_manager_action_entries[] =
     { THUNAR_ACTION_MANAGER_ACTION_SENDTO_MENU,        "<Actions>/ThunarWindow/sendto-menu",               "",                  XFCE_GTK_MENU_ITEM,       N_ ("_Send To"),                        NULL,                                                                                                        NULL,                  NULL,                                                          },
     { THUNAR_ACTION_MANAGER_ACTION_SENDTO_SHORTCUTS,   "<Actions>/ThunarShortcutsPane/sendto-shortcuts",   "<Primary>D",        XFCE_GTK_IMAGE_MENU_ITEM, N_ ("_Add Bookmark"),                   N_ ("Create bookmarks for all selected folders. If nothing is selected, the current folder is bookmarked."), "bookmark-new",        G_CALLBACK (thunar_action_manager_action_add_shortcuts),       },
     { THUNAR_ACTION_MANAGER_ACTION_SENDTO_DESKTOP,     "<Actions>/ThunarActionManager/sendto-desktop",     "",                  XFCE_GTK_MENU_ITEM,       N_ ("Send to _Desktop"),                NULL,                                                                                                        "user-desktop",        G_CALLBACK (thunar_action_manager_action_sendto_desktop),      },
+    { THUNAR_ACTION_MANAGER_ACTION_ADD_TO_SHELF,       "<Actions>/ThunarWindow/add-to-shelf",              "<Primary><shift>D", XFCE_GTK_IMAGE_MENU_ITEM, N_ ("Add to S_helf"),                   N_ ("Put the selected files on the shelf. If nothing is selected, the current folder goes there."),          "bookmark-new",        G_CALLBACK (thunar_action_manager_action_add_to_shelf),        },
     { THUNAR_ACTION_MANAGER_ACTION_PROPERTIES,         "<Actions>/ThunarStandardView/properties",          "<Alt>Return",       XFCE_GTK_IMAGE_MENU_ITEM, N_ ("_Properties..."),                  N_ ("View the properties of the selected file"),                                                             "document-properties", G_CALLBACK (thunar_action_manager_action_properties),          },
     { THUNAR_ACTION_MANAGER_ACTION_MAKE_LINK,          "<Actions>/ThunarStandardView/make-link",           "",                  XFCE_GTK_MENU_ITEM,       N_ ("Ma_ke Link"),                      NULL,                                                                                                        NULL,                  G_CALLBACK (thunar_action_manager_action_make_link),           },
     { THUNAR_ACTION_MANAGER_ACTION_DUPLICATE,          "<Actions>/ThunarStandardView/duplicate",           "",                  XFCE_GTK_MENU_ITEM,       N_ ("Dup_licate"),                      NULL,                                                                                                        NULL,                  G_CALLBACK (thunar_action_manager_action_duplicate),           },
@@ -365,6 +375,8 @@ static XfceGtkActionEntry thunar_action_manager_action_entries[] =
     { THUNAR_ACTION_MANAGER_ACTION_PASTE_LINK,         "<Actions>/ThunarActionManager/paste-link",         "",                  XFCE_GTK_IMAGE_MENU_ITEM, N_ ("_Paste Link"),                     N_ ("Create link to files previously selected by a Cut or Copy command"),                                    "edit-paste",          G_CALLBACK (thunar_action_manager_action_paste_link),          },
     { THUNAR_ACTION_MANAGER_ACTION_COPY,               "<Actions>/ThunarActionManager/copy",               "<Primary>C",        XFCE_GTK_IMAGE_MENU_ITEM, N_ ("_Copy"),                           NULL,                                                                                                        "edit-copy",           G_CALLBACK (thunar_action_manager_action_copy),                },
     { THUNAR_ACTION_MANAGER_ACTION_COPY_ALT,           "<Actions>/ThunarActionManager/copy-2",             "<Primary>Insert",   XFCE_GTK_IMAGE_MENU_ITEM, NULL,                                   NULL,                                                                                                        NULL,                  G_CALLBACK (thunar_action_manager_action_copy),                },
+    { THUNAR_ACTION_MANAGER_ACTION_COPY_LOCATION,      "<Actions>/ThunarActionManager/copy-location",      "",                  XFCE_GTK_MENU_ITEM,       N_ ("Copy _Location"),                  N_ ("Copy the path of the folder which has the selected item, as text"),                                     NULL,                  G_CALLBACK (thunar_action_manager_action_copy_location),       },
+    { THUNAR_ACTION_MANAGER_ACTION_COPY_PATH,          "<Actions>/ThunarActionManager/copy-path",          "",                  XFCE_GTK_MENU_ITEM,       N_ ("Copy Full Pat_h"),                 N_ ("Copy the path of the selected item up to its name, as text"),                                           NULL,                  G_CALLBACK (thunar_action_manager_action_copy_path),           },
     { THUNAR_ACTION_MANAGER_ACTION_CUT,                "<Actions>/ThunarActionManager/cut",                "<Primary>X",        XFCE_GTK_IMAGE_MENU_ITEM, N_ ("Cu_t"),                            NULL,                                                                                                        "edit-cut",            G_CALLBACK (thunar_action_manager_action_cut),                 },
     { THUNAR_ACTION_MANAGER_ACTION_CUT_ALT,            "<Actions>/ThunarActionManager/cut-2",              "",                  XFCE_GTK_IMAGE_MENU_ITEM, NULL,                                   NULL,                                                                                                        NULL,                  G_CALLBACK (thunar_action_manager_action_cut),                 },
 
@@ -1564,6 +1576,96 @@ thunar_action_manager_action_open_as_root (ThunarActionManager *action_mgr)
 
 
 
+static gboolean
+thunar_action_manager_action_open_in_split_view (ThunarActionManager *action_mgr)
+{
+  GtkWidget *window = gtk_widget_get_toplevel (action_mgr->widget);
+
+  if (THUNAR_IS_WINDOW (window) && action_mgr->n_files_to_process == 1 && action_mgr->n_directories_to_process == 1)
+    thunar_window_open_in_split_view (THUNAR_WINDOW (window), action_mgr->files_to_process->data);
+
+  /* required in case of shortcut activation, in order to signal that the accel key got handled */
+  return TRUE;
+}
+
+
+
+static gboolean
+thunar_action_manager_action_add_to_shelf (ThunarActionManager *action_mgr)
+{
+  GtkWidget *window = gtk_widget_get_toplevel (action_mgr->widget);
+
+  if (THUNAR_IS_WINDOW (window))
+    thunar_window_add_to_shelf (THUNAR_WINDOW (window), action_mgr->files_to_process);
+
+  /* required in case of shortcut activation, in order to signal that the accel key got handled */
+  return TRUE;
+}
+
+
+
+static void
+thunar_action_manager_copy_text (ThunarActionManager *action_mgr,
+                                 const gchar         *text)
+{
+  GtkClipboard *clipboard = gtk_widget_get_clipboard (action_mgr->widget, GDK_SELECTION_CLIPBOARD);
+
+  gtk_clipboard_set_text (clipboard, text, -1);
+
+  /* the text outlives the program where the desktop keeps the clipboard */
+  gtk_clipboard_set_can_store (clipboard, NULL, 0);
+}
+
+
+
+/* The folder of files side by side is told once */
+static gboolean
+thunar_action_manager_action_copy_location (ThunarActionManager *action_mgr)
+{
+  g_autoptr (GHashTable) folders = g_hash_table_new_full (g_file_hash, (GEqualFunc) g_file_equal, g_object_unref, NULL);
+  g_autoptr (GString) text = g_string_new (NULL);
+
+  for (GList *lp = action_mgr->files_to_process; lp != NULL; lp = lp->next)
+    {
+      GFile *folder = g_file_get_parent (thunar_file_get_file (lp->data));
+      g_autofree gchar *path = NULL;
+
+      if (folder == NULL)
+        folder = g_object_ref (thunar_file_get_file (lp->data));
+      path = g_file_get_parse_name (folder);
+      if (g_hash_table_add (folders, folder))
+        g_string_append_printf (text, "%s%s", text->len > 0 ? "\n" : "", path);
+    }
+
+  if (text->len > 0)
+    thunar_action_manager_copy_text (action_mgr, text->str);
+
+  /* required in case of shortcut activation, in order to signal that the accel key got handled */
+  return TRUE;
+}
+
+
+
+static gboolean
+thunar_action_manager_action_copy_path (ThunarActionManager *action_mgr)
+{
+  g_autoptr (GString) text = g_string_new (NULL);
+
+  for (GList *lp = action_mgr->files_to_process; lp != NULL; lp = lp->next)
+    {
+      g_autofree gchar *path = g_file_get_parse_name (thunar_file_get_file (lp->data));
+      g_string_append_printf (text, "%s%s", text->len > 0 ? "\n" : "", path);
+    }
+
+  if (text->len > 0)
+    thunar_action_manager_copy_text (action_mgr, text->str);
+
+  /* required in case of shortcut activation, in order to signal that the accel key got handled */
+  return TRUE;
+}
+
+
+
 void
 thunar_action_manager_set_search_mode (ThunarActionManager *action_mgr,
                                        gboolean             b)
@@ -1754,6 +1856,20 @@ thunar_action_manager_append_menu_item (ThunarActionManager      *action_mgr,
       item = xfce_gtk_menu_item_new_from_action_entry (action_entry, G_OBJECT (action_mgr), GTK_MENU_SHELL (menu));
       submenu = thunar_action_manager_build_sendto_submenu (action_mgr);
       gtk_menu_item_set_submenu (GTK_MENU_ITEM (item), submenu);
+      break;
+
+    case THUNAR_ACTION_MANAGER_ACTION_OPEN_IN_SPLIT_VIEW:
+    case THUNAR_ACTION_MANAGER_ACTION_ADD_TO_SHELF:
+      if (!THUNAR_IS_WINDOW (gtk_widget_get_toplevel (action_mgr->widget)))
+        return NULL;
+      item = xfce_gtk_menu_item_new_from_action_entry (action_entry, G_OBJECT (action_mgr), GTK_MENU_SHELL (menu));
+      break;
+
+    case THUNAR_ACTION_MANAGER_ACTION_COPY_LOCATION:
+    case THUNAR_ACTION_MANAGER_ACTION_COPY_PATH:
+      if (action_mgr->files_are_selected == FALSE)
+        return NULL;
+      item = xfce_gtk_menu_item_new_from_action_entry (action_entry, G_OBJECT (action_mgr), GTK_MENU_SHELL (menu));
       break;
 
     case THUNAR_ACTION_MANAGER_ACTION_SENDTO_SHORTCUTS:
@@ -3530,7 +3646,10 @@ thunar_action_manager_append_open_section (ThunarActionManager *action_mgr,
         thunar_action_manager_append_menu_item (action_mgr, GTK_MENU_SHELL (menu), THUNAR_ACTION_MANAGER_ACTION_OPEN_IN_TAB, FALSE);
       thunar_action_manager_append_menu_item (action_mgr, GTK_MENU_SHELL (menu), THUNAR_ACTION_MANAGER_ACTION_OPEN_IN_WINDOW, FALSE);
       if (action_mgr->n_directories_to_process == 1)
-        thunar_action_manager_append_menu_item (action_mgr, GTK_MENU_SHELL (menu), THUNAR_ACTION_MANAGER_ACTION_OPEN_AS_ROOT, FALSE);
+        {
+          thunar_action_manager_append_menu_item (action_mgr, GTK_MENU_SHELL (menu), THUNAR_ACTION_MANAGER_ACTION_OPEN_IN_SPLIT_VIEW, FALSE);
+          thunar_action_manager_append_menu_item (action_mgr, GTK_MENU_SHELL (menu), THUNAR_ACTION_MANAGER_ACTION_OPEN_AS_ROOT, FALSE);
+        }
     }
 
   if (G_LIKELY (applications != NULL))
@@ -3652,6 +3771,7 @@ thunar_action_manager_get_right_click_context_menu_items (void)
     THUNAR_ACTION_MANAGER_ACTION_EDIT_LAUNCHER,
     THUNAR_ACTION_MANAGER_ACTION_OPEN_IN_TAB,
     THUNAR_ACTION_MANAGER_ACTION_OPEN_IN_WINDOW,
+    THUNAR_ACTION_MANAGER_ACTION_OPEN_IN_SPLIT_VIEW,
     THUNAR_ACTION_MANAGER_ACTION_OPEN_AS_ROOT,
     THUNAR_ACTION_MANAGER_ACTION_OPEN_LOCATION,
     THUNAR_ACTION_MANAGER_ACTION_OPEN_WITH_OTHER,
@@ -3659,6 +3779,7 @@ thunar_action_manager_get_right_click_context_menu_items (void)
     THUNAR_ACTION_MANAGER_ACTION_SENDTO_MENU,
     THUNAR_ACTION_MANAGER_ACTION_SENDTO_SHORTCUTS,
     THUNAR_ACTION_MANAGER_ACTION_SENDTO_DESKTOP,
+    THUNAR_ACTION_MANAGER_ACTION_ADD_TO_SHELF,
     THUNAR_ACTION_MANAGER_ACTION_PROPERTIES,
     THUNAR_ACTION_MANAGER_ACTION_MAKE_LINK,
     THUNAR_ACTION_MANAGER_ACTION_DUPLICATE,
@@ -3675,6 +3796,8 @@ thunar_action_manager_get_right_click_context_menu_items (void)
     THUNAR_ACTION_MANAGER_ACTION_PASTE_INTO_FOLDER,
     THUNAR_ACTION_MANAGER_ACTION_PASTE_LINK,
     THUNAR_ACTION_MANAGER_ACTION_COPY,
+    THUNAR_ACTION_MANAGER_ACTION_COPY_LOCATION,
+    THUNAR_ACTION_MANAGER_ACTION_COPY_PATH,
     THUNAR_ACTION_MANAGER_ACTION_CUT,
     THUNAR_ACTION_MANAGER_ACTION_MOUNT,
     THUNAR_ACTION_MANAGER_ACTION_UNMOUNT,

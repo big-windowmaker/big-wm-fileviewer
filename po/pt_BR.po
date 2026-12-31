@@ -145,7 +145,7 @@ msgstr[2] "_Criar links"
 
 #: thunar/thunar-action-manager.c:341
 msgid "Dup_licate"
-msgstr "Dup_licar"
+msgstr "Dup_licar aqui"
 
 #: thunar/thunar-action-manager.c:342
 msgid "_Rename..."
@@ -5367,6 +5367,30 @@ msgstr "Muda a visibilidade da prateleira desta janela"
 
 msgid "Failed to read the shelf. It stays as it was saved, and favorites added now are not kept"
 msgstr "Falha ao ler a prateleira. Ela fica como foi salva, e os favoritos adicionados agora não são guardados"
+
+#: thunar/thunar-action-manager.c
+msgid "Open in _Split View"
+msgstr "Abrir em visão _dividida"
+
+#: thunar/thunar-action-manager.c
+msgid "Open the selected folder beside the current one"
+msgstr "Abre a pasta selecionada ao lado da atual"
+
+#: thunar/thunar-action-manager.c
+msgid "Copy _Location"
+msgstr "Copiar _localização"
+
+#: thunar/thunar-action-manager.c
+msgid "Copy the path of the folder which has the selected item, as text"
+msgstr "Copia como texto o caminho da pasta em que o item selecionado está"
+
+#: thunar/thunar-action-manager.c
+msgid "Copy Full Pat_h"
+msgstr "Copiar o ca_minho inteiro"
+
+#: thunar/thunar-action-manager.c
+msgid "Copy the path of the selected item up to its name, as text"
+msgstr "Copia como texto o caminho do item selecionado, com o nome dele"
 
 msgid "Add to S_helf"
 msgstr "Adicionar à p_rateleira"

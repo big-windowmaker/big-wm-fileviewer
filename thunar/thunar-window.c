@@ -300,8 +300,6 @@ thunar_window_queue_inspector_update (ThunarWindow *window);
 static gboolean
 thunar_window_action_shelf_changed (ThunarWindow *window);
 static gboolean
-thunar_window_action_add_to_shelf (ThunarWindow *window);
-static gboolean
 thunar_window_action_statusbar_changed (ThunarWindow *window);
 static void
 thunar_window_action_menubar_update (ThunarWindow *window);
@@ -708,7 +706,6 @@ static XfceGtkActionEntry thunar_window_action_entries[] =
     { THUNAR_WINDOW_ACTION_TOGGLE_IMAGE_PREVIEW,           "<Actions>/ThunarWindow/toggle-image-preview",            "F7",                   XFCE_GTK_CHECK_MENU_ITEM, N_ ("Pre_view"),                N_ ("Show the selected file and its properties beside the list"),                    NULL,                     G_CALLBACK (thunar_window_action_preview),  },
     { THUNAR_WINDOW_ACTION_INSPECTOR,                      "<Actions>/ThunarWindow/inspector",                       "<Primary>i",           XFCE_GTK_CHECK_MENU_ITEM, N_ ("_Inspector"),              N_ ("Show the properties of whatever is selected in this window"),                   NULL,                      G_CALLBACK (thunar_window_action_inspector),          },
     { THUNAR_WINDOW_ACTION_VIEW_SHELF,                     "<Actions>/ThunarWindow/view-shelf",                      "",                     XFCE_GTK_CHECK_MENU_ITEM, N_ ("S_helf"),                 N_ ("Change the visibility of this window's shelf"),                                 NULL,                      G_CALLBACK (thunar_window_action_shelf_changed),      },
-    { THUNAR_WINDOW_ACTION_ADD_TO_SHELF,                   "<Actions>/ThunarWindow/add-to-shelf",                    "<Primary><shift>D",    XFCE_GTK_IMAGE_MENU_ITEM, N_ ("Add to S_helf"),          N_ ("Put the selected files on the shelf. If nothing is selected, the current folder goes there."), "bookmark-new", G_CALLBACK (thunar_window_action_add_to_shelf),  },
     { THUNAR_WINDOW_ACTION_VIEW_STATUSBAR,                 "<Actions>/ThunarWindow/view-statusbar",                  "",                     XFCE_GTK_CHECK_MENU_ITEM, N_ ("St_atusbar"),             N_ ("Change the visibility of this window's statusbar"),                             NULL,                      G_CALLBACK (thunar_window_action_statusbar_changed),  },
     { THUNAR_WINDOW_ACTION_VIEW_MENUBAR,                   "<Actions>/ThunarWindow/view-menubar",                    "<Primary>m",           XFCE_GTK_CHECK_MENU_ITEM, N_ ("_Menubar"),               N_ ("Change the visibility of this window's menubar"),                               "open-menu",               G_CALLBACK (thunar_window_action_menubar_changed),    },
     #ifdef HAVE_VTE
@@ -1504,7 +1501,6 @@ thunar_window_update_file_menu (ThunarWindow *window,
                                                 | THUNAR_MENU_SECTION_CUSTOM_ACTIONS
                                                 | THUNAR_MENU_SECTION_PROPERTIES);
   xfce_gtk_menu_append_separator (GTK_MENU_SHELL (menu));
-  xfce_gtk_menu_item_new_from_action_entry (get_action_entry (THUNAR_WINDOW_ACTION_ADD_TO_SHELF), G_OBJECT (window), GTK_MENU_SHELL (menu));
   item = xfce_gtk_menu_item_new_from_action_entry (get_action_entry (THUNAR_WINDOW_ACTION_DETACH_TAB), G_OBJECT (window), GTK_MENU_SHELL (menu));
   gtk_widget_set_sensitive (item, gtk_notebook_get_n_pages (GTK_NOTEBOOK (window->notebook_selected)) > 1);
   xfce_gtk_menu_item_new_from_action_entry (get_action_entry (THUNAR_WINDOW_ACTION_CLOSE_ALL_WINDOWS), G_OBJECT (window), GTK_MENU_SHELL (menu));
@@ -3407,6 +3403,26 @@ void
 thunar_window_notebook_toggle_split_view (ThunarWindow *window)
 {
   thunar_window_action_toggle_split_view (window);
+/**
+ * thunar_window_open_in_split_view:
+ * @window : a #ThunarWindow instance.
+ * @folder : the #ThunarFile of a folder.
+ *
+ * Shows @folder in the other half of the split view, which opens if it is closed.
+ **/
+void
+thunar_window_open_in_split_view (ThunarWindow *window,
+                                  ThunarFile   *folder)
+{
+  if (!thunar_window_split_view_is_active (window))
+    thunar_window_action_toggle_split_view (window);
+
+  thunar_window_paned_notebooks_switch (window);
+  thunar_window_set_current_directory (window, folder, TRUE);
+}
+
+
+
 }
 
 
@@ -4558,22 +4574,25 @@ thunar_window_action_shelf_changed (ThunarWindow *window)
 
 
 
-static gboolean
-thunar_window_action_add_to_shelf (ThunarWindow *window)
+/**
+ * thunar_window_add_to_shelf:
+ * @window : a #ThunarWindow instance.
+ * @files  : the #ThunarFile<!---->s to put on the shelf.
+ *
+ * Puts @files in the first free cells of the shelf, and opens it if it is closed.
+ **/
+void
+thunar_window_add_to_shelf (ThunarWindow *window,
+                            GList        *files)
 {
   g_autoptr (ThunarShelfModel) model = thunar_shelf_model_get ();
-  GList                        folder = { .data = window->current_directory };
-  GList                       *files = thunar_view_get_selected_files (THUNAR_VIEW (window->view));
-  GList                       *locations = thunar_file_list_to_thunar_g_file_list (files != NULL ? files : &folder);
+  GList *locations = thunar_file_list_to_thunar_g_file_list (files);
 
   thunar_shelf_model_add (model, locations, 0);
   thunar_g_list_free_full (locations);
 
   if (thunar_shelf_get_rows (THUNAR_SHELF (window->shelf)) == 0)
     thunar_shelf_set_rows (THUNAR_SHELF (window->shelf), 1);
-
-  /* required in case of shortcut activation, in order to signal that the accel key got handled */
-  return TRUE;
 }
 
 
