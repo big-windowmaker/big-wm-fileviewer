@@ -255,6 +255,21 @@ foreach input, output : service_files
   )
 endforeach
 
+install_data(
+  'big-wm-fileviewer-image-thumbnailer',
+  install_dir: get_option('prefix') / get_option('libexecdir'),
+  install_mode: 'rwxr-xr-x',
+)
+configure_file(
+  configuration: configuration_data({
+    'libexecdir': get_option('prefix') / get_option('libexecdir'),
+  }),
+  input: 'big-wm-fileviewer-images.thumbnailer.in',
+  output: 'big-wm-fileviewer-images.thumbnailer',
+  install: true,
+  install_dir: get_option('prefix') / get_option('datadir') / 'thumbnailers',
+)
+
 desktop_file_validate = find_program('desktop-file-validate', required: get_option('tests'))
 desktop_files = [
   'big-wm-fileviewer.desktop',

@@ -1,0 +1,4 @@
+[Thumbnailer Entry]
+TryExec=magick
+Exec=@libexecdir@/big-wm-fileviewer-image-thumbnailer %i %o %s
+MimeType=application/fits;image/dpx;image/vnd.adobe.photoshop;image/vnd.ms-dds;image/vnd.radiance;image/vnd.wap.wbmp;image/vnd.zbrush.pcx;image/x-aseprite;image/x-canon-cr3;image/x-cmu-raster;image/x-dcraw;image/x-eps;image/x-farbfeld;image/x-hasselblad-3fr;image/x-hasselblad-fff;image/x-hdr;image/x-jng;image/x-kde-raw;image/x-kodak-dcr;image/x-kodak-k25;image/x-kodak-kdc;image/x-leaf-mos;image/x-macpaint;image/x-mamiya-mef;image/x-minolta-mdc;image/x-panasonic-rw;image/x-pfm;image/x-phaseone-iiq;image/x-photo-cd;image/x-pict;image/x-rgb;image/x-samsung-srw;image/x-sct;image/x-sgi;image/x-sigma-x3f;image/x-sinar-sti;image/x-sony-sr2;image/x-sony-srf;image/x-sun-raster;image/x-tim;image/x-xcf;image/x-xwindowdump;

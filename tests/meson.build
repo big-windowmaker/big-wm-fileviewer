@@ -20,3 +20,9 @@ foreach bin : test_bins
 
   test(bin, e)
 endforeach
+
+test(
+  'image-thumbnailer',
+  find_program('test-image-thumbnailer.sh'),
+  args: files('../big-wm-fileviewer-image-thumbnailer'),
+)
