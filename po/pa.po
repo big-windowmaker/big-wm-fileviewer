@@ -510,7 +510,7 @@ msgid "Run in daemon mode"
 msgstr "ਡੈਮਨ ਢੰਗ 'ਚ ਚਲਾਓ"
 
 #: thunar/thunar-application.c:85
-msgid "Quit a running Big WM FileViewer instance"
+msgid "Quit a running Big FilesViewer instance"
 msgstr "ਇੱਕ ਚੱਲਦਾ ਥੰਨਰ ਬੰਦ ਕਰੋ"
 
 #: thunar/thunar-application.c:86
@@ -2148,7 +2148,7 @@ msgstr ""
 #: thunar/thunar-preferences-dialog.c:337
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Big WM FileViewer windows"
+"ones. - Only applied to new Big FilesViewer windows"
 msgstr ""
 
 #: thunar/thunar-preferences-dialog.c:345
@@ -2502,13 +2502,13 @@ msgid ""
 msgstr ""
 
 #: thunar/thunar-preferences-dialog.c:1001
-msgid "Open new Big WM FileViewer instances as tabs"
+msgid "Open new Big FilesViewer instances as tabs"
 msgstr ""
 
 #: thunar/thunar-preferences-dialog.c:1007
 msgid ""
-"Select this option to open new Big WM FileViewer instances as tabs in an existing "
-"Big WM FileViewer window"
+"Select this option to open new Big FilesViewer instances as tabs in an existing "
+"Big FilesViewer window"
 msgstr ""
 
 #: thunar/thunar-preferences-dialog.c:1015
@@ -2528,7 +2528,7 @@ msgstr ""
 #: thunar/thunar-preferences-dialog.c:1034
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Big WM FileViewer"
+"Big FilesViewer"
 msgstr ""
 
 #: thunar/thunar-preferences-dialog.c:1045
@@ -2593,7 +2593,7 @@ msgstr ""
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
-"destination media, Big WM FileViewer may be unable to bypass filesystem caches, so this"
+"destination media, Big FilesViewer may be unable to bypass filesystem caches, so this"
 " comparison may not detect all instances of corruption. Enabling this option"
 " will increase copy time."
 msgstr ""
@@ -2906,7 +2906,7 @@ msgid "_About"
 msgstr "ਇਸ ਬਾਰੇ(_A)"
 
 #: thunar/thunar-renamer-dialog.c:236
-msgid "Display information about Big WM FileViewer Bulk Rename"
+msgid "Display information about Big FilesViewer Bulk Rename"
 msgstr "ਥੰਨਰ ਬਲਕ ਰੀ-ਨੇਮ ਬਾਰੇ ਜਾਣਕਾਰੀ ਵੇਖਾਓ"
 
 #: thunar/thunar-renamer-dialog.c:412 thunar/thunar-renamer-dialog.c:1840
@@ -2984,7 +2984,7 @@ msgstr "ਬਲਕ ਰੀ-ਨੇਮ"
 
 #: thunar/thunar-renamer-dialog.c:1266
 msgid ""
-"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
+"Big FilesViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
 msgstr ""
 
@@ -3620,7 +3620,7 @@ msgid "New _Window"
 msgstr ""
 
 #: thunar/thunar-window.c:650
-msgid "Open a new Big WM FileViewer window for the displayed location"
+msgid "Open a new Big FilesViewer window for the displayed location"
 msgstr "ਟਿਕਾਣਾ ਵੇਖਾਉਣ ਲਈ ਨਵਾਂ ਥੰਨਰ ਵਿੰਡੋ ਖੋਲ੍ਹੋ"
 
 #: thunar/thunar-window.c:651
@@ -3652,7 +3652,7 @@ msgid "Close _All Windows"
 msgstr "ਸਭ ਵਿੰਡੋ ਬੰਦ ਕਰੋ(_A)"
 
 #: thunar/thunar-window.c:654
-msgid "Close all Big WM FileViewer windows"
+msgid "Close all Big FilesViewer windows"
 msgstr "ਸਭ ਥੰਨਰ ਝਰੋਖੇ ਬੰਦ ਕਰੋ"
 
 #: thunar/thunar-window.c:656
@@ -3672,7 +3672,7 @@ msgid "Pr_eferences..."
 msgstr "ਮੇਰੀ ਪਸੰਦ(_e)..."
 
 #: thunar/thunar-window.c:659
-msgid "Edit Big WM FileViewer's Preferences"
+msgid "Edit Big FilesViewer's Preferences"
 msgstr ""
 
 #: thunar/thunar-window.c:661
@@ -3935,7 +3935,7 @@ msgid "Display Thunar user manual"
 msgstr "ਥੰਨਰ ਉਪਭੋਗੀ ਦਸਤਾਵੇਜ਼ ਵੇਖਾਓ"
 
 #: thunar/thunar-window.c:709
-msgid "Display information about Big WM FileViewer"
+msgid "Display information about Big FilesViewer"
 msgstr "ਥੰਨਰ ਬਾਰੇ ਜਾਣਕਾਰੀ ਵੇਖਾਓ"
 
 #: thunar/thunar-window.c:711
@@ -4046,7 +4046,7 @@ msgstr ""
 
 #: thunar/thunar-window.c:4715
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big FilesViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
 msgstr ""

@@ -601,7 +601,7 @@ msgid "Run in daemon mode"
 msgstr "Uruchamia w trybie demona"
 
 #: thunar/thunar-application.c:96
-msgid "Quit a running Big WM FileViewer instance"
+msgid "Quit a running Big FilesViewer instance"
 msgstr "Kończy uruchomione wystąpienie programu"
 
 #: thunar/thunar-application.c:97
@@ -2292,8 +2292,8 @@ msgstr "Używanie niestandardowych dekoracji okien (dotyczy tylko nowych okien)"
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Big WM FileViewer windows"
-msgstr "Używanie niestandardowych dekoracji okien po stronie klienta zamiast globalnych dekoracji po stronie serwera. Dotyczy tylko nowych okien programu Big WM FileViewer"
+"ones. - Only applied to new Big FilesViewer windows"
+msgstr "Używanie niestandardowych dekoracji okien po stronie klienta zamiast globalnych dekoracji po stronie serwera. Dotyczy tylko nowych okien programu Big FilesViewer"
 
 #: thunar/thunar-preferences-dialog.c:338
 msgid "Use current folder icon as window icon"
@@ -2703,14 +2703,14 @@ msgid ""
 msgstr "Otwiera kliknięciem środowego przycisku myszy nową kartę zamiast nowego okna "
 
 #: thunar/thunar-preferences-dialog.c:1174
-msgid "Open new Big WM FileViewer instances as tabs"
+msgid "Open new Big FilesViewer instances as tabs"
 msgstr "Otwieranie nowych wystąpień programu jako kart"
 
 #: thunar/thunar-preferences-dialog.c:1180
 msgid ""
-"Select this option to open new Big WM FileViewer instances as tabs in an existing "
-"Big WM FileViewer window"
-msgstr "Otwiera nowe instancje programu Big WM FileViewer jako karty w jego już istniejącym oknie"
+"Select this option to open new Big FilesViewer instances as tabs in an existing "
+"Big FilesViewer window"
+msgstr "Otwiera nowe instancje programu Big FilesViewer jako karty w jego już istniejącym oknie"
 
 #: thunar/thunar-preferences-dialog.c:1188
 msgid "Show full directory paths in tab titles"
@@ -2729,8 +2729,8 @@ msgstr "Przywracanie kart po uruchomieniu"
 #: thunar/thunar-preferences-dialog.c:1207
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Big WM FileViewer"
-msgstr "Przywraca karty do stanu, gdy ostatnim razem korzystano z programu Big WM FileViewer"
+"Big FilesViewer"
+msgstr "Przywraca karty do stanu, gdy ostatnim razem korzystano z programu Big FilesViewer"
 
 #: thunar/thunar-preferences-dialog.c:1216
 msgid "Directory Path"
@@ -2796,10 +2796,10 @@ msgstr "Sprawdzanie zawartości pliku przy kopiowaniu:"
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
-"destination media, Big WM FileViewer may be unable to bypass filesystem caches, so this"
+"destination media, Big FilesViewer may be unable to bypass filesystem caches, so this"
 " comparison may not detect all instances of corruption. Enabling this option"
 " will increase copy time."
-msgstr "Porównuje zawartość pierwotnego pliku i kopii, aby wykryć uszkodzenie. Chociaż będzie to próba porównania rzeczywistej zawartości w mediach docelowych, Big WM FileViewer może nie być w stanie ominąć pamięci podręcznych systemu plików, więc to porównanie może nie wykryć wszystkich przypadków uszkodzeń. Włączenie tej opcji wydłuży czas kopiowania."
+msgstr "Porównuje zawartość pierwotnego pliku i kopii, aby wykryć uszkodzenie. Chociaż będzie to próba porównania rzeczywistej zawartości w mediach docelowych, Big FilesViewer może nie być w stanie ominąć pamięci podręcznych systemu plików, więc to porównanie może nie wykryć wszystkich przypadków uszkodzeń. Włączenie tej opcji wydłuży czas kopiowania."
 
 #: thunar/thunar-preferences-dialog.c:1374
 msgid "Search"
@@ -2892,8 +2892,8 @@ msgid "Status Bar"
 msgstr "Pasek stanu"
 
 #: thunar/thunar-preferences-dialog.c:1612
-msgid "The Shortcuts Editor requires a Big WM FileViewer window to be present."
-msgstr "Edytor skrótów wymaga obecności okna programu Big WM FileViewer."
+msgid "The Shortcuts Editor requires a Big FilesViewer window to be present."
+msgstr "Edytor skrótów wymaga obecności okna programu Big FilesViewer."
 
 #. tell the user that we failed to come up with the thunar-volman
 #. configuration dialog
@@ -3133,7 +3133,7 @@ msgid "_About"
 msgstr "_O programie"
 
 #: thunar/thunar-renamer-dialog.c:232
-msgid "Display information about Big WM FileViewer Bulk Rename"
+msgid "Display information about Big FilesViewer Bulk Rename"
 msgstr "Wyświetla informacje o programie"
 
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1838
@@ -3215,7 +3215,7 @@ msgstr "Wsadowe zmienianie nazw"
 
 #: thunar/thunar-renamer-dialog.c:1266
 msgid ""
-"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
+"Big FilesViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
 msgstr "Narzędzie do zmiany nazw wielu plików jednocześnie."
 
@@ -4179,7 +4179,7 @@ msgid "New _Window"
 msgstr "_Nowe okno"
 
 #: thunar/thunar-window.c:673
-msgid "Open a new Big WM FileViewer window for the displayed location"
+msgid "Open a new Big FilesViewer window for the displayed location"
 msgstr "Otwiera bieżące położenie w nowym oknie"
 
 #: thunar/thunar-window.c:674
@@ -4211,7 +4211,7 @@ msgid "Close _All Windows"
 msgstr "Zamknij w_szystkie"
 
 #: thunar/thunar-window.c:677
-msgid "Close all Big WM FileViewer windows"
+msgid "Close all Big FilesViewer windows"
 msgstr "Zamyka wszystkie okna programu"
 
 #: thunar/thunar-window.c:679
@@ -4231,8 +4231,8 @@ msgid "Pr_eferences..."
 msgstr "P_referencje..."
 
 #: thunar/thunar-window.c:682
-msgid "Edit Big WM FileViewer's Preferences"
-msgstr "Edytowanie preferencji programu Big WM FileViewer"
+msgid "Edit Big FilesViewer's Preferences"
+msgstr "Edytowanie preferencji programu Big FilesViewer"
 
 #: thunar/thunar-window.c:684
 msgid "_View"
@@ -4506,7 +4506,7 @@ msgid "Display Thunar user manual"
 msgstr "Wyświetla podręcznik programu"
 
 #: thunar/thunar-window.c:736
-msgid "Display information about Big WM FileViewer"
+msgid "Display information about Big FilesViewer"
 msgstr "Wyświetla informacje o programie"
 
 #: thunar/thunar-window.c:738
@@ -4617,7 +4617,7 @@ msgstr "Pliki katalogu szablonów zostaną wyświetlone w menu „Utwórz z sza
 
 #: thunar/thunar-window.c:5046
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big FilesViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
 msgstr "W tym katalogu można umieszczać kopie często tworzonych plików. Kliknięcie pozycji w menu „Utwórz z szablonu...”, odpowiadającej danemu plikowi, utworzy kopię tego pliku w bieżącym katalogu."

@@ -518,8 +518,8 @@ msgid "Run in daemon mode"
 msgstr "デーモンモードで実行する"
 
 #: thunar/thunar-application.c:96
-msgid "Quit a running Big WM FileViewer instance"
-msgstr "実行中の Big WM FileViewer インスタンスを終了させる"
+msgid "Quit a running Big FilesViewer instance"
+msgstr "実行中の Big FilesViewer インスタンスを終了させる"
 
 #: thunar/thunar-application.c:97
 msgid "Print version information and exit"
@@ -2200,8 +2200,8 @@ msgstr "カスタムウィンドウ装飾を使用する（新しいウィンド
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Big WM FileViewer windows"
-msgstr "グローバルなサーバー側のウィンドウ装飾の代わりに、カスタムしたクライアント側のウィンドウ装飾を使用します。- 新しい Big WM FileViewer ウィンドウにのみ適用されます"
+"ones. - Only applied to new Big FilesViewer windows"
+msgstr "グローバルなサーバー側のウィンドウ装飾の代わりに、カスタムしたクライアント側のウィンドウ装飾を使用します。- 新しい Big FilesViewer ウィンドウにのみ適用されます"
 
 #: thunar/thunar-preferences-dialog.c:338
 msgid "Use current folder icon as window icon"
@@ -2611,14 +2611,14 @@ msgid ""
 msgstr "このオプションを選択すると、ミドルクリックで新しいウィンドウではなく新しいタブが開きます"
 
 #: thunar/thunar-preferences-dialog.c:1174
-msgid "Open new Big WM FileViewer instances as tabs"
-msgstr "新しい Big WM FileViewer インスタンスをタブとして開く"
+msgid "Open new Big FilesViewer instances as tabs"
+msgstr "新しい Big FilesViewer インスタンスをタブとして開く"
 
 #: thunar/thunar-preferences-dialog.c:1180
 msgid ""
-"Select this option to open new Big WM FileViewer instances as tabs in an existing "
-"Big WM FileViewer window"
-msgstr "既存の Big WM FileViewer ウィンドウにタブとして新しい Big WM FileViewer インスタンスを開く場合には、このオプションを選択する。"
+"Select this option to open new Big FilesViewer instances as tabs in an existing "
+"Big FilesViewer window"
+msgstr "既存の Big FilesViewer ウィンドウにタブとして新しい Big FilesViewer インスタンスを開く場合には、このオプションを選択する。"
 
 #: thunar/thunar-preferences-dialog.c:1188
 msgid "Show full directory paths in tab titles"
@@ -2637,8 +2637,8 @@ msgstr "起動時にタブを復元する"
 #: thunar/thunar-preferences-dialog.c:1207
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Big WM FileViewer"
-msgstr "前回 Big WM FileViewer を使用したときのタブを復元するには、このオプションを選択する"
+"Big FilesViewer"
+msgstr "前回 Big FilesViewer を使用したときのタブを復元するには、このオプションを選択する"
 
 #: thunar/thunar-preferences-dialog.c:1216
 msgid "Directory Path"
@@ -2704,10 +2704,10 @@ msgstr "コピー時にファイル内容を確認:"
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
-"destination media, Big WM FileViewer may be unable to bypass filesystem caches, so this"
+"destination media, Big FilesViewer may be unable to bypass filesystem caches, so this"
 " comparison may not detect all instances of corruption. Enabling this option"
 " will increase copy time."
-msgstr "間違いを検出するために、元のファイルとコピーの内容を比較します。これにより、指定先メディアにある実際のコンテンツを比較しようとしますが、Big WM FileViewer はファイルシステムキャッシュをバイパスできない可能性があるため、この比較は間違いのすべてのインスタンスを検出しない可能性があります。このオプションを有効にすると、コピー時間が増大します。"
+msgstr "間違いを検出するために、元のファイルとコピーの内容を比較します。これにより、指定先メディアにある実際のコンテンツを比較しようとしますが、Big FilesViewer はファイルシステムキャッシュをバイパスできない可能性があるため、この比較は間違いのすべてのインスタンスを検出しない可能性があります。このオプションを有効にすると、コピー時間が増大します。"
 
 #: thunar/thunar-preferences-dialog.c:1374
 msgid "Search"
@@ -2800,8 +2800,8 @@ msgid "Status Bar"
 msgstr "ステータスバー"
 
 #: thunar/thunar-preferences-dialog.c:1612
-msgid "The Shortcuts Editor requires a Big WM FileViewer window to be present."
-msgstr "ショートカットエディターには Big WM FileViewer のウィンドウが存在している必要があります。"
+msgid "The Shortcuts Editor requires a Big FilesViewer window to be present."
+msgstr "ショートカットエディターには Big FilesViewer のウィンドウが存在している必要があります。"
 
 #. tell the user that we failed to come up with the thunar-volman
 #. configuration dialog
@@ -3041,8 +3041,8 @@ msgid "_About"
 msgstr "このプログラムについて(_A)"
 
 #: thunar/thunar-renamer-dialog.c:232
-msgid "Display information about Big WM FileViewer Bulk Rename"
-msgstr "Big WM FileViewer の名前一括変更についての情報を表示します。"
+msgid "Display information about Big FilesViewer Bulk Rename"
+msgstr "Big FilesViewer の名前一括変更についての情報を表示します。"
 
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1838
 #: thunar-bulk-rename.desktop.in:4
@@ -3117,9 +3117,9 @@ msgstr "名前を一括変更"
 
 #: thunar/thunar-renamer-dialog.c:1266
 msgid ""
-"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
+"Big FilesViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
-msgstr "Big WM FileViewer の名前一括変更は、一度に複数のファイル名を\n変更する、強力で柔軟性のあるツールです。"
+msgstr "Big FilesViewer の名前一括変更は、一度に複数のファイル名を\n変更する、強力で柔軟性のあるツールです。"
 
 #. change title to reflect the standalone status
 #: thunar/thunar-renamer-dialog.c:1838
@@ -4054,7 +4054,7 @@ msgid "New _Window"
 msgstr "新しいウィンドウ(_W)"
 
 #: thunar/thunar-window.c:673
-msgid "Open a new Big WM FileViewer window for the displayed location"
+msgid "Open a new Big FilesViewer window for the displayed location"
 msgstr "表示されている場所を新しいウィンドウで開きます。"
 
 #: thunar/thunar-window.c:674
@@ -4086,8 +4086,8 @@ msgid "Close _All Windows"
 msgstr "全ウィンドウを閉じる(_A)"
 
 #: thunar/thunar-window.c:677
-msgid "Close all Big WM FileViewer windows"
-msgstr "Big WM FileViewer のすべてのウィンドウを閉じます。"
+msgid "Close all Big FilesViewer windows"
+msgstr "Big FilesViewer のすべてのウィンドウを閉じます。"
 
 #: thunar/thunar-window.c:679
 msgid "_Edit"
@@ -4106,8 +4106,8 @@ msgid "Pr_eferences..."
 msgstr "設定(_E)..."
 
 #: thunar/thunar-window.c:682
-msgid "Edit Big WM FileViewer's Preferences"
-msgstr "Big WM FileViewerの設定を編集する"
+msgid "Edit Big FilesViewer's Preferences"
+msgstr "Big FilesViewerの設定を編集する"
 
 #: thunar/thunar-window.c:684
 msgid "_View"
@@ -4381,8 +4381,8 @@ msgid "Display Thunar user manual"
 msgstr "Thunar のユーザーマニュアルを表示します。"
 
 #: thunar/thunar-window.c:736
-msgid "Display information about Big WM FileViewer"
-msgstr "Big WM FileViewer についての情報を表示します。"
+msgid "Display information about Big FilesViewer"
+msgstr "Big FilesViewer についての情報を表示します。"
 
 #: thunar/thunar-window.c:738
 msgid "_Back"
@@ -4492,7 +4492,7 @@ msgstr "このフォルダーにあるすべてのファイルは\nメニュー 
 
 #: thunar/thunar-window.c:5046
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big FilesViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
 msgstr "ある決まった種類のドキュメントを頻繁に作成するのでしたら、そのコピーを作成してこのフォルダーに置いてください。メニュー \"ドキュメントを作成\" にこのドキュメントのための項目が加えられます。\n\nその後で \"ドキュメントを作成\" メニューからこの項目を選択する事ができ、表示されているフォルダーにドキュメントのコピーが作成されます。"

@@ -536,8 +536,8 @@ msgid "Run in daemon mode"
 msgstr "以守护进程模式运行"
 
 #: thunar/thunar-application.c:96
-msgid "Quit a running Big WM FileViewer instance"
-msgstr "退出正在运行的 Big WM FileViewer 实例"
+msgid "Quit a running Big FilesViewer instance"
+msgstr "退出正在运行的 Big FilesViewer 实例"
 
 #: thunar/thunar-application.c:97
 msgid "Print version information and exit"
@@ -2218,8 +2218,8 @@ msgstr "使用自定义窗口装饰（仅适用于新窗口）"
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Big WM FileViewer windows"
-msgstr "使用自定义的客户端窗口装饰，而不是全局的服务器端窗口装饰。 - 仅适用于新的 Big WM FileViewer 窗口"
+"ones. - Only applied to new Big FilesViewer windows"
+msgstr "使用自定义的客户端窗口装饰，而不是全局的服务器端窗口装饰。 - 仅适用于新的 Big FilesViewer 窗口"
 
 #: thunar/thunar-preferences-dialog.c:338
 msgid "Use current folder icon as window icon"
@@ -2629,14 +2629,14 @@ msgid ""
 msgstr "使用鼠标中键选择该选项打开新标签页以代替新窗口"
 
 #: thunar/thunar-preferences-dialog.c:1174
-msgid "Open new Big WM FileViewer instances as tabs"
-msgstr "在标签页中打开新的Big WM FileViewer实例"
+msgid "Open new Big FilesViewer instances as tabs"
+msgstr "在标签页中打开新的Big FilesViewer实例"
 
 #: thunar/thunar-preferences-dialog.c:1180
 msgid ""
-"Select this option to open new Big WM FileViewer instances as tabs in an existing "
-"Big WM FileViewer window"
-msgstr "选择该选项以在现有的窗口中作为标签页打开新的Big WM FileViewer实例"
+"Select this option to open new Big FilesViewer instances as tabs in an existing "
+"Big FilesViewer window"
+msgstr "选择该选项以在现有的窗口中作为标签页打开新的Big FilesViewer实例"
 
 #: thunar/thunar-preferences-dialog.c:1188
 msgid "Show full directory paths in tab titles"
@@ -2655,8 +2655,8 @@ msgstr "启动时恢复标签页"
 #: thunar/thunar-preferences-dialog.c:1207
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Big WM FileViewer"
-msgstr "选择此选项可将标签页还原为上次使用 Big WM FileViewer 时的状态"
+"Big FilesViewer"
+msgstr "选择此选项可将标签页还原为上次使用 Big FilesViewer 时的状态"
 
 #: thunar/thunar-preferences-dialog.c:1216
 msgid "Directory Path"
@@ -2722,10 +2722,10 @@ msgstr "在复制时校验文件内容:"
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
-"destination media, Big WM FileViewer may be unable to bypass filesystem caches, so this"
+"destination media, Big FilesViewer may be unable to bypass filesystem caches, so this"
 " comparison may not detect all instances of corruption. Enabling this option"
 " will increase copy time."
-msgstr "比较原始文件和副本的内容，以检测损坏。虽然这将尝试比较目标媒体上的实际内容，但 Big WM FileViewer 可能无法绕过文件系统缓存，因此这种比较可能无法检测到所有损坏的实例。启用此选项将增加复制时间。"
+msgstr "比较原始文件和副本的内容，以检测损坏。虽然这将尝试比较目标媒体上的实际内容，但 Big FilesViewer 可能无法绕过文件系统缓存，因此这种比较可能无法检测到所有损坏的实例。启用此选项将增加复制时间。"
 
 #: thunar/thunar-preferences-dialog.c:1374
 msgid "Search"
@@ -2818,8 +2818,8 @@ msgid "Status Bar"
 msgstr "状态栏"
 
 #: thunar/thunar-preferences-dialog.c:1612
-msgid "The Shortcuts Editor requires a Big WM FileViewer window to be present."
-msgstr "快捷方式编辑器要求存在 Big WM FileViewer 窗口。"
+msgid "The Shortcuts Editor requires a Big FilesViewer window to be present."
+msgstr "快捷方式编辑器要求存在 Big FilesViewer 窗口。"
 
 #. tell the user that we failed to come up with the thunar-volman
 #. configuration dialog
@@ -3059,8 +3059,8 @@ msgid "_About"
 msgstr "关于(_A)"
 
 #: thunar/thunar-renamer-dialog.c:232
-msgid "Display information about Big WM FileViewer Bulk Rename"
-msgstr "显示有关 Big WM FileViewer 批量重命名的信息"
+msgid "Display information about Big FilesViewer Bulk Rename"
+msgstr "显示有关 Big FilesViewer 批量重命名的信息"
 
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1838
 #: thunar-bulk-rename.desktop.in:4
@@ -3135,9 +3135,9 @@ msgstr "批量重命名"
 
 #: thunar/thunar-renamer-dialog.c:1266
 msgid ""
-"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
+"Big FilesViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
-msgstr "Big WM FileViewer 批量重命名是用于一次重命名\n多个文件的强大并且可扩展的工具。"
+msgstr "Big FilesViewer 批量重命名是用于一次重命名\n多个文件的强大并且可扩展的工具。"
 
 #. change title to reflect the standalone status
 #: thunar/thunar-renamer-dialog.c:1838
@@ -4072,8 +4072,8 @@ msgid "New _Window"
 msgstr "新建窗口(_W)"
 
 #: thunar/thunar-window.c:673
-msgid "Open a new Big WM FileViewer window for the displayed location"
-msgstr "在当前显示的位置打开新的 Big WM FileViewer 窗口"
+msgid "Open a new Big FilesViewer window for the displayed location"
+msgstr "在当前显示的位置打开新的 Big FilesViewer 窗口"
 
 #: thunar/thunar-window.c:674
 msgid "Detac_h Tab"
@@ -4104,8 +4104,8 @@ msgid "Close _All Windows"
 msgstr "关闭所有窗口(_A)"
 
 #: thunar/thunar-window.c:677
-msgid "Close all Big WM FileViewer windows"
-msgstr "关闭所有 Big WM FileViewer 窗口"
+msgid "Close all Big FilesViewer windows"
+msgstr "关闭所有 Big FilesViewer 窗口"
 
 #: thunar/thunar-window.c:679
 msgid "_Edit"
@@ -4124,8 +4124,8 @@ msgid "Pr_eferences..."
 msgstr "首选项(_E)..."
 
 #: thunar/thunar-window.c:682
-msgid "Edit Big WM FileViewer's Preferences"
-msgstr "编辑 Big WM FileViewer 首选项"
+msgid "Edit Big FilesViewer's Preferences"
+msgstr "编辑 Big FilesViewer 首选项"
 
 #: thunar/thunar-window.c:684
 msgid "_View"
@@ -4399,8 +4399,8 @@ msgid "Display Thunar user manual"
 msgstr "显示 Thunar 用户手册"
 
 #: thunar/thunar-window.c:736
-msgid "Display information about Big WM FileViewer"
-msgstr "显示 Big WM FileViewer 的相关信息"
+msgid "Display information about Big FilesViewer"
+msgstr "显示 Big FilesViewer 的相关信息"
 
 #: thunar/thunar-window.c:738
 msgid "_Back"
@@ -4510,10 +4510,10 @@ msgstr "此文件夹下的所有文件都会在 “创建文档” 菜单中出�
 
 #: thunar/thunar-window.c:5046
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big FilesViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
-msgstr "如果您经常创建特定种类的文档，复制一份并放入此文件夹中。Big WM FileViewer 会在 “创建文档” 菜单中为此文档添加一个条目。\n\n然后您从 “创建文档” 菜单中选择此条目，就会在您正在浏览的目录中创建此文档的一个副本。"
+msgstr "如果您经常创建特定种类的文档，复制一份并放入此文件夹中。Big FilesViewer 会在 “创建文档” 菜单中为此文档添加一个条目。\n\n然后您从 “创建文档” 菜单中选择此条目，就会在您正在浏览的目录中创建此文档的一个副本。"
 
 #: thunar/thunar-window.c:5058
 msgid "Do _not display this message again"

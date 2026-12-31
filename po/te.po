@@ -513,7 +513,7 @@ msgid "Run in daemon mode"
 msgstr "డెమోన్ విధములో నడుపు"
 
 #: thunar/thunar-application.c:85
-msgid "Quit a running Big WM FileViewer instance"
+msgid "Quit a running Big FilesViewer instance"
 msgstr "నడుచుచున్న తునార్ ప్రక్రియ నుండి నిష్క్రమించు"
 
 #: thunar/thunar-application.c:86
@@ -2151,7 +2151,7 @@ msgstr ""
 #: thunar/thunar-preferences-dialog.c:337
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Big WM FileViewer windows"
+"ones. - Only applied to new Big FilesViewer windows"
 msgstr ""
 
 #: thunar/thunar-preferences-dialog.c:345
@@ -2505,13 +2505,13 @@ msgid ""
 msgstr ""
 
 #: thunar/thunar-preferences-dialog.c:1001
-msgid "Open new Big WM FileViewer instances as tabs"
+msgid "Open new Big FilesViewer instances as tabs"
 msgstr ""
 
 #: thunar/thunar-preferences-dialog.c:1007
 msgid ""
-"Select this option to open new Big WM FileViewer instances as tabs in an existing "
-"Big WM FileViewer window"
+"Select this option to open new Big FilesViewer instances as tabs in an existing "
+"Big FilesViewer window"
 msgstr ""
 
 #: thunar/thunar-preferences-dialog.c:1015
@@ -2531,7 +2531,7 @@ msgstr ""
 #: thunar/thunar-preferences-dialog.c:1034
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Big WM FileViewer"
+"Big FilesViewer"
 msgstr ""
 
 #: thunar/thunar-preferences-dialog.c:1045
@@ -2596,7 +2596,7 @@ msgstr ""
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
-"destination media, Big WM FileViewer may be unable to bypass filesystem caches, so this"
+"destination media, Big FilesViewer may be unable to bypass filesystem caches, so this"
 " comparison may not detect all instances of corruption. Enabling this option"
 " will increase copy time."
 msgstr ""
@@ -2909,7 +2909,7 @@ msgid "_About"
 msgstr "గురించి (_A)"
 
 #: thunar/thunar-renamer-dialog.c:236
-msgid "Display information about Big WM FileViewer Bulk Rename"
+msgid "Display information about Big FilesViewer Bulk Rename"
 msgstr "తునార్ పెద్దసంఖ్యలో పేరుమార్చు దాని గురించిన సమాచారాన్ని ప్రదర్శించు"
 
 #: thunar/thunar-renamer-dialog.c:412 thunar/thunar-renamer-dialog.c:1840
@@ -2987,7 +2987,7 @@ msgstr "పెద్దసంఖ్యలో పేరుమార్పు"
 
 #: thunar/thunar-renamer-dialog.c:1266
 msgid ""
-"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
+"Big FilesViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
 msgstr "తునార్ పెద్దసంఖ్యలో పేరుమార్పిడి అనేది బహుళ దస్త్రాల పేర్లని ఒకేసారి పేరుమార్చుటకు వాడే\nఒక శక్తివంతమైన మరియు విశాలమైన సాధనం."
 
@@ -3623,7 +3623,7 @@ msgid "New _Window"
 msgstr "కొత్త కిటికీ (_W)"
 
 #: thunar/thunar-window.c:650
-msgid "Open a new Big WM FileViewer window for the displayed location"
+msgid "Open a new Big FilesViewer window for the displayed location"
 msgstr "ప్రదర్శిత స్థానము కొరకు ఒక కొత్త తునార్ కిటికీని తెరువు"
 
 #: thunar/thunar-window.c:651
@@ -3655,7 +3655,7 @@ msgid "Close _All Windows"
 msgstr "అన్ని కిటికీలను మూసివేయి (_A)"
 
 #: thunar/thunar-window.c:654
-msgid "Close all Big WM FileViewer windows"
+msgid "Close all Big FilesViewer windows"
 msgstr "తునార్ అన్ని కిటికీలను మూసివేయి"
 
 #: thunar/thunar-window.c:656
@@ -3675,7 +3675,7 @@ msgid "Pr_eferences..."
 msgstr "అభిరుచులు...(_e)"
 
 #: thunar/thunar-window.c:659
-msgid "Edit Big WM FileViewer's Preferences"
+msgid "Edit Big FilesViewer's Preferences"
 msgstr ""
 
 #: thunar/thunar-window.c:661
@@ -3938,7 +3938,7 @@ msgid "Display Thunar user manual"
 msgstr "తునార్ వాడుకరి కరదీపికను చూపించు"
 
 #: thunar/thunar-window.c:709
-msgid "Display information about Big WM FileViewer"
+msgid "Display information about Big FilesViewer"
 msgstr "తునార్ గురించిన సమాచారాన్ని చూపించు"
 
 #: thunar/thunar-window.c:711
@@ -4049,7 +4049,7 @@ msgstr "ఈ సంచయములోని అన్ని దస్త్రా
 
 #: thunar/thunar-window.c:4715
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big FilesViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
 msgstr ""

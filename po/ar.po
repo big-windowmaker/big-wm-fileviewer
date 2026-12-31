@@ -652,7 +652,7 @@ msgid "Run in daemon mode"
 msgstr "شغّل في وضع خفيّ"
 
 #: thunar/thunar-application.c:96
-msgid "Quit a running Big WM FileViewer instance"
+msgid "Quit a running Big FilesViewer instance"
 msgstr "اخرج من نسخة عاملة من ثونار"
 
 #: thunar/thunar-application.c:97
@@ -2343,7 +2343,7 @@ msgstr ""
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Big WM FileViewer windows"
+"ones. - Only applied to new Big FilesViewer windows"
 msgstr ""
 
 #: thunar/thunar-preferences-dialog.c:338
@@ -2733,13 +2733,13 @@ msgid ""
 msgstr "حدّد هذا الخيار لفتح تبويبة جديدة بدل نافذة جديدة عند النقر بالزر اﻷوسط"
 
 #: thunar/thunar-preferences-dialog.c:1127
-msgid "Open new Big WM FileViewer instances as tabs"
+msgid "Open new Big FilesViewer instances as tabs"
 msgstr "فتح نسخ ثونار  الجديدة كعلامات تبويب"
 
 #: thunar/thunar-preferences-dialog.c:1133
 msgid ""
-"Select this option to open new Big WM FileViewer instances as tabs in an existing "
-"Big WM FileViewer window"
+"Select this option to open new Big FilesViewer instances as tabs in an existing "
+"Big FilesViewer window"
 msgstr "انتق هذا الخيار لفتح نسخ ثونار جديدة في نافذة ثونار الحالية كعلامات تبويب"
 
 #: thunar/thunar-preferences-dialog.c:1141
@@ -2759,7 +2759,7 @@ msgstr "استعد التبويبات عند البدء"
 #: thunar/thunar-preferences-dialog.c:1160
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Big WM FileViewer"
+"Big FilesViewer"
 msgstr ""
 
 #. Advanced
@@ -2812,7 +2812,7 @@ msgstr "تحقق من محتويات الملف عند النسخ:"
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
-"destination media, Big WM FileViewer may be unable to bypass filesystem caches, so this"
+"destination media, Big FilesViewer may be unable to bypass filesystem caches, so this"
 " comparison may not detect all instances of corruption. Enabling this option"
 " will increase copy time."
 msgstr ""
@@ -2908,7 +2908,7 @@ msgid "Status Bar"
 msgstr "شريط الحالة"
 
 #: thunar/thunar-preferences-dialog.c:1534
-msgid "The Shortcuts Editor requires a Big WM FileViewer window to be present."
+msgid "The Shortcuts Editor requires a Big FilesViewer window to be present."
 msgstr "يتطلب محرر الاختصارات وجود نافذة ثونار."
 
 #. tell the user that we failed to come up with the thunar-volman
@@ -3149,7 +3149,7 @@ msgid "_About"
 msgstr "_حول"
 
 #: thunar/thunar-renamer-dialog.c:232
-msgid "Display information about Big WM FileViewer Bulk Rename"
+msgid "Display information about Big FilesViewer Bulk Rename"
 msgstr "أظهر معلومات عن ثونار إعادة تسمية الكل"
 
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1841
@@ -3235,7 +3235,7 @@ msgstr "تغيير اسم الكل"
 
 #: thunar/thunar-renamer-dialog.c:1267
 msgid ""
-"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
+"Big FilesViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
 msgstr "تونار إعادة التسمية الكل أداة قوية وموسعة لإعادة \nتسمية ملفات متعددة في وقت واحد."
 
@@ -4216,7 +4216,7 @@ msgid "New _Window"
 msgstr "نافذة _جديدة"
 
 #: thunar/thunar-window.c:669
-msgid "Open a new Big WM FileViewer window for the displayed location"
+msgid "Open a new Big FilesViewer window for the displayed location"
 msgstr "فتح نافذة تونار جديدة للموقع المعروض"
 
 #: thunar/thunar-window.c:670
@@ -4248,7 +4248,7 @@ msgid "Close _All Windows"
 msgstr "_غلق جميع النوافذ"
 
 #: thunar/thunar-window.c:673
-msgid "Close all Big WM FileViewer windows"
+msgid "Close all Big FilesViewer windows"
 msgstr "غلق جميع نوافذ تونار"
 
 #: thunar/thunar-window.c:675
@@ -4268,7 +4268,7 @@ msgid "Pr_eferences..."
 msgstr "تف_ضيلات..."
 
 #: thunar/thunar-window.c:678
-msgid "Edit Big WM FileViewer's Preferences"
+msgid "Edit Big FilesViewer's Preferences"
 msgstr "حرر تفضلات ثونار"
 
 #: thunar/thunar-window.c:680
@@ -4543,7 +4543,7 @@ msgid "Display Thunar user manual"
 msgstr "عرض دليل مستخدم تونار"
 
 #: thunar/thunar-window.c:732
-msgid "Display information about Big WM FileViewer"
+msgid "Display information about Big FilesViewer"
 msgstr "عرض معلومات عن ثونار"
 
 #: thunar/thunar-window.c:734
@@ -4654,7 +4654,7 @@ msgstr "ستعرض كافة الملفات في هذا المجلد في قائ�
 
 #: thunar/thunar-window.c:5027
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big FilesViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
 msgstr "إذا كنت تنشئ نوع معين من الوثائق، قم بنسخها ووضعها في هذا المجلد.  تونار سيقوم بإضافة وصلة لهذه الوثيقة في قائمة \"أنشئ ملف\" .\n\nيمكنك بعد ذلك اختيار \"أنشئ·ملف\" من القائمة و سيتم إنشاء نسخة من الملف في المجلد الحالي."

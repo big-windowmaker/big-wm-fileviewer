@@ -550,8 +550,8 @@ msgid "Run in daemon mode"
 msgstr "Executa en mode dimoni"
 
 #: thunar/thunar-application.c:96
-msgid "Quit a running Big WM FileViewer instance"
-msgstr "Tanca una instància de Big WM FileViewer en execució"
+msgid "Quit a running Big FilesViewer instance"
+msgstr "Tanca una instància de Big FilesViewer en execució"
 
 #: thunar/thunar-application.c:97
 msgid "Print version information and exit"
@@ -2235,8 +2235,8 @@ msgstr "Usa decoracions de finestres personalitzades (només s'aplica a finestre
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Big WM FileViewer windows"
-msgstr "Usa decoracions de finestres personalitzades del client en comptes de les globals del servidor. Només s'aplica a finestres del Big WM FileViewer noves."
+"ones. - Only applied to new Big FilesViewer windows"
+msgstr "Usa decoracions de finestres personalitzades del client en comptes de les globals del servidor. Només s'aplica a finestres del Big FilesViewer noves."
 
 #: thunar/thunar-preferences-dialog.c:338
 msgid "Use current folder icon as window icon"
@@ -2646,14 +2646,14 @@ msgid ""
 msgstr "Seleccioneu aquesta opció per obrir una pestanya nova amb el clic del mig en lloc d'una finestra nova"
 
 #: thunar/thunar-preferences-dialog.c:1174
-msgid "Open new Big WM FileViewer instances as tabs"
-msgstr "Obre les instàncies noves de Big WM FileViewer com a pestanyes"
+msgid "Open new Big FilesViewer instances as tabs"
+msgstr "Obre les instàncies noves de Big FilesViewer com a pestanyes"
 
 #: thunar/thunar-preferences-dialog.c:1180
 msgid ""
-"Select this option to open new Big WM FileViewer instances as tabs in an existing "
-"Big WM FileViewer window"
-msgstr "Seleccioneu aquesta opció per obrir les instàncies noves de Big WM FileViewer com a pestanyes en una finestra de Big WM FileViewer existent"
+"Select this option to open new Big FilesViewer instances as tabs in an existing "
+"Big FilesViewer window"
+msgstr "Seleccioneu aquesta opció per obrir les instàncies noves de Big FilesViewer com a pestanyes en una finestra de Big FilesViewer existent"
 
 #: thunar/thunar-preferences-dialog.c:1188
 msgid "Show full directory paths in tab titles"
@@ -2672,8 +2672,8 @@ msgstr "Restaura les pestanyes"
 #: thunar/thunar-preferences-dialog.c:1207
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Big WM FileViewer"
-msgstr "Seleccioneu aquesta opció per a restaurar les vostres pestanyes tal com estaven el darrer cop que vau usar el Big WM FileViewer"
+"Big FilesViewer"
+msgstr "Seleccioneu aquesta opció per a restaurar les vostres pestanyes tal com estaven el darrer cop que vau usar el Big FilesViewer"
 
 #: thunar/thunar-preferences-dialog.c:1216
 msgid "Directory Path"
@@ -2739,10 +2739,10 @@ msgstr "Verifiqueu el contingut del fitxer a la còpia:"
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
-"destination media, Big WM FileViewer may be unable to bypass filesystem caches, so this"
+"destination media, Big FilesViewer may be unable to bypass filesystem caches, so this"
 " comparison may not detect all instances of corruption. Enabling this option"
 " will increase copy time."
-msgstr "Compara el contingut del fitxer original i el copia per detectar si hi ha corrupció. Tot i que això intentarà comparar el contingut real que hi ha al suport de destinació, és possible que el Big WM FileViewer no pugui passar per alt la memòria cau del sistema de fitxers, de manera que aquesta comparació pot no detectar tots els casos de corrupció. Activar aquesta opció augmentarà el temps de còpia."
+msgstr "Compara el contingut del fitxer original i el copia per detectar si hi ha corrupció. Tot i que això intentarà comparar el contingut real que hi ha al suport de destinació, és possible que el Big FilesViewer no pugui passar per alt la memòria cau del sistema de fitxers, de manera que aquesta comparació pot no detectar tots els casos de corrupció. Activar aquesta opció augmentarà el temps de còpia."
 
 #: thunar/thunar-preferences-dialog.c:1374
 msgid "Search"
@@ -2835,8 +2835,8 @@ msgid "Status Bar"
 msgstr "Barra d'estat"
 
 #: thunar/thunar-preferences-dialog.c:1612
-msgid "The Shortcuts Editor requires a Big WM FileViewer window to be present."
-msgstr "L'Editor de dreceres requereix la presència d'una finestra del Big WM FileViewer."
+msgid "The Shortcuts Editor requires a Big FilesViewer window to be present."
+msgstr "L'Editor de dreceres requereix la presència d'una finestra del Big FilesViewer."
 
 #. tell the user that we failed to come up with the thunar-volman
 #. configuration dialog
@@ -3076,8 +3076,8 @@ msgid "_About"
 msgstr "_Quant a"
 
 #: thunar/thunar-renamer-dialog.c:232
-msgid "Display information about Big WM FileViewer Bulk Rename"
-msgstr "Mostra la informació quant al canvi de nom en bloc de Big WM FileViewer"
+msgid "Display information about Big FilesViewer Bulk Rename"
+msgstr "Mostra la informació quant al canvi de nom en bloc de Big FilesViewer"
 
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1838
 #: thunar-bulk-rename.desktop.in:4
@@ -3154,9 +3154,9 @@ msgstr "Canvi de nom en bloc"
 
 #: thunar/thunar-renamer-dialog.c:1266
 msgid ""
-"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
+"Big FilesViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
-msgstr "El canvi de nom en bloc de Big WM FileViewer és una eina potent i flexible\nque us permetrà canviar el nom de diversos fitxers alhora."
+msgstr "El canvi de nom en bloc de Big FilesViewer és una eina potent i flexible\nque us permetrà canviar el nom de diversos fitxers alhora."
 
 #. change title to reflect the standalone status
 #: thunar/thunar-renamer-dialog.c:1838
@@ -4100,8 +4100,8 @@ msgid "New _Window"
 msgstr "_Finestra nova"
 
 #: thunar/thunar-window.c:673
-msgid "Open a new Big WM FileViewer window for the displayed location"
-msgstr "Obre una finestra nova de Big WM FileViewer per a la ubicació mostrada"
+msgid "Open a new Big FilesViewer window for the displayed location"
+msgstr "Obre una finestra nova de Big FilesViewer per a la ubicació mostrada"
 
 #: thunar/thunar-window.c:674
 msgid "Detac_h Tab"
@@ -4132,8 +4132,8 @@ msgid "Close _All Windows"
 msgstr "Ta_nca totes les finestres"
 
 #: thunar/thunar-window.c:677
-msgid "Close all Big WM FileViewer windows"
-msgstr "Tanca totes les finestres de Big WM FileViewer"
+msgid "Close all Big FilesViewer windows"
+msgstr "Tanca totes les finestres de Big FilesViewer"
 
 #: thunar/thunar-window.c:679
 msgid "_Edit"
@@ -4152,8 +4152,8 @@ msgid "Pr_eferences..."
 msgstr "Pr_eferències..."
 
 #: thunar/thunar-window.c:682
-msgid "Edit Big WM FileViewer's Preferences"
-msgstr "Edita les preferències del Big WM FileViewer"
+msgid "Edit Big FilesViewer's Preferences"
+msgstr "Edita les preferències del Big FilesViewer"
 
 #: thunar/thunar-window.c:684
 msgid "_View"
@@ -4427,8 +4427,8 @@ msgid "Display Thunar user manual"
 msgstr "Mostra el manual de l'usuari de Thunar"
 
 #: thunar/thunar-window.c:736
-msgid "Display information about Big WM FileViewer"
-msgstr "Mostra la informació quant a Big WM FileViewer"
+msgid "Display information about Big FilesViewer"
+msgstr "Mostra la informació quant a Big FilesViewer"
 
 #: thunar/thunar-window.c:738
 msgid "_Back"
@@ -4538,10 +4538,10 @@ msgstr "Tots els fitxers d'aquesta carpeta apareixeran al menú «Crea un docume
 
 #: thunar/thunar-window.c:5046
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big FilesViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
-msgstr "Si sovint creeu certs tipus de document, feu una còpia d'un i poseu-ho dins d'aquesta carpeta. Big WM FileViewer afegirà una entrada per aquest document al menú «Crea un document».\n\nLlavors podreu seleccionar l'entrada del menú «Crea un document» i es crearà una còpia dins el directori que esteu veient."
+msgstr "Si sovint creeu certs tipus de document, feu una còpia d'un i poseu-ho dins d'aquesta carpeta. Big FilesViewer afegirà una entrada per aquest document al menú «Crea un document».\n\nLlavors podreu seleccionar l'entrada del menú «Crea un document» i es crearà una còpia dins el directori que esteu veient."
 
 #: thunar/thunar-window.c:5058
 msgid "Do _not display this message again"

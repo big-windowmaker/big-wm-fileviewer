@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="icons/scalable/big-wm-fileviewer.svg" width="96" alt="Ícone do Big WM FileViewer">
+  <img src="icons/scalable/big-wm-fileviewer.svg" width="96" alt="Ícone do Big FilesViewer">
 </p>
 
-<h1 align="center">Big WM FileViewer</h1>
+<h1 align="center">Big FilesViewer</h1>
 
 <p align="center">
   <b>O File Viewer do NeXTSTEP, com prateleira, caminho de ícones e colunas, sobre o código do Thunar.</b><br>
@@ -82,7 +82,7 @@ na pasta" dos outros programas. Os plugins do Thunar continuam valendo, e as sua
 As capturas têm a árvore e a barra de status escondidas.
 
 <p align="center">
-  <img src="docs/capturas/janela-claro.png" width="100%" alt="Big WM FileViewer: em cima a prateleira com sete favoritos, no meio o caminho de ícones até a foto praia 2.jpg, embaixo as colunas, com as 45 fotos lado a lado na última, e à direita a pré-visualização da foto com as propriedades">
+  <img src="docs/capturas/janela-claro.png" width="100%" alt="Big FilesViewer: em cima a prateleira com sete favoritos, no meio o caminho de ícones até a foto praia 2.jpg, embaixo as colunas, com as 45 fotos lado a lado na última, e à direita a pré-visualização da foto com as propriedades">
   <br><sub>☀️ Prateleira, caminho de ícones, colunas e pré-visualização. A última coluna segue para o lado.</sub>
 </p>
 
@@ -112,21 +112,21 @@ As capturas têm a árvore e a barra de status escondidas.
 
 | ⚙️ Preferências | ℹ️ Sobre |
 |---|---|
-| <img src="docs/capturas/preferencias.png" width="430" alt="A aba Comportamento das preferências, com o clique único ou duplo, as abas e os links"> | <img src="docs/capturas/sobre.png" width="320" alt="A janela Sobre o Big WM FileViewer, com os créditos"> |
+| <img src="docs/capturas/preferencias.png" width="430" alt="A aba Comportamento das preferências, com o clique único ou duplo, as abas e os links"> | <img src="docs/capturas/sobre.png" width="320" alt="A janela Sobre o Big FilesViewer, com os créditos"> |
 
 <p align="center">
-  <img src="docs/capturas/sessao-x11.png" width="100%" alt="Área de trabalho do Window Maker com o Big WM FileViewer na pasta Viagem, com a foto pôr do sol 4.jpg selecionada e a pré-visualização dela à direita">
+  <img src="docs/capturas/sessao-x11.png" width="100%" alt="Área de trabalho do Window Maker com o Big FilesViewer na pasta Viagem, com a foto pôr do sol 4.jpg selecionada e a pré-visualização dela à direita">
   <br><sub>🖥️ No Window Maker (X11).</sub>
 </p>
 
 <p align="center">
-  <img src="docs/capturas/sessao-wayland.png" width="80%" alt="O Big WM FileViewer em uma sessão do wlmaker">
+  <img src="docs/capturas/sessao-wayland.png" width="80%" alt="O Big FilesViewer em uma sessão do wlmaker">
   <br><sub>🖥️ No wlmaker (Wayland nativo).</sub>
 </p>
 
 <p align="center">
-  <img src="docs/capturas/comparacao-pasta.png" width="100%" alt="À esquerda o File Viewer do GWorkspace, à direita o Big WM FileViewer, na mesma pasta">
-  <br><sub>🔬 À esquerda o File Viewer original do GWorkspace, à direita o Big WM FileViewer, com a mesma pasta e fonte. A pré-visualização é nova: no original ela fica em outra janela.</sub>
+  <img src="docs/capturas/comparacao-pasta.png" width="100%" alt="À esquerda o File Viewer do GWorkspace, à direita o Big FilesViewer, na mesma pasta">
+  <br><sub>🔬 À esquerda o File Viewer original do GWorkspace, à direita o Big FilesViewer, com a mesma pasta e fonte. A pré-visualização é nova: no original ela fica em outra janela.</sub>
 </p>
 
 ## 📥 Instalar
@@ -336,7 +336,7 @@ git diff thunar-base-4.21.9-r21...HEAD
 
 ### 👤 Melhorias de 2026
 
-**Rafael Ruscher** <<rruscher@gmail.com>> é o autor e mantenedor do Big WM FileViewer: a prateleira, o caminho de
+**Rafael Ruscher** <<rruscher@gmail.com>> é o autor e mantenedor do Big FilesViewer: a prateleira, o caminho de
 ícones, as colunas, a pré-visualização, os estilos claro e escuro, a integração com o Window Maker e o wlmaker, o
 pacote, o laboratório, os testes e a documentação.
 
@@ -354,7 +354,7 @@ GPL-2.0-or-later, com partes LGPL-2.0-or-later herdadas do Thunar. Veja [COPYING
 
 ## 🌐 In English
 
-**Big WM FileViewer** brings the NeXTSTEP File Viewer (shelf, icon path and browser columns), with a preview pane, to
+**Big FilesViewer** brings the NeXTSTEP File Viewer (shelf, icon path and browser columns), with a preview pane, to
 Window Maker (X11) and wlmaker (Wayland), on top of the Thunar code. File operations, thumbnails, the embedded terminal
 and plugins are Thunar's. It is the file manager of Big WindowMaker and replaces
 Thunar.

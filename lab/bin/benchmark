@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compares the installed Thunar and Big WM FileViewer in one X11 session:
+"""Compares the installed Thunar and Big FilesViewer in one X11 session:
 
     x11-session -s 1366x768 benchmark ENTRIES RUNS >raw.csv
     x11-session -s 1366x768 benchmark cycles CYCLES >raw.csv

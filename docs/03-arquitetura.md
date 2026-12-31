@@ -1,6 +1,6 @@
 # Arquitetura
 
-O Big WM FileViewer é o Thunar com uma visão nova, uma prateleira, um caminho de ícones e uma pré-visualização. Copiar,
+O Big FilesViewer é o Thunar com uma visão nova, uma prateleira, um caminho de ícones e uma pré-visualização. Copiar,
 mover, lixeira, conflitos, progresso, abas, terminal, painéis, miniaturas e plugins são os do Thunar. Sobre a base há cerca
 de 7.100 linhas de C em arquivos novos e mudanças em 32 arquivos C herdados.
 
@@ -58,7 +58,7 @@ própria X, na coluna do pai. Assim "Duplicar" cria uma irmã de X, e "Nova past
 O programa tem identidade própria, para o Window Maker, o wlmaker e os docks não o confundirem com o Thunar, e assume os
 papéis dele no sistema.
 
-| Recurso | Thunar | Big WM FileViewer |
+| Recurso | Thunar | Big FilesViewer |
 |---|---|---|
 | Comando e arquivo `.desktop` | `thunar` | `big-wm-fileviewer`; o pacote põe `/usr/bin/thunar` como atalho para ele |
 | Nome no D-Bus | `org.xfce.Thunar`, `org.xfce.FileManager`, `org.freedesktop.FileManager1` | `io.github.big_windowmaker.FileViewer`, `org.freedesktop.FileManager1` |

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Opens the original File Viewer and Big WM FileViewer on the same synthetic
+# Opens the original File Viewer and Big FilesViewer on the same synthetic
 # folders, for the inside of x11-session or wayland-session. Ends with the session.
 set -euo pipefail
 here=$(dirname -- "$(readlink -f -- "$0")")

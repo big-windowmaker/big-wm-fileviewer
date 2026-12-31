@@ -100,7 +100,7 @@ static const GOptionEntry option_entries[] =
   { "preferences", 0, 0, G_OPTION_ARG_NONE, NULL, N_ ("Open the preferences dialog"), NULL, },
   { "daemon", 0, 0, G_OPTION_ARG_NONE, NULL, N_ ("Run in daemon mode"), NULL, },
   { "sm-client-id", 0, G_OPTION_FLAG_HIDDEN, G_OPTION_ARG_STRING, &opt_sm_client_id, NULL, NULL, },
-  { "quit", 'q', 0, G_OPTION_ARG_NONE, NULL, N_ ("Quit a running Big WM FileViewer instance"), NULL, },
+  { "quit", 'q', 0, G_OPTION_ARG_NONE, NULL, N_ ("Quit a running Big FilesViewer instance"), NULL, },
   { "version", 'V', 0, G_OPTION_ARG_NONE, &opt_version, N_ ("Print version information and exit"), NULL, },
   { G_OPTION_REMAINING, 0, 0, G_OPTION_ARG_FILENAME_ARRAY, NULL, NULL, NULL, },
   { NULL, },

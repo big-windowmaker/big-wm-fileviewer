@@ -573,8 +573,8 @@ msgid "Run in daemon mode"
 msgstr "Rulează ca demon"
 
 #: thunar/thunar-application.c:96
-msgid "Quit a running Big WM FileViewer instance"
-msgstr "Închide o instanță Big WM FileViewer pornită"
+msgid "Quit a running Big FilesViewer instance"
+msgstr "Închide o instanță Big FilesViewer pornită"
 
 #: thunar/thunar-application.c:97
 msgid "Print version information and exit"
@@ -2261,8 +2261,8 @@ msgstr "Utilizează decorațiuni personalizate pentru ferestre (se aplică numai
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Big WM FileViewer windows"
-msgstr "Utilizează decorațiuni de fereastră personalizate, din partea clientului, în loc de cele globale, din partea serverului. - Se aplică numai ferestrelor Big WM FileViewer noi"
+"ones. - Only applied to new Big FilesViewer windows"
+msgstr "Utilizează decorațiuni de fereastră personalizate, din partea clientului, în loc de cele globale, din partea serverului. - Se aplică numai ferestrelor Big FilesViewer noi"
 
 #: thunar/thunar-preferences-dialog.c:338
 msgid "Use current folder icon as window icon"
@@ -2672,14 +2672,14 @@ msgid ""
 msgstr "Selectați această opțiune pentru a deschide o filă nouă la apăsarea butonului din mijloc al mausului în loc de o fereastră nouă"
 
 #: thunar/thunar-preferences-dialog.c:1174
-msgid "Open new Big WM FileViewer instances as tabs"
-msgstr "Deschide noi instanțe Big WM FileViewer ca file"
+msgid "Open new Big FilesViewer instances as tabs"
+msgstr "Deschide noi instanțe Big FilesViewer ca file"
 
 #: thunar/thunar-preferences-dialog.c:1180
 msgid ""
-"Select this option to open new Big WM FileViewer instances as tabs in an existing "
-"Big WM FileViewer window"
-msgstr "Selectați această opțiune pentru a deschide noi instanțe Big WM FileViewer ca file într-o fereastră Big WM FileViewer existentă"
+"Select this option to open new Big FilesViewer instances as tabs in an existing "
+"Big FilesViewer window"
+msgstr "Selectați această opțiune pentru a deschide noi instanțe Big FilesViewer ca file într-o fereastră Big FilesViewer existentă"
 
 #: thunar/thunar-preferences-dialog.c:1188
 msgid "Show full directory paths in tab titles"
@@ -2698,8 +2698,8 @@ msgstr "Restaurează filele la pornire"
 #: thunar/thunar-preferences-dialog.c:1207
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Big WM FileViewer"
-msgstr "Selectați această opțiune pentru a vă restaura filele așa cum erau ultima dată când ați folosit Big WM FileViewer"
+"Big FilesViewer"
+msgstr "Selectați această opțiune pentru a vă restaura filele așa cum erau ultima dată când ați folosit Big FilesViewer"
 
 #: thunar/thunar-preferences-dialog.c:1216
 msgid "Directory Path"
@@ -2765,10 +2765,10 @@ msgstr "Verifică conținutul fișierului la copiere:"
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
-"destination media, Big WM FileViewer may be unable to bypass filesystem caches, so this"
+"destination media, Big FilesViewer may be unable to bypass filesystem caches, so this"
 " comparison may not detect all instances of corruption. Enabling this option"
 " will increase copy time."
-msgstr "Compară conținutul fișierului original și al copiei pentru a detecta corupția. Deși acest lucru va încerca să compare conținutul real care se află pe suportul de destinație, este posibil ca Big WM FileViewer să nu poată ocoli memoria cache a sistemului de fișiere, astfel încât această comparație să nu poată detecta toate cazurile de corupție. Activarea acestei opțiuni va crește timpul de copiere."
+msgstr "Compară conținutul fișierului original și al copiei pentru a detecta corupția. Deși acest lucru va încerca să compare conținutul real care se află pe suportul de destinație, este posibil ca Big FilesViewer să nu poată ocoli memoria cache a sistemului de fișiere, astfel încât această comparație să nu poată detecta toate cazurile de corupție. Activarea acestei opțiuni va crește timpul de copiere."
 
 #: thunar/thunar-preferences-dialog.c:1374
 msgid "Search"
@@ -2861,8 +2861,8 @@ msgid "Status Bar"
 msgstr "Bara de stare"
 
 #: thunar/thunar-preferences-dialog.c:1612
-msgid "The Shortcuts Editor requires a Big WM FileViewer window to be present."
-msgstr "Editorul de taste de comenzi rapide necesită prezența unei ferestre a gestionarului de fișiere Big WM FileViewer."
+msgid "The Shortcuts Editor requires a Big FilesViewer window to be present."
+msgstr "Editorul de taste de comenzi rapide necesită prezența unei ferestre a gestionarului de fișiere Big FilesViewer."
 
 #. tell the user that we failed to come up with the thunar-volman
 #. configuration dialog
@@ -3102,8 +3102,8 @@ msgid "_About"
 msgstr "_Despre"
 
 #: thunar/thunar-renamer-dialog.c:232
-msgid "Display information about Big WM FileViewer Bulk Rename"
-msgstr "Afișează detalii despre redenumirea în masă Big WM FileViewer"
+msgid "Display information about Big FilesViewer Bulk Rename"
+msgstr "Afișează detalii despre redenumirea în masă Big FilesViewer"
 
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1838
 #: thunar-bulk-rename.desktop.in:4
@@ -3182,7 +3182,7 @@ msgstr "Redenumire în masă"
 
 #: thunar/thunar-renamer-dialog.c:1266
 msgid ""
-"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
+"Big FilesViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
 msgstr "Redenumirea în masă este o unealtă flexibilă și\nextensibilă pentru redenumirea mai multor fișiere odată."
 
@@ -4137,8 +4137,8 @@ msgid "New _Window"
 msgstr "_Fereastră nouă"
 
 #: thunar/thunar-window.c:673
-msgid "Open a new Big WM FileViewer window for the displayed location"
-msgstr "Deschide o nouă fereastră Big WM FileViewer pentru locația afișată"
+msgid "Open a new Big FilesViewer window for the displayed location"
+msgstr "Deschide o nouă fereastră Big FilesViewer pentru locația afișată"
 
 #: thunar/thunar-window.c:674
 msgid "Detac_h Tab"
@@ -4169,8 +4169,8 @@ msgid "Close _All Windows"
 msgstr "Înc_hide toate ferestrele"
 
 #: thunar/thunar-window.c:677
-msgid "Close all Big WM FileViewer windows"
-msgstr "Închide toate ferestrele Big WM FileViewer"
+msgid "Close all Big FilesViewer windows"
+msgstr "Închide toate ferestrele Big FilesViewer"
 
 #: thunar/thunar-window.c:679
 msgid "_Edit"
@@ -4189,8 +4189,8 @@ msgid "Pr_eferences..."
 msgstr "_Preferințe…"
 
 #: thunar/thunar-window.c:682
-msgid "Edit Big WM FileViewer's Preferences"
-msgstr "Editează preferințele pentru Big WM FileViewer"
+msgid "Edit Big FilesViewer's Preferences"
+msgstr "Editează preferințele pentru Big FilesViewer"
 
 #: thunar/thunar-window.c:684
 msgid "_View"
@@ -4464,8 +4464,8 @@ msgid "Display Thunar user manual"
 msgstr "Deschide manualul Thunar"
 
 #: thunar/thunar-window.c:736
-msgid "Display information about Big WM FileViewer"
-msgstr "Afișează detalii despre Big WM FileViewer"
+msgid "Display information about Big FilesViewer"
+msgstr "Afișează detalii despre Big FilesViewer"
 
 #: thunar/thunar-window.c:738
 msgid "_Back"
@@ -4575,10 +4575,10 @@ msgstr "Toate fișierele din acest dosar vor apărea în meniul «Creează un do
 
 #: thunar/thunar-window.c:5046
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big FilesViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
-msgstr "În cazul în care creați frecvent un anumit tip de document, copiați acel tip de document în acest dosar. Big WM FileViewer va adăuga o intrare pentru acest document în meniul «Creează un document».\n\nApoi, prin selectarea noii intrări din meniul «Creează un document», o copie a documentului va fi creată în directorul curent."
+msgstr "În cazul în care creați frecvent un anumit tip de document, copiați acel tip de document în acest dosar. Big FilesViewer va adăuga o intrare pentru acest document în meniul «Creează un document».\n\nApoi, prin selectarea noii intrări din meniul «Creează un document», o copie a documentului va fi creată în directorul curent."
 
 #: thunar/thunar-window.c:5058
 msgid "Do _not display this message again"

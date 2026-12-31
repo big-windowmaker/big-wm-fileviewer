@@ -1,6 +1,6 @@
 # Matriz de paridade
 
-Compara o File Viewer do GWorkspace (revisão em [01-origens](01-origens.md)) com o Big WM FileViewer. O comportamento
+Compara o File Viewer do GWorkspace (revisão em [01-origens](01-origens.md)) com o Big FilesViewer. O comportamento
 original vem do código (`GWorkspace/FileViewer/*.m`, `FSNode/*.m`) e das capturas do programa compilado.
 
 **Decisão**: *igual*, *diferente* (mudança consciente, com o motivo), *lacuna* (falta) ou *extra* (vem do Thunar).

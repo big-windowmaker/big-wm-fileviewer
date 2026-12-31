@@ -51,7 +51,7 @@ main (int argc, char **argv)
   xfce_textdomain (GETTEXT_PACKAGE, PACKAGE_LOCALE_DIR, "UTF-8");
 
   /* setup application name and prgname */
-  g_set_application_name (_("Big WM FileViewer"));
+  g_set_application_name (_("Big FilesViewer"));
   g_set_prgname (PACKAGE_NAME);
 
   /* initialize xfconf */

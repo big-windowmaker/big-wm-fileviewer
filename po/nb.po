@@ -549,8 +549,8 @@ msgid "Run in daemon mode"
 msgstr "Kjør i skjult modus"
 
 #: thunar/thunar-application.c:96
-msgid "Quit a running Big WM FileViewer instance"
-msgstr "Avslutt en kjørende Big WM FileViewer-instans"
+msgid "Quit a running Big FilesViewer instance"
+msgstr "Avslutt en kjørende Big FilesViewer-instans"
 
 #: thunar/thunar-application.c:97
 msgid "Print version information and exit"
@@ -2228,8 +2228,8 @@ msgstr "Bruk tilpassede vindusdekorasjoner (kun for nye vinduer)"
 #: thunar/thunar-preferences-dialog.c:330
 msgid ""
 "Use custom, client-side window decorations instead of global, server-side "
-"ones. - Only applied to new Big WM FileViewer windows"
-msgstr "Bruk tilpassede vindusdekorasjoner (hos klienten) i stedet for de vanlige fra tjeneren. Gjelder kun nye Big WM FileViewer-vinduer"
+"ones. - Only applied to new Big FilesViewer windows"
+msgstr "Bruk tilpassede vindusdekorasjoner (hos klienten) i stedet for de vanlige fra tjeneren. Gjelder kun nye Big FilesViewer-vinduer"
 
 #: thunar/thunar-preferences-dialog.c:338
 msgid "Use current folder icon as window icon"
@@ -2618,14 +2618,14 @@ msgid ""
 msgstr "Velg dette alternativet for å åpne en ny fane ved midtklikk istedenfor et nytt vindu"
 
 #: thunar/thunar-preferences-dialog.c:1127
-msgid "Open new Big WM FileViewer instances as tabs"
-msgstr "Åpne nye Big WM FileViewer-instanser som faner"
+msgid "Open new Big FilesViewer instances as tabs"
+msgstr "Åpne nye Big FilesViewer-instanser som faner"
 
 #: thunar/thunar-preferences-dialog.c:1133
 msgid ""
-"Select this option to open new Big WM FileViewer instances as tabs in an existing "
-"Big WM FileViewer window"
-msgstr "Velg dette alternativet for å åpne nye Big WM FileViewer-instanser som faner i et eksisterende Big WM FileViewer-vindu"
+"Select this option to open new Big FilesViewer instances as tabs in an existing "
+"Big FilesViewer window"
+msgstr "Velg dette alternativet for å åpne nye Big FilesViewer-instanser som faner i et eksisterende Big FilesViewer-vindu"
 
 #: thunar/thunar-preferences-dialog.c:1141
 msgid "Show full directory paths in tab titles"
@@ -2644,8 +2644,8 @@ msgstr "Gjenopprett faner ved oppstart"
 #: thunar/thunar-preferences-dialog.c:1160
 msgid ""
 "Select this option to restore your tabs as they were last time you used "
-"Big WM FileViewer"
-msgstr "Velg dette alternativet for å gjenopprette faner slik de var forrige gang du brukte Big WM FileViewer"
+"Big FilesViewer"
+msgstr "Velg dette alternativet for å gjenopprette faner slik de var forrige gang du brukte Big FilesViewer"
 
 #. Advanced
 #: thunar/thunar-preferences-dialog.c:1168
@@ -2697,10 +2697,10 @@ msgstr "Verifiser filens innhold ved kopiering:"
 msgid ""
 "Compare contents of original file and copy in order to detect corruption. "
 "While this will attempt to compare the actual contents that are on the "
-"destination media, Big WM FileViewer may be unable to bypass filesystem caches, so this"
+"destination media, Big FilesViewer may be unable to bypass filesystem caches, so this"
 " comparison may not detect all instances of corruption. Enabling this option"
 " will increase copy time."
-msgstr "Sammenlign innholdet i originalfila og kopien for å avdekke kopieringsfeil. Selv om dette vil forsøke å sammenligne det faktiske innholdet, så kan ikke Big WM FileViewer gå utenom systemets hurtiglagre slik at feil ikke nødvendigvis kan avdekkes. Kopieringstiden vil øke hvis dette valget slås på."
+msgstr "Sammenlign innholdet i originalfila og kopien for å avdekke kopieringsfeil. Selv om dette vil forsøke å sammenligne det faktiske innholdet, så kan ikke Big FilesViewer gå utenom systemets hurtiglagre slik at feil ikke nødvendigvis kan avdekkes. Kopieringstiden vil øke hvis dette valget slås på."
 
 #: thunar/thunar-preferences-dialog.c:1296
 msgid "Search"
@@ -2793,8 +2793,8 @@ msgid "Status Bar"
 msgstr "Statuslinje"
 
 #: thunar/thunar-preferences-dialog.c:1534
-msgid "The Shortcuts Editor requires a Big WM FileViewer window to be present."
-msgstr "Redigering av snarveier krever et åpent Big WM FileViewer-vindu."
+msgid "The Shortcuts Editor requires a Big FilesViewer window to be present."
+msgstr "Redigering av snarveier krever et åpent Big FilesViewer-vindu."
 
 #. tell the user that we failed to come up with the thunar-volman
 #. configuration dialog
@@ -3034,8 +3034,8 @@ msgid "_About"
 msgstr "_Om"
 
 #: thunar/thunar-renamer-dialog.c:232
-msgid "Display information about Big WM FileViewer Bulk Rename"
-msgstr "Vis informasjon om Big WM FileViewer Bulk Rename"
+msgid "Display information about Big FilesViewer Bulk Rename"
+msgstr "Vis informasjon om Big FilesViewer Bulk Rename"
 
 #: thunar/thunar-renamer-dialog.c:408 thunar/thunar-renamer-dialog.c:1841
 #: thunar-bulk-rename.desktop.in:4
@@ -3112,9 +3112,9 @@ msgstr "Gi nytt navn (Bulk)"
 
 #: thunar/thunar-renamer-dialog.c:1267
 msgid ""
-"Big WM FileViewer Bulk Rename is a powerful and extensible\n"
+"Big FilesViewer Bulk Rename is a powerful and extensible\n"
 "tool to rename multiple files at once."
-msgstr "Big WM FileViewer Bulk Rename er et kraftig og utvidbart\nverktøy for å gi nytt navn til mange filer på en gang."
+msgstr "Big FilesViewer Bulk Rename er et kraftig og utvidbart\nverktøy for å gi nytt navn til mange filer på en gang."
 
 #. change title to reflect the standalone status
 #: thunar/thunar-renamer-dialog.c:1841
@@ -4057,8 +4057,8 @@ msgid "New _Window"
 msgstr "Nytt _vindu"
 
 #: thunar/thunar-window.c:669
-msgid "Open a new Big WM FileViewer window for the displayed location"
-msgstr "Åpne nytt Big WM FileViewer-vindu for viste plassering"
+msgid "Open a new Big FilesViewer window for the displayed location"
+msgstr "Åpne nytt Big FilesViewer-vindu for viste plassering"
 
 #: thunar/thunar-window.c:670
 msgid "Detac_h Tab"
@@ -4089,8 +4089,8 @@ msgid "Close _All Windows"
 msgstr "Lukk _alle vinduer"
 
 #: thunar/thunar-window.c:673
-msgid "Close all Big WM FileViewer windows"
-msgstr "Lukk alle Big WM FileViewer-vinduer"
+msgid "Close all Big FilesViewer windows"
+msgstr "Lukk alle Big FilesViewer-vinduer"
 
 #: thunar/thunar-window.c:675
 msgid "_Edit"
@@ -4109,8 +4109,8 @@ msgid "Pr_eferences..."
 msgstr "_Innstillinger …"
 
 #: thunar/thunar-window.c:678
-msgid "Edit Big WM FileViewer's Preferences"
-msgstr "Rediger Big WM FileViewers innstillinger"
+msgid "Edit Big FilesViewer's Preferences"
+msgstr "Rediger Big FilesViewers innstillinger"
 
 #: thunar/thunar-window.c:680
 msgid "_View"
@@ -4384,8 +4384,8 @@ msgid "Display Thunar user manual"
 msgstr "Vis Thunars brukerhåndbok"
 
 #: thunar/thunar-window.c:732
-msgid "Display information about Big WM FileViewer"
-msgstr "Vis informasjon om Big WM FileViewer"
+msgid "Display information about Big FilesViewer"
+msgstr "Vis informasjon om Big FilesViewer"
 
 #: thunar/thunar-window.c:734
 msgid "_Back"
@@ -4495,10 +4495,10 @@ msgstr "Alle filer i denne mappen vil vises i «Lag dokument» menyen."
 
 #: thunar/thunar-window.c:5027
 msgid ""
-"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big WM FileViewer will add an entry for this document in the \"Create Document\" menu.\n"
+"If you frequently create certain kinds  of documents, make a copy of one and put it in this folder. Big FilesViewer will add an entry for this document in the \"Create Document\" menu.\n"
 "\n"
 "You can then select the entry from the \"Create Document\" menu and a copy of the document will be created in the directory you are viewing."
-msgstr "Om du ofte oppretter visse typer dokumenter, lag en kopi av disse og lagre de i denne mappen. Big WM FileViewer vil da legge de til som elementer i «Lag dokument» menyen.\n\nDu kan deretter velge elementer fra «Lag dokument» menyen og en kopi av dokumentet vil bli opprettet i mappen du jobber i."
+msgstr "Om du ofte oppretter visse typer dokumenter, lag en kopi av disse og lagre de i denne mappen. Big FilesViewer vil da legge de til som elementer i «Lag dokument» menyen.\n\nDu kan deretter velge elementer fra «Lag dokument» menyen og en kopi av dokumentet vil bli opprettet i mappen du jobber i."
 
 #: thunar/thunar-window.c:5039
 msgid "Do _not display this message again"

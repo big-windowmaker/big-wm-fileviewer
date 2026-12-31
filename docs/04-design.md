@@ -19,7 +19,7 @@ As capturas desta página têm a árvore e a barra de status escondidas.
 
 Lidas nas capturas do GWorkspace compilado, com DejaVu Sans 9 e escala 1.
 
-| Elemento | Original | Big WM FileViewer |
+| Elemento | Original | Big FilesViewer |
 |---|---|---|
 | Fundo | `#aaaaaa` | igual |
 | Canaleta das barras | `#808080` | igual |

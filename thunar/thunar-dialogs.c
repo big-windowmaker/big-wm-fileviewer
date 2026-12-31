@@ -494,7 +494,7 @@ thunar_dialogs_show_help (GtkWindow   *parent,
     {
       dialog = xfce_message_dialog_new (parent, _("Manual"), "help-browser",
                                         _("Do you want to read the manual online?"),
-                                        _("Your web browser will open the manual of Big WM FileViewer."),
+                                        _("Your web browser will open the manual of Big FilesViewer."),
                                         _("_Cancel"), GTK_RESPONSE_CANCEL,
                                         _("_Read Online"), GTK_RESPONSE_YES,
                                         NULL);
